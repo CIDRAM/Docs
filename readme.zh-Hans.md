@@ -782,32 +782,32 @@ CIDRAM 所使用组件的启用与停用配置。 通常由更新页面填入，
 ##### “standard_log” `[string]`
 - 用于记录所有被阻止访问尝试的人类可读文件。 请指定一个文件名，或留空以禁用。
 
-有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a> 处。
+有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> 处。
 
 ##### “apache_style_log” `[string]`
 - 用于记录所有被阻止访问尝试的 Apache 风格文件。 请指定一个文件名，或留空以禁用。
 
-有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a> 处。
+有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> 处。
 
 ##### “serialised_log” `[string]`
 - 用于记录所有被阻止访问尝试的序列化文件。 请指定一个文件名，或留空以禁用。
 
-有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a> 处。
+有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> 处。
 
 ##### “error_log” `[string]`
 - 用于记录检测到的任何非致命错误的文件。 请指定一个文件名，或留空以禁用。
 
-有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a> 处。
+有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> 处。
 
 ##### “outbound_request_log” `[string]`
 - 用于记录任何出站请求结果的文件。 请指定一个文件名，或留空以禁用。
 
-有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a> 处。
+有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> 处。
 
 ##### “report_log” `[string]`
 - 用于记录发送至外部 API 的任何报告的文件。 请指定一个文件名，或留空以禁用。
 
-有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a> 处。
+有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> 处。
 
 ##### “truncate” `[string]`
 - 当日志文件达到一定大小时是否截断？ 该值为日志文件在被截断前允许增长到的最大大小，单位为 B/KB/MB/GB/TB。 默认值 0KB 会禁用截断（日志文件可以无限增长）。 注意：适用于单个日志文件！ 日志文件的大小不合并计算。
@@ -836,12 +836,12 @@ log_rotation_action
 ##### “frontend_log” `[string]`
 - 用于记录前端登录尝试的文件。 请指定一个文件名，或留空以禁用。
 
-有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a> 处。
+有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> 处。
 
 ##### “signatures_update_event_log” `[string]`
 - 用于记录通过前端更新特征码事件的文件。 请指定一个文件名，或留空以禁用。
 
-有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a> 处。
+有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> 处。
 
 ##### “max_login_attempts” `[int]`
 - 前端登录尝试的最大次数。 默认 = 5。
@@ -1046,9 +1046,9 @@ usemode───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 可以通过辅助规则将请求“标记为使用”。
 
-请求是否被视为“敏感”取决于 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_sensitive"><code dir="ltr" translate="no">general➡sensitive`</a>。
+请求是否被视为“敏感”取决于 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_sensitive">`general➡sensitive`</a>。
 
-“特征码限值”由 <a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit"><code dir="ltr" translate="no">captcha➡signature_limit`</a> 决定。
+“特征码限值”由 <a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit">`captcha➡signature_limit`</a> 决定。
 
 ##### “nonblocked_status_code” `[int]`
 - 向未被阻止的请求显示验证码时，应使用哪个状态码？
@@ -1166,7 +1166,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 ##### “log” `[string]`
 - 是否记录所有验证码尝试？ 如是，请指定要使用的日志文件名。 如否，请将此变量留空。
 
-有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a> 处。
+有用提示：您可以使用时间格式占位符，将日期/时间信息附加到日志文件名中。 可用的时间格式占位符显示在 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> 处。
 
 #### “legal” （类别）
 法律要求的配置。
