@@ -376,7 +376,7 @@ fields───[کیا یہ فیلڈ لاگ اندراجات میں ظاہر ہ�
 
 ** ASN تلاش کی فعالیت کی ضرورت ہے (مثال کے طور پر، IP-API یا BGPView ماڈیول کے ذریعے).
 
-!! یہ کم اینٹروپی کلائنٹ کا اشارہ ہے. کلائنٹ کے اشارے ایک نئی، تجرباتی ویب ٹیکنالوجی ہے جو ابھی تک تمام براؤزرز اور بڑے کلائنٹس میں وسیع پیمانے پر تعاون یافتہ نہیں ہے. <em>دیکھیں: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external">Sec-CH-UA - HTTP | MDN</a>.</em> اگرچہ کلائنٹ کے اشارے فنگر پرنٹنگ کے لیے کارآمد ثابت ہو سکتے ہیں، کیونکہ وہ وسیع پیمانے پر تعاون یافتہ نہیں ہیں، لیکن درخواستوں میں ان کی موجودگی کو فرض نہیں کیا جانا چاہیے اور نہ ہی ان پر انحصار کیا جانا چاہیے (یعنی، ان کی غیر موجودگی کی بنیاد پر بلاک کرنا ایک برا خیال ہے).
+!! یہ کم اینٹروپی کلائنٹ کا اشارہ ہے. کلائنٹ کے اشارے ایک نئی، تجرباتی ویب ٹیکنالوجی ہے جو ابھی تک تمام براؤزرز اور بڑے کلائنٹس میں وسیع پیمانے پر تعاون یافتہ نہیں ہے. <em>دیکھیں: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.</em> اگرچہ کلائنٹ کے اشارے فنگر پرنٹنگ کے لیے کارآمد ثابت ہو سکتے ہیں، کیونکہ وہ وسیع پیمانے پر تعاون یافتہ نہیں ہیں، لیکن درخواستوں میں ان کی موجودگی کو فرض نہیں کیا جانا چاہیے اور نہ ہی ان پر انحصار کیا جانا چاہیے (یعنی، ان کی غیر موجودگی کی بنیاد پر بلاک کرنا ایک برا خیال ہے).
 
 ##### <div dir="rtl">"timezone" <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>استعمال کرنے کے لیے ٹائم زون کی وضاحت کرتا ہے (جیسے، Africa/Cairo، America/New_York، Asia/Tokyo، Australia/Perth، Europe/Berlin، Pacific/Guam، وغیرہ). SYSTEM کی وضاحت کریں تاکہ PHP کو آپ کے لیے خود بخود یہ سنبھل سکے.</li></ul></div>
@@ -527,8 +527,8 @@ http_response_header_code───[پہلے سے طے شدہ]─[قانونی]�
 │ کرنے کے لیے بہترین ہو سکتا ہے.
 ├─418 (418 I'm a teapot (میں چائے کا برتن)): اپریل فول کے لطیفے کا حوالہ دیتے ہیں (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
-│ rel="noopener noreferrer external">RFC 2324</a>). کسی بھی
-│ کلائنٹ، بوٹ، براؤزر، یا کسی اور طرح سے
+│ rel="noopener noreferrer external" target="_blank">RFC 2324</a>). کسی
+│ بھی کلائنٹ، بوٹ، براؤزر، یا کسی اور طرح سے
 │ سمجھنے کا امکان نہیں ہے. تفریح اور سہولت
 │ کے لیے فراہم کی گئی ہے، لیکن عام طور پر
 │ تجویز نہیں کی جاتی ہے.
@@ -1116,8 +1116,8 @@ nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Tur
 │ عام حالات کے لیے تجویز کردہ.
 ├─418 (418 I'm a teapot (میں چائے کا برتن)): اپریل فول کے لطیفے کا حوالہ دیتے ہیں (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
-│ rel="noopener noreferrer external">RFC 2324</a>). کسی بھی
-│ کلائنٹ، بوٹ، براؤزر، یا کسی اور طرح سے
+│ rel="noopener noreferrer external" target="_blank">RFC 2324</a>). کسی
+│ بھی کلائنٹ، بوٹ، براؤزر، یا کسی اور طرح سے
 │ سمجھنے کا امکان نہیں ہے. تفریح اور سہولت
 │ کے لیے فراہم کی گئی ہے، لیکن عام طور پر
 │ تجویز نہیں کی جاتی ہے.
@@ -2433,4 +2433,4 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - لاگ ان.
 ---
 
 
-<div dir="rtl">آخری تازہ کاری: ۶ جون ۲۰۲۶ (۲۰۲۶.۰۶.۰۶).</div>
+<div dir="rtl">آخری تازہ کاری: ۵ دسمبر ۲۰۲۶ (۲۰۲۶.۱۲.۰۵).</div>

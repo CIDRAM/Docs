@@ -376,7 +376,7 @@ fields───[هل يجب أن يظهر هذا الحقل في إدخالات 
 
 ** يتطلب وظيفة بحث ASN (على سبيل المثال، عبر وحدة IP-API أو وحدة BGPView).
 
-!! هذا تلميح عميل منخفض الإنتروبيا. تلميحات العميل بمثابة تقنية ويب تجريبية جديدة، وهي غير مدعومة على نطاق واسع حتى الآن عبر جميع المتصفحات والعملاء الرئيسيين. <em>يرى: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external">Sec-CH-UA - HTTP | MDN</a>.</em> يمكن أن تكون تلميحات العميل مفيدة في أخذ البصمات، ولكن بما أنها غير مدعومة على نطاق واسع، فلا ينبغي افتراض وجودها في الطلبات أو الاعتماد عليها (أي أن، الحظر بناءً على غيابهم فكرة سيئة).
+!! هذا تلميح عميل منخفض الإنتروبيا. تلميحات العميل بمثابة تقنية ويب تجريبية جديدة، وهي غير مدعومة على نطاق واسع حتى الآن عبر جميع المتصفحات والعملاء الرئيسيين. <em>يرى: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.</em> يمكن أن تكون تلميحات العميل مفيدة في أخذ البصمات، ولكن بما أنها غير مدعومة على نطاق واسع، فلا ينبغي افتراض وجودها في الطلبات أو الاعتماد عليها (أي أن، الحظر بناءً على غيابهم فكرة سيئة).
 
 ##### <div dir="rtl">"timezone" <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>يتم استخدام هذا لتحديد المنطقة الزمنية للاستخدام (على سبيل المثال، Africa/Cairo، America/New_York، Asia/Tokyo، Australia/Perth، Europe/Berlin، Pacific/Guam، إلخ). حدد "SYSTEM" للسماح لـ PHP بمعالجة هذا الأمر تلقائيًا.</li></ul></div>
@@ -528,10 +528,10 @@ http_response_header_code───[الافتراضي]─[قانوني]─[حظ�
 │ حركة المرور.
 ├─418 (418 I'm a teapot (أنا إبريق شاي)): يشير إلى نكتة كذبة أبريل (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
-│ rel="noopener noreferrer external">RFC 2324</a>). من غير المحتمل
-│ جدًا أن يفهمه أي عميل أو روبوت أو متصفح أو
-│ غير ذلك. يتم توفيرها للتسلية والراحة،
-│ ولكن لا يوصى بها بشكل عام.
+│ rel="noopener noreferrer external" target="_blank">RFC 2324</a>). من
+│ غير المحتمل جدًا أن يفهمه أي عميل أو روبوت
+│ أو متصفح أو غير ذلك. يتم توفيرها للتسلية
+│ والراحة، ولكن لا يوصى بها بشكل عام.
 ├─451 (451 Unavailable For Legal Reasons (غير متاح لأسباب قانونية)): يوصى به عند الحظر لأسباب قانونية في
 │ المقام الأول. لا ينصح به في سياقات أخرى.
 └─503 (503 Service Unavailable (الخدمة غير متوفرة)): الأكثر قوة، ولكن الأقل سهولة في
@@ -1109,10 +1109,10 @@ nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Tur
 │ موصى به لمعظم الظروف العامة.
 ├─418 (418 I'm a teapot (أنا إبريق شاي)): يشير إلى نكتة كذبة أبريل (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
-│ rel="noopener noreferrer external">RFC 2324</a>). من غير المحتمل
-│ جدًا أن يفهمه أي عميل أو روبوت أو متصفح أو
-│ غير ذلك. يتم توفيرها للتسلية والراحة،
-│ ولكن لا يوصى بها بشكل عام.
+│ rel="noopener noreferrer external" target="_blank">RFC 2324</a>). من
+│ غير المحتمل جدًا أن يفهمه أي عميل أو روبوت
+│ أو متصفح أو غير ذلك. يتم توفيرها للتسلية
+│ والراحة، ولكن لا يوصى بها بشكل عام.
 ├─429 (429 Too Many Requests (طلبات كثيرة جدا)): يوصى به لتحدود معدل، عند التعامل مع هجمات
 │ DDoS، وللوقاية من الفيضانات. لا ينصح به في
 │ سياقات أخرى.
@@ -2423,4 +2423,4 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - حاليا على.
 ---
 
 
-<div dir="rtl">آخر تحديث: ٦ يونيو ٢٠٢٦ (٢٠٢٦.٠٦.٠٦).</div>
+<div dir="rtl">آخر تحديث: ٥ ديسمبر ٢٠٢٦ (٢٠٢٦.١٢.٠٥).</div>

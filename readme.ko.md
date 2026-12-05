@@ -367,7 +367,7 @@ fields───[이 필드가 로그 항목에 나타나야 합니까?]─[이 �
 
 ** ASN 조회 기능이 필요합니다 (예: IP-API 또는 BGPView 모듈을 통해).
 
-!! 이는 낮은 엔트로피 클라이언트 힌트입니다. 클라이언트 힌트는 새로운 실험적 웹 기술이지만 아직 모든 브라우저와 주요 클라이언트에서 널리 지원되지는 않습니다. *보다: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external">Sec-CH-UA - HTTP | MDN</a>.* 클라이언트 힌트는 핑거프린팅에 유용할 수 있지만 광범위하게 지원되지 않으므로 요청에 클라이언트 힌트가 있다고 가정하거나 의존해서는 안 됩니다 (즉, 부재를 기준으로 차단하는 것은 나쁜 생각입니다).
+!! 이는 낮은 엔트로피 클라이언트 힌트입니다. 클라이언트 힌트는 새로운 실험적 웹 기술이지만 아직 모든 브라우저와 주요 클라이언트에서 널리 지원되지는 않습니다. *보다: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* 클라이언트 힌트는 핑거프린팅에 유용할 수 있지만 광범위하게 지원되지 않으므로 요청에 클라이언트 힌트가 있다고 가정하거나 의존해서는 안 됩니다 (즉, 부재를 기준으로 차단하는 것은 나쁜 생각입니다).
 
 ##### "timezone" `[string]`
 - 사용할 시간대를 지정하는 데 사용됩니다 (예: Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam 등). PHP가 이를 자동으로 처리하도록 하려면 "SYSTEM"을 지정하세요.
@@ -515,10 +515,10 @@ http_response_header_code───[기본값]─[적법한]─[금지 된]
 │ 특정 종류의 트래픽에 대해 가장 선호될 수 있습니다.
 ├─418 (418 I'm a teapot (나는 찻주전자)): 만우절 농담을 참고하여 (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
-│ rel="noopener noreferrer external">RFC 2324</a>). 클라이언트, 로봇,
-│ 브라우저, 등이 이해하지 못할 가능성이 매우 높습니다.
-│ 오락과 편의를 위해 제공되지만, 일반적으로 권장되지
-│ 않습니다.
+│ rel="noopener noreferrer external" target="_blank">RFC 2324</a>).
+│ 클라이언트, 로봇, 브라우저, 등이 이해하지 못할
+│ 가능성이 매우 높습니다. 오락과 편의를 위해
+│ 제공되지만, 일반적으로 권장되지 않습니다.
 ├─451 (451 Unavailable For Legal Reasons (법적 이유로 사용할 수 없음)): 주로 법적 이유로 차단할 때 권장됩니다. 다른
 │ 상황에서는 권장되지 않습니다.
 └─503 (503 Service Unavailable (서비스 불가)): 가장 강력하지만 사용자 친화적이지 않습니다.
@@ -790,32 +790,32 @@ CIDRAM에서 사용하는 구성 요소를 활성화 및 비활성화하기 위�
 ##### "standard_log" `[string]`
 - 액세스 시도 저지를 기록, 인간에 의해 읽기 가능. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
-유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
+유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>에 표시되어 있습니다.
 
 ##### "apache_style_log" `[string]`
 - 액세스 시도 저지를 기록, Apache 스타일. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
-유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
+유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>에 표시되어 있습니다.
 
 ##### "serialised_log" `[string]`
 - 액세스 시도 저지를 기록 직렬화되었습니다. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
-유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
+유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>에 표시되어 있습니다.
 
 ##### "error_log" `[string]`
 - 감지된 치명적이지 않은 오류를 기록할 파일. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
-유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
+유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>에 표시되어 있습니다.
 
 ##### "outbound_request_log" `[string]`
 - 아웃바운드 요청의 결과를 기록할 파일. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
-유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
+유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>에 표시되어 있습니다.
 
 ##### "report_log" `[string]`
 - 외부 API로 전송된 보고서를 기록하기 위한 파일입니다. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
-유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
+유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>에 표시되어 있습니다.
 
 ##### "truncate" `[string]`
 - 로그 파일이 특정 크기에 도달하면 truncate할까요? 값은 로그 파일이 truncate되기 전에 커질 수 있는 B/KB/MB/GB/TB 단위의 최대 크기입니다. 기본값인 0KB는 truncation을 비활성화합니다 (로그 파일이 무한정 커질 수 있음). 참고: 개별 로그 파일에 적용됩니다! 로그 파일의 크기는 전체적으로 고려되지 않습니다.
@@ -844,12 +844,12 @@ log_rotation_action
 ##### "frontend_log" `[string]`
 - 프론트 엔드 로그인 시도를 기록하는 파일. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
-유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
+유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>에 표시되어 있습니다.
 
 ##### "signatures_update_event_log" `[string]`
 - 프런트 엔드임를 통해 서명이 업데이트될 때 로깅을 위한 파일입니다. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
-유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
+유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>에 표시되어 있습니다.
 
 ##### "max_login_attempts" `[int]`
 - 로그인 시도 최대 횟수입니다 (프론트 엔드). Default (기본 설정) = 5.
@@ -1065,9 +1065,9 @@ usemode───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 요청은 보조 규칙을 통해 "사용 예정으로 표시"할 수 있습니다.
 
-요청이 "민감한" 요청으로 간주되는지 여부는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_sensitive">`general➡sensitive`</a>에 의해 결정됩니다.
+요청이 "민감한" 요청으로 간주되는지 여부는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_sensitive"><code dir="ltr" translate="no">general➡sensitive`</a>에 의해 결정됩니다.
 
-"서명 제한"은 <a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit">`captcha➡signature_limit`</a>에 의해 결정됩니다.
+"서명 제한"은 <a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit"><code dir="ltr" translate="no">captcha➡signature_limit`</a>에 의해 결정됩니다.
 
 ##### "nonblocked_status_code" `[int]`
 - 차단되지 않은 요청에 CAPTCHA를 표시 할 때 어떤 상태 코드를 사용해야합니까?
@@ -1081,10 +1081,10 @@ nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Tur
 │ 일반적인 상황에 권장됩니다.
 ├─418 (418 I'm a teapot (나는 찻주전자)): 만우절 농담을 참고하여 (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
-│ rel="noopener noreferrer external">RFC 2324</a>). 클라이언트, 로봇,
-│ 브라우저, 등이 이해하지 못할 가능성이 매우 높습니다.
-│ 오락과 편의를 위해 제공되지만, 일반적으로 권장되지
-│ 않습니다.
+│ rel="noopener noreferrer external" target="_blank">RFC 2324</a>).
+│ 클라이언트, 로봇, 브라우저, 등이 이해하지 못할
+│ 가능성이 매우 높습니다. 오락과 편의를 위해
+│ 제공되지만, 일반적으로 권장되지 않습니다.
 ├─429 (429 Too Many Requests (너무 많은 요청)): 속도 제한, DDoS 공격 처리, 및 홍수 방지에 권장됩니다.
 │ 다른 상황에서는 권장되지 않습니다.
 └─451 (451 Unavailable For Legal Reasons (법적 이유로 사용할 수 없음)): 주로 법적 이유로 차단할 때 권장됩니다. 다른
@@ -1187,7 +1187,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 ##### "log" `[string]`
 - 보안 문자 시도 기록. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
-유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
+유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>에 표시되어 있습니다.
 
 #### "legal" (카테고리)
 법적 요구 사항 설정.
@@ -2336,4 +2336,4 @@ v4에서 도입된 변경 사항 목록(추가된 기능, 제거된 기능, 등�
 ---
 
 
-최종 업데이트 : 2026년 6월 6일.
+최종 업데이트 : 2026년 12월 5일.

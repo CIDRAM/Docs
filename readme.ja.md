@@ -367,7 +367,7 @@ fields───[このフィールドはログ・エントリに表示する必�
 
 ** ＡＳＮルックアップ機能が必要です（たとえば、IP-APIモジュールまたはBGPViewモジュールを介して）。
 
-!! これは低エントロピーのクライアント・ヒントです。 クライアント・ヒントは、新しい実験的なウェブ・テクノロジーであり、まだすべてのブラウザや主要なクライアントで広くサポートされているわけではありません。 *見る：<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external">Sec-CH-UA - HTTP | MDN</a>。* クライアント・ヒントは、フィンガープリンティングに役立ちますが、広くサポートされていないため、リクエストでクライアント・ヒントが存在すると想定したり、それに頼ったりしないでください（つまり、不在を理由にブロックするのは悪い考えだ）。
+!! これは低エントロピーのクライアント・ヒントです。 クライアント・ヒントは、新しい実験的なウェブ・テクノロジーであり、まだすべてのブラウザや主要なクライアントで広くサポートされているわけではありません。 *見る：<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>。* クライアント・ヒントは、フィンガープリンティングに役立ちますが、広くサポートされていないため、リクエストでクライアント・ヒントが存在すると想定したり、それに頼ったりしないでください（つまり、不在を理由にブロックするのは悪い考えだ）。
 
 ##### "timezone" `[string]`
 - 使用するタイムゾーンを指定します​（例えば、「Africa/Cairo」、「America/New_York」、「Asia/Tokyo」、「Australia/Perth」、「Europe/Berlin」、「Pacific/Guam」、等）。 「SYSTEM」を指定すると、ＰＨＰがこれを自動的に処理します。
@@ -513,7 +513,7 @@ http_response_header_code───[デフォルト]─[法的]─[禁止され�
 │ 特定の種類のトラフィックでは、状況によっては最も望ましい場合があります。
 ├─418 (418 I'm a teapot （私はティーポットです）): エイプリル・フールのジョークを参照しています（<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
-│ rel="noopener noreferrer external">RFC 2324</a>）。
+│ rel="noopener noreferrer external" target="_blank">RFC 2324</a>）。
 │ クライアント、ボット、ブラウザ、などに理解される可能性はほとんどありません。
 │ 娯楽と利便性のために提供されていますが、一般的にはお勧めしません。
 ├─451 (451 Unavailable For Legal Reasons （法的な理由で利用できません）): 主に法的な理由でブロックする場合に推奨されます。
@@ -786,32 +786,32 @@ CIDRAMによって使用されるコンポーネントをアクティブ化お�
 ##### "standard_log" `[string]`
 - アクセス試行阻止の記録、人間によって読み取り可能。 ファイル名指定するか、無効にしたい場合は空白のままにして下さい。
 
-役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
+役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>に表示されます。
 
 ##### "apache_style_log" `[string]`
 - アクセス試行阻止の記録、Apacheスタイル。 ファイル名指定するか、無効にしたい場合は空白のままにして下さい。
 
-役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
+役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>に表示されます。
 
 ##### "serialised_log" `[string]`
 - アクセス試行阻止の記録、シリアル化されました。 ファイル名指定するか、無効にしたい場合は空白のままにして下さい。
 
-役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
+役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>に表示されます。
 
 ##### "error_log" `[string]`
 - 検出された致命的でないエラーを記録するためのファイル。 ファイル名指定するか、無効にしたい場合は空白のままにして下さい。
 
-役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
+役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>に表示されます。
 
 ##### "outbound_request_log" `[string]`
 - アウトバウンド・リクエストの結果を記録するためのファイル。 ファイル名指定するか、無効にしたい場合は空白のままにして下さい。
 
-役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
+役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>に表示されます。
 
 ##### "report_log" `[string]`
 - 外部ＡＰＩに送信されたレポートを記録するためのファイル。 ファイル名指定するか、無効にしたい場合は空白のままにして下さい。
 
-役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
+役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>に表示されます。
 
 ##### "truncate" `[string]`
 - ログ・ファイルが一定のサイズに達したら切り詰めますか？​値は、ログ・ファイルが切り捨てられる前に大きくなる可能性があるＢ/ＫＢ/ＭＢ/ＧＢ/ＴＢ単位の最大サイズです。 デフォルト値の０ＫＢは切り捨てを無効にします （ログ・ファイルは無期限に拡張できます）。 注：個々のログ・ファイルに適用されます。 ログ・ファイルのサイズは一括して考慮されません。
@@ -824,8 +824,8 @@ CIDRAMによって使用されるコンポーネントをアクティブ化お�
 
 ```
 log_rotation_action
-├─Delete ("最も古いログ・ファイルを削除して、制限を超過しないようにします。")
-└─Archive ("最初にアーカイブしてから、最も古いログ・ファイルを削除して、制限を超過しないようにします。")
+├─Delete ("最も古いログ・ファイルを削除、制限を超えないように。")
+└─Archive ("最初にアーカイブしてから、最も古いログ・ファイルを削除、制限を超えないように。")
 ```
 
 ##### "log_banned_ips" `[bool]`
@@ -840,12 +840,12 @@ log_rotation_action
 ##### "frontend_log" `[string]`
 - フロントエンド・ログインの試みを記録するためのファイル。 ファイル名指定するか、無効にしたい場合は空白のままにして下さい。
 
-役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
+役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>に表示されます。
 
 ##### "signatures_update_event_log" `[string]`
 - フロントエンドを介してシグネチャ・ファイルが更新されたときにログに記録するためのファイル。 ファイル名指定するか、無効にしたい場合は空白のままにして下さい。
 
-役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
+役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>に表示されます。
 
 ##### "max_login_attempts" `[int]`
 - ログイン試行の最大回数（フロントエンド）。 Default/デフォルルト = ５。
@@ -897,7 +897,7 @@ theme_mode
 - 与えられた速記語を利用するシグネチャに対してポジティブ・マッチがある場合に、リクエストをどう処理するかを制御のためです。
 
 ```
-shorthand───[それをブロックします。]─[それをプロファイルします。]─[ブロックされている場合、出力テンプレートを抑制する。]
+shorthand───[それをブロック。]─[それをプロファイル。]─[ブロックされている場合、出力テンプレートを抑制する。]
 ├─Attacks ("攻撃")
 ├─Bogon ("⁰ ボゴンＩＰ")
 ├─Cloud ("クラウド・サービス")
@@ -1028,7 +1028,7 @@ __「シングル・ヒット・バイパス」とは何ですか？__ 場合に
 - 検証のコンテキストで他の機能を調整するためのコントロール。
 
 ```
-adjust───[HCaptchaを抑制して]─[Friendly Captchaを抑制して]─[Cloudflare Turnstileを抑制して]
+adjust───[HCaptchaを抑制]─[Friendly Captchaを抑制]─[Cloudflare Turnstileを抑制]
 ├─Negatives ("ブロックされた陰性")
 └─NonVerified ("ブロックされた未確認")
 ```
@@ -1056,9 +1056,9 @@ usemode───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 リクエストは、補助ルールによって「使用対象としてマーク」できます。
 
-リクエストが「機密」であるかどうかは、<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_sensitive">`general➡sensitive`</a>によって決まります。
+リクエストが「機密」であるかどうかは、<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_sensitive"><code dir="ltr" translate="no">general➡sensitive`</a>によって決まります。
 
-「シグネチャの制限」は、<a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit">`captcha➡signature_limit`</a>によって決まります。
+「シグネチャの制限」は、<a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit"><code dir="ltr" translate="no">captcha➡signature_limit`</a>によって決まります。
 
 ##### "nonblocked_status_code" `[int]`
 - ブロックされていないリクエストにキャプチャを表示する場合、どのステータス・コードを使用する必要がありますか？
@@ -1072,7 +1072,7 @@ nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Tur
 │ ほとんどの場合に推奨されます。
 ├─418 (418 I'm a teapot （私はティーポットです）): エイプリル・フールのジョークを参照しています（<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
-│ rel="noopener noreferrer external">RFC 2324</a>）。
+│ rel="noopener noreferrer external" target="_blank">RFC 2324</a>）。
 │ クライアント、ボット、ブラウザ、などに理解される可能性はほとんどありません。
 │ 娯楽と利便性のために提供されていますが、一般的にはお勧めしません。
 ├─429 (429 Too Many Requests （リクエストが多すぎます）): レート制限、ＤＤｏＳ攻撃に対処する場合、およびフラッド防止に推奨されます。
@@ -1110,7 +1110,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 │ キャプチャが正常に完了してアクセスが回復された場合、同じＩＰアドレスから接続するすべてのユーザーに適用されます。"
 ├─user ("キャプチャは、キャプチャを完了したユーザーにロックしますが、ＩＰアドレスにはロックされません。): クッキーは、ユーザーを識別するために使用されます。
 │ キャプチャが正常に完了してアクセスが回復された場合、それはキャプチャを完了したユーザーにのみ適用され、クッキーが有効である限り、ＩＰアドレスが変更されても、持続します。"
-└─both ("キャプチャは、キャプチャを完了したユーザーとそのＩＰアドレスにロックします。): クッキーは、ユーザーを識別するために使用されます。
+└─both ("キャプチャは、キャプチャを完了したユーザーとそのＩＰアドレスにロック。): クッキーは、ユーザーを識別するために使用されます。
   キャプチャが正常に完了してアクセスが回復された場合、それはキャプチャを完了したユーザーにのみ適用されます。
   ＩＰアドレスが変更されるとアクセスは継続されなくなります。"
 ```
@@ -1172,7 +1172,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 ##### "log" `[string]`
 - キャプチャ試行の記録。 ファイル名指定するか、無効にしたい場合は空白のままにして下さい。
 
-役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
+役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="ltr" translate="no">general➡time_format`</a>に表示されます。
 
 #### "legal" （カテゴリ）
 法的要件のコンフィギュレーション。
@@ -2322,4 +2322,4 @@ v4で導入された変更点（追加された機能、削除された機能、
 ---
 
 
-最終更新日：２０２６年６月６日。
+最終更新日：２０２６年１２月５日。
