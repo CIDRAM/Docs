@@ -676,7 +676,7 @@ emailaddr_display_style
 ##### "default_dns" `[string]`
 - ホスト名検索に使用する、ＤＮＳ（ドメイン・ネーム・システム）サーバーのリスト。 注意：あなたが何をしているのか、分からない限り、これを変更しないでください。
 
-__ＦＡＱ。__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.ja.md#default_dnsには何が使えますか" hreflang="ja-JP">「default_dns」には何が使えますか？</a>*
+__ＦＡＱ。__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.ja.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="ja-JP">「default_dns」には何が使えますか？</a>*
 
 ##### "default_algo" `[string]`
 - 将来のすべてのパスワードとセッションに使用するアルゴリズムを定義します。
@@ -1721,7 +1721,7 @@ CIDRAMとの互換性を確保するために、以下のパッケージと製�
 - [Cronを使って自動的にアップデートできますか？](#user-content-CRON_TO_UPDATE_AUTOMATICALLY)
 - [「違反」とは何ですか？](#user-content-WHAT_ARE_INFRACTIONS)
 - [CIDRAMはホスト名をブロックできますか？](#user-content-BLOCK_HOSTNAMES)
-- [「default_dns」には何が使えますか？](#default_dnsには何が使えますか)
+- [「default_dns」には何が使えますか？](#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS)
 - [CIDRAMを使用してウェブサイト以外のもの（メールサーバー、ＦＴＰ、ＳＳＨ、ＩＲＣ、など）を保護することはできますか？](#user-content-PROTECT_OTHER_THINGS)
 - [ＣＤＮやキャッシュ・サービスを使用するのと同時にCIDRAMを使用すると問題が発生しますか？](#user-content-CDN_CACHING_PROBLEMS)
 - [CIDRAMは、私のウェブサイトをＤＤｏＳ攻撃から守りますか？](#user-content-DDOS_ATTACKS)
@@ -2322,4 +2322,4 @@ v4で導入された変更点（追加された機能、削除された機能、
 ---
 
 
-最終更新日：２０２６年１２月５日。
+最終更新日：２０２６年１２月９日。

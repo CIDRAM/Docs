@@ -680,7 +680,7 @@ emailaddr_display_style
 ##### "default_dns" `[string]`
 - 호스트 이름 검색에 사용하는 DNS (도메인 이름 시스템) 서버의 목록입니다. 주의: 당신이 무엇을하고 있는지 모르는 한이를 변경하지 마십시오.
 
-__자주하는 질문.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.ko.md#default_dns에-사용할-수있는-항목은-무엇입니까" hreflang="ko-KR">"default_dns"에 사용할 수있는 항목은 무엇입니까?</a>*
+__자주하는 질문.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.ko.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="ko-KR">"default_dns"에 사용할 수있는 항목은 무엇입니까?</a>*
 
 ##### "default_algo" `[string]`
 - 향후 모든 암호와 세션에 사용할 알고리즘을 정의합니다.
@@ -1736,7 +1736,7 @@ CIDRAM과의 호환성을 보장하기 위해, 다음 패키지 및 제품에, �
 - [Cron을 사용하여 자동으로 업데이트 할 수 있습니까?](#user-content-CRON_TO_UPDATE_AUTOMATICALLY)
 - ["위반"이란 무엇입니까?](#user-content-WHAT_ARE_INFRACTIONS)
 - [CIDRAM이 호스트 이름을 차단할 수 있습니까?](#user-content-BLOCK_HOSTNAMES)
-- ["default_dns"에 사용할 수있는 항목은 무엇입니까?](#default_dns에-사용할-수있는-항목은-무엇입니까)
+- ["default_dns"에 사용할 수있는 항목은 무엇입니까?](#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS)
 - [CIDRAM을 사용하여 웹 사이트 (예 : 이메일 서버, FTP, SSH, IRC, 등) 이외의 것을 보호 할 수 있습니까?](#user-content-PROTECT_OTHER_THINGS)
 - [CDN 또는 캐싱 서비스를 사용하는 것과 동시에 CIDRAM을 사용하면 문제가 발생합니까?](#user-content-CDN_CACHING_PROBLEMS)
 - [CIDRAM이 내 웹 사이트를 DDoS 공격으로부터 보호합니까?](#user-content-DDOS_ATTACKS)
@@ -2336,4 +2336,4 @@ v4에서 도입된 변경 사항 목록(추가된 기능, 제거된 기능, 등�
 ---
 
 
-최종 업데이트 : 2026년 12월 5일.
+최종 업데이트 : 2026년 12월 9일.

@@ -708,7 +708,7 @@ emailaddr_display_style
 ##### «default_dns» `[string]`
 - Список DNS-серверов, чтобы использовать для имен хостов поиска. ВНИМАНИЕ: Изменяйте это значение только в том случае, если вы уверены в своих действиях!
 
-__FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.ru.md#что-я-могу-использовать-для-default_dns" hreflang="ru-RU">Что я могу использовать для «default_dns»?</a>*
+__FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.ru.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="ru-RU">Что я могу использовать для «default_dns»?</a>*
 
 ##### «default_algo» `[string]`
 - Определяет, какой алгоритм использовать для всех будущих паролей и сеансов.
@@ -1795,7 +1795,7 @@ if (strlen($this->CIDRAM['Hostname']) && $this->CIDRAM['Hostname'] !== $this->Bl
 - [Могу ли я использовать cron для автоматического обновления?](#user-content-CRON_TO_UPDATE_AUTOMATICALLY)
 - [Что такое «нарушения»?](#user-content-WHAT_ARE_INFRACTIONS)
 - [Может ли CIDRAM блокировать имена хостов?](#user-content-BLOCK_HOSTNAMES)
-- [Что я могу использовать для «default_dns»?](#что-я-могу-использовать-для-default_dns)
+- [Что я могу использовать для «default_dns»?](#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS)
 - [Могу ли я использовать CIDRAM для защиты других вещей, помимо веб-сайтов (например, серверов электронной почты, FTP, SSH, IRC и т.д.)?](#user-content-PROTECT_OTHER_THINGS)
 - [Будут ли возникать проблемы, если я буду использовать CIDRAM одновременно с использованием CDN или кэширования?](#user-content-CDN_CACHING_PROBLEMS)
 - [Будет ли CIDRAM защищать мой сайт от атак DDoS?](#user-content-DDOS_ATTACKS)
@@ -2399,4 +2399,4 @@ CIDRAM не собирает и не обрабатывает какую-либ�
 ---
 
 
-Последнее обновление: 5 Декабря 2026 г (2026.12.05).
+Последнее обновление: 9 Декабря 2026 г (2026.12.09).

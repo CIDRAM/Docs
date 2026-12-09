@@ -691,7 +691,7 @@ emailaddr_display_style
 ##### "default_dns" `[string]`
 - Danh sách các máy chủ DNS để sử dụng cho tra cứu tên máy. CẢNH BÁO: Không thay đổi này, trừ khi bạn biết những gì bạn đang làm!
 
-__Câu hỏi thường gặp.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.vi.md#những-gì-tôi-có-thể-sử-dụng-cho-default_dns" hreflang="vi-VN">Những gì tôi có thể sử dụng cho "default_dns"?</a>*
+__Câu hỏi thường gặp.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.vi.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="vi-VN">Những gì tôi có thể sử dụng cho "default_dns"?</a>*
 
 ##### "default_algo" `[string]`
 - Xác định thuật toán nào sẽ sử dụng cho tất cả các mật khẩu và phiên trong tương lai.
@@ -1755,7 +1755,7 @@ Các mô-đun đã được cung cấp để đảm bảo rằng các gói và s
 - [Tôi có thể sử dụng cron để cập nhật tự động không?](#user-content-CRON_TO_UPDATE_AUTOMATICALLY)
 - ["Vi phạm" là gì?](#user-content-WHAT_ARE_INFRACTIONS)
 - [CIDRAM có thể chặn tên máy chủ không?](#user-content-BLOCK_HOSTNAMES)
-- [Những gì tôi có thể sử dụng cho "default_dns"?](#những-gì-tôi-có-thể-sử-dụng-cho-default_dns)
+- [Những gì tôi có thể sử dụng cho "default_dns"?](#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS)
 - [Tôi có thể sử dụng CIDRAM để bảo vệ những thứ khác ngoài trang web (v.d., máy chủ email, FTP, SSH, IRC, vv)?](#user-content-PROTECT_OTHER_THINGS)
 - [Sẽ xảy ra sự cố nếu tôi sử dụng CIDRAM cùng lúc với việc sử dụng các CDN hoặc các dịch vụ bộ nhớ đệm?](#user-content-CDN_CACHING_PROBLEMS)
 - [CIDRAM có bảo vệ trang web của tôi khỏi các cuộc tấn công DDoS không?](#user-content-DDOS_ATTACKS)
@@ -2355,4 +2355,4 @@ Xem ở trên: Nên cài đặt mới.
 ---
 
 
-Lần cuối cập nhật: 2026.12.05.
+Lần cuối cập nhật: 2026.12.09.

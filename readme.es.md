@@ -683,7 +683,7 @@ emailaddr_display_style
 ##### "default_dns" `[string]`
 - Una lista de los servidores DNS que se utilizarán para las búsquedas de nombres del host. ¡AVISO: No cambie esto a menos que sepas lo que estás haciendo!
 
-__FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.es.md#qué-puedo-usar-para-default_dns" hreflang="es-ES">¿Qué puedo usar para "default_dns"?</a>*
+__FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.es.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="es-ES">¿Qué puedo usar para "default_dns"?</a>*
 
 ##### "default_algo" `[string]`
 - Define qué algoritmo utilizar para todas las contraseñas y sesiones en el futuro.
@@ -1739,7 +1739,7 @@ Los módulos se han puesto a disposición para garantizar que los siguientes paq
 - [¿Puedo usar cron para actualizar automáticamente?](#user-content-CRON_TO_UPDATE_AUTOMATICALLY)
 - [¿Qué son "infracciones"?](#user-content-WHAT_ARE_INFRACTIONS)
 - [¿Puede CIDRAM bloquear nombres de host?](#user-content-BLOCK_HOSTNAMES)
-- [¿Qué puedo usar para "default_dns"?](#qué-puedo-usar-para-default_dns)
+- [¿Qué puedo usar para "default_dns"?](#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS)
 - [¿Puedo usar CIDRAM para proteger cosas que no sean sitios web (por ejemplo, servidores de correo electrónico, FTP, SSH, IRC, etc)?](#user-content-PROTECT_OTHER_THINGS)
 - [¿Se producirán problemas si uso CIDRAM al mismo tiempo que uso CDN o servicios de caché?](#user-content-CDN_CACHING_PROBLEMS)
 - [¿CIDRAM protegerá mi sitio web de los ataques DDoS?](#user-content-DDOS_ATTACKS)
@@ -2349,4 +2349,4 @@ Para obtener una lista de los cambios introducidos por la v4 (por ejemplo, carac
 ---
 
 
-Última Actualización: 5 de Diciembre de 2026 (2026.12.05).
+Última Actualización: 9 de Diciembre de 2026 (2026.12.09).

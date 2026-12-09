@@ -708,7 +708,7 @@ emailaddr_display_style
 ##### <div dir="rtl">"default_dns" <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>میزبان نام تلاش کرنے کے لیے استعمال کرنے کے لیے DNS سرورز کی فہرست. انتباہ: جب تک کہ آپ کو پتہ ہے تم کیا کر رہے ہو اس کو تبدیل نہ کریں!</li></ul></div>
 
-__FAQ.__ <em><a href="https://github.com/CIDRAM/Docs/blob/master/readme.ur.md#میں-default_dns-کے-لیے-کیا-استعمال-کر-سکتا-ہوں" hreflang="ur-PK">میں "default_dns" کے لیے کیا استعمال کر سکتا ہوں؟</a></em>
+__FAQ.__ <em><a href="https://github.com/CIDRAM/Docs/blob/master/readme.ur.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="ur-PK">میں "default_dns" کے لیے کیا استعمال کر سکتا ہوں؟</a></em>
 
 ##### <div dir="rtl">"default_algo" <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اس بات کی وضاحت کرتا ہے جو تمام مستقبل کے پاس ورڈ اور سیشن کے لیے الگورتھم استعمال کرنا ہے.</li></ul></div>
@@ -1798,7 +1798,7 @@ if (strlen($this->CIDRAM['Hostname']) && $this->CIDRAM['Hostname'] !== $this->Bl
  <li><a href="#user-content-CRON_TO_UPDATE_AUTOMATICALLY">کیا میں خود کار طریقے سے اپ ڈیٹ کرنے کے لیے cron استعمال کرسکتا ہوں؟</a></li>
  <li><a href="#user-content-WHAT_ARE_INFRACTIONS">"خلاف ورزی" کیا ہیں؟</a></li>
  <li><a href="#user-content-BLOCK_HOSTNAMES">CIDRAM بلاک میزبانوں کو کر سکتے ہیں؟</a></li>
- <li><a href="#میں-default_dns-کے-لیے-کیا-استعمال-کر-سکتا-ہوں">میں "default_dns" کے لیے کیا استعمال کر سکتا ہوں؟</a></li>
+ <li><a href="#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS">میں "default_dns" کے لیے کیا استعمال کر سکتا ہوں؟</a></li>
  <li><a href="#user-content-PROTECT_OTHER_THINGS">کیا ویب سائٹس کے علاوہ چیزوں کی حفاظت کے لیے میں CIDRAM استعمال کرسکتا ہوں (مثال کے طور پر، ای میل سرورز، FTP سرورز، SSH سرورز، IRC سرورز، وغیرہ)؟</a></li>
  <li><a href="#user-content-CDN_CACHING_PROBLEMS">مواد ترسیل کے نیٹ ورک یا کیشنگ کی خدمات کا استعمال کرتے ہوئے ایک ہی وقت میں CIDRAM کا استعمال کرتے ہوئے، کیا مسائل ہو گی؟</a></li>
  <li><a href="#user-content-DDOS_ATTACKS">کیا CIDRAM DDoS حملوں کے خلاف میری ویب سائٹ کی حفاظت کرتا ہے؟</a></li>
@@ -2433,4 +2433,4 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - لاگ ان.
 ---
 
 
-<div dir="rtl">آخری تازہ کاری: ۵ دسمبر ۲۰۲۶ (۲۰۲۶.۱۲.۰۵).</div>
+<div dir="rtl">آخری تازہ کاری: ۹ دسمبر ۲۰۲۶ (۲۰۲۶.۱۲.۰۹).</div>

@@ -672,7 +672,7 @@ emailaddr_display_style
 ##### “default_dns” `[string]`
 - 用于主机名查询的 DNS 服务器列表。 警告：除非您清楚自己在做什么，否则请勿更改此项！
 
-__常问问题。__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.zh-Hans.md#在default_dns 中我可以使用什么" hreflang="zh-Hans">在“default_dns”中我可以使用什么？</a>*
+__常问问题。__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.zh-Hans.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="zh-Hans">在“default_dns”中我可以使用什么？</a>*
 
 ##### “default_algo” `[string]`
 - 定义今后所有密码和会话要使用的算法。
@@ -1715,7 +1715,7 @@ if (strlen($this->CIDRAM['Hostname']) && $this->CIDRAM['Hostname'] !== $this->Bl
 - [可以使用cron自动更新吗？](#user-content-CRON_TO_UPDATE_AUTOMATICALLY)
 - [什么是“违规”？](#user-content-WHAT_ARE_INFRACTIONS)
 - [CIDRAM 可以阻止主机名吗？](#user-content-BLOCK_HOSTNAMES)
-- [在“default_dns”中我可以使用什么？](#在default_dns 中我可以使用什么)
+- [在“default_dns”中我可以使用什么？](#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS)
 - [我可以使用CIDRAM保护网站以外的东西吗（例如，电子邮件服务器，FTP，SSH，IRC等）？](#user-content-PROTECT_OTHER_THINGS)
 - [如果我在使用CDN或缓存服务的同时使用CIDRAM，会发生问题吗？](#user-content-CDN_CACHING_PROBLEMS)
 - [CIDRAM会保护我的网站免受DDoS攻击吗？](#user-content-DDOS_ATTACKS)
