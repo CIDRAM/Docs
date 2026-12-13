@@ -1538,6 +1538,28 @@ Profile: Example;Just some generic stuff;Foo;Bar
 Origin: BB
 ```
 
+##### 6.1.5 DATE RANGES FOR INDIVIDUAL SIGNATURES
+
+Expiry tags apply to a whole signature section. To limit a single signature to a date range, add `from`, `until`, or both to the end of the signature line.
+
+```
+# Active from the start of 1 January 2027.
+1.2.3.4/32 Deny Generic from 2027.01.01
+
+# Active until the start of 1 February 2027.
+2.3.4.5/32 Deny Generic until 2027.02.01
+
+# Active during January 2027 only.
+4.5.6.7/32 Deny Generic from 2027.01.01 until 2027.02.01
+```
+
+- Dates must use the format `YYYY.MM.DD` or `YYYY-MM-DD`.
+- A signature becomes active at 00:00 on its `from` date, and stops being active at 00:00 on its `until` date (the `until` date itself isn't included). The timezone is set by the `general➡timezone` configuration directive.
+- When using both, `from` must be written before `until`. In the reverse order, `until` isn't recognised as a date limit, and remains part of the `[Param]` value.
+- Date limits are only recognised when they follow a `[Param]` value. `Whitelist` and `Greylist` don't need a `[Param]` value, but without one, their date limits are ignored and they're always active. To apply date limits to them, add any word as the `[Param]` value (e.g., `1.2.3.4/32 Whitelist Temporary until 2027.02.01`).
+
+Auxiliary rules support date limits too (see [auxiliary-rule start and expiry dates](#user-content-AUX_DATES)).
+
 #### 6.2 YAML
 
 ##### 6.2.0 YAML BASICS
@@ -1648,6 +1670,123 @@ Block high-signature requests:
 
 The rule combines a profile condition and a numeric `>=3` signature-count condition. Because it uses **All** logic, both conditions must match.
 
+###### 6.3.1.2 <a name="AUX_DATES"></a>AUXILIARY-RULE START AND EXPIRY DATES
+
+An auxiliary rule can optionally be given a start date, an expiry date, or both. At the auxiliary rules page, these are the fields for when the rule should begin and when it should expire. In auxiliary-rule data, they're named `From` and `Expiry`:
+
+```yaml
+Block example bot during January:
+ Logic: "Any"
+ Method: "WinEx"
+ From: "2027.01.01"
+ Expiry: "2027.02.01"
+ Block:
+  If matches:
+   UA:
+    - "*ExampleBot*"
+```
+
+As with signature date limits, the format is `YYYY.MM.DD` or `YYYY-MM-DD`, and the rule is active from the start of the `From` date until the start of the `Expiry` date.
+
+*`Method` sets the match method: `RegEx` for regular expressions, `WinEx` for Windows-style wildcards, or `Auto` to detect automatically. When omitted, direct string comparison is used.*
+
+###### 6.3.1.3 CAPTURE GROUPS AND BACKREFERENCES
+
+Text captured by a regular expression can be inserted into the rule name (which becomes the short reason) and into the detailed block reason. Use `\1` for the first capture group, `\2` for the second, and so on.
+
+```yaml
+Unwanted agent \1:
+ Logic: "Any"
+ Method: "RegEx"
+ Block:
+  If matches:
+   UA:
+    - "~(EvilBot|BadBot)/([0-9.]+)~"
+ Reason: "Requests from \1 (version \2) aren't permitted."
+```
+
+For a request with the user agent `Mozilla EvilBot/2.1`, the short reason is `Unwanted agent EvilBot`, and the detailed reason is `Requests from EvilBot (version 2.1) aren't permitted.`.
+
+Which condition supplies the captured text depends on the match logic:
+
+- **Any**: The first condition to match supplies the captured text.
+- **All**: Only the condition evaluated last supplies the captured text. CIDRAM evaluates conditions in its own fixed order, not in the order they're written in the rule (e.g., the query is evaluated before the referrer, which is evaluated before the user agent). If the condition evaluated last isn't a regular expression with capture groups, backreferences remain unreplaced.
+
+Captured text comes from the request, and therefore can be chosen by whoever sends the request. It's inserted as-is, including into the page shown to blocked users, so restrict capture groups to the characters that you expect (such as `[0-9.]+`), rather than capturing anything (such as `.+`).
+
+###### 6.3.1.4 <a name="AUX_EMAIL"></a>EMAIL NOTIFICATIONS
+
+An auxiliary rule can send you an email when it's triggered.
+
+1. Install the PHPMailer component via the front-end updates page, and populate its configuration directives.
+2. Populate both `general➡email_notification_address` and `general➡email_notification_name`. No notifications are generated if either is empty.
+3. At the auxiliary rules page, enable **Send trigger notification to the configured email notification address** for the rule. In auxiliary-rule data, this is `Email: true`.
+4. Keep the **Process email trigger notification queue** stage enabled at `general➡stages`.
+
+The `general➡email_notification_when` directive controls when notifications are sent:
+
+Value | Behaviour
+:--|:--
+`Immediately` | One email is sent for each request that triggers a notification.
+`After24Hours` | Notifications are queued, and sent bundled together by the first request processed at least 24 hours after the previous sending.
+`ManuallyOnly` | Notifications are queued until triggered manually.
+
+*Warning: `Immediately` has no rate limit. A rule that matches frequently can generate a very large volume of email. Use it only for rules expected to match rarely.*
+
+Each notification includes details of the request, including its full IP address, even when IP address pseudonymisation is enabled.
+
+**Triggering queued notifications manually.** Queued notifications can also be sent from your own PHP script, for example, via cron. This works with both `After24Hours` and `ManuallyOnly`.
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+$CIDRAM = new \CIDRAM\CIDRAM\Core();
+$CIDRAM->initialiseCache();
+$CIDRAM->manuallyTrigger();
+```
+
+`initialiseCache` must be called before `manuallyTrigger`. If your configuration or cache file isn't at its default location (for example, when using a separate configuration file for each domain), pass their paths to the constructor: `new \CIDRAM\CIDRAM\Core($ConfigurationPath, $CachePath)`.
+
+With `ManuallyOnly`, the queue is discarded if seven days pass without a new notification being added to it, so schedule the script to run more often than that (e.g., daily):
+
+```
+0 6 * * * php /path/to/your/send-notifications.php
+```
+
+###### 6.3.1.5 WEBHOOKS
+
+A webhook is a URL that CIDRAM sends data to when a rule is triggered, which can be used to notify other software about the event. At the auxiliary rules page, use **Add webhook**. In auxiliary-rule data:
+
+```yaml
+Report example bot:
+ Logic: "Any"
+ Method: "WinEx"
+ Profile:
+  If matches:
+   UA:
+    - "*ExampleBot*"
+ Webhooks:
+  - "https://example.com/hook?ip={IPAddr}"
+```
+
+- CIDRAM sends a `POST` request containing information about the request, such as `ID`, `DateTime`, `IPAddr`, `UA`, `rURI`, `SignatureCount`, and `WhyReason`.
+- Placeholders such as `{IPAddr}` or `{UA}` in the URL are replaced with the corresponding values (URL-encoded).
+- Webhooks apply whether or not the request is blocked.
+- The **Execute webhooks** stage must be enabled at `general➡stages` (it's enabled by default).
+- Webhooks are called while the visitor's request is being processed, so a slow endpoint delays the response. The default time limit is set by `general➡default_timeout`.
+- The data sent includes the visitor's full IP address, even when IP address pseudonymisation is enabled. Send it only to endpoints that you trust, preferably over HTTPS, and consider your privacy obligations.
+
+Signature sections can also define a webhook, via [YAML](#user-content-SECTION6):
+
+```
+1.2.3.4/32 Deny Generic
+Tag: Example
+---
+Webhook:
+ URL: "https://example.com/hook"
+ Timeout: 3
+```
+
 ##### 6.3.2 SAVING AND ACTIVATING CUSTOM SIGNATURE FILES
 
 For CIDRAM v2 and earlier, in the vault, you'll find two files: `ipv4_custom.dat.RenameMe` and `ipv6_custom.dat.RenameMe`. You can save custom signatures in those files, or, if you'd prefer, you can create new files for your custom signatures, naming them whatever you want. For CIDRAM v2 and earlier, custom signature files must be saved in the base of the vault directory.
@@ -1742,6 +1881,66 @@ Variable | Description
 `$this->BlockInfo['WhyReason']` | Reference information for any signatures triggered for the current request.
 `$this->BlockInfo['Request_Method']` | The request method of the current request.
 `$this->BlockInfo['Protocol']` | The protocol of the current request.
+
+#### 6.7 <a name="REPORTING"></a>REPORTING
+
+Modules can report IP addresses, and can register "report handlers" to decide what happens with those reports (e.g., sending them to an external service).
+
+##### 6.7.0 SUBMITTING A REPORT
+
+`$this->Reporter->report` accepts 3 parameters: `$Categories` (an integer or an array of integers), `$Comments` (a string or an array of strings), and `$IP` (the IP address being reported). Category numbers follow [AbuseIPDB's report categories](https://www.abuseipdb.com/categories).
+
+Reports for the same IP address are combined during a request.
+
+##### 6.7.1 REGISTERING A REPORT HANDLER
+
+`$this->Reporter->addHandler` accepts a callable, which receives 2 parameters:
+
+- `array $Report`, containing `Categories` (an array of category numbers), `Comments` (a single string, beginning with `Automated report` and the date and time), and `IP`.
+- `string $DateTime`, the time of the report in ISO 8601 format.
+
+This example module blocks requests for a particular file, reports them, and writes each report to a file:
+
+```PHP
+<?php
+$this->Reporter->addHandler(function (array $Report, string $DateTime) {
+    \file_put_contents($this->Vault . 'my-reports.log', $Report['IP'] . ' ' . $Report['Comments'] . "\n", \FILE_APPEND);
+});
+
+if ($this->trigger(\strpos($this->BlockInfo['rURI'], '/secret.sql') !== false, 'Probe')) {
+    $this->Reporter->report([15, 21], ['Probe for SQL dumps detected.'], $this->BlockInfo['IPAddr']);
+}
+```
+
+##### 6.7.2 WHEN HANDLERS ARE CALLED
+
+Handlers are called once for each reported IP address, after modules and auxiliary rules have finished executing. Note:
+
+- A report is only passed to handlers if it has at least one category and at least one comment.
+- No handlers are called for whitelisted requests, when an auxiliary rule suppresses reports, or when the **Execute reporting** stage is disabled.
+- When no handler is registered, reports aren't sent anywhere. If `logging➡report_log` is set, reports with comments are still logged (marked as failed).
+
+#### 6.8 <a name="READING_IP_TRACKING"></a>READING IP TRACKING DATA FROM OTHER PHP CODE
+
+Other PHP code can read CIDRAM's IP tracking data via its cache (CIDRAM v4+):
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+$CIDRAM = new \CIDRAM\CIDRAM\Core();
+$CIDRAM->initialiseCache();
+
+// The number of infractions for one IP address, or false if it isn't tracked.
+$Infractions = $CIDRAM->Cache->getEntry('Tracking-192.0.2.1');
+
+// All tracked IP addresses.
+$Entries = $CIDRAM->Cache->getAllEntriesWhere('~^Tracking-(?!.*-MinimumTime$)(.+)$~', '\1');
+foreach ($Entries as $IPAddr => $Entry) {
+    echo $IPAddr . ': ' . $Entry['Data'] . ' infractions, expires ' . date('c', $Entry['Time']) . "\n";
+}
+```
+
+An IP address is banned when its number of infractions reaches `signatures➡infraction_limit`. If your configuration or cache file isn't at its default location, pass their paths to the constructor, as described for [email notifications](#user-content-AUX_EMAIL).
 
 ---
 
@@ -2086,6 +2285,14 @@ Alternatively, if that isn't possible, but your cron server's IP address is rela
 
 If you've tried all of those ideas and none of them worked for you, or if you need help figuring out how to do it, you can create a new issue at CIDRAM's issues page to ask for help.
 
+#### <a name="SIGNATURE_LIMIT_AND_MARKED"></a>What do "within the signature limit" and "marked for use" mean for CAPTCHAs?
+
+These terms appear in the descriptions of the `captcha➡usemode` options.
+
+Each time a signature is triggered, the request's "signature count" increases by one (bypasses reduce it). A request is __within the signature limit__ when its signature count doesn't exceed `captcha➡signature_limit`. For example, with a limit of `1`, a blocked request that triggered one signature can be offered a CAPTCHA, but a blocked request that triggered two can't. This allows CAPTCHAs to be offered to requests which are only slightly suspicious, but not to requests which are blocked for several reasons.
+
+A request is __marked for use__ with a CAPTCHA when something has specifically selected it for that CAPTCHA, such as an auxiliary rule with the **Mark for use with** option for that CAPTCHA enabled. With `usemode` 2, blocked requests are only offered the CAPTCHA if they're marked for use. With `usemode` 5, the same applies to blocked requests, and non-blocked requests are also offered the CAPTCHA.
+
 ---
 
 
@@ -2388,4 +2595,4 @@ For a list of the changes introduced by v4 (e.g., features added, features remov
 ---
 
 
-Last Updated: 9 December 2026 (2026.12.09).
+Last Updated: 13 December 2026 (2026.12.13).
