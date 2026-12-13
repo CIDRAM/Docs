@@ -1607,6 +1607,47 @@ This can also be achieved by using the interface provided by the "sections list"
 
 If you feel that writing your own custom signature files or custom modules is too complicated for you, a simpler alternative may be to use the interface provided by the "auxiliary rules" page of the CIDRAM front-end. By selecting the appropriate options and specifying details about specific types of requests, you can instruct CIDRAM how to respond to those requests. "Auxiliary rules" are executed after all signature files and modules have already finished executing.
 
+###### 6.3.1.1 AUXILIARY-RULE CONDITIONS
+
+Each auxiliary rule can test values from a request, such as its IP address, user agent, URI, signature count, or block reason. For each condition, choose a match method and enter one or more values. A condition can also be inverted by choosing **But not if matches** instead of **If matches**.
+
+The available match methods are:
+
+- **Direct string comparison** compares the condition value directly with the supplied value. Numeric comparisons are also supported when the supplied value begins with `>`, `>=`, `<`, or `<=` followed by a number. Examples include `>1000`, `>=100`, `<10`, and `<=1`. Direct and numeric comparisons are useful for values such as `SignatureCount` and `Infractions`.
+- **Windows-style wildcards** use `*` to match zero or more characters. For example, `Mozilla*Firefox*` matches user-agent strings containing both the Mozilla and Firefox identifiers. Matching is case-sensitive and applies to the whole value. This method does not use `?` or other wildcard characters.
+- **Regular expressions** use PHP/PCRE patterns. The pattern must include delimiters and can include flags, for example `/^Cloud service.*$/i`. Capture groups can be used in the rule name or detailed block reason with backreferences such as `\1`.
+- **Detect automatically** detects regular-expression syntax when the supplied value has a valid delimited pattern form. Otherwise, it uses Windows-style wildcards when the value contains `*`, or direct/numeric comparison when it does not. Use this method when values from a rule are likely to require different formats, or select a method explicitly when predictable, unambiguous matching is important.
+
+The match fields use **Why blocked** and **Why blocked (detailed)** for different kinds of information:
+
+- **Why blocked** is the short, cumulative reason recorded in logs. It may include the short reason name, origin or provider data, and signature location data. For example: `Cloud service ("UK-2 Limited", L19762:F0, [AE])`.
+- **Why blocked (detailed)** is the longer message intended to explain the block to the user. It may contain prose or HTML and may differ from one language or signature to another.
+
+For example, to match the detailed reason's `Cloud service` prefix, choose **Windows-style wildcards** and enter `Cloud service*`. To match the short reason only by exact text, choose **Direct string comparison** and enter the complete short reason without the trailing `!`, because the interface may append that punctuation outside the stored field value.
+
+The match logic determines whether a rule triggers:
+
+- **Any** triggers when at least one `If matches` condition matches. `But not if matches` conditions exclude the rule.
+- **All** requires every `If matches` condition to match and every `But not if matches` condition not to match.
+
+A rule with no `If matches` conditions and only `But not if matches` conditions can also operate as an exclusion rule with **All** logic: it triggers if none of the excluded conditions match.
+
+For example, this auxiliary-rule data matches a high-signature-count request from a non-strict profile and blocks it:
+
+```yaml
+Block high-signature requests:
+ Logic: "All"
+ Block:
+  If matches:
+   Profiles:
+    - "Non-strict"
+   SignatureCount:
+    - ">=3"
+ Reason: "High-signature-count request"
+```
+
+The rule combines a profile condition and a numeric `>=3` signature-count condition. Because it uses **All** logic, both conditions must match.
+
 ##### 6.3.2 SAVING AND ACTIVATING CUSTOM SIGNATURE FILES
 
 For CIDRAM v2 and earlier, in the vault, you'll find two files: `ipv4_custom.dat.RenameMe` and `ipv6_custom.dat.RenameMe`. You can save custom signatures in those files, or, if you'd prefer, you can create new files for your custom signatures, naming them whatever you want. For CIDRAM v2 and earlier, custom signature files must be saved in the base of the vault directory.
