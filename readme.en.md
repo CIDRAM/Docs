@@ -1556,7 +1556,7 @@ Expiry tags apply to a whole signature section. To limit a single signature to a
 - Dates must use the format `YYYY.MM.DD` or `YYYY-MM-DD`.
 - A signature becomes active at 00:00 on its `from` date, and stops being active at 00:00 on its `until` date (the `until` date itself isn't included). The timezone is set by the `general➡timezone` configuration directive.
 - When using both, `from` must be written before `until`. In the reverse order, `until` isn't recognised as a date limit, and remains part of the `[Param]` value.
-- Date limits are only recognised when they follow a `[Param]` value. `Whitelist` and `Greylist` don't need a `[Param]` value, but without one, their date limits are ignored and they're always active. To apply date limits to them, add any word as the `[Param]` value (e.g., `1.2.3.4/32 Whitelist Temporary until 2027.02.01`).
+- Date limits work with or without a `[Param]` value (e.g., `1.2.3.4/32 Whitelist until 2027.02.01`) as of CIDRAM v4.2.4. In earlier versions, they're ignored on signatures without a `[Param]` value, so a dated `Whitelist` or `Greylist` signature is always active. For those versions, add any word as the `[Param]` value (e.g., `1.2.3.4/32 Whitelist Temporary until 2027.02.01`).
 
 Auxiliary rules support date limits too (see [auxiliary-rule start and expiry dates](#user-content-AUX_DATES)).
 
