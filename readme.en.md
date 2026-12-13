@@ -1712,7 +1712,7 @@ Which condition supplies the captured text depends on the match logic:
 - **Any**: The first condition to match supplies the captured text.
 - **All**: Only the condition evaluated last supplies the captured text. CIDRAM evaluates conditions in its own fixed order, not in the order they're written in the rule (e.g., the query is evaluated before the referrer, which is evaluated before the user agent). If the condition evaluated last isn't a regular expression with capture groups, backreferences remain unreplaced.
 
-Captured text comes from the request, and therefore can be chosen by whoever sends the request. It's inserted as-is, including into the page shown to blocked users, so restrict capture groups to the characters that you expect (such as `[0-9.]+`), rather than capturing anything (such as `.+`).
+Captured text comes from the request, and therefore can be chosen by whoever sends the request. As of CIDRAM v4.2.4, HTML special characters in captured text are escaped (so they may appear as entities, such as `&lt;`, in logs). Earlier versions insert captured text as-is, including into the page shown to blocked users. In either case, it's best to restrict capture groups to the characters that you expect (such as `[0-9.]+`), rather than capturing anything (such as `.+`).
 
 ###### 6.3.1.4 <a name="AUX_EMAIL"></a>EMAIL NOTIFICATIONS
 
@@ -1745,7 +1745,7 @@ $CIDRAM->initialiseCache();
 $CIDRAM->manuallyTrigger();
 ```
 
-`initialiseCache` must be called before `manuallyTrigger`. If your configuration or cache file isn't at its default location (for example, when using a separate configuration file for each domain), pass their paths to the constructor: `new \CIDRAM\CIDRAM\Core($ConfigurationPath, $CachePath)`.
+Before CIDRAM v4.2.4, `initialiseCache` must be called before `manuallyTrigger` (later versions do this automatically). If your configuration or cache file isn't at its default location (for example, when using a separate configuration file for each domain), pass their paths to the constructor: `new \CIDRAM\CIDRAM\Core($ConfigurationPath, $CachePath)`.
 
 With `ManuallyOnly`, the queue is discarded if seven days pass without a new notification being added to it, so schedule the script to run more often than that (e.g., daily):
 
@@ -1785,7 +1785,11 @@ Tag: Example
 Webhook:
  URL: "https://example.com/hook"
  Timeout: 3
+ Params:
+  summary: "{IPAddr} - {WhyReason}"
 ```
+
+`Params` adds extra fields to the data sent, and placeholders in their values are replaced with the corresponding values. It requires CIDRAM v4.2.4 or later (in earlier versions, using it causes a fatal error).
 
 ##### 6.3.2 SAVING AND ACTIVATING CUSTOM SIGNATURE FILES
 
