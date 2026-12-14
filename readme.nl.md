@@ -4,26 +4,26 @@
 - 1. [PREAMBULE](#user-content-SECTION1)
 - 2. [HOE TE INSTALLEREN](#user-content-SECTION2)
 - 3. [HOE TE GEBRUIKEN](#user-content-SECTION3)
-- 4. [FRONTEND MANAGEMENT](#user-content-SECTION4)
+- 4. [FRONT-ENDBEHEER](#user-content-SECTION4)
 - 5. [CONFIGURATIE-OPTIES](#user-content-SECTION5)
-- 6. [SIGNATURE FORMAAT](#user-content-SECTION6)
+- 6. [SIGNATUREFORMAAT](#user-content-SECTION6)
 - 7. [BEKENDE COMPATIBILITEITSPROBLEMEN](#user-content-SECTION7)
 - 8. [VEELGESTELDE VRAGEN (FAQ)](#user-content-SECTION8)
-- 9. [LEGALE INFORMATIE](#user-content-SECTION9)
+- 9. [JURIDISCHE INFORMATIE](#user-content-SECTION9)
 - 10. [UPGRADEN VAN EERDERE HOOFDVERSIES](#user-content-SECTION10)
 
-*Regarding translations: My native language is English. Because this is a free and open-source hobby project which generates zero income, and translatable content is likely to change as the features and functionality supported by the project change, it doesn't make sense for me to spend money for translations. Because I'm the sole author/developer/maintainer for the project and I'm not a polyglot, any translations I produce are very likely to contain errors. Sorry, but realistically, that won't ever change. If you find any such errors/typos/mistakes/etc, your assistance to correct them would be very much appreciated. Pull requests are invited and encouraged. Otherwise, if you find these errors too much to handle, just stick with the original English source. If a translation is irredeemably incomprehensible, let me know which, and I can delete it. If you're not sure how to perform pull requests, ask. I can help.*
+*Over de vertalingen: Mijn moedertaal is Engels. Omdat dit een gratis en open-source hobbyproject is dat geen inkomsten genereert, en de te vertalen inhoud waarschijnlijk verandert naarmate de functies en mogelijkheden van het project veranderen, heeft het voor mij geen zin om geld aan vertalingen uit te geven. Omdat ik de enige auteur/ontwikkelaar/beheerder van het project ben en geen polyglot ben, is de kans groot dat vertalingen die ik maak fouten bevatten. Helaas zal dat waarschijnlijk niet veranderen. Als u zulke fouten vindt, wordt uw hulp bij het corrigeren ervan zeer op prijs gesteld. Pull-requests zijn welkom en worden aangemoedigd. Als u anders moeilijk met deze fouten overweg kunt, raadpleeg dan de oorspronkelijke Engelse tekst. Als een vertaling onherstelbaar onbegrijpelijk is, laat me dan weten welke, en ik kan deze verwijderen. Als u niet weet hoe u een pull-request maakt, vraag het dan gerust; ik kan u helpen.*
 
 ---
 
 
 ### 1. <a name="SECTION1"></a>PREAMBULE
 
-CIDRAM (Classless Inter-Domain Routing Access Manager) is een PHP-script ontworpen om sites te beschermen door het blokkeren van verzoeken afkomstig van IP-adressen beschouwd als bronnen van ongewenste verkeer, inclusief (maar niet gelimiteerd tot) het verkeer van niet-menselijke toegang eindpunten, cloud diensten, spambots, schrapers/scrapers, enz. Het doet dit door het berekenen van de mogelijke CIDR's van de IP-adressen geleverde van binnenkomende verzoeken en dan het vergelijken van deze mogelijke CIDR's tegen zijn signatuurbestanden (deze signatuurbestanden bevatten lijsten van CIDR's van IP-adressen beschouwd als bronnen van ongewenste verkeer); Als overeenkomsten worden gevonden, de verzoeken worden geblokkeerd.
+CIDRAM (Classless Inter-Domain Routing Access Manager) is een PHP-script dat is ontworpen om websites te beschermen door verzoeken te blokkeren die afkomstig zijn van IP-adressen die worden beschouwd als bronnen van ongewenst verkeer, waaronder (maar niet beperkt tot) verkeer van niet-menselijke toegangspunten, clouddiensten, spambots, scrapers, enz. Het doet dit door de mogelijke CIDR's te berekenen van de IP-adressen van binnenkomende verzoeken, en vervolgens te proberen deze mogelijke CIDR's te vergelijken met zijn signatuurbestanden (deze signatuurbestanden bevatten lijsten van CIDR's van IP-adressen die worden beschouwd als bronnen van ongewenst verkeer); Als er overeenkomsten worden gevonden, worden de verzoeken geblokkeerd.
 
 [CIDRAM](https://cidram.github.io/) COPYRIGHT 2016 en verder GNU/GPLv2 van [Caleb M (Maikuolan)](https://github.com/Maikuolan).
 
-Dit script is gratis software; u kunt, onder de voorwaarden van de GNU General Public License zoals gepubliceerd door de Free Software Foundation, herdistribueren en/of wijzigen dit; ofwel versie 2 van de Licentie, of (naar uw keuze) enige latere versie. Dit script wordt gedistribueerd in de hoop dat het nuttig zal zijn, maar ZONDER ENIGE GARANTIE; zonder zelfs de impliciete garantie van VERKOOPBAARHEID of GESCHIKTHEID VOOR EEN BEPAALD DOEL. Zie de GNU General Public License voor meer informatie, gelegen in het `LICENSE.txt` bestand en ook beschikbaar uit:
+Dit script is vrije software; u kunt het herdistribueren en/of wijzigen onder de voorwaarden van de GNU General Public License zoals gepubliceerd door de Free Software Foundation; ofwel versie 2 van de Licentie, of (naar uw keuze) enige latere versie. Dit script wordt gedistribueerd in de hoop dat het nuttig zal zijn, maar ZONDER ENIGE GARANTIE; zonder zelfs de impliciete garantie van VERKOOPBAARHEID of GESCHIKTHEID VOOR EEN BEPAALD DOEL. Zie de GNU General Public License voor meer informatie, die te vinden is in het bestand `LICENSE.txt` en ook beschikbaar is via:
 - <https://www.gnu.org/licenses/>.
 - <https://opensource.org/licenses/>.
 
@@ -32,7 +32,7 @@ CIDRAM kan hier gratis worden gedownload:
 - [Bitbucket](https://bitbucket.org/Maikuolan/cidram).
 - [Codeberg](https://codeberg.org/Maikuolan/CIDRAM).
 
-Dit document en verschillende vertalingen ervan kan hier gevonden worden:
+Dit document en verschillende vertalingen ervan kunnen hier gevonden worden:
 - [GitHub](https://github.com/CIDRAM/Docs).
 - [Bitbucket](https://bitbucket.org/Maikuolan/cidram-docs).
 - [Codeberg](https://codeberg.org/Maikuolan/CIDRAM-Docs).
@@ -44,11 +44,11 @@ Dit document en verschillende vertalingen ervan kan hier gevonden worden:
 
 #### 2.0 HANDMATIG INSTALLEREN
 
-Eerste, nodig u een nieuwe kopie van CIDRAM. U kunt een archief van de nieuwste versie van CIDRAM downloaden van de [CIDRAM/CIDRAM](https://github.com/CIDRAM/CIDRAM)-repository. In het bijzonder nodig u een nieuwe kopie van de "vault"-map (alles uit het archief behalve de "vault"-map en de inhoud ervan kan veilig worden verwijderd of genegeerd).
+Ten eerste hebt u een nieuwe kopie van CIDRAM nodig. U kunt een archief van de nieuwste versie van CIDRAM downloaden uit de [CIDRAM/CIDRAM](https://github.com/CIDRAM/CIDRAM)-repository. In het bijzonder hebt u een nieuwe kopie van de "vault"-map nodig (alles uit het archief behalve de "vault"-map en de inhoud ervan kan veilig worden verwijderd of genegeerd).
 
-Vóór v3 was het nodig om CIDRAM ergens in u openbare root te installeren om toegang te krijgen tot de CIDRAM-frontend. Vanaf v3 echter dat is niet meer nodig, en om de veiligheid te maximaliseren en ongeoorloofde toegang tot CIDRAM en zijn bestanden te voorkomen, wordt aanbevolen om in plaats om CIDRAM *buiten* uw openbare root te installeren. U kunt CIDRAM installeren waar u wilt, zolang het ergens toegankelijk met PHP, ergens redelijk veilig, en ergens u tevreden over. Het is ook niet meer nodig om de naam van de "vault"-map te behouden, dus u kunt de "vault"-map hernoemen naar elke gewenste naam (maar voor het gemak zal de documentatie ernaar blijven verwijzen als "vault").
+Vóór v3 was het nodig om CIDRAM ergens in uw openbare root te installeren om toegang te krijgen tot de CIDRAM-front-end. Vanaf v3 is dat echter niet meer nodig, en om de veiligheid te maximaliseren en ongeoorloofde toegang tot CIDRAM en zijn bestanden te voorkomen, wordt aanbevolen om CIDRAM in plaats daarvan *buiten* uw openbare root te installeren. U kunt CIDRAM installeren waar u wilt, zolang de locatie toegankelijk is voor PHP en redelijk veilig is. Het is ook niet meer nodig om de naam van de "vault"-map te behouden, dus u kunt de "vault"-map hernoemen naar elke gewenste naam (maar voor het gemak zal de documentatie ernaar blijven verwijzen als de "vault"-map).
 
-Upload de "vault"-map naar de gekozen locatie en zorg ervoor dat het de benodigde machtigingen heeft zodat PHP kan schrijven naar de map (afhankelijk van het systeem hoeft u soms niets te doen, of soms moet u CHMOD 755 in de directory zetten, of als er problemen zijn met 755, u kunt 777 proberen, maar 777 wordt niet aanbevolen omdat het minder veilig is).
+Wanneer u klaar bent, uploadt u de "vault"-map naar de gekozen locatie en zorgt u ervoor dat deze de benodigde machtigingen heeft, zodat PHP naar de map kan schrijven (afhankelijk van het systeem hoeft u soms niets te doen, soms moet u CHMOD 755 op de map instellen, of als er problemen zijn met 755, kunt u 777 proberen, maar 777 wordt niet aanbevolen omdat het minder veilig is).
 
 Om CIDRAM in staat te stellen uw codebase of CMS te beschermen, moet u vervolgens een "ingangspunt" maken. Zo'n ingangspunt bestaat uit drie dingen:
 
@@ -64,7 +64,7 @@ require_once '/path/to/the/vault/directory/loader.php';
 (new \CIDRAM\CIDRAM\Core())->protect();
 ```
 
-Als u een Apache-webserver gebruikt en toegang hebt tot `php.ini`, kunt u de `auto_prepend_file`-richtlijn gebruiken om CIDRAM uit te voeren wanneer een PHP-verzoek wordt gedaan. In een dergelijk geval zou de meest geschikte plaats om uw ingangspunt te creëren in zijn eigen bestand zijn, en u zou dat bestand dan citeren bij de `auto_prepend_file`-richtlijn.
+Als u een Apache-webserver gebruikt en toegang hebt tot `php.ini`, kunt u de `auto_prepend_file`-richtlijn gebruiken om CIDRAM uit te voeren vóór elk PHP-verzoek. In dat geval is de meest geschikte plaats om uw ingangspunt te maken een eigen bestand, en u verwijst dan naar dat bestand in de `auto_prepend_file`-richtlijn.
 
 Voorbeeld:
 
@@ -74,50 +74,50 @@ Of dit in het `.htaccess`-bestand:
 
 `php_value auto_prepend_file "/path/to/your/entrypoint.php"`
 
-In andere gevallen is de meest geschikte plaats om uw ingangspunt te maken zo vroeg mogelijk in uw codebase of CMS, zodat het altijd wordt geladen wanneer iemand een pagina op uw website vraagt. Als uw codebase een "bootstrap" gebruikt, een goed voorbeeld zou helemaal aan het begin van uw "bootstrap"-bestand staan. Als uw codebase een centraal bestand heeft dat verantwoordelijk is voor de verbinding met uw database, een ander goed voorbeeld is helemaal aan het begin van dat centrale bestand.
+In andere gevallen is de meest geschikte plaats om uw ingangspunt te maken zo vroeg mogelijk in uw codebase of CMS, zodat het altijd wordt geladen wanneer iemand een willekeurige pagina op uw website opvraagt. Als uw codebase een "bootstrap" gebruikt, is helemaal aan het begin van uw "bootstrap"-bestand een goed voorbeeld. Als uw codebase een centraal bestand heeft dat verantwoordelijk is voor de verbinding met uw database, is helemaal aan het begin van dat centrale bestand een ander goed voorbeeld.
 
 #### 2.1 INSTALLEREN MET COMPOSER
 
-[CIDRAM is geregistreerd bij Packagist](https://packagist.org/packages/cidram/cidram), en dus, als u bekend bent met Composer, kunt u Composer gebruiken om CIDRAM installeren.
+[CIDRAM is geregistreerd bij Packagist](https://packagist.org/packages/cidram/cidram), en dus, als u bekend bent met Composer, kunt u Composer gebruiken om CIDRAM te installeren.
 
 `composer require cidram/cidram`
 
 #### 2.2 INSTALLEREN VOOR WORDPRESS
 
-[CIDRAM is geregistreerd als een plugin met de WordPress plugins databank](https://wordpress.org/plugins/cidram/), en u kunt CIDRAM direct vanaf het plugin-dashboard installeren. U kunt het op dezelfde manier installeren als elke andere plugin, en geen toevoeging stappen nodig zijn.
+[CIDRAM is geregistreerd als plugin in de WordPress-plugindatabase](https://wordpress.org/plugins/cidram/), en u kunt CIDRAM rechtstreeks vanaf het plugin-dashboard installeren. U kunt het op dezelfde manier installeren als elke andere plugin, en er zijn geen extra stappen nodig.
 
-*Waarschuwing: Het bijwerken van CIDRAM via het plugin-dashboard resulteert in een schone installatie! Als u uw installatie hebt aangepast (verander uw configuratie, geïnstalleerde modules, enz), deze aanpassingen worden verloren bij het updaten via het plugin-dashboard! Logbestanden worden ook verloren bij het updaten via het plugin-dashboard! Om de logbestanden en aanpassingen te bewaren, bijwerken via de CIDRAM frontend updates pagina.*
+*Waarschuwing: Het bijwerken van CIDRAM via het plugin-dashboard resulteert in een schone installatie! Als u uw installatie hebt aangepast (uw configuratie hebt gewijzigd, modules hebt geïnstalleerd, enz.), gaan deze aanpassingen verloren bij het bijwerken via het plugin-dashboard! Logbestanden gaan ook verloren bij het bijwerken via het plugin-dashboard! Om logbestanden en aanpassingen te bewaren, werkt u bij via de updates-pagina van de CIDRAM-front-end.*
 
 #### 2.3 CONFIGURATIE EN PERSONALISATIE
 
-Het wordt ten zeerste aanbevolen om de configuratie van uw nieuwe installatie te bekijken, zodat u dit aan uw behoeften kunt aanpassen. Mogelijk wilt u ook aanvullende modules or signatuurbestanden te installeren, aanvullende regels te maken, of andere aanpassingen om uw installatie te doorvoeren, zodat dit het beste aansluit bij uw wensen. Ik raad aan om de frontend te gebruiken om deze dingen te doen.
+Het wordt ten zeerste aanbevolen om de configuratie van uw nieuwe installatie te bekijken en deze aan uw behoeften aan te passen. Mogelijk wilt u ook aanvullende modules of signatuurbestanden installeren, aanvullende regels maken, of andere aanpassingen doorvoeren, zodat uw installatie het beste aansluit bij uw wensen. Ik raad aan om de front-end te gebruiken om deze dingen te doen.
 
 ---
 
 
 ### 3. <a name="SECTION3"></a>HOE TE GEBRUIKEN
 
-CIDRAM moet blokkeren ongewenste verzoeken naar uw website automatisch zonder enige handmatige hulp, afgezien van de eerste installatie.
+CIDRAM zou ongewenste verzoeken aan uw website automatisch moeten blokkeren zonder enige handmatige hulp, afgezien van de eerste installatie.
 
-U kunt aanpassen uw configuratie en aanpassen de CIDR's dat zal worden geblokkeerd door het modificeren van het configuratiebestand en/of uw signatuurbestanden.
+U kunt uw configuratie aanpassen, en ook welke CIDR's worden geblokkeerd, door uw configuratiebestand en/of uw signatuurbestanden te wijzigen.
 
 CIDRAM kan handmatig of via de frontend worden bijgewerkt. CIDRAM kan ook worden bijgewerkt via Composer of WordPress, indien oorspronkelijk via die middelen geïnstalleerd.
 
 ---
 
 
-### 4. <a name="SECTION4"></a>FRONTEND MANAGEMENT
+### 4. <a name="SECTION4"></a>FRONT-ENDBEHEER
 
-#### 4.0 WAT IS DE FRONTEND.
+#### 4.0 WAT IS DE FRONT-END?
 
-De frontend biedt een gemakkelijke en eenvoudige manier te onderhouden, beheren en updaten van uw CIDRAM installatie. U kunt bekijken, delen en downloaden log bestanden via de pagina logs, u kunt de configuratie wijzigen via de configuratiepagina, u kunt installeren en verwijderen/desinstalleren van componenten via de pagina updates, en u kunt uploaden, downloaden en wijzigen bestanden in uw vault via de bestandsbeheer.
+De front-end biedt een gemakkelijke manier om uw CIDRAM-installatie te onderhouden, beheren en bij te werken. U kunt logbestanden bekijken, delen en downloaden via de logs-pagina, u kunt de configuratie wijzigen via de configuratiepagina, u kunt componenten installeren en verwijderen via de updates-pagina, en u kunt bestanden in uw vault uploaden, downloaden en wijzigen via de bestandsbeheerder.
 
-#### 4.1 HOE TOEGANG TE KRIJGEN TOT DE FRONTEND.
+#### 4.1 HOE TOEGANG TE KRIJGEN TOT DE FRONT-END.
 
-Net zoals u een ingangspunt moest maken om CIDRAM uw website te laten beschermen, moet u ook een ingangspunt maken om toegang te krijgen tot de frontend. Zo'n ingangspunt bestaat uit drie dingen:
+Net zoals u een ingangspunt moest maken om CIDRAM uw website te laten beschermen, moet u ook een ingangspunt maken om toegang te krijgen tot de front-end. Zo'n ingangspunt bestaat uit drie dingen:
 
 1. Opname van het "loader.php"-bestand op een geschikt punt in uw codebase of CMS.
-2. Instantiatie van de CIDRAM frontend.
+2. Instantiatie van de CIDRAM-front-end.
 3. Aanroepen van de "view"-methode.
 
 Een eenvoudig voorbeeld:
@@ -128,7 +128,7 @@ require_once '/path/to/the/vault/directory/loader.php';
 (new \CIDRAM\CIDRAM\FrontEnd())->view();
 ```
 
-De "FrontEnd"-klasse breidt de "Core"-klasse uit, wat inhoudt dat desgewenst u de "protect"-methode kunt aanroepen voordat de "view"-methode om te voorkomen dat mogelijk ongewenst verkeer toegang krijgt tot de frontend. Dit is geheel optioneel.
+De "FrontEnd"-klasse breidt de "Core"-klasse uit, wat inhoudt dat u desgewenst de "protect"-methode kunt aanroepen vóór de "view"-methode, om te voorkomen dat mogelijk ongewenst verkeer toegang krijgt tot de front-end. Dit is geheel optioneel.
 
 Een eenvoudig voorbeeld:
 
@@ -140,29 +140,29 @@ $CIDRAM->protect();
 $CIDRAM->view();
 ```
 
-De beste plaats om een ingangspunt voor de frontend te maken is in een eigen speciaal bestand. In tegenstelling tot uw eerder gemaakte ingangspunt, wilt u dat uw frontend ingangspunt alleen toegankelijk is door rechtstreeks om het specifieke bestand waarin het ingangspunt bestaat te vragen, dus in dit geval wilt u hier geen `auto_prepend_file` of `.htaccess` gebruiken.
+De meest geschikte plaats om een ingangspunt voor de front-end te maken is in een eigen, speciaal bestand. In tegenstelling tot uw eerder gemaakte ingangspunt, wilt u dat uw front-end-ingangspunt alleen toegankelijk is door rechtstreeks het bestand op te vragen waarin het zich bevindt, dus in dit geval wilt u geen `auto_prepend_file` of `.htaccess` gebruiken.
 
-Nadat u uw frontend ingangspunt heeft gemaakt, toegang krijgen via uw browser. Er moet een inlogpagina worden weergegeven. Voer op de inlogpagina de standaard gebruikersnaam en wachtwoord (admin/password) in en druk op de inloggen-knop.
+Nadat u uw front-end-ingangspunt hebt gemaakt, opent u het met uw browser. Er moet een inlogpagina worden weergegeven. Voer op de inlogpagina de standaard gebruikersnaam en het standaard wachtwoord (admin/password) in en druk op de inlogknop.
 
-Notitie: Nadat u hebt ingelogd voor de eerste keer, om ongeautoriseerde toegang tot de frontend te voorkomen, moet u onmiddellijk veranderen uw gebruikersnaam en wachtwoord! Dit is zeer belangrijk, want het is mogelijk om willekeurige PHP-code te uploaden naar uw website via de frontend.
+Notitie: Nadat u voor de eerste keer bent ingelogd, moet u onmiddellijk uw gebruikersnaam en wachtwoord wijzigen, om ongeautoriseerde toegang tot de front-end te voorkomen! Dit is zeer belangrijk, want het is mogelijk om via de front-end willekeurige PHP-code naar uw website te uploaden.
 
-Voor optimale beveiliging wordt het ten zeerste aanbevolen om "twee-factor authenticatie" voor alle frontend accounts in te schakelen (onderstaande instructies).
+Voor optimale beveiliging wordt het ook ten zeerste aanbevolen om "tweefactorauthenticatie" voor alle front-end-accounts in te schakelen (instructies hieronder).
 
-#### 4.2 HOE DE FRONTEND GEBRUIKEN.
+#### 4.2 HOE DE FRONT-END TE GEBRUIKEN.
 
-Instructies worden op elke pagina van de frontend, om uit te leggen hoe het te gebruiken en het beoogde doel. Als u meer uitleg of een speciale hulp nodig hebben, neem dan contact op met ondersteuning. Als alternatief, zijn er een aantal video's op YouTube die zouden kunnen helpen door middel van een demonstratie.
+Op elke pagina van de front-end staan instructies die uitleggen hoe u deze correct gebruikt en waarvoor deze bedoeld is. Als u meer uitleg of speciale hulp nodig hebt, neem dan contact op met de ondersteuning. Als alternatief zijn er enkele demonstratievideo's beschikbaar op YouTube.
 
-#### 4.3 TWEE-FACTOR AUTHENTICATIE
+#### 4.3 TWEEFACTORAUTHENTICATIE
 
-Het is mogelijk om de frontend veiliger te maken door twee-factor authenticatie ("2FA") in te schakelen. Bij inloggen met een account waarvoor 2FA is ingeschakeld, een e-mail wordt verzonden naar het e-mailadres dat aan dat account is gekoppeld. Deze e-mail bevat een "2FA-code", die de gebruiker vervolgens moet invoeren, in aanvulling op de gebruikersnaam en het wachtwoord, om te kunnen inloggen met dat account. Dit betekent dat het verkrijgen van een accountwachtwoord niet genoeg is voor een hacker of potentiële aanvaller om zich bij dat account te kunnen aanmelden, omdat ze ook al toegang moeten hebben tot het e-mailadres dat aan dat account is gekoppeld om de 2FA-code die aan de sessie is gekoppeld te kunnen ontvangen en gebruiken, daarmee het frontend veiliger maken.
+Het is mogelijk om de front-end veiliger te maken door tweefactorauthenticatie ("2FA") in te schakelen. Bij het inloggen met een account waarvoor 2FA is ingeschakeld, wordt een e-mail verzonden naar het e-mailadres dat aan dat account is gekoppeld. Deze e-mail bevat een "2FA-code", die de gebruiker vervolgens moet invoeren, naast de gebruikersnaam en het wachtwoord, om met dat account te kunnen inloggen. Dit betekent dat het verkrijgen van een accountwachtwoord niet genoeg is voor een aanvaller om zich bij dat account aan te melden, omdat deze ook toegang moet hebben tot het e-mailadres dat aan dat account is gekoppeld om de aan de sessie gekoppelde 2FA-code te ontvangen, wat de front-end veiliger maakt.
 
-Ten eerste, om twee-factor authenticatie in te schakelen, gebruikt u de frontend-updates-pagina om de PHPMailer-component te installeren. CIDRAM gebruikt PHPMailer voor het verzenden van e-mails.
+Om tweefactorauthenticatie in te schakelen, installeert u eerst de PHPMailer-component via de updates-pagina van de front-end. CIDRAM gebruikt PHPMailer voor het verzenden van e-mails.
 
-Nadat u PHPMailer heeft geïnstalleerd, moet u de configuratie-richtlijnen voor PHPMailer invullen via de configuratiepagina of het configuratiebestand van CIDRAM. Meer informatie over deze configuratie-richtlijnen is opgenomen in de configuratiesectie van dit document. Nadat u de PHPMailer-configuratie-richtlijnen hebt ingevuld, stelt u `enable_two_factor` in op `true`. Twee-factor authenticatie moet nu worden ingeschakeld.
+Nadat u PHPMailer hebt geïnstalleerd, moet u de configuratierichtlijnen voor PHPMailer invullen via de configuratiepagina of het configuratiebestand van CIDRAM. Meer informatie over deze configuratierichtlijnen is opgenomen in de configuratiesectie van dit document. Nadat u de configuratierichtlijnen voor PHPMailer hebt ingevuld, stelt u `enable_two_factor` in op `true`. Tweefactorauthenticatie zou nu moeten zijn ingeschakeld.
 
-Volgende, u moet een e-mailadres koppelen aan een account, zodat CIDRAM weet waar 2FA-codes moeten worden verzonden wanneer hij zich aanmeldt met dat account. Om dit te doen, gebruik het e-mailadres als de gebruikersnaam voor het account (b.v., `foo@bar.tld`), of neem het e-mailadres op als onderdeel van de gebruikersnaam op dezelfde manier als bij het normaal verzenden van een e-mail (b.v., `Foo Bar <foo@bar.tld>`).
+Vervolgens moet u een e-mailadres koppelen aan een account, zodat CIDRAM weet waar 2FA-codes naartoe moeten worden verzonden bij het inloggen met dat account. Gebruik hiervoor het e-mailadres als gebruikersnaam voor het account (b.v., `foo@bar.tld`), of neem het e-mailadres op als onderdeel van de gebruikersnaam, op dezelfde manier als bij het normaal verzenden van een e-mail (b.v., `Foo Bar <foo@bar.tld>`).
 
-Notitie: Het beschermen van uw vault tegen ongeautoriseerde toegang (b.v., door de beveiliging van uw server en openbare toegangsrechten te verbeteren), is hier bijzonder belangrijk, vanwege deze ongeautoriseerde toegang tot uw configuratiebestand (dat is opgeslagen in uw vault), kan het risico lopen dat uw uitgaande SMTP-instellingen (inclusief SMTP gebruikersnaam en wachtwoord) worden weergegeven. U moet ervoor zorgen dat uw vault correct is beveiligd voordat u twee-factor authenticatie inschakelt. Als u dit niet kunt doen, moet u op z'n minst een nieuw e-mailaccount maken, speciaal voor dit doel, om de risico's van blootgestelde SMTP-instellingen te verminderen.
+Notitie: Het beschermen van uw vault tegen ongeautoriseerde toegang (b.v., door de beveiliging van uw server en de openbare toegangsrechten te versterken) is hier bijzonder belangrijk, omdat ongeautoriseerde toegang tot uw configuratiebestand (dat in uw vault is opgeslagen) uw uitgaande SMTP-instellingen (inclusief SMTP-gebruikersnaam en -wachtwoord) zou kunnen blootstellen. U moet ervoor zorgen dat uw vault goed is beveiligd voordat u tweefactorauthenticatie inschakelt. Als u dit niet kunt doen, moet u op zijn minst een nieuw e-mailaccount speciaal voor dit doel aanmaken, om de risico's van blootgestelde SMTP-instellingen te verminderen.
 
 ---
 
@@ -1375,27 +1375,27 @@ used
 ---
 
 
-### 6. <a name="SECTION6"></a>SIGNATURE FORMAAT
+### 6. <a name="SECTION6"></a>SIGNATUREFORMAAT
 
 #### 6.0 BASICS (VOOR SIGNATUURBESTANDEN)
 
-Alle IPv4 signatures volgt het formaat: `xxx.xxx.xxx.xxx/yy [Function] [Param]`.
-- `xxx.xxx.xxx.xxx` vertegenwoordigt het begin van het CIDR blok (de octetten van de eerste IP-adres in het blok).
-- `yy` vertegenwoordigt het CIDR blokgrootte [1-32].
+Alle IPv4-signatures volgen het formaat: `xxx.xxx.xxx.xxx/yy [Function] [Param]`.
+- `xxx.xxx.xxx.xxx` vertegenwoordigt het begin van het CIDR-blok (de octetten van het eerste IP-adres in het blok).
+- `yy` vertegenwoordigt de CIDR-blokgrootte [1-32].
 - `[Function]` instrueert het script wat te doen met de signature (hoe de signature moet worden beschouwd).
-- `[Param]` vertegenwoordigt alle aanvullende informatie dat kan worden verlangd door `[Function]`.
+- `[Param]` vertegenwoordigt alle aanvullende informatie die door `[Function]` kan worden vereist.
 
-Alle IPv6 signatures volgt het formaat: `xxxx:xxxx:xxxx:xxxx::xxxx/yy [Function] [Param]`.
-- `xxxx:xxxx:xxxx:xxxx::xxxx` vertegenwoordigt het begin van het CIDR blok (de octetten van de eerste IP-adres in het blok). Compleet notatie en verkorte notatie zijn beide aanvaardbaar (en ieder moet volg de juiste en relevante normen van IPv6-notatie, maar met één uitzondering: een IPv6-adres kan nooit beginnen met een afkorting wanneer het wordt gebruikt in een signature voor dit script, vanwege de manier waarop CIDR's door het script zijn gereconstrueerd; Bijvoorbeeld, `::1/128` moet worden uitgedrukt, bij gebruik in een signature, als `0::1/128`, en `::0/128` uitgedrukt als `0::/128`).
-- `yy` vertegenwoordigt het CIDR blokgrootte [1-128].
+Alle IPv6-signatures volgen het formaat: `xxxx:xxxx:xxxx:xxxx::xxxx/yy [Function] [Param]`.
+- `xxxx:xxxx:xxxx:xxxx::xxxx` vertegenwoordigt het begin van het CIDR-blok (de octetten van het eerste IP-adres in het blok). De volledige notatie en de verkorte notatie zijn beide aanvaardbaar (en elk MOET de juiste en relevante normen van de IPv6-notatie volgen, maar met één uitzondering: een IPv6-adres mag nooit met een afkorting beginnen wanneer het in een signature voor dit script wordt gebruikt, vanwege de manier waarop CIDR's door het script worden gereconstrueerd; Bijvoorbeeld, `::1/128` moet in een signature worden uitgedrukt als `0::1/128`, en `::0/128` als `0::/128`).
+- `yy` vertegenwoordigt de CIDR-blokgrootte [1-128].
 - `[Function]` instrueert het script wat te doen met de signature (hoe de signature moet worden beschouwd).
-- `[Param]` vertegenwoordigt alle aanvullende informatie dat kan worden verlangd door `[Function]`.
+- `[Param]` vertegenwoordigt alle aanvullende informatie die door `[Function]` kan worden vereist.
 
-De signatuurbestanden voor CIDRAM MOET gebruiken Unix-stijl regeleinden (`%0A`, or `\n`)! Andere soorten/stijlen van regeleinden (b.v., Windows `%0D%0A` of `\r\n` regeleinden, Mac `%0D` of `\r` regeleinden, enz) KAN worden gebruikt, maar zijn NIET voorkeur. Non-Unix-stijl regeleinden wordt genormaliseerd naar Unix-stijl regeleinden door het script.
+De signatuurbestanden voor CIDRAM MOETEN Unix-stijl regeleinden gebruiken (`%0A`, of `\n`)! Andere soorten/stijlen regeleinden (b.v., Windows-regeleinden `%0D%0A` of `\r\n`, Mac-regeleinden `%0D` of `\r`, enz.) KUNNEN worden gebruikt, maar hebben NIET de voorkeur. Regeleinden die niet in Unix-stijl zijn, worden door het script genormaliseerd naar Unix-stijl regeleinden.
 
-Nauwkeurig en correct CIDR-notatie is vereist, anders zal het script NIET de signatures herkennen. Tevens, alle CIDR signatures van dit script MOET beginnen met een IP-adres waarvan het IP-nummer kan gelijkmatig in het blok divisie vertegenwoordigd door haar CIDR blokgrootte verdelen (b.v., als u wilde alle IP-adressen van `10.128.0.0` naar `11.127.255.255` te blokkeren, `10.128.0.0/8` zou door het script NIET worden herkend, maar `10.128.0.0/9` en `11.0.0.0/9` in combinatie, ZOU door het script worden herkend).
+Een nauwkeurige en correcte CIDR-notatie is vereist, anders zal het script de signatures NIET herkennen. Bovendien MOETEN alle CIDR-signatures van dit script beginnen met een IP-adres waarvan het IP-nummer gelijkmatig kan worden verdeeld in de blokindeling die door de CIDR-blokgrootte wordt vertegenwoordigd (b.v., als u alle IP-adressen van `10.128.0.0` tot en met `11.127.255.255` wilt blokkeren, zou `10.128.0.0/8` NIET door het script worden herkend, maar `10.128.0.0/9` en `11.0.0.0/9` in combinatie ZOUDEN door het script worden herkend).
 
-Alles wat in de signatuurbestanden niet herkend als een signature noch als signature-gerelateerde syntaxis door het script worden GENEGEERD, daarom dit betekent dat om veilig alle niet-signature gegevens die u wilt in de signatuurbestanden u kunnen zetten zonder verbreking van de signatuurbestanden of de script. Reacties zijn in de signatuurbestanden aanvaardbare, en geen speciale opmaak of formaat is vereist voor hen. Shell-stijl hashing voor commentaar heeft de voorkeur, maar is niet afgedwongen; Functioneel, het maakt geen verschil voor het script ongeacht of u kiest voor Shell-stijl hashing om commentaar te gebruiken, maar gebruik van Shell-stijl hashing helpt IDE's en platte tekst editors om correct te markeren de verschillende delen van de signatuurbestanden (en dus, Shell-stijl hashing kan helpen als een visueel hulpmiddel tijdens het bewerken).
+Alles in de signatuurbestanden dat door het script niet als signature of als signature-gerelateerde syntaxis wordt herkend, wordt GENEGEERD, wat betekent dat u veilig alle gewenste niet-signaturegegevens in de signatuurbestanden kunt plaatsen zonder de signatuurbestanden of het script te breken. Commentaar is toegestaan in de signatuurbestanden, en hiervoor is geen speciale opmaak of indeling vereist. Commentaar in Shell-stijl (met een hekje) heeft de voorkeur, maar wordt niet afgedwongen; functioneel maakt het voor het script geen verschil, maar het gebruik van Shell-stijl helpt IDE's en teksteditors om de verschillende delen van de signatuurbestanden correct te markeren (en dus kan het dienen als visueel hulpmiddel tijdens het bewerken).
 
 Mogelijke waarden van `[Function]` zijn als volgt:
 - Run
@@ -1403,27 +1403,27 @@ Mogelijke waarden van `[Function]` zijn als volgt:
 - Greylist
 - Deny
 
-Als "Run" wordt gebruikt, als de signature wordt getriggerd, het script zal proberen (gebruiken een `require_once` statement) om een externe PHP-script uit te voeren, gespecificeerd door de `[Param]` waarde (de werkmap moet worden de "/vault/" map van het script).
+Als "Run" wordt gebruikt en de signature wordt getriggerd, zal het script proberen (met een `require_once`-statement) een extern PHP-script uit te voeren, gespecificeerd door de `[Param]`-waarde (de werkmap moet de map "/vault/" van het script zijn).
 
 Voorbeeld: `127.0.0.0/8 Run example.php`
 
-Dit kan handig zijn als u wilt, voor enige specifieke IP's en/of CIDR's, om specifieke PHP-code uit te voeren.
+Dit kan handig zijn als u voor bepaalde IP-adressen en/of CIDR's specifieke PHP-code wilt uitvoeren.
 
-Als "Whitelist" wordt gebruikt, als de signature wordt getriggerd, het script zal alle detecties resetten (als er is al enige detecties) en breek de testfunctie. `[Param]` worden genegeerd. Deze functie werkt als een whitelist, om te voorkomen dat bepaalde IP-adressen en/of CIDR's van wordt gedetecteerd.
+Als "Whitelist" wordt gebruikt en de signature wordt getriggerd, zal het script alle detecties resetten (als er detecties zijn geweest) en de testfunctie afbreken. `[Param]` wordt genegeerd. Deze functie werkt als een whitelist, om te voorkomen dat bepaalde IP-adressen en/of CIDR's worden gedetecteerd.
 
 Voorbeeld: `127.0.0.1/32 Whitelist`
 
-Als "Greylist" wordt gebruikt, als de signature wordt getriggerd, het script zal alle detecties resetten (als er is al enige detecties) en doorgaan naar de volgende signatuurbestand te gaan met verwerken. `[Param]` worden genegeerd.
+Als "Greylist" wordt gebruikt en de signature wordt getriggerd, zal het script alle detecties resetten (als er detecties zijn geweest) en doorgaan met het verwerken van het volgende signatuurbestand. `[Param]` wordt genegeerd.
 
 Voorbeeld: `127.0.0.1/32 Greylist`
 
-Als "Deny" wordt gebruikt, als de signature wordt getriggerd, veronderstelling dat er worden geen whitelist-signature getriggerd voor het opgegeven IP-adres en/of opgegeven CIDR, toegang tot de beveiligde pagina wordt ontzegd. "Deny" is wat u wilt gebruiken om een IP-adres en/of CIDR range te daadwerkelijk blokkeren. Wanneer enige signatures zijn getriggerd er dat gebruik "Deny", de "Toegang Geweigerd" pagina van het script zal worden gegenereerd en het verzoek naar de beveiligde pagina wordt gedood.
+Als "Deny" wordt gebruikt en de signature wordt getriggerd, wordt de toegang tot de beveiligde pagina geweigerd, ervan uitgaande dat er geen whitelist-signature is getriggerd voor het opgegeven IP-adres en/of de opgegeven CIDR. "Deny" is wat u wilt gebruiken om een IP-adres en/of CIDR-bereik daadwerkelijk te blokkeren. Wanneer signatures worden getriggerd die "Deny" gebruiken, wordt de pagina "Toegang Geweigerd" van het script gegenereerd en wordt het verzoek aan de beveiligde pagina afgebroken.
 
-De `[Param]` waarde geaccepteerd door "Deny" zal worden parsed aan de "Toegang Geweigerd" pagina-uitgang, geleverd aan de klant/gebruiker als de genoemde reden voor hun toegang tot de gevraagde pagina worden geweigerd. Het kan een korte en eenvoudige zin zijn, uit te leggen waarom u hebt gekozen om ze te blokkeren (iets moeten volstaan, zelfs een simpele "Ik wil u niet op mijn website"), of een van het handjevol korte woorden geleverd door het script, dat als gebruikt, wordt vervangen door het script met een voorbereide toelichting waarom de klant/gebruiker is geblokkeerd.
+De `[Param]`-waarde die door "Deny" wordt geaccepteerd, wordt doorgegeven aan de uitvoer van de pagina "Toegang Geweigerd", en aan de klant/gebruiker getoond als de genoemde reden waarom de toegang tot de gevraagde pagina is geweigerd. Het kan een korte en eenvoudige zin zijn die uitlegt waarom u ervoor hebt gekozen om ze te blokkeren (alles volstaat, zelfs een eenvoudig "Toegang tot deze website is niet toegestaan"), of een van een klein aantal steekwoorden die door het script worden geleverd; als zo'n steekwoord wordt gebruikt, vervangt het script het door een vooraf opgestelde uitleg waarom de klant/gebruiker is geblokkeerd.
 
-De voorbereide toelichtingen hebben L10N-ondersteuning en kan worden vertaald door het script op basis van de taal die u opgeeft naar de `lang` richtlijn van het script-configuratie. Tevens, u kunt het script instrueren om "Deny"-signatures te negeren op basis van hun `[Param]` waarde (als ze gebruik maken van deze korte woorden) via de richtlijnen gespecificeerd door het script-configuratie (elk kort woord heeft een overeenkomstige richtlijn te verwerken overeenkomende signatures of te negeren hen). `[Param]` waarden dat niet gebruiken deze korte woorden, echter, hebben geen L10N-ondersteuning en daarom zal NIET worden vertaald door het script, en tevens, en zijn niet direct controleerbaar door het script-configuratie.
+De vooraf opgestelde uitleg heeft L10N-ondersteuning en kan door het script worden vertaald op basis van de taal die u opgeeft bij de richtlijn `lang` van de scriptconfiguratie. Daarnaast kunt u het script instrueren om "Deny"-signatures te negeren op basis van hun `[Param]`-waarde (als ze deze steekwoorden gebruiken), via de richtlijnen in de scriptconfiguratie (elk steekwoord heeft een overeenkomstige richtlijn om de bijbehorende signatures te verwerken of te negeren). `[Param]`-waarden die deze steekwoorden niet gebruiken, hebben echter geen L10N-ondersteuning en zullen daarom NIET door het script worden vertaald, en zijn bovendien niet rechtstreeks te beheren via de scriptconfiguratie.
 
-De beschikbare korte woorden zijn:
+De beschikbare steekwoorden zijn:
 - Attacks
 - Bogon
 - Cloud
@@ -1435,9 +1435,9 @@ De beschikbare korte woorden zijn:
 
 #### 6.1 ETIKETTEN
 
-##### 6.1.0 SECTIE ETIKETTEN
+##### 6.1.0 SECTIE-ETIKETTEN
 
-Als u wilt uw aangepaste signatures te splitsen in afzonderlijke secties, u kunt deze individuele secties te identificeren om het script door toevoeging van een "sectie etiket" onmiddellijk na de signatures van elke sectie, samen met de naam van uw signature-sectie (zie het onderstaande voorbeeld).
+Als u uw aangepaste signatures in afzonderlijke secties wilt splitsen, kunt u deze afzonderlijke secties voor het script identificeren door onmiddellijk na de signatures van elke sectie een "sectie-etiket" toe te voegen, samen met de naam van uw signatuursectie (zie het onderstaande voorbeeld).
 
 ```
 # Sectie 1.
@@ -1449,7 +1449,7 @@ Als u wilt uw aangepaste signatures te splitsen in afzonderlijke secties, u kunt
 Tag: Sectie 1
 ```
 
-Om sectie etiketteren te breken en zodat de etiketten zijn niet onjuist geïdentificeerd met signatuursecties uit eerder in de signatuurbestanden, gewoon ervoor zorgen dat er ten minste twee opeenvolgende regeleinden tussen uw etiket en uw eerdere signatuursecties. Een ongeëtiketteerd signatures wordt standaard om "IPv4" of "IPv6" (afhankelijk van welke soorten signatures worden getriggerd).
+Om sectie-etikettering te onderbreken en ervoor te zorgen dat etiketten niet ten onrechte worden gekoppeld aan signatuursecties van eerder in de signatuurbestanden, zorgt u er gewoon voor dat er ten minste twee opeenvolgende regeleinden staan tussen uw etiket en uw eerdere signatuursecties. Ongeëtiketteerde signatures krijgen standaard "IPv4" of "IPv6" (afhankelijk van welke soorten signatures worden getriggerd).
 
 ```
 1.2.3.4/32 Deny Bogon
@@ -1460,15 +1460,15 @@ Om sectie etiketteren te breken en zodat de etiketten zijn niet onjuist geïdent
 Tag: Sectie 1
 ```
 
-In het bovenstaande voorbeeld `1.2.3.4/32` en `2.3.4.5/32` zal worden geëtiketteerd als "IPv4", terwijl `4.5.6.7/32` en `5.6.7.8/32` zal worden geëtiketteerd als "Sectie 1".
+In het bovenstaande voorbeeld worden `1.2.3.4/32` en `2.3.4.5/32` geëtiketteerd als "IPv4", terwijl `4.5.6.7/32` en `5.6.7.8/32` worden geëtiketteerd als "Sectie 1".
 
-Dezelfde logica kan ook worden toegepast voor het scheiden van andere typen etiketten.
+Dezelfde logica kan ook worden toegepast om andere soorten etiketten te scheiden.
 
-In het bijzonder kunnen sectie etiketten erg handig zijn voor foutopsporing wanneer valse positieven optreden, door een eenvoudige manier te voorzien om de exacte oorzaak van het probleem te vinden, en kunnen erg handig zijn om logbestanditems te filteren bij het bekijken van logbestanden via de frontend logbestanden pagina (sectienamen kunnen worden aangeklikt via de frontend logs pagina en kunnen worden gebruikt als filtercriteria). Als sectie etiketten zijn weggelaten voor bepaalde signatures, wanneer de signatures worden getriggerd, gebruikt CIDRAM de naam van het signatuurbestand samen met het type IP-adres geblokkeerd (IPv4 of IPv6) als een fallback, en dus zijn sectie etiketten volledig optioneel. In sommige gevallen kunnen ze echter worden aanbevolen, zoals wanneer signatuurbestanden vaag worden genoemd of wanneer het anders moeilijk zou zijn om de bron van de signatures duidelijk te identificeren waardoor een verzoek wordt geblokkeerd.
+In het bijzonder kunnen sectie-etiketten erg handig zijn voor foutopsporing wanneer valse positieven optreden, doordat ze een eenvoudige manier bieden om de exacte oorzaak van het probleem te vinden. Ze kunnen ook erg handig zijn om logboekvermeldingen te filteren bij het bekijken van logbestanden via de logs-pagina van de front-end (sectienamen kunnen daar worden aangeklikt en als filtercriterium worden gebruikt). Als sectie-etiketten voor bepaalde signatures zijn weggelaten, gebruikt CIDRAM, wanneer die signatures worden getriggerd, de naam van het signatuurbestand samen met het type van het geblokkeerde IP-adres (IPv4 of IPv6) als terugvaloptie, en dus zijn sectie-etiketten volledig optioneel. In sommige gevallen kunnen ze echter wel aan te raden zijn, bijvoorbeeld wanneer signatuurbestanden vage namen hebben of wanneer het anders moeilijk zou zijn om duidelijk vast te stellen welke signatures een verzoek hebben geblokkeerd.
 
-##### 6.1.1 VERVALTIJD ETIKETTEN
+##### 6.1.1 VERVALTIJDETIKETTEN
 
-Als u wilt signatures te vervallen na verloop van tijd, op soortgelijke wijze als sectie etiketten, u kan een "vervaltijd etiket" gebruikt om aan te geven wanneer signatures moet niet meer geldig. Vervaltijd etiketten gebruiken het formaat "JJJJ.MM.DD" (zie het onderstaande voorbeeld).
+Als u wilt dat signatures na verloop van tijd vervallen, kunt u, op vergelijkbare wijze als bij sectie-etiketten, een "vervaltijdetiket" gebruiken om aan te geven wanneer signatures niet meer geldig moeten zijn. Vervaltijdetiketten gebruiken het formaat "JJJJ.MM.DD" (zie het onderstaande voorbeeld).
 
 ```
 # Sectie 1.
@@ -1477,15 +1477,15 @@ Als u wilt signatures te vervallen na verloop van tijd, op soortgelijke wijze al
 Expires: 2016.12.31
 ```
 
-Verlopen signatures zullen nooit worden getriggerd bij een verzoek, wat er ook gebeurt.
+Verlopen signatures worden nooit getriggerd.
 
-##### 6.1.2 HERKOMST ETIKETTEN
+##### 6.1.2 HERKOMSTETIKETTEN
 
-Als u het land van herkomst voor een bepaalde signature wilt opgeven, kunt u dit doen met behulp van een "herkomst etiket". Een herkomst etiket accepteert een "[ISO 3166-1 2-letterig](https://nl.wikipedia.org/wiki/ISO_3166-1)"-code die overeenkomt met het land van herkomst voor de signatures waarop deze van toepassing is. Deze codes moeten in hoofd-letters worden geschreven (kleine-letters worden niet correct weergegeven). Wanneer een herkomst etiket wordt gebruikt, wordt deze toegevoegd aan het logveld "Waarom Geblokkeerd" voor alle verzoeken die zijn geblokkeerd als gevolg van de signatures waarop de etiket is toegepast.
+Als u het land van herkomst voor een bepaalde signature wilt opgeven, kunt u dit doen met een "herkomstetiket". Een herkomstetiket accepteert een "[ISO 3166-1 2-letterige](https://nl.wikipedia.org/wiki/ISO_3166-1)" code die overeenkomt met het land van herkomst van de signatures waarop het van toepassing is. Deze codes moeten in hoofdletters worden geschreven (kleine letters worden niet correct weergegeven). Wanneer een herkomstetiket wordt gebruikt, wordt het toegevoegd aan het logveld "Waarom geblokkeerd" voor alle verzoeken die zijn geblokkeerd door de signatures waarop het etiket is toegepast.
 
-Als de optionele component "flags CSS" is geïnstalleerd, wanneer u de logbestanden bekijkt via de frontend, wordt informatie dat toegevoegd door herkomst etiketten vervangen met de vlag van het land dat overeenkomt met die informatie. Deze informatie, in ruwe vorm of als de vlag van een land, kan worden aangeklikt, en wanneer erop wordt geklikt, filteren log-invoeren door middel van andere, soortgelijk identificerende log-invoeren (waardoor effectief degenen die de logs pagina openen te filteren op basis van land van herkomst).
+Als de optionele component "flags CSS" is geïnstalleerd, wordt bij het bekijken van logbestanden via de front-end de informatie die door herkomstetiketten is toegevoegd, vervangen door de vlag van het overeenkomstige land. Deze informatie, in ruwe vorm of als landvlag, kan worden aangeklikt, waarna de logboekvermeldingen worden gefilterd op andere, vergelijkbaar geïdentificeerde vermeldingen (waardoor bezoekers van de logs-pagina in feite kunnen filteren op land van herkomst).
 
-Notitie: Technisch gezien is dit geen vorm van geolocatie, vanwege het feit dat het niet gaat om het opzoeken van specifieke informatie met betrekking tot inkomende IP's, maar in plaats stelt ons in staat om expliciet een land van herkomst opgeven voor verzoeken die worden geblokkeerd door specifieke signatures. Meerdere herkomst etiketten zijn toegestaan binnen dezelfde signature sectie.
+Notitie: Technisch gezien is dit geen vorm van geolocatie, omdat er geen specifieke informatie over binnenkomende IP-adressen wordt opgezocht; in plaats daarvan kunnen we expliciet een land van herkomst opgeven voor verzoeken die door specifieke signatures worden geblokkeerd. Meerdere herkomstetiketten zijn toegestaan binnen dezelfde signatuursectie.
 
 Hypothetisch voorbeeld:
 
@@ -1501,7 +1501,7 @@ Origin: US
 Tag: Foobar
 ```
 
-Alle etiketten kunnen samen worden gebruikt en alle etiketten zijn optioneel (zie het onderstaande voorbeeld).
+Alle etiketten kunnen samen worden gebruikt, en alle etiketten zijn optioneel (zie het onderstaande voorbeeld).
 
 ```
 # Voorbeeld Sectie.
@@ -1511,11 +1511,11 @@ Tag: Voorbeeld Sectie.
 Expires: 2016.12.31
 ```
 
-##### 6.1.3 UITSTEL ETIKETTEN
+##### 6.1.3 UITSTELETIKETTEN
 
-Wanneer grote aantallen signatuurbestanden zijn geïnstalleerd en actief worden gebruikt, installaties kunnen behoorlijk ingewikkeld worden, en er kunnen signatures zijn die elkaar overlappen. In deze gevallen om te voorkomen dat meerdere, overlappende signatures worden geactiveerd tijdens blokgebeurtenissen, uitstel etiketten kunnen worden gebruikt om specifieke signature secties uit te stellen in gevallen waarin een ander specifiek signatuurbestand is geïnstalleerd en actief wordt gebruikt. Dit kan handig zijn in gevallen waarin sommige signatures vaker worden bijgewerkt dan andere, om de minder vaak bijgewerkte signatures uit te stellen ten gunste van de meer frequent bijgewerkte signatures.
+Wanneer grote aantallen signatuurbestanden zijn geïnstalleerd en actief worden gebruikt, kunnen installaties behoorlijk complex worden, en kunnen er signatures zijn die elkaar overlappen. Om in deze gevallen te voorkomen dat meerdere, overlappende signatures bij blokgebeurtenissen worden getriggerd, kunnen uitsteletiketten worden gebruikt om specifieke signatuursecties uit te stellen wanneer een ander specifiek signatuurbestand is geïnstalleerd en actief wordt gebruikt. Dit kan handig zijn wanneer sommige signatures vaker worden bijgewerkt dan andere, om de minder vaak bijgewerkte signatures uit te stellen ten gunste van de vaker bijgewerkte.
 
-Uitstel etiketten worden op dezelfde manier gebruikt als andere typen etiketten. De waarde van de etiket moet overeenkomen met een geïnstalleerd en actief gebruikt signatuurbestand dat moet worden uitgesteld.
+Uitsteletiketten worden op dezelfde manier gebruikt als andere soorten etiketten. De waarde van het etiket moet overeenkomen met een geïnstalleerd en actief gebruikt signatuurbestand, waarvoor moet worden uitgesteld.
 
 Voorbeeld:
 
@@ -1527,11 +1527,11 @@ Origin: BB
 Defers to: preferred_signatures.dat
 ```
 
-##### 6.1.4 PROFIEL ETIKETTEN
+##### 6.1.4 PROFIELETIKETTEN
 
-Profiel etiketten bieden een middel om aanvullende informatie op de IP-testpagina weer te geven, en kunnen worden gebruikt door modules en aanvullende regels voor complexer gedrag en nauwkeurigere besluitvorming.
+Profieletiketten bieden een manier om aanvullende informatie op de IP-testpagina weer te geven, en kunnen door modules en aanvullende regels worden gebruikt voor complexer gedrag en nauwkeurigere besluitvorming.
 
-Profiel etiketten worden op dezelfde manier gebruikt als andere soorten etiketten. De waarden van profiel etiketten kunnen worden gebruikt als voorwaarde voor modules en aanvullende regels. Profiel etiketten kunnen meerdere waarden bieden door deze waarden te scheiden met een puntkomma. De eindgebruiker ziet nooit de waarden van profiel etiketten.
+Profieletiketten worden op dezelfde manier gebruikt als andere soorten etiketten. De waarden van profieletiketten kunnen worden gebruikt als voorwaarde voor modules en aanvullende regels. Profieletiketten kunnen meerdere waarden bevatten door deze waarden met een puntkomma te scheiden. De eindgebruiker ziet de waarden van profieletiketten nooit.
 
 Voorbeeld:
 
@@ -1544,7 +1544,7 @@ Origin: BB
 
 ##### 6.1.5 DATUMBEREIKEN VOOR AFZONDERLIJKE SIGNATURES
 
-Vervaltijd etiketten gelden voor een hele signatuursectie. Om een afzonderlijke signature tot een datumbereik te beperken, voegt u `from`, `until` of beide toe aan het einde van de signatureregel.
+Vervaltijdetiketten gelden voor een hele signatuursectie. Om een afzonderlijke signature tot een datumbereik te beperken, voegt u `from`, `until` of beide toe aan het einde van de signatureregel.
 
 ```
 # Actief vanaf het begin van 1 januari 2027.
@@ -1566,15 +1566,15 @@ Aanvullende regels ondersteunen ook datumbeperkingen (zie [start- en vervaldatum
 
 #### 6.2 YAML
 
-##### 6.2.0 YAML BASICS
+##### 6.2.0 YAML-BASICS
 
-Een vereenvoudigde vorm van YAML markup kan worden gebruikt in signatuurbestanden voor het bepalen van gedragingen en specifieke instellingen voor afzonderlijke signatuursecties. Dit kan handig zijn als u de waarde van uw configuratie richtlijnen willen afwijken op basis van individuele signatures en signatuursecties (bijvoorbeeld; als u wilt om een e-mailadres te leveren voor support tickets voor alle gebruikers geblokkeerd door een bepaalde signature, maar wil niet om een e-mailadres te leveren voor support tickets voor de gebruikers geblokkeerd door andere signatures; als u wilt een specifieke signatures te leiden tot een pagina redirect; als u wilt een signature-sectie voor gebruik met hCaptcha te markeren; als u wilt om geblokkeerde toegang pogingen te loggen in afzonderlijke bestanden op basis van individuele signatures en/of signatuursecties).
+Een vereenvoudigde vorm van YAML-markup kan in signatuurbestanden worden gebruikt om gedrag en instellingen te bepalen die specifiek zijn voor afzonderlijke signatuursecties. Dit kan handig zijn als u de waarde van uw configuratierichtlijnen wilt laten afwijken op basis van afzonderlijke signatures en signatuursecties (bijvoorbeeld; als u een e-mailadres voor supporttickets wilt aanbieden aan gebruikers die door een bepaalde signature zijn geblokkeerd, maar niet aan gebruikers die door andere signatures zijn geblokkeerd; als u wilt dat bepaalde signatures een doorverwijzing naar een pagina activeren; als u een signatuursectie wilt markeren voor gebruik met hCaptcha; als u geblokkeerde toegangspogingen in afzonderlijke bestanden wilt loggen op basis van afzonderlijke signatures en/of signatuursecties).
 
-Het gebruik van YAML markup in de signatuurbestanden is volledig optioneel (d.w.z., u kan het gebruiken als u wenst te doen, maar u bent niet verplicht om dit te doen), en is in staat om de meeste (maar niet alle) configuratie richtlijnen hefboomeffect.
+Het gebruik van YAML-markup in de signatuurbestanden is volledig optioneel (d.w.z., u kunt het gebruiken als u dat wenst, maar u bent daartoe niet verplicht), en het kan gebruikmaken van de meeste (maar niet alle) configuratierichtlijnen.
 
-Notitie: YAML markup implementatie in CIDRAM is zeer simplistisch en zeer beperkt; Het is bedoeld om de specifieke eisen van CIDRAM te voldoen op een manier dat heeft de vertrouwdheid van YAML markup, maar noch volgt noch voldoet aan de officiële specificaties (en zal daarom niet zich op dezelfde wijze als grondiger implementaties elders, en is misschien niet geschikt voor alle andere projecten elders).
+Notitie: De implementatie van YAML-markup in CIDRAM is zeer simplistisch en zeer beperkt; Deze is bedoeld om aan de specifieke eisen van CIDRAM te voldoen op een manier die vertrouwd aanvoelt voor wie YAML-markup kent, maar volgt noch voldoet aan de officiële specificaties (en zal zich daarom niet op dezelfde manier gedragen als grondigere implementaties elders, en is misschien niet geschikt voor andere projecten).
 
-In CIDRAM, YAML markup segmenten worden geïdentificeerd aan het script door drie streepjes ("---"), en eindigen naast hun bevattende signatuursecties door dubbel-regeleinden. Een typische YAML markup segment binnen een signature-sectie bestaat uit drie streepjes op een lijn onmiddellijk na de lijst van CIDR's en elke etiketten, gevolgd door een tweedimensionale lijst van sleutel-waarde paren (eerste dimensie, configuratie richtlijn categorieën; tweede dimensie, configuratie richtlijnen) voor welke configuratie richtlijnen moeten worden gewijzigd (en om welke waarden) wanneer een signature in die signature-sectie wordt getriggerd (zie de onderstaande voorbeelden).
+In CIDRAM worden YAML-markupsegmenten voor het script geïdentificeerd door drie streepjes ("---"), en eindigen ze samen met de signatuursecties waarin ze staan bij een dubbel regeleinde. Een typisch YAML-markupsegment binnen een signatuursectie bestaat uit drie streepjes op een regel onmiddellijk na de lijst van CIDR's en eventuele etiketten, gevolgd door een tweedimensionale lijst van sleutel-waardeparen (eerste dimensie, categorieën van configuratierichtlijnen; tweede dimensie, configuratierichtlijnen) die aangeeft welke configuratierichtlijnen moeten worden gewijzigd (en naar welke waarden) wanneer een signature in die signatuursectie wordt getriggerd (zie de onderstaande voorbeelden).
 
 ```
 # Foobar 1.
@@ -1619,19 +1619,19 @@ general:
 
 #### 6.3 EXTRA INFORMATIE
 
-##### 6.3.0 SIGNATUURSECTIES TE NEGEREN
+##### 6.3.0 SIGNATUURSECTIES NEGEREN
 
-Bovendien, als u wilt CIDRAM om enkele specifieke secties in iedereen van de signatuurbestanden te negeren, kunt u het `ignore.dat` bestand gebruiken om specificeren welke secties te negeren. Op een nieuwe regel, schrijven `Ignore`, gevolgd door een spatie, gevolgd door de naam van de sectie die u wilt CIDRAM te negeren (zie het onderstaande voorbeeld).
+Als u wilt dat CIDRAM bepaalde secties in de signatuurbestanden volledig negeert, kunt u bovendien het bestand `ignore.dat` gebruiken om op te geven welke secties moeten worden genegeerd. Schrijf op een nieuwe regel `Ignore`, gevolgd door een spatie, gevolgd door de naam van de sectie die CIDRAM moet negeren (zie het onderstaande voorbeeld).
 
 ```
 Ignore Sectie 1
 ```
 
-Dit kan ook worden bereikt door de interface te gebruiken die wordt geboden door de pagina "sectielijst" van de frontend van CIDRAM.
+Dit kan ook via de interface op de pagina "sectielijst" van de front-end van CIDRAM.
 
 ##### 6.3.1 AANVULLENDE REGELS
 
-Als u vindt dat het schrijven van uw eigen aangepaste signatuurbestanden of aangepaste modules te ingewikkeld voor u is, kan een eenvoudiger alternatief zijn om de interface te gebruiken die wordt geboden door de "aanvullende regels"-pagina van de front-end van CIDRAM. Door de juiste opties te selecteren en details over specifieke soorten verzoeken op te geven, kunt u CIDRAM instrueren hoe op die verzoeken moet worden gereageerd. "Aanvullende regels" worden uitgevoerd nadat alle signatuurbestanden en modules al zijn uitgevoerd.
+Als u het schrijven van uw eigen aangepaste signatuurbestanden of aangepaste modules te ingewikkeld vindt, is een eenvoudiger alternatief mogelijk om de interface te gebruiken op de pagina "aanvullende regels" van de front-end van CIDRAM. Door de juiste opties te selecteren en gegevens over specifieke soorten verzoeken op te geven, kunt u CIDRAM instrueren hoe op die verzoeken moet worden gereageerd. "Aanvullende regels" worden uitgevoerd nadat alle signatuurbestanden en modules al zijn uitgevoerd.
 
 ###### 6.3.1.1 VOORWAARDEN VAN AANVULLENDE REGELS
 
@@ -1797,43 +1797,43 @@ Webhook:
 
 ##### 6.3.2 AANGEPASTE SIGNATUURBESTANDEN OPSLAAN EN ACTIVEREN
 
-Voor CIDRAM v2 en eerdere vindt u in de vault twee bestanden: `ipv4_custom.dat.RenameMe` en `ipv6_custom.dat.RenameMe`. U kunt uw eigen signatures in die bestanden opslaan, of, als u dat liever hebt, kunt u nieuwe bestanden voor uw eigen signatures aanmaken en ze een naam geven naar keuze. Voor CIDRAM v2 en eerdere moeten aangepaste signatuurbestanden in de basisdirectory van de vault worden opgeslagen.
+Bij CIDRAM v2 en eerder vindt u in de vault twee bestanden: `ipv4_custom.dat.RenameMe` en `ipv6_custom.dat.RenameMe`. U kunt uw aangepaste signatures in die bestanden opslaan, of, als u dat liever hebt, nieuwe bestanden voor uw aangepaste signatures aanmaken en ze een naam naar keuze geven. Bij CIDRAM v2 en eerder moeten aangepaste signatuurbestanden in de basismap van de vault worden opgeslagen.
 
-Voor CIDRAM v3 en latere zijn er geen vooraf meegeleverde bestanden voor aangepaste signatures, maar u kunt wel zelf nieuwe bestanden voor uw eigen signatures aanmaken en deze naar wens benoemen. Voor CIDRAM v3 en latere moeten aangepaste signatuurbestanden worden opgeslagen in de daarvoor bestemde map "signatures" van uw CIDRAM-installatie.
+Bij CIDRAM v3 en later zijn er geen vooraf meegeleverde bestanden voor aangepaste signatures, maar u kunt wel zelf nieuwe bestanden voor uw aangepaste signatures aanmaken en deze naar wens benoemen. Bij CIDRAM v3 en later moeten aangepaste signatuurbestanden worden opgeslagen in de daarvoor bestemde map "signatures" van uw CIDRAM-installatie.
 
-Om aangepaste signatuurbestanden te "activeren", moeten ze worden vermeld in de "ipv4" of "ipv6" configuratierichtlijnen van uw configuratiebestand (afhankelijk van of de aangepaste signatuurbestanden bedoeld zijn voor IPv4 of IPv6 signatures).
+Om aangepaste signatuurbestanden te "activeren", moeten ze worden vermeld in de configuratierichtlijn "ipv4" of "ipv6" van uw configuratiebestand (afhankelijk van of de aangepaste signatuurbestanden bedoeld zijn voor IPv4- of IPv6-signatures).
 
-Voor CIDRAM v2 en eerdere zijn "ipv4" en "ipv6" te vinden onder de configuratiecategorie "signatures".
+Bij CIDRAM v2 en eerder zijn "ipv4" en "ipv6" te vinden onder de configuratiecategorie "signatures".
 
-Voor CIDRAM v3 en latere zijn "ipv4" en "ipv6" te vinden onder de configuratiecategorie "components".
+Bij CIDRAM v3 en later zijn "ipv4" en "ipv6" te vinden onder de configuratiecategorie "components".
 
 #### 6.4 <a name="MODULE_BASICS"></a>BASICS (VOOR MODULES)
 
 Modules kunnen worden gebruikt om de functionaliteit van CIDRAM uit te breiden, extra taken uit te voeren, of aanvullende logica te verwerken.
 
-Vanwege dat modules worden geschreven als PHP-bestanden, als u voldoende bekend bent met de CIDRAM-codebase, kunt u uw modules structureren zoals u wilt, en schrijf uw module-signatures zoals u dat wilt (op grond van wat mogelijk is met PHP).
+Omdat modules als PHP-bestanden worden geschreven, kunt u, als u voldoende bekend bent met de CIDRAM-codebase, uw modules structureren zoals u wilt, en uw module-signatures schrijven zoals u wilt (binnen de grenzen van wat met PHP mogelijk is).
 
-*Notitie: Als u het niet prettig vindt om met PHP-code te werken, wordt het niet aanbevolen om uw eigen modules te schrijven.*
+*Notitie: Als u niet vertrouwd bent met het werken met PHP-code, wordt het niet aanbevolen om uw eigen modules te schrijven.*
 
-CIDRAM biedt een aantal functies voor het gebruik van modules, waardoor het eenvoudiger en gemakkelijker is om uw eigen modules te schrijven. Informatie over deze functionaliteit wordt hieronder beschreven.
+CIDRAM biedt een aantal functies die modules kunnen gebruiken, waardoor het eenvoudiger wordt om uw eigen modules te schrijven. Informatie over deze functionaliteit wordt hieronder beschreven.
 
-#### 6.5 MODULE FUNCTIONALITEIT
+#### 6.5 MODULEFUNCTIONALITEIT
 
 ##### 6.5.0 "$this->trigger"
 
-Module-signatures worden meestal geschreven met `$this->trigger`. In de meeste gevallen zal deze method belangrijker zijn dan iets anders om modules te schrijven.
+Module-signatures worden meestal geschreven met `$this->trigger`. In de meeste gevallen is deze methode belangrijker dan al het andere voor het schrijven van modules.
 
 `$this->trigger` accepteert 4 parameters: `$Condition`, `$ReasonShort`, `$ReasonLong` (optioneel), en `$DefineOptions` (optioneel).
 
-De waarachtigheid van `$Condition` wordt geëvalueerd, en indien true/waar, wordt de signature "getriggerd". Indien deze false/vals is, wordt de signature *niet* "getriggerd". `$Condition` bevat meestal PHP-code om een voorwaarde te evalueren die ervoor moet zorgen dat een verzoek wordt geblokkeerd.
+De waarheidswaarde van `$Condition` wordt geëvalueerd, en indien waar (true), wordt de signature "getriggerd". Indien onwaar (false), wordt de signature *niet* "getriggerd". `$Condition` bevat meestal PHP-code die een voorwaarde evalueert die ertoe moet leiden dat een verzoek wordt geblokkeerd.
 
-`$ReasonShort` wordt vermeld in het "Waarom Geblokkeerd" veld wanneer de signature wordt "getriggerd".
+`$ReasonShort` wordt vermeld in het veld "Waarom geblokkeerd" wanneer de signature wordt "getriggerd".
 
-`$ReasonLong` is een optioneel bericht dat aan de gebruiker/client moet worden weergegeven voor wanneer ze zijn geblokkeerd, om uit te leggen waarom ze zijn geblokkeerd. Standaard ingesteld op het standaardbericht "Toegang Geweigerd" wanneer dit wordt weggelaten.
+`$ReasonLong` is een optioneel bericht dat aan de gebruiker/client wordt getoond wanneer deze wordt geblokkeerd, om uit te leggen waarom. Als dit wordt weggelaten, wordt standaard het bericht "Toegang Geweigerd" gebruikt.
 
-`$DefineOptions` is een optionele array met sleutel/waarde-paren, die wordt gebruikt om configuratie-opties te definiëren die specifiek zijn voor de instantie. Configuratie-opties worden toegepast wanneer de signature "getriggerd" is.
+`$DefineOptions` is een optionele array met sleutel/waarde-paren, die wordt gebruikt om configuratieopties te definiëren die specifiek zijn voor de instantie. De configuratieopties worden toegepast wanneer de signature wordt "getriggerd".
 
-`$this->trigger` retourneert true/waar als de signature "getriggerd" is, en false/vals als dat niet het geval is.
+`$this->trigger` retourneert true als de signature is "getriggerd", en false als dat niet het geval is.
 
 ##### 6.5.1 "$this->bypass"
 
@@ -1841,17 +1841,17 @@ Signature-bypasses worden meestal geschreven met `$this->bypass`.
 
 `$this->bypass` accepteert 3 parameters: `$Condition`, `$ReasonShort`, en `$DefineOptions` (optioneel).
 
-De waarachtigheid van `$Condition` wordt geëvalueerd, en indien true/waar, wordt de bypass "getriggerd". Indien deze false/vals is, wordt de bypass *niet* "getriggerd". `$Condition` bevat meestal PHP-code om een voorwaarde te evalueren die ervoor moet zorgen dat een verzoek wordt *niet* geblokkeerd.
+De waarheidswaarde van `$Condition` wordt geëvalueerd, en indien waar (true), wordt de bypass "getriggerd". Indien onwaar (false), wordt de bypass *niet* "getriggerd". `$Condition` bevat meestal PHP-code die een voorwaarde evalueert die ertoe moet leiden dat een verzoek *niet* wordt geblokkeerd.
 
-`$ReasonShort` wordt vermeld in het "Waarom Geblokkeerd" veld wanneer de bypass wordt "getriggerd".
+`$ReasonShort` wordt vermeld in het veld "Waarom geblokkeerd" wanneer de bypass wordt "getriggerd".
 
-`$DefineOptions` is een optionele array met sleutel/waarde-paren, die wordt gebruikt om configuratie-opties te definiëren die specifiek zijn voor de instantie. Configuratie-opties worden toegepast wanneer de bypass "getriggerd" is.
+`$DefineOptions` is een optionele array met sleutel/waarde-paren, die wordt gebruikt om configuratieopties te definiëren die specifiek zijn voor de instantie. De configuratieopties worden toegepast wanneer de bypass wordt "getriggerd".
 
-`$this->bypass` retourneert true/waar als de bypass "getriggerd" is, en false/vals als dat niet het geval is.
+`$this->bypass` retourneert true als de bypass is "getriggerd", en false als dat niet het geval is.
 
 ##### 6.5.2 "$this->dnsReverse"
 
-Dit kan worden gebruikt om de hostnaam van een IP-adres op te halen. Als u een module wilt maken om hostnamen te blokkeren, kan deze method nuttig zijn.
+Dit kan worden gebruikt om de hostnaam van een IP-adres op te halen. Als u een module wilt maken om hostnamen te blokkeren, kan deze methode nuttig zijn.
 
 Voorbeeld:
 ```PHP
@@ -1867,28 +1867,28 @@ if (strlen($this->CIDRAM['Hostname']) && $this->CIDRAM['Hostname'] !== $this->Bl
 }
 ```
 
-#### 6.6 MODULE VARIABELEN
+#### 6.6 MODULEVARIABELEN
 
-Modules worden in hun eigen bereik uitgevoerd, en alle variabelen gedefinieerd door een module, zullen niet toegankelijk zijn voor andere modules, of naar het bovenliggende script, tenzij ze zijn opgeslagen in de array `$CIDRAM` (al het andere wordt gespoeld nadat de module-uitvoering is voltooid).
+Modules worden in hun eigen bereik (scope) uitgevoerd, en variabelen die door een module zijn gedefinieerd, zijn niet toegankelijk voor andere modules of voor het bovenliggende script, tenzij ze zijn opgeslagen in de array `$CIDRAM` (al het andere wordt gewist nadat de uitvoering van de module is voltooid).
 
 Hieronder vindt u enkele veelvoorkomende variabelen die handig kunnen zijn voor uw module:
 
 Variabele | Beschrijving
 ----|----
 `$this->BlockInfo['DateTime']` | De huidige datum en tijd.
-`$this->BlockInfo['IPAddr']` | IP-adres voor de huidige verzoek.
-`$this->BlockInfo['IPAddrResolved']` | Als het IP-adres voor de huidige aanvraag een 6to4, Teredo, of ISATAP adres is, wordt dat adres omgezet naar het IPv4-equivalent. Indien dit niet het geval is, dan het IP-adres voor de huidige aanvraag.
+`$this->BlockInfo['IPAddr']` | IP-adres van het huidige verzoek.
+`$this->BlockInfo['IPAddrResolved']` | Als het IP-adres van het huidige verzoek een 6to4-, Teredo- of ISATAP-adres is, wordt dit omgezet naar het IPv4-equivalent. Zo niet, dan het IP-adres van het huidige verzoek.
 `$this->BlockInfo['ScriptIdent']` | CIDRAM-scriptversie.
-`$this->BlockInfo['Query']` | De vraag voor de huidige verzoek.
-`$this->BlockInfo['Referrer']` | De verwijzer voor de huidige verzoek (indien aanwezig).
-`$this->BlockInfo['UA']` | De user-agent voor de huidige verzoek.
-`$this->BlockInfo['UALC']` | De user-agent voor de huidige verzoek (in kleine letters).
-`$this->BlockInfo['ReasonMessage']` | Het bericht dat moet worden weergegeven aan de gebruiker/client voor de huidige verzoek als ze zijn geblokkeerd.
-`$this->BlockInfo['SignatureCount']` | Het aantal signatures dat is getriggerd voor de huidige verzoek.
-`$this->BlockInfo['Signatures']` | Referentie-informatie voor alle signatures die zijn getriggerd voor de huidige verzoek.
-`$this->BlockInfo['WhyReason']` | Referentie-informatie voor alle signatures die zijn getriggerd voor de huidige verzoek.
-`$this->BlockInfo['Request_Method']` | De aanvraagmethode voor de huidige aanvraag.
-`$this->BlockInfo['Protocol']` | Het protocol voor de huidige aanvraag.
+`$this->BlockInfo['Query']` | De query van het huidige verzoek.
+`$this->BlockInfo['Referrer']` | De referrer van het huidige verzoek (indien aanwezig).
+`$this->BlockInfo['UA']` | De user-agent van het huidige verzoek.
+`$this->BlockInfo['UALC']` | De user-agent van het huidige verzoek (in kleine letters).
+`$this->BlockInfo['ReasonMessage']` | Het bericht dat aan de gebruiker/client van het huidige verzoek wordt getoond als deze wordt geblokkeerd.
+`$this->BlockInfo['SignatureCount']` | Het aantal signatures dat voor het huidige verzoek is getriggerd.
+`$this->BlockInfo['Signatures']` | Referentie-informatie over alle signatures die voor het huidige verzoek zijn getriggerd.
+`$this->BlockInfo['WhyReason']` | Referentie-informatie over alle signatures die voor het huidige verzoek zijn getriggerd.
+`$this->BlockInfo['Request_Method']` | De aanvraagmethode van het huidige verzoek.
+`$this->BlockInfo['Protocol']` | Het protocol van het huidige verzoek.
 
 #### 6.7 <a name="REPORTING"></a>RAPPORTAGE
 
@@ -2316,7 +2316,7 @@ Een verzoek is __gemarkeerd voor gebruik__ met een CAPTCHA wanneer iets het spec
 ---
 
 
-### 9. <a name="SECTION9"></a>LEGALE INFORMATIE
+### 9. <a name="SECTION9"></a>JURIDISCHE INFORMATIE
 
 #### 9.0 SECTIE PREAMBULE
 
@@ -2613,4 +2613,4 @@ Raadpleeg het [v4-changelog](https://github.com/CIDRAM/CIDRAM/blob/v4/Changelog.
 ---
 
 
-Laatste Bijgewerkt: 14 December 2026 (2026.12.14).
+Laatste Bijgewerkt: 15 December 2026 (2026.12.15).
