@@ -12,9 +12,33 @@ When a task has been completed, its corresponding entry here (if it has one) sho
 
 [#265](https://github.com/CIDRAM/CIDRAM/issues/265) is still a useful umbrella item.
 
-## 3. Basic spellchecking and grammar checking
+## 3. Syncing translations
 
-The English version of the documentation is the original, authoritative source. The other language versions are translations. Many parts of those translations were machine translated and are anticipated to contains numerous spelling and grammar errors, so checking for and correcting those errors remains an ongoing task. The documentation is lengthy and there are multiple supported languages, so this task would be performed in small, well-targeted stages.
+Since v4.2.3 of the docs, a number of `GAPS.md` tasks have been completed, introducing new sections to the authoritative (English) version of the readme.
+
+*See: https://github.com/CIDRAM/Docs/compare/v4.2.3...master#diff-160d694c3c905699fd22a996f3e5e9e3adf92c73072d7b80568b1a73c424915e*
+
+These new sections will need to be translated into the other language versions of the readme to sync up all the translations.
+
+*Progress (checked when sections are done; line removed when ALL sections are done):*
+
+File | 6.1.5 | 6.3.1.1 | 6.3.1.2 | 6.3.1.3 | 6.3.1.4 | 6.3.1.5 | 6.7 | 6.7.0 | 6.7.1 | 6.7.2 | 6.8 | FAQ `SIGNATURE_LIMIT_AND_MARKED`
+---|---|---|---|---|---|---|---|---|---|---|---|---
+readme.ar.md | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | []
+readme.de.md | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | []
+readme.es.md | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | []
+readme.fr.md | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | []
+readme.id.md | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | []
+readme.it.md | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | []
+readme.ja.md | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | []
+readme.ko.md | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | []
+readme.nl.md | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | []
+readme.pt.md | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | []
+readme.ru.md | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | []
+readme.ur.md | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | []
+readme.vi.md | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | []
+readme.zh-Hans.md | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | []
+readme.zh-Hant.md | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | [] | []
 
 ## 4. Tone audit
 
@@ -22,9 +46,44 @@ The intended tone of the documentation should be polite (avoid any potentially r
 
 Because the documentation has been written slowly over numerous years, the tastes and writing style of the author might've changed or diverged over that time, or there may be multiple writers involves with differing tastes and styles, so an audit could be worthwhile, against both the authoritative source (the English version) as well as the various other language versions.
 
-## 5. Possible improvement: Clarifying the intended meaning of "within signature limit", "specially marked for use", etc.
+*Progress (line removed when done):*
+- readme.ar.md
+- readme.de.md
+- readme.en.md <- Should start with English, because it's the authoritative source.
+- readme.es.md
+- readme.fr.md
+- readme.id.md
+- readme.it.md
+- readme.ja.md
+- readme.ko.md
+- readme.nl.md
+- readme.pt.md
+- readme.ru.md
+- readme.ur.md
+- readme.vi.md
+- readme.zh-Hans.md
+- readme.zh-Hant.md
 
-Based on [#657](https://github.com/CIDRAM/CIDRAM/issues/657), it's possible that the intended meaning of some terminology used by CIDRAM might be less intuitive or less easy to understand than desired. In such cases, clarification of that terminology to better reflect the intended meaning could be beneficial.
+## 5. Basic spellchecking and grammar checking
+
+The English version of the documentation is the original, authoritative source. The other language versions are translations. Many parts of those translations were machine translated and are anticipated to contains numerous spelling and grammar errors, so checking for and correcting those errors remains an ongoing task. The documentation is lengthy and there are multiple supported languages, so this task would be performed in small, well-targeted stages.
+
+*Progress (line removed when done):*
+- readme.ar.md
+- readme.de.md
+- readme.es.md
+- readme.fr.md
+- readme.id.md
+- readme.it.md
+- readme.ja.md
+- readme.ko.md
+- readme.nl.md
+- readme.pt.md
+- readme.ru.md
+- readme.ur.md
+- readme.vi.md
+- readme.zh-Hans.md
+- readme.zh-Hant.md
 
 ## 6. Extend and/or improve intelligibility for the installation and usage instructions
 

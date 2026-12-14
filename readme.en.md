@@ -1987,6 +1987,7 @@ Modules have been made available to ensure that the following packages and produ
 - [When I activate or deactivate modules or signature files via the updates page, it sorts them alphanumerically in the configuration. Can I change the way that they get sorted?](#user-content-CHANGE_COMPONENT_SORT_ORDER)
 - [What is a "PDO DSN"? How can I use PDO with CIDRAM?](#user-content-HOW_TO_USE_PDO)
 - [CIDRAM is blocking cronjobs; How to fix this?](#user-content-BLOCK_CRON)
+- [What do "within the signature limit" and "marked for use" mean for CAPTCHAs?](#user-content-SIGNATURE_LIMIT_AND_MARKED)
 
 #### <a name="BLOCK_ENTIRE_COUNTRIES"></a>Can CIDRAM block entire countries?
 
@@ -2599,4 +2600,4 @@ For a list of the changes introduced by v4 (e.g., features added, features remov
 ---
 
 
-Last Updated: 13 December 2026 (2026.12.13).
+Last Updated: 14 December 2026 (2026.12.14).
