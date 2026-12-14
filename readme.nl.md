@@ -1433,11 +1433,11 @@ De beschikbare steekwoorden zijn:
 - Proxy
 - Spam
 
-#### 6.1 ETIKETTEN
+#### 6.1 TAGS
 
-##### 6.1.0 SECTIE-ETIKETTEN
+##### 6.1.0 SECTIETAGS
 
-Als u uw aangepaste signatures in afzonderlijke secties wilt splitsen, kunt u deze afzonderlijke secties voor het script identificeren door onmiddellijk na de signatures van elke sectie een "sectie-etiket" toe te voegen, samen met de naam van uw signatuursectie (zie het onderstaande voorbeeld).
+Als u uw aangepaste signatures in afzonderlijke secties wilt splitsen, kunt u deze afzonderlijke secties voor het script identificeren door onmiddellijk na de signatures van elke sectie een "sectietag" toe te voegen, samen met de naam van uw signatuursectie (zie het onderstaande voorbeeld).
 
 ```
 # Sectie 1.
@@ -1449,7 +1449,7 @@ Als u uw aangepaste signatures in afzonderlijke secties wilt splitsen, kunt u de
 Tag: Sectie 1
 ```
 
-Om sectie-etikettering te onderbreken en ervoor te zorgen dat etiketten niet ten onrechte worden gekoppeld aan signatuursecties van eerder in de signatuurbestanden, zorgt u er gewoon voor dat er ten minste twee opeenvolgende regeleinden staan tussen uw etiket en uw eerdere signatuursecties. Ongeëtiketteerde signatures krijgen standaard "IPv4" of "IPv6" (afhankelijk van welke soorten signatures worden getriggerd).
+Om sectietagging te onderbreken en ervoor te zorgen dat tags niet ten onrechte worden gekoppeld aan signatuursecties van eerder in de signatuurbestanden, zorgt u er gewoon voor dat er ten minste twee opeenvolgende regeleinden staan tussen uw tag en uw eerdere signatuursecties. Signatures zonder tag krijgen standaard "IPv4" of "IPv6" (afhankelijk van welke soorten signatures worden getriggerd).
 
 ```
 1.2.3.4/32 Deny Bogon
@@ -1460,15 +1460,15 @@ Om sectie-etikettering te onderbreken en ervoor te zorgen dat etiketten niet ten
 Tag: Sectie 1
 ```
 
-In het bovenstaande voorbeeld worden `1.2.3.4/32` en `2.3.4.5/32` geëtiketteerd als "IPv4", terwijl `4.5.6.7/32` en `5.6.7.8/32` worden geëtiketteerd als "Sectie 1".
+In het bovenstaande voorbeeld worden `1.2.3.4/32` en `2.3.4.5/32` getagd als "IPv4", terwijl `4.5.6.7/32` en `5.6.7.8/32` worden getagd als "Sectie 1".
 
-Dezelfde logica kan ook worden toegepast om andere soorten etiketten te scheiden.
+Dezelfde logica kan ook worden toegepast om andere soorten tags te scheiden.
 
-In het bijzonder kunnen sectie-etiketten erg handig zijn voor foutopsporing wanneer valse positieven optreden, doordat ze een eenvoudige manier bieden om de exacte oorzaak van het probleem te vinden. Ze kunnen ook erg handig zijn om logboekvermeldingen te filteren bij het bekijken van logbestanden via de logs-pagina van de front-end (sectienamen kunnen daar worden aangeklikt en als filtercriterium worden gebruikt). Als sectie-etiketten voor bepaalde signatures zijn weggelaten, gebruikt CIDRAM, wanneer die signatures worden getriggerd, de naam van het signatuurbestand samen met het type van het geblokkeerde IP-adres (IPv4 of IPv6) als terugvaloptie, en dus zijn sectie-etiketten volledig optioneel. In sommige gevallen kunnen ze echter wel aan te raden zijn, bijvoorbeeld wanneer signatuurbestanden vage namen hebben of wanneer het anders moeilijk zou zijn om duidelijk vast te stellen welke signatures een verzoek hebben geblokkeerd.
+In het bijzonder kunnen sectietags erg handig zijn voor foutopsporing wanneer valse positieven optreden, doordat ze een eenvoudige manier bieden om de exacte oorzaak van het probleem te vinden. Ze kunnen ook erg handig zijn om logboekvermeldingen te filteren bij het bekijken van logbestanden via de logs-pagina van de front-end (sectienamen kunnen daar worden aangeklikt en als filtercriterium worden gebruikt). Als sectietags voor bepaalde signatures zijn weggelaten, gebruikt CIDRAM, wanneer die signatures worden getriggerd, de naam van het signatuurbestand samen met het type van het geblokkeerde IP-adres (IPv4 of IPv6) als terugvaloptie, en dus zijn sectietags volledig optioneel. In sommige gevallen kunnen ze echter wel aan te raden zijn, bijvoorbeeld wanneer signatuurbestanden vage namen hebben of wanneer het anders moeilijk zou zijn om duidelijk vast te stellen welke signatures een verzoek hebben geblokkeerd.
 
-##### 6.1.1 VERVALTIJDETIKETTEN
+##### 6.1.1 VERVALTIJDTAGS
 
-Als u wilt dat signatures na verloop van tijd vervallen, kunt u, op vergelijkbare wijze als bij sectie-etiketten, een "vervaltijdetiket" gebruiken om aan te geven wanneer signatures niet meer geldig moeten zijn. Vervaltijdetiketten gebruiken het formaat "JJJJ.MM.DD" (zie het onderstaande voorbeeld).
+Als u wilt dat signatures na verloop van tijd vervallen, kunt u, op vergelijkbare wijze als bij sectietags, een "vervaltijdtag" gebruiken om aan te geven wanneer signatures niet meer geldig moeten zijn. Vervaltijdtags gebruiken het formaat "JJJJ.MM.DD" (zie het onderstaande voorbeeld).
 
 ```
 # Sectie 1.
@@ -1479,13 +1479,13 @@ Expires: 2016.12.31
 
 Verlopen signatures worden nooit getriggerd.
 
-##### 6.1.2 HERKOMSTETIKETTEN
+##### 6.1.2 HERKOMSTTAGS
 
-Als u het land van herkomst voor een bepaalde signature wilt opgeven, kunt u dit doen met een "herkomstetiket". Een herkomstetiket accepteert een "[ISO 3166-1 2-letterige](https://nl.wikipedia.org/wiki/ISO_3166-1)" code die overeenkomt met het land van herkomst van de signatures waarop het van toepassing is. Deze codes moeten in hoofdletters worden geschreven (kleine letters worden niet correct weergegeven). Wanneer een herkomstetiket wordt gebruikt, wordt het toegevoegd aan het logveld "Waarom geblokkeerd" voor alle verzoeken die zijn geblokkeerd door de signatures waarop het etiket is toegepast.
+Als u het land van herkomst voor een bepaalde signature wilt opgeven, kunt u dit doen met een "herkomsttag". Een herkomsttag accepteert een "[ISO 3166-1 2-letterige](https://nl.wikipedia.org/wiki/ISO_3166-1)" code die overeenkomt met het land van herkomst van de signatures waarop deze van toepassing is. Deze codes moeten in hoofdletters worden geschreven (kleine letters worden niet correct weergegeven). Wanneer een herkomsttag wordt gebruikt, wordt deze toegevoegd aan het logveld "Waarom geblokkeerd" voor alle verzoeken die zijn geblokkeerd door de signatures waarop de tag is toegepast.
 
-Als de optionele component "flags CSS" is geïnstalleerd, wordt bij het bekijken van logbestanden via de front-end de informatie die door herkomstetiketten is toegevoegd, vervangen door de vlag van het overeenkomstige land. Deze informatie, in ruwe vorm of als landvlag, kan worden aangeklikt, waarna de logboekvermeldingen worden gefilterd op andere, vergelijkbaar geïdentificeerde vermeldingen (waardoor bezoekers van de logs-pagina in feite kunnen filteren op land van herkomst).
+Als de optionele component "flags CSS" is geïnstalleerd, wordt bij het bekijken van logbestanden via de front-end de informatie die door herkomsttags is toegevoegd, vervangen door de vlag van het overeenkomstige land. Deze informatie, in ruwe vorm of als landvlag, kan worden aangeklikt, waarna de logboekvermeldingen worden gefilterd op andere, vergelijkbaar geïdentificeerde vermeldingen (waardoor bezoekers van de logs-pagina in feite kunnen filteren op land van herkomst).
 
-Notitie: Technisch gezien is dit geen vorm van geolocatie, omdat er geen specifieke informatie over binnenkomende IP-adressen wordt opgezocht; in plaats daarvan kunnen we expliciet een land van herkomst opgeven voor verzoeken die door specifieke signatures worden geblokkeerd. Meerdere herkomstetiketten zijn toegestaan binnen dezelfde signatuursectie.
+Notitie: Technisch gezien is dit geen vorm van geolocatie, omdat er geen specifieke informatie over binnenkomende IP-adressen wordt opgezocht; in plaats daarvan kunnen we expliciet een land van herkomst opgeven voor verzoeken die door specifieke signatures worden geblokkeerd. Meerdere herkomsttags zijn toegestaan binnen dezelfde signatuursectie.
 
 Hypothetisch voorbeeld:
 
@@ -1501,7 +1501,7 @@ Origin: US
 Tag: Foobar
 ```
 
-Alle etiketten kunnen samen worden gebruikt, en alle etiketten zijn optioneel (zie het onderstaande voorbeeld).
+Alle tags kunnen samen worden gebruikt, en alle tags zijn optioneel (zie het onderstaande voorbeeld).
 
 ```
 # Voorbeeld Sectie.
@@ -1511,11 +1511,11 @@ Tag: Voorbeeld Sectie.
 Expires: 2016.12.31
 ```
 
-##### 6.1.3 UITSTELETIKETTEN
+##### 6.1.3 UITSTELTAGS
 
-Wanneer grote aantallen signatuurbestanden zijn geïnstalleerd en actief worden gebruikt, kunnen installaties behoorlijk complex worden, en kunnen er signatures zijn die elkaar overlappen. Om in deze gevallen te voorkomen dat meerdere, overlappende signatures bij blokgebeurtenissen worden getriggerd, kunnen uitsteletiketten worden gebruikt om specifieke signatuursecties uit te stellen wanneer een ander specifiek signatuurbestand is geïnstalleerd en actief wordt gebruikt. Dit kan handig zijn wanneer sommige signatures vaker worden bijgewerkt dan andere, om de minder vaak bijgewerkte signatures uit te stellen ten gunste van de vaker bijgewerkte.
+Wanneer grote aantallen signatuurbestanden zijn geïnstalleerd en actief worden gebruikt, kunnen installaties behoorlijk complex worden, en kunnen er signatures zijn die elkaar overlappen. Om in deze gevallen te voorkomen dat meerdere, overlappende signatures bij blokgebeurtenissen worden getriggerd, kunnen uitsteltags worden gebruikt om specifieke signatuursecties uit te stellen wanneer een ander specifiek signatuurbestand is geïnstalleerd en actief wordt gebruikt. Dit kan handig zijn wanneer sommige signatures vaker worden bijgewerkt dan andere, om de minder vaak bijgewerkte signatures uit te stellen ten gunste van de vaker bijgewerkte.
 
-Uitsteletiketten worden op dezelfde manier gebruikt als andere soorten etiketten. De waarde van het etiket moet overeenkomen met een geïnstalleerd en actief gebruikt signatuurbestand, waarvoor moet worden uitgesteld.
+Uitsteltags worden op dezelfde manier gebruikt als andere soorten tags. De waarde van de tag moet overeenkomen met een geïnstalleerd en actief gebruikt signatuurbestand, waarvoor moet worden uitgesteld.
 
 Voorbeeld:
 
@@ -1527,11 +1527,11 @@ Origin: BB
 Defers to: preferred_signatures.dat
 ```
 
-##### 6.1.4 PROFIELETIKETTEN
+##### 6.1.4 PROFIELTAGS
 
-Profieletiketten bieden een manier om aanvullende informatie op de IP-testpagina weer te geven, en kunnen door modules en aanvullende regels worden gebruikt voor complexer gedrag en nauwkeurigere besluitvorming.
+Profieltags bieden een manier om aanvullende informatie op de IP-testpagina weer te geven, en kunnen door modules en aanvullende regels worden gebruikt voor complexer gedrag en nauwkeurigere besluitvorming.
 
-Profieletiketten worden op dezelfde manier gebruikt als andere soorten etiketten. De waarden van profieletiketten kunnen worden gebruikt als voorwaarde voor modules en aanvullende regels. Profieletiketten kunnen meerdere waarden bevatten door deze waarden met een puntkomma te scheiden. De eindgebruiker ziet de waarden van profieletiketten nooit.
+Profieltags worden op dezelfde manier gebruikt als andere soorten tags. De waarden van profieltags kunnen worden gebruikt als voorwaarde voor modules en aanvullende regels. Profieltags kunnen meerdere waarden bevatten door deze waarden met een puntkomma te scheiden. De eindgebruiker ziet de waarden van profieltags nooit.
 
 Voorbeeld:
 
@@ -1544,7 +1544,7 @@ Origin: BB
 
 ##### 6.1.5 DATUMBEREIKEN VOOR AFZONDERLIJKE SIGNATURES
 
-Vervaltijdetiketten gelden voor een hele signatuursectie. Om een afzonderlijke signature tot een datumbereik te beperken, voegt u `from`, `until` of beide toe aan het einde van de signatureregel.
+Vervaltijdtags gelden voor een hele signatuursectie. Om een afzonderlijke signature tot een datumbereik te beperken, voegt u `from`, `until` of beide toe aan het einde van de signatureregel.
 
 ```
 # Actief vanaf het begin van 1 januari 2027.
@@ -1574,7 +1574,7 @@ Het gebruik van YAML-markup in de signatuurbestanden is volledig optioneel (d.w.
 
 Notitie: De implementatie van YAML-markup in CIDRAM is zeer simplistisch en zeer beperkt; Deze is bedoeld om aan de specifieke eisen van CIDRAM te voldoen op een manier die vertrouwd aanvoelt voor wie YAML-markup kent, maar volgt noch voldoet aan de officiële specificaties (en zal zich daarom niet op dezelfde manier gedragen als grondigere implementaties elders, en is misschien niet geschikt voor andere projecten).
 
-In CIDRAM worden YAML-markupsegmenten voor het script geïdentificeerd door drie streepjes ("---"), en eindigen ze samen met de signatuursecties waarin ze staan bij een dubbel regeleinde. Een typisch YAML-markupsegment binnen een signatuursectie bestaat uit drie streepjes op een regel onmiddellijk na de lijst van CIDR's en eventuele etiketten, gevolgd door een tweedimensionale lijst van sleutel-waardeparen (eerste dimensie, categorieën van configuratierichtlijnen; tweede dimensie, configuratierichtlijnen) die aangeeft welke configuratierichtlijnen moeten worden gewijzigd (en naar welke waarden) wanneer een signature in die signatuursectie wordt getriggerd (zie de onderstaande voorbeelden).
+In CIDRAM worden YAML-markupsegmenten voor het script geïdentificeerd door drie streepjes ("---"), en eindigen ze samen met de signatuursecties waarin ze staan bij een dubbel regeleinde. Een typisch YAML-markupsegment binnen een signatuursectie bestaat uit drie streepjes op een regel onmiddellijk na de lijst van CIDR's en eventuele tags, gevolgd door een tweedimensionale lijst van sleutel-waardeparen (eerste dimensie, categorieën van configuratierichtlijnen; tweede dimensie, configuratierichtlijnen) die aangeeft welke configuratierichtlijnen moeten worden gewijzigd (en naar welke waarden) wanneer een signature in die signatuursectie wordt getriggerd (zie de onderstaande voorbeelden).
 
 ```
 # Foobar 1.
@@ -1955,11 +1955,11 @@ Een IP-adres wordt verbannen wanneer het aantal overtredingen ervan `signatures�
 
 ### 7. <a name="SECTION7"></a>BEKENDE COMPATIBILITEITSPROBLEMEN
 
-De volgende pakketten en producten zijn incompatibel met CIDRAM:
+De volgende pakketten en producten zijn incompatibel met CIDRAM gebleken:
 - __[Endurance Page Cache](https://github.com/CIDRAM/CIDRAM/issues/52)__
 - __[Mix.com](https://github.com/CIDRAM/CIDRAM/issues/80)__
 
-Modules zijn beschikbaar gemaakt om ervoor te zorgen dat de volgende pakketten en producten compatibel zijn met CIDRAM:
+Er zijn modules beschikbaar gesteld om ervoor te zorgen dat de volgende pakketten en producten compatibel zijn met CIDRAM:
 - __[BunnyCDN](https://github.com/CIDRAM/CIDRAM/issues/56)__
 - __[Quic cloud](https://wordpress.org/support/topic/quic-dot-cloud-requires-all-ips-allowed/)__
 
@@ -1970,49 +1970,49 @@ Modules zijn beschikbaar gemaakt om ervoor te zorgen dat de volgende pakketten e
 
 ### 8. <a name="SECTION8"></a>VEELGESTELDE VRAGEN (FAQ)
 
-- [Kan CIDRAM blok hele landen?](#user-content-BLOCK_ENTIRE_COUNTRIES)
+- [Kan CIDRAM hele landen blokkeren?](#user-content-BLOCK_ENTIRE_COUNTRIES)
 - [Hoe vaak worden signatures bijgewerkt?](#user-content-SIGNATURE_UPDATE_FREQUENCY)
-- [Ik heb een fout tegengekomen tijdens het gebruik van CIDRAM en ik weet niet wat te doen! Help alstublieft!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
-- [Ik ben geblokkeerd door CIDRAM van een website die ik wil bezoeken! Help alstublieft!](#user-content-BLOCKED_WHAT_TO_DO)
-- [Ik wil CIDRAM v2~v4 gebruiken met een PHP-versie ouder dan 7.2; Kan u helpen?](#user-content-MINIMUM_PHP_VERSION_V3)
+- [Ik ben een probleem tegengekomen tijdens het gebruik van CIDRAM en ik weet niet wat ik eraan moet doen! Help alstublieft!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
+- [Ik ben door CIDRAM geblokkeerd van een website die ik wil bezoeken! Help alstublieft!](#user-content-BLOCKED_WHAT_TO_DO)
+- [Ik wil CIDRAM v2~v4 gebruiken met een PHP-versie ouder dan 7.2; Kunt u helpen?](#user-content-MINIMUM_PHP_VERSION_V3)
 - [Kan ik een enkele CIDRAM-installatie gebruiken om meerdere domeinen te beschermen?](#user-content-PROTECT_MULTIPLE_DOMAINS)
-- [Ik wil niet tijd verspillen met het installeren van dit en om het te laten werken met mijn website; Kan ik u betalen om het te doen?](#user-content-PAY_YOU_TO_DO_IT)
-- [Kan ik u of een van de ontwikkelaars van dit project voor privéwerk huren?](#user-content-HIRE_FOR_PRIVATE_WORK)
-- [Ik heb speciale modificaties en aanpassingen nodig; Kan u helpen?](#user-content-SPECIALIST_MODIFICATIONS)
-- [Ik ben een ontwikkelaar, website ontwerper, of programmeur. Kan ik werken aan dit project accepteren of aanbieden?](#user-content-ACCEPT_OR_OFFER_WORK)
+- [Ik wil dit niet zelf installeren en configureren; Kan ik u betalen om alles voor mij te doen?](#user-content-PAY_YOU_TO_DO_IT)
+- [Kan ik u of een van de ontwikkelaars van dit project inhuren voor privéwerk?](#user-content-HIRE_FOR_PRIVATE_WORK)
+- [Ik heb speciale aanpassingen nodig; Kunt u helpen?](#user-content-SPECIALIST_MODIFICATIONS)
+- [Ik ben een ontwikkelaar, websiteontwerper of programmeur. Kan ik werk met betrekking tot dit project aannemen of aanbieden?](#user-content-ACCEPT_OR_OFFER_WORK)
 - [Ik wil bijdragen aan het project; Kan ik dit doen?](#user-content-WANT_TO_CONTRIBUTE)
 - [Kan ik cron gebruiken om automatisch bij te werken?](#user-content-CRON_TO_UPDATE_AUTOMATICALLY)
 - [Wat zijn "overtredingen"?](#user-content-WHAT_ARE_INFRACTIONS)
 - [Kan CIDRAM hostnamen blokkeren?](#user-content-BLOCK_HOSTNAMES)
 - [Wat kan ik gebruiken voor "default_dns"?](#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS)
 - [Kan ik CIDRAM gebruiken om andere dingen dan websites te beschermen (b.v., e-mailservers, FTP, SSH, IRC, enz)?](#user-content-PROTECT_OTHER_THINGS)
-- [Zullen er problemen optreden als ik CIDRAM tegelijk gebruik met CDN's of cacheservices?](#user-content-CDN_CACHING_PROBLEMS)
+- [Zullen er problemen optreden als ik CIDRAM tegelijk gebruik met CDN's of cachingservices?](#user-content-CDN_CACHING_PROBLEMS)
 - [Zal CIDRAM mijn website beschermen tegen DDoS-aanvallen?](#user-content-DDOS_ATTACKS)
 - [Wanneer ik modules of signatuurbestanden activeer of deactiveer via de updates-pagina, sorteert deze ze alfanumeriek in de configuratie. Kan ik de manier wijzigen waarop ze worden gesorteerd?](#user-content-CHANGE_COMPONENT_SORT_ORDER)
 - [Wat is een "PDO DSN"? Hoe kan ik PDO gebruiken met CIDRAM?](#user-content-HOW_TO_USE_PDO)
-- [CIDRAM blokkeert cronjobs; Hoe dit op te lossen?](#user-content-BLOCK_CRON)
+- [CIDRAM blokkeert cronjobs; Hoe is dit op te lossen?](#user-content-BLOCK_CRON)
 - [Wat betekenen "binnen de signaturelimiet" en "gemarkeerd voor gebruik" bij CAPTCHA's?](#user-content-SIGNATURE_LIMIT_AND_MARKED)
 
-#### <a name="BLOCK_ENTIRE_COUNTRIES"></a>Kan CIDRAM blok hele landen?
+#### <a name="BLOCK_ENTIRE_COUNTRIES"></a>Kan CIDRAM hele landen blokkeren?
 
-Ja. De eenvoudigste manier om dit te doen is door de BGPView-module of de IP-API-module te installeren en te configureren volgens uw behoeften.
+Ja. De eenvoudigste manier om dit te doen is door de BGPView-module of de IP-API-module te installeren en deze naar uw behoeften te configureren.
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>Hoe vaak worden signatures bijgewerkt?
 
-Bijwerkfrequentie varieert afhankelijk van de signatuurbestanden betrokken. Alle de onderhouders voor CIDRAM signatuurbestanden algemeen proberen om hun signatures regelmatig bijgewerkt te houden, maar als gevolg van dat ieder van ons hebben verschillende andere verplichtingen, ons leven buiten het project, en zijn niet financieel gecompenseerd (d.w.z., betaald) voor onze inspanningen aan het project, een nauwkeurige updateschema kan niet worden gegarandeerd. In het algemeen, signatures zullen worden bijgewerkt wanneer er genoeg tijd om dit te doen, en in het algemeen, onderhouders proberen om prioriteiten te stellen op basis van noodzaak en van hoe vaak veranderingen optreden tussen ranges. Het verlenen van bijstand wordt altijd gewaardeerde als u bent bereid om dat te doen.
+Hoe vaak signatures worden bijgewerkt, verschilt per signatuurbestand. Alle beheerders van CIDRAM-signatuurbestanden proberen hun signatures over het algemeen zo actueel mogelijk te houden, maar omdat we allemaal andere verplichtingen en levens buiten het project hebben, en niemand van ons wordt betaald voor ons werk eraan, kan een nauwkeurig updateschema niet worden gegarandeerd. Over het algemeen worden signatures bijgewerkt wanneer er genoeg tijd is om dit te doen, en proberen beheerders prioriteiten te stellen op basis van noodzaak en van hoe vaak er veranderingen in bereiken optreden. Hulp wordt altijd gewaardeerd, als u die wilt bieden.
 
-#### <a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>Ik heb een fout tegengekomen tijdens het gebruik van CIDRAM en ik weet niet wat te doen! Help alstublieft!
+#### <a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>Ik ben een probleem tegengekomen tijdens het gebruik van CIDRAM en ik weet niet wat ik eraan moet doen! Help alstublieft!
 
-- Gebruikt u de nieuwste versie van de software? Gebruikt u de nieuwste versies van uw signatuurbestanden? Indien het antwoord op een van deze twee vragen is nee, probeer eerst om alles te bijwerken, en controleer of het probleem zich blijft voordoen. Als dit aanhoudt, lees verder.
-- Hebt u door alle documentatie gecontroleerd? Zo niet, doe dat dan. Als het probleem niet kan worden opgelost met behulp van de documentatie, lees verder.
-- Hebt u de **[issues pagina](https://github.com/CIDRAM/CIDRAM/issues)** gecontroleerd, om te zien of het probleem al eerder is vermeld? Als het eerder vermeld, controleer of eventuele suggesties, ideeën en/of oplossingen werden verstrekt, en volg als per nodig om te proberen het probleem op te lossen.
-- Als het probleem blijft bestaan, zoek hulp door een nieuw issue op de issues pagina te maken.
+- Gebruikt u de nieuwste versie van de software? Gebruikt u de nieuwste versies van uw signatuurbestanden? Als het antwoord op een van deze twee vragen nee is, probeer dan eerst alles bij te werken, en controleer of het probleem zich blijft voordoen. Als het aanhoudt, lees dan verder.
+- Hebt u alle documentatie doorgenomen? Zo niet, doe dat dan. Als het probleem niet met behulp van de documentatie kan worden opgelost, lees dan verder.
+- Hebt u de **[issues-pagina](https://github.com/CIDRAM/CIDRAM/issues)** gecontroleerd, om te zien of het probleem al eerder is gemeld? Als het al eerder is gemeld, controleer dan of er suggesties, ideeën en/of oplossingen zijn gegeven, en volg deze zo nodig om te proberen het probleem op te lossen.
+- Als het probleem blijft bestaan, vraag dan hulp door een nieuw issue op de issues-pagina aan te maken.
 
-#### <a name="BLOCKED_WHAT_TO_DO"></a>Ik ben geblokkeerd door CIDRAM van een website die ik wil bezoeken! Help alstublieft!
+#### <a name="BLOCKED_WHAT_TO_DO"></a>Ik ben door CIDRAM geblokkeerd van een website die ik wil bezoeken! Help alstublieft!
 
-CIDRAM biedt een manier voor website-eigenaren om ongewenst verkeer te blokkeren, maar het is de verantwoordelijkheid van de website-eigenaren om zelf te beslissen hoe ze willen CIDRAM gebruiken. In het geval van de valse positieven met betrekking tot de signatuurbestanden normaal meegeleverd met CIDRAM, correcties kunnen worden gemaakt, maar met betrekking tot het wordt gedeblokkeerd van specifieke websites, u nodig hebt om te communiceren met de eigenaren van de websites in kwestie. In gevallen waarin correcties worden gemaakt, op zijn minst, zullen ze nodig hebben om hun signatuurbestanden en/of installatie bij te werken, en in andere gevallen (zoals bijvoorbeeld, waarin ze hun installatie hebt gewijzigd, creëerden hun eigen aangepaste signatures, enz), het is hun verantwoordelijkheid om uw probleem op te lossen, en is geheel buiten onze controle.
+CIDRAM biedt website-eigenaren een manier om ongewenst verkeer te blokkeren, maar het is de verantwoordelijkheid van de website-eigenaren om zelf te beslissen hoe ze CIDRAM willen gebruiken. In het geval van valse positieven met betrekking tot de signatuurbestanden die normaliter met CIDRAM worden meegeleverd, kunnen correcties worden aangebracht, maar om door specifieke websites te worden gedeblokkeerd, moet u contact opnemen met de eigenaren van de websites in kwestie. In gevallen waarin correcties worden aangebracht, moeten zij op zijn minst hun signatuurbestanden en/of installatie bijwerken, en in andere gevallen (zoals bijvoorbeeld wanneer zij hun installatie hebben aangepast, hun eigen aangepaste signatures hebben gemaakt, enz.) is de verantwoordelijkheid om uw probleem op te lossen geheel de hunne, omdat dit buiten onze controle ligt.
 
-#### <a name="MINIMUM_PHP_VERSION_V3"></a>Ik wil CIDRAM v2~v4 gebruiken met een PHP-versie ouder dan 7.2; Kan u helpen?
+#### <a name="MINIMUM_PHP_VERSION_V3"></a>Ik wil CIDRAM v2~v4 gebruiken met een PHP-versie ouder dan 7.2; Kunt u helpen?
 
 Nee. PHP≥7.2 is een minimale vereiste voor CIDRAM v2~v4.
 
@@ -2020,37 +2020,37 @@ Nee. PHP≥7.2 is een minimale vereiste voor CIDRAM v2~v4.
 
 #### <a name="PROTECT_MULTIPLE_DOMAINS"></a>Kan ik een enkele CIDRAM-installatie gebruiken om meerdere domeinen te beschermen?
 
-Ja. CIDRAM-installaties zijn niet van nature gebonden naar specifieke domeinen, en kan daarom worden gebruikt om meerdere domeinen te beschermen. Algemeen, wij verwijzen naar CIDRAM installaties die slechts één domein beschermen als "single-domain installaties", en wij verwijzen naar CIDRAM installaties die meerdere domeinen en/of subdomeinen beschermen als "multi-domain installaties". Als u een multi-domain installaties werken en nodig om verschillende signatuurbestanden voor verschillende domeinen te gebruiken, of nodig om CIDRAM anders geconfigureerd voor verschillende domeinen te zijn, het is mogelijk om dit te doen. Nadat het configuratiebestand hebt geladen (`config.yml`), CIDRAM controleert het bestaan van een "configuratie overschrijdend bestand" specifiek voor het domein (of sub-domein) dat wordt aangevraagd (`het-domein-dat-wordt-aangevraagd.tld.config.yml`), en als gevonden, elke configuratie waarden gedefinieerd door het configuratie overschrijdend bestand zal worden gebruikt in plaats van de configuratie waarden die zijn gedefinieerd door het configuratiebestand. Het configuratie overschrijdende bestanden zijn identiek aan het configuratiebestand, en naar eigen goeddunken, kan de volledige van alle configuratie richtlijnen beschikbaar voor CIDRAM bevatten, of wat dan ook kleine subsectie dat nodig is die afwijkt van de waarden die normaal door het configuratiebestand worden gedefinieerd. Het configuratie overschrijdende bestanden worden genoemd volgens het domein waaraan ze bestemd zijn (dus, bijvoorbeeld, als u een configuratie overschrijdend bestand voor het domein `https://www.some-domain.tld/` nodig hebt, het configuratie overschrijdende bestanden moeten worden genoemd als `some-domain.tld.config.yml`, en moeten naast het configuratiebestand, `config.yml`, in de vault geplaatst worden). De domeinnaam is afgeleid van de koptekst `HTTP_HOST` van het verzoek; "www" wordt genegeerd.
+Ja. CIDRAM-installaties zijn niet van nature aan specifieke domeinen gebonden, en kunnen daarom worden gebruikt om meerdere domeinen te beschermen. Over het algemeen noemen we CIDRAM-installaties die slechts één domein beschermen "single-domain-installaties", en CIDRAM-installaties die meerdere domeinen en/of subdomeinen beschermen "multi-domain-installaties". Als u een multi-domain-installatie beheert en voor verschillende domeinen verschillende signatuurbestanden moet gebruiken, of CIDRAM voor verschillende domeinen anders moet configureren, is dit mogelijk. Na het laden van het configuratiebestand (`config.yml`) controleert CIDRAM of er een "configuratie-overschrijvingsbestand" bestaat dat specifiek is voor het opgevraagde domein (of subdomein) (`het-domein-dat-wordt-aangevraagd.tld.config.yml`), en als dat wordt gevonden, worden de configuratiewaarden die in het configuratie-overschrijvingsbestand zijn gedefinieerd, gebruikt in plaats van de waarden die in het configuratiebestand zijn gedefinieerd. Configuratie-overschrijvingsbestanden zijn identiek aan het configuratiebestand, en mogen naar eigen goeddunken alle configuratierichtlijnen bevatten die voor CIDRAM beschikbaar zijn, of slechts het kleine onderdeel dat nodig is en afwijkt van de waarden die normaliter door het configuratiebestand worden gedefinieerd. Configuratie-overschrijvingsbestanden worden genoemd naar het domein waarvoor ze bedoeld zijn (als u bijvoorbeeld een configuratie-overschrijvingsbestand nodig hebt voor het domein `https://www.some-domain.tld/`, moet het bestand `some-domain.tld.config.yml` worden genoemd, en moet het naast het configuratiebestand, `config.yml`, in de vault worden geplaatst). De domeinnaam wordt afgeleid van de header `HTTP_HOST` van het verzoek; "www" wordt genegeerd.
 
-#### <a name="PAY_YOU_TO_DO_IT"></a>Ik wil niet tijd verspillen met het installeren van dit en om het te laten werken met mijn website; Kan ik u betalen om het te doen?
+#### <a name="PAY_YOU_TO_DO_IT"></a>Ik wil dit niet zelf installeren en configureren; Kan ik u betalen om alles voor mij te doen?
 
-Misschien. Dit wordt per geval beoordeeld. Laat ons weten wat u nodig hebt, wat u aanbiedt, en wij laten u weten of we kunnen helpen.
+Misschien. Dit wordt per geval beoordeeld. Laat ons weten wat u nodig hebt en wat u aanbiedt, en wij laten u weten of we kunnen helpen.
 
-#### <a name="HIRE_FOR_PRIVATE_WORK"></a>Kan ik u of een van de ontwikkelaars van dit project voor privéwerk huren?
-
-*Zie hierboven.*
-
-#### <a name="SPECIALIST_MODIFICATIONS"></a>Ik heb speciale modificaties en aanpassingen nodig; Kan u helpen?
+#### <a name="HIRE_FOR_PRIVATE_WORK"></a>Kan ik u of een van de ontwikkelaars van dit project inhuren voor privéwerk?
 
 *Zie hierboven.*
 
-#### <a name="ACCEPT_OR_OFFER_WORK"></a>Ik ben een ontwikkelaar, website ontwerper, of programmeur. Kan ik werken aan dit project accepteren of aanbieden?
+#### <a name="SPECIALIST_MODIFICATIONS"></a>Ik heb speciale aanpassingen nodig; Kunt u helpen?
+
+*Zie hierboven.*
+
+#### <a name="ACCEPT_OR_OFFER_WORK"></a>Ik ben een ontwikkelaar, websiteontwerper of programmeur. Kan ik werk met betrekking tot dit project aannemen of aanbieden?
 
 Ja. Onze licentie verbiedt dit niet.
 
 #### <a name="WANT_TO_CONTRIBUTE"></a>Ik wil bijdragen aan het project; Kan ik dit doen?
 
-Ja. Bijdragen aan het project zijn zeer welkom. Zie voor meer informatie "CONTRIBUTING.md".
+Ja. Bijdragen aan het project zijn zeer welkom. Zie "CONTRIBUTING.md" voor meer informatie.
 
 #### <a name="CRON_TO_UPDATE_AUTOMATICALLY"></a>Kan ik cron gebruiken om automatisch bij te werken?
 
-Ja. Een API is ingebouwd in het frontend voor interactie met de updates pagina via externe scripts. Een apart script, "[Cronable](https://github.com/Maikuolan/Cronable)", is beschikbaar, en kan door uw cron manager of cron scheduler gebruikt worden om deze en andere ondersteunde pakketten automatisch te updaten (dit script biedt zijn eigen documentatie).
+Ja. Er is een API in de front-end ingebouwd voor interactie met de updates-pagina via externe scripts. Een apart script, "[Cronable](https://github.com/Maikuolan/Cronable)", is beschikbaar, en kan door uw cronmanager of cronscheduler worden gebruikt om dit en andere ondersteunde pakketten automatisch bij te werken (dit script heeft zijn eigen documentatie).
 
 #### <a name="WHAT_ARE_INFRACTIONS"></a>Wat zijn "overtredingen"?
 
-"Het aantal signatures" en "overtredingen" hebben beide betrekking op de ernst en het aantal signatures dat tijdens een bepaald verzoek is geactiveerd, ongeacht of dit te wijten is aan signatuurbestanden, modules, aanvullende regels, of anderszins, maar terwijl het "het aantal signatures" alleen voor dat specifieke verzoek blijft bestaan, "overtredingen" kunnen over een aantal verzoeken blijven bestaan, zolang als wordt bepaald door de `default_tracktime`.
+"Het aantal signatures" en "overtredingen" hebben beide betrekking op de ernst en het aantal signatures dat tijdens een bepaald verzoek is getriggerd, ongeacht of dit door signatuurbestanden, modules, aanvullende regels of iets anders komt, maar terwijl "het aantal signatures" alleen voor dat specifieke verzoek blijft bestaan, kunnen "overtredingen" over een willekeurig aantal verzoeken blijven bestaan, zolang als wordt bepaald door `default_tracktime`.
 
-Dit biedt een mechanisme om ervoor te zorgen dat verzoeken van potentieel gevaarlijke bronnen kunnen worden geblokkeerd, waarbij die bron al was geblokkeerd tijdens een eerder verzoek met een voldoende aantal overtredingen.
+Dit biedt een mechanisme om ervoor te zorgen dat verzoeken van potentieel gevaarlijke bronnen kunnen worden geblokkeerd bij volgende verzoeken van zo'n bron, wanneer die bron al tijdens een eerder verzoek is geblokkeerd met een voldoende aantal overtredingen.
 
 #### <a name="BLOCK_HOSTNAMES"></a>Kan CIDRAM hostnamen blokkeren?
 
@@ -2060,7 +2060,7 @@ Ja. Dit kan worden bereikt door een aanvullende regel of aangepaste module te ma
 
 #### <a name="WHAT_CAN_I_USE_FOR_DEFAULT_DNS"></a>Wat kan ik gebruiken voor "default_dns"?
 
-Over het algemeen zou het IP van een betrouwbare DNS-server voldoende moeten zijn. Als u op zoek bent naar suggesties, bieden [public-dns.info](https://public-dns.info/) en [OpenNIC](https://servers.opennic.org/) uitgebreide lijsten met bekende, openbare DNS-servers. Of, kijk in de onderstaande tabel:
+Over het algemeen zou het IP-adres van een betrouwbare DNS-server voldoende moeten zijn. Als u op zoek bent naar suggesties, bieden [public-dns.info](https://public-dns.info/) en [OpenNIC](https://servers.opennic.org/) uitgebreide lijsten met bekende, openbare DNS-servers. Of kijk in de onderstaande tabel:
 
 IP | Operator
 ---|---
@@ -2081,31 +2081,31 @@ IP | Operator
 `89.233.43.71`<br />`91.239.100.100 `<br />`2001:67c:28a4::`<br />`2a01:3a0:53:53::` | [UncensoredDNS](https://blog.uncensoreddns.org/)
 `208.76.50.50`<br />`208.76.51.51` | [SmartViper](https://www.markosweb.com/free-dns/)
 
-*Notitie: Ik maak geen claims of garanties met betrekking tot de privacypraktijken, beveiliging, werkzaamheid of betrouwbaarheid van enige DNS-services die worden vermeld of anderszins. Doe uw eigen onderzoek als u beslissingen over hun neemt.*
+*Notitie: Ik doe geen beweringen en geef geen garanties met betrekking tot de privacypraktijken, beveiliging, werkzaamheid of betrouwbaarheid van enige DNS-service, vermeld of niet. Doe uw eigen onderzoek wanneer u hierover beslissingen neemt.*
 
 #### <a name="PROTECT_OTHER_THINGS"></a>Kan ik CIDRAM gebruiken om andere dingen dan websites te beschermen (b.v., e-mailservers, FTP, SSH, IRC, enz)?
 
-Je kan (in juridische zin), maar u zou dit niet moeten doen (in een technische en praktische zin). Onze licentie beperkt niet welke technologieën CIDRAM implementeren, maar CIDRAM is een WAF (Web Application Firewall) en is altijd bedoeld om websites te beschermen. Omdat het niet is ontworpen met andere technologieën in het achterhoofd, is het onwaarschijnlijk dat het effectief is of een betrouwbare bescherming biedt voor andere technologieën, implementatie zal waarschijnlijk moeilijk zijn, en het risico op valse positieven en gemiste detecties is zeer hoog.
+In juridische zin kan dat, maar om technische en praktische redenen wordt het niet aanbevolen. Onze licentie beperkt niet welke technologieën CIDRAM implementeren, maar CIDRAM is een WAF (Web Application Firewall) en is altijd bedoeld geweest om websites te beschermen. Omdat het niet met andere technologieën in het achterhoofd is ontworpen, is het onwaarschijnlijk dat het effectief is of betrouwbare bescherming biedt voor andere technologieën, zal implementatie waarschijnlijk moeilijk zijn, en is het risico op valse positieven en gemiste detecties zeer hoog.
 
-#### <a name="CDN_CACHING_PROBLEMS"></a>Zullen er problemen optreden als ik CIDRAM tegelijk gebruik met CDN's of cacheservices?
+#### <a name="CDN_CACHING_PROBLEMS"></a>Zullen er problemen optreden als ik CIDRAM tegelijk gebruik met CDN's of cachingservices?
 
-Mogelijk. Dit is afhankelijk van de aard van de service in kwestie en hoe u deze gebruikt. Over het algemeen zijn er geen problemen als u alleen statische items (afbeeldingen, CSS, enz) in het cache plaatst. Er kunnen echter problemen zijn, als u gegevens in de cache opslaat die anders normaliter dynamisch zouden worden gegenereerd wanneer daarom wordt gevraagd, of als u de resultaten van POST-verzoeken in cache opslaat (dit zou in wezen uw website en zijn omgeving als verplicht statisch maken, en het is onwaarschijnlijk dat CIDRAM een zinvol voordeel biedt in een verplichte statische omgeving). Er kunnen ook specifieke configuratievereisten voor CIDRAM zijn, afhankelijk van welke CDN of cacheservice u gebruikt (je moet ervoor zorgen dat CIDRAM correct is geconfigureerd voor de specifieke CDN of cacheservice die u gebruikt). Het niet correct configureren van CIDRAM kan leiden tot aanzienlijk problematische valse positieven en gemiste detecties.
+Mogelijk. Dit hangt af van de aard van de service in kwestie en hoe u deze gebruikt. Over het algemeen zouden er geen problemen moeten zijn als u alleen statische bestanden cachet (afbeeldingen, CSS, enz.; alles wat in de loop van de tijd over het algemeen niet verandert). Er kunnen echter problemen zijn als u gegevens cachet die anders gewoonlijk dynamisch zouden worden gegenereerd wanneer erom wordt gevraagd, of als u de resultaten van POST-verzoeken cachet (dit zou uw website en de omgeving ervan in wezen noodgedwongen statisch maken, en het is onwaarschijnlijk dat CIDRAM in een noodgedwongen statische omgeving een zinvol voordeel biedt). Er kunnen ook specifieke configuratievereisten voor CIDRAM zijn, afhankelijk van welke CDN of cachingservice u gebruikt (u moet ervoor zorgen dat CIDRAM correct is geconfigureerd voor de specifieke CDN of cachingservice die u gebruikt). Als CIDRAM niet correct wordt geconfigureerd, kan dit leiden tot aanzienlijk problematische valse positieven en gemiste detecties.
 
 #### <a name="DDOS_ATTACKS"></a>Zal CIDRAM mijn website beschermen tegen DDoS-aanvallen?
 
 Kort antwoord: Nee.
 
-Een iets langer antwoord: CIDRAM helpt de impact van ongewenst verkeer op uw website te verminderen (waardoor de bandbreedtekosten van uw website worden geminderd), helpt de impact van ongewenst verkeer op uw hardware te verminderen (b.v., de mogelijkheid van uw server om verzoeken te verwerken en te serveren), en kan helpen om verschillende andere mogelijke negatieve effecten geassocieerd met ongewenst verkeer te verminderen. Er zijn echter twee belangrijke dingen die onthouden moeten worden om deze vraag te begrijpen.
+Iets langer antwoord: CIDRAM helpt de impact van ongewenst verkeer op uw website te verminderen (waardoor de bandbreedtekosten van uw website dalen), helpt de impact van ongewenst verkeer op uw hardware te verminderen (b.v., het vermogen van uw server om verzoeken te verwerken en te bedienen), en kan helpen om verschillende andere mogelijke negatieve effecten van ongewenst verkeer te verminderen. Er zijn echter twee belangrijke dingen die u moet onthouden om deze vraag te begrijpen.
 
-Ten eerste, CIDRAM is een PHP-pakket en werkt daarom op de computer waarop PHP is geïnstalleerd. Dit betekent dat CIDRAM een verzoek alleen kan zien en blokkeren *nadat* de server het al heeft ontvangen. Ten tweede, effectieve DDoS-mitigatie moet verzoeken filteren *voordat* ze de server bereikt waarop de DDoS-aanval gericht is. In het ideale geval moeten DDoS-aanvallen worden gedetecteerd en beperkt door oplossingen die in staat zijn om verkeer dat is gekoppeld aan aanvallen te laten vallen of omleiden, voordat het in de eerste plaats de gerichte server bereikt.
+Ten eerste is CIDRAM een PHP-pakket, en werkt het daarom op de machine waarop PHP is geïnstalleerd. Dit betekent dat CIDRAM een verzoek pas kan zien en blokkeren *nadat* de server het al heeft ontvangen. Ten tweede moet effectieve DDoS-mitigatie verzoeken filteren *voordat* ze de server bereiken waarop de DDoS-aanval is gericht. Idealiter worden DDoS-aanvallen gedetecteerd en beperkt door oplossingen die verkeer dat met aanvallen is verbonden, kunnen weggooien of omleiden, nog voordat het de aangevallen server bereikt.
 
-Dit kan worden geïmplementeerd met behulp van speciale hardware-oplossingen op locatie, en/of cloudgebaseerde oplossingen zoals speciale DDoS-mitigatie diensten, routering van de DNS van een domein via DDoS-resistente netwerken, cloudgebaseerde filteren, of een combinatie daarvan. In elk geval is dit onderwerp echter een beetje te ingewikkeld om grondig met slechts een paar alinea's uit te leggen, dus ik zou aanraden verder onderzoek te doen als dit een onderwerp is dat u wilt nastreven. Wanneer de ware aard van DDoS-aanvallen goed wordt begrepen, zal dit antwoord logischer zijn.
+Dit kan worden gerealiseerd met speciale hardwareoplossingen op locatie, en/of cloudgebaseerde oplossingen zoals speciale diensten voor DDoS-mitigatie, het routeren van de DNS van een domein via DDoS-bestendige netwerken, cloudgebaseerde filtering, of een combinatie daarvan. Dit onderwerp is in elk geval een beetje te ingewikkeld om in slechts een paar alinea's grondig uit te leggen, dus ik raad u aan verder onderzoek te doen als dit een onderwerp is waarin u zich wilt verdiepen. Wanneer de ware aard van DDoS-aanvallen goed wordt begrepen, zal dit antwoord logischer zijn.
 
 #### <a name="CHANGE_COMPONENT_SORT_ORDER"></a>Wanneer ik modules of signatuurbestanden activeer of deactiveer via de updates-pagina, sorteert deze ze alfanumeriek in de configuratie. Kan ik de manier wijzigen waarop ze worden gesorteerd?
 
-Ja. Als u bepaalde bestanden wilt dwingen om in een specifieke volgorde uit te voeren, kunt u enkele willekeurige gegevens vóór hun naam toevoegen in de configuratie richtlijn waar ze worden vermeld, gescheiden door een dubbele punt. Wanneer de updates-pagina vervolgens de bestanden opnieuw sorteert, heeft deze toegevoegde willekeurige gegevens invloed op de sorteervolgorde, waardoor ze vervolgens in de gewenste volgorde worden uitgevoerd, zonder dat ze hoeven te hernoemen.
+Ja. Als u bepaalde bestanden in een specifieke volgorde wilt laten uitvoeren, kunt u vóór hun namen willekeurige gegevens toevoegen in de configuratierichtlijn waarin ze worden vermeld, gescheiden door een dubbele punt. Wanneer de updates-pagina de bestanden vervolgens opnieuw sorteert, beïnvloeden deze toegevoegde gegevens de sorteervolgorde, waardoor de bestanden in de gewenste volgorde worden uitgevoerd, zonder dat u ze hoeft te hernoemen.
 
-Stel dat u bijvoorbeeld een configuratie richtlijn aanneemt met de volgende bestanden:
+Stel bijvoorbeeld dat in een configuratierichtlijn de volgende bestanden zijn vermeld:
 
 ```YAML
 modules: |
@@ -2116,7 +2116,7 @@ modules: |
  file5.php
 ```
 
-Als u wilt dat `file3.php` het eerst uitvoert, u zou iets als `aaa:` kunnen toevoegen voor de naam van het bestand:
+Als u wilt dat `file3.php` als eerste wordt uitgevoerd, kunt u iets als `aaa:` vóór de naam van het bestand toevoegen:
 
 ```YAML
 modules: |
@@ -2127,7 +2127,7 @@ modules: |
  file5.php
 ```
 
-Als dan een nieuw bestand, `file6.php`, is geactiveerd, als de updates-pagina ze allemaal opnieuw sorteert, het zou zo moeten eindigen:
+Als er daarna een nieuw bestand, `file6.php`, wordt geactiveerd en de updates-pagina alles opnieuw sorteert, zou het er zo uit moeten zien:
 
 ```YAML
 modules: |
@@ -2139,21 +2139,21 @@ modules: |
  file6.php
 ```
 
-Dezelfde situatie wanneer een bestand is gedeactiveerd. Omgekeerd, als u wilde dat het bestand als laatste werd uitgevoerd, u zou iets als `zzz:` kunnen toevoegen voor de naam van het bestand. In elk geval hoeft u het betreffende bestand niet te hernoemen.
+Hetzelfde geldt wanneer een bestand wordt gedeactiveerd. Omgekeerd, als u wilt dat het bestand als laatste wordt uitgevoerd, kunt u iets als `zzz:` vóór de naam van het bestand toevoegen. In geen geval hoeft u het betreffende bestand te hernoemen.
 
 #### <a name="HOW_TO_USE_PDO"></a>Wat is een "PDO DSN"? Hoe kan ik PDO gebruiken met CIDRAM?
 
-"PDO" is een acroniem voor "[PHP Data Objects](https://www.php.net/manual/en/intro.pdo.php)". Het biedt een interface voor PHP met sommige databasesystemen te verbinden die vaak worden gebruikt door verschillende PHP-applicaties.
+"PDO" is een acroniem voor "[PHP Data Objects](https://www.php.net/manual/en/intro.pdo.php)". Het biedt PHP een interface om verbinding te maken met enkele databasesystemen die vaak door verschillende PHP-applicaties worden gebruikt.
 
-"DSN" is een acroniem voor "[data source name](https://en.wikipedia.org/wiki/Data_source_name)". De "PDO DSN" beschrijft aan PDO hoe te verbinden met een database.
+"DSN" is een acroniem voor "[data source name](https://en.wikipedia.org/wiki/Data_source_name)". De "PDO DSN" beschrijft aan PDO hoe verbinding met een database moet worden gemaakt.
 
-CIDRAM biedt de optie om PDO te gebruiken voor cachingdoeleinden. Om dit correct te laten werken, moet u CIDRAM dienovereenkomstig configureren, PDO ingeschakeld gemaakt, een nieuwe database maken die CIDRAM kan gebruiken (als u nog geen database voor CIDRAM in gedachten hebt), en een nieuwe tabel in uw database maken in overeenstemming met de hieronder beschreven structuur.
+CIDRAM biedt de optie om PDO te gebruiken voor cachingdoeleinden. Om dit correct te laten werken, moet u CIDRAM dienovereenkomstig configureren (PDO inschakelen), een nieuwe database voor CIDRAM maken (als u nog geen database voor CIDRAM in gedachten hebt), en een nieuwe tabel in uw database maken volgens de hieronder beschreven structuur.
 
-Wanneer een databaseverbinding succesvol is, maar de benodigde tabel bestaat niet, zal deze proberen de tabel automatisch aan te maken. Dit gedrag is echter niet uitgebreid getest en succes kan niet worden gegarandeerd.
+Als de databaseverbinding lukt, maar de benodigde tabel niet bestaat, zal CIDRAM proberen de tabel automatisch aan te maken. Dit gedrag is echter niet uitgebreid getest, en succes kan niet worden gegarandeerd.
 
-Dit is natuurlijk alleen van toepassing als u daadwerkelijk wilt dat CIDRAM PDO gebruikt. Als u tevreden bent dat CIDRAM flatfile caching gebruikt (volgens de standaardconfiguratie), of een van de andere aangeboden cachingopties, hoeft u zich geen zorgen te maken over het opzetten van databases, tabellen, enzovoort.
+Dit geldt natuurlijk alleen als u daadwerkelijk wilt dat CIDRAM PDO gebruikt. Als u tevreden bent dat CIDRAM flatfile-caching gebruikt (volgens de standaardconfiguratie), of een van de andere aangeboden cachingopties, hoeft u geen databases of tabellen op te zetten.
 
-De hieronder beschreven structuur gebruikt "cidram" als de databasenaam, maar u kunt elke gewenste naam gebruiken voor uw database, zolang diezelfde naam wordt gerepliceerd in uw DSN-configuratie.
+De hieronder beschreven structuur gebruikt "cidram" als databasenaam, maar u kunt elke gewenste naam voor uw database gebruiken, zolang dezelfde naam in uw DSN-configuratie wordt gebruikt.
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -2167,7 +2167,7 @@ De hieronder beschreven structuur gebruikt "cidram" als de databasenaam, maar u 
    ╚═════════════════════════════════════════════════╝
 ```
 
-CIDRAM's `pdo_dsn` configuratie-richtlijn moet worden geconfigureerd zoals hieronder beschreven.
+CIDRAM's configuratierichtlijn `pdo_dsn` moet worden geconfigureerd zoals hieronder beschreven.
 
 ```
 Afhankelijk van welk databasestuurprogramma wordt gebruikt...
@@ -2183,8 +2183,8 @@ Afhankelijk van welk databasestuurprogramma wordt gebruikt...
 │ │             ╔═══════╗      ╔═══╗        ╔═════╗
 │ └─cubrid:host=localhost;port=33000;dbname=example
 │               ╚╤══════╝      ╚╤══╝        ╚╤════╝
-│                │              │            └De naam van de database te
-│                │              │             gebruiken.
+│                │              │            └De naam van de te gebruiken
+│                │              │             database.
 │                │              │
 │                │              └Het poortnummer waarmee verbinding moet worden
 │                │               gemaakt met de host.
@@ -2196,7 +2196,7 @@ Afhankelijk van welk databasestuurprogramma wordt gebruikt...
 │ │ ╔═══╗      ╔═══════╗        ╔═════╗
 │ └─dblib:host=localhost;dbname=example
 │   ╚╤══╝      ╚╤══════╝        ╚╤════╝
-│    │          │                └De naam van de database te gebruiken.
+│    │          │                └De naam van de te gebruiken database.
 │    │          │
 │    │          └De host waarmee verbinding wordt gemaakt om de database te
 │    │           vinden.
@@ -2218,14 +2218,14 @@ Afhankelijk van welk databasestuurprogramma wordt gebruikt...
 │ │         ╔═════╗
 │ └─ibm:DSN=example
 │           ╚╤════╝
-│            └Met welke gecatalogiseerde database om verbinding mee te maken.
+│            └De gecatalogiseerde database waarmee verbinding wordt gemaakt.
 ├─informix
 │ │
 │ │              ╔═════╗
 │ └─informix:DSN=example
 │                ╚╤════╝
-│                 └Met welke gecatalogiseerde database om verbinding mee te
-│                  maken.
+│                 └De gecatalogiseerde database waarmee verbinding wordt
+│                  gemaakt.
 ├─mysql (Meest aanbevolen!)
 │ │
 │ │              ╔═════╗      ╔═══════╗      ╔══╗
@@ -2238,7 +2238,7 @@ Afhankelijk van welk databasestuurprogramma wordt gebruikt...
 │                 │            └De host waarmee verbinding wordt gemaakt om de
 │                 │             database te vinden.
 │                 │
-│                 └De naam van de database te gebruiken.
+│                 └De naam van de te gebruiken database.
 ├─oci
 │ │
 │ │            ╔═════╗
@@ -2265,8 +2265,8 @@ Afhankelijk van welk databasestuurprogramma wordt gebruikt...
 │ │            ╔═══════╗      ╔══╗        ╔═════╗
 │ └─pgsql:host=localhost;port=5432;dbname=example
 │              ╚╤══════╝      ╚╤═╝        ╚╤════╝
-│               │              │           └De naam van de database te
-│               │              │            gebruiken.
+│               │              │           └De naam van de te gebruiken
+│               │              │            database.
 │               │              │
 │               │              └Het poortnummer waarmee verbinding moet worden
 │               │               gemaakt met de host.
@@ -2284,7 +2284,7 @@ Afhankelijk van welk databasestuurprogramma wordt gebruikt...
   │               ╔═══════╗ ╔══╗          ╔═════╗
   └─sqlsrv:Server=localhost,1521;Database=example
                   ╚╤══════╝ ╚╤═╝          ╚╤════╝
-                   │         │             └De naam van de database te gebruiken.
+                   │         │             └De naam van de te gebruiken database.
                    │         │
                    │         └Het poortnummer waarmee verbinding moet worden
                    │          gemaakt met de host.
@@ -2293,17 +2293,17 @@ Afhankelijk van welk databasestuurprogramma wordt gebruikt...
                     vinden.
 ```
 
-Als u niet zeker weet wat u voor een bepaald deel van uw DSN moet gebruiken, probeer dan eerst te kijken of het werkt zoals het is, zonder iets te veranderen.
+Als u niet zeker weet wat u voor een bepaald deel van uw DSN moet gebruiken, controleer dan eerst of het werkt zoals het is, zonder iets te veranderen.
 
-Merk op dat `pdo_username` en `pdo_password` hetzelfde moeten zijn als de gebruikersnaam en het wachtwoord dat u hebt gekozen voor uw database.
+Merk op dat `pdo_username` en `pdo_password` hetzelfde moeten zijn als de gebruikersnaam en het wachtwoord die u voor uw database hebt gekozen.
 
-#### <a name="BLOCK_CRON"></a>CIDRAM blokkeert cronjobs; Hoe dit op te lossen?
+#### <a name="BLOCK_CRON"></a>CIDRAM blokkeert cronjobs; Hoe is dit op te lossen?
 
-Als u een toegewijd bestand gebruikt voor cronjobs, en als dat bestand niet hoeft te worden aangeroepen tijdens normale gebruikersverzoeken (d.w.z., buiten de context van cronjobs), de meest eenvoudige manier om dit op te lossen, is om ervoor te zorgen dat CIDRAM helemaal niet wordt uitgevoerd tijdens uw cronjobs (d.w.z., haak CIDRAM niet vast aan het bestand dat verantwoordelijk is voor de afhandeling van uw cronjobs).
+Als u een speciaal bestand gebruikt voor cronjobs, en als dat bestand niet tijdens normale gebruikersverzoeken hoeft te worden aangeroepen (d.w.z., buiten de context van cronjobs), is de eenvoudigste oplossing ervoor te zorgen dat CIDRAM helemaal niet wordt uitgevoerd tijdens uw cronjobs (d.w.z., koppel CIDRAM niet aan het bestand dat uw cronjobs afhandelt).
 
-Als alternatief, als dat niet mogelijk is, maar het IP-adres van uw cron-server is relatief consistent en voorspelbaar, u kunt proberen het IP-adres van uw cron-server op de witte lijst te zetten door er een signature op de witte lijst voor te maken in een aangepast signatuurbestand of door er een aanvullende regel voor te maken. Als het IP-adres van uw cron-server regelmatig roteert en niet bijzonder voorspelbaar is, maar blijft toch binnen hetzelfde netwerk, u zou kunnen proberen in uw `ignore.dat` bestand de naam te vermelden van de signatuursectie die verantwoordelijk is voor het blokkeren van het in de eerste plaats.
+Als dat niet mogelijk is, maar het IP-adres van uw cronserver relatief consistent en voorspelbaar is, kunt u ook proberen het IP-adres van uw cronserver op de witte lijst te zetten, door er in een aangepast signatuurbestand een whitelist-signature voor te maken, of door een aanvullende regel te maken die het op de witte lijst zet. Als het IP-adres van uw cronserver regelmatig wisselt en niet bijzonder voorspelbaar is, maar wel binnen hetzelfde netwerk blijft, kunt u proberen in uw bestand `ignore.dat` de naam te vermelden van de signatuursectie die verantwoordelijk is voor de blokkering.
 
-Als u al die ideeën hebt geprobeerd en geen van hen voor jou werkte, of als u hulp nodig hebt om uit te vinden hoe u het moet doen, u kunt een nieuw issue maken op de issues-pagina van CIDRAM om hulp te vragen.
+Als u al deze ideeën hebt geprobeerd en geen ervan voor u werkte, of als u hulp nodig hebt om uit te zoeken hoe u dit moet doen, kunt u op de issues-pagina van CIDRAM een nieuw issue aanmaken om hulp te vragen.
 
 #### <a name="SIGNATURE_LIMIT_AND_MARKED"></a>Wat betekenen "binnen de signaturelimiet" en "gemarkeerd voor gebruik" bij CAPTCHA's?
 
@@ -2320,27 +2320,27 @@ Een verzoek is __gemarkeerd voor gebruik__ met een CAPTCHA wanneer iets het spec
 
 #### 9.0 SECTIE PREAMBULE
 
-Dit sectie van de documentatie is bedoeld om mogelijke juridische overwegingen met betrekking tot het gebruik en de implementatie van het pakket te beschrijven, en om wat basisgerelateerde informatie te verstrekken. Dit kan voor sommige gebruikers belangrijk zijn om naleving van eventuele wettelijke vereisten in de landen waarin zij actief zijn te waarborgen, en sommige gebruikers moeten hun website-beleid mogelijk aanpassen in overeenstemming met deze informatie.
+Deze sectie van de documentatie is bedoeld om mogelijke juridische overwegingen met betrekking tot het gebruik en de implementatie van het pakket te beschrijven, en om wat daarmee verband houdende basisinformatie te verstrekken. Dit kan voor sommige gebruikers belangrijk zijn om te voldoen aan eventuele wettelijke vereisten in de landen waarin zij actief zijn, en sommige gebruikers moeten mogelijk hun websitebeleid aanpassen in overeenstemming met deze informatie.
 
-Eerst en vooral, realiseer u alstublieft dat ik (de auteur van het pakket) geen advocaat en geen gekwalificeerde juridische professional van welke aard. Daarom ben ik niet juridisch gekwalificeerd om juridisch advies te geven. Ook in sommige gevallen, exacte wettelijke vereisten kunnen verschillen tussen verschillende landen en rechtsgebieden, en deze variërende wettelijke vereisten kunnen soms conflicteren (zoals bijvoorbeeld, in het geval van landen die voorrang geven aan [privacyrechten](https://nl.wikipedia.org/wiki/Privacy) en het [recht om te worden vergeten](https://nl.wikipedia.org/wiki/Recht_om_vergeten_te_worden), versus landen die de voorrang geven aan uitgebreide [dataretentie](https://nl.wikipedia.org/wiki/Dataretentie)). Overweeg ook dat toegang tot het pakket niet beperkt is tot specifieke landen of rechtsgebieden, en daarom is de gebruikersbasis van het pakket waarschijnlijk geografisch divers. Gezien deze punten, ben ik niet in de positie om aan te geven wat het betekent om "in overeenstemming met de wetgeving" te zijn voor alle gebruikers, in alle opzichten. Ik hoop echter dat de informatie hierin u zal helpen om zelf tot een beslissing te komen over wat u moet doen om wettelijk compatibel te blijven in de context van het pakket. Als u twijfels of zorgen hebt met betrekking tot de informatie hierin, of als u aanvullende hulp en advies nodig hebt vanuit een juridisch perspectief, ik zou aanraden een gekwalificeerde juridische professional te raadplegen.
+Realiseer u alstublieft dat ik (de auteur van het pakket) geen advocaat ben, en geen gekwalificeerde juridische professional van welke aard dan ook. Daarom ben ik niet juridisch bevoegd om juridisch advies te geven. Ook kunnen in sommige gevallen de exacte wettelijke vereisten per land en rechtsgebied verschillen, en deze uiteenlopende vereisten kunnen soms met elkaar in strijd zijn (zoals bijvoorbeeld in het geval van landen die voorrang geven aan [privacyrechten](https://nl.wikipedia.org/wiki/Privacy) en het [recht om te worden vergeten](https://nl.wikipedia.org/wiki/Recht_om_vergeten_te_worden), tegenover landen die voorrang geven aan uitgebreide [dataretentie](https://nl.wikipedia.org/wiki/Dataretentie)). Houd er ook rekening mee dat de toegang tot het pakket niet beperkt is tot specifieke landen of rechtsgebieden, en dat de gebruikers van het pakket daarom waarschijnlijk geografisch verspreid zijn. Gezien deze punten ben ik niet in de positie om te zeggen wat het voor alle gebruikers in alle opzichten betekent om "aan de wet te voldoen". Ik hoop echter dat de informatie hierin u zal helpen om zelf te beslissen wat u moet doen om in de context van het pakket aan de wet te blijven voldoen. Als u twijfels of zorgen hebt over de informatie hierin, of als u aanvullende juridische hulp en advies nodig hebt, raad ik u aan een gekwalificeerde juridische professional te raadplegen.
 
 #### 9.1 AANSPRAKELIJKHEID EN VERANTWOORDELIJKHEID
 
-Zoals al aangegeven door de pakketlicentie, wordt het pakket geleverd zonder enige garantie. Dit omvat (maar is niet beperkt tot) alle reikwijdte van aansprakelijkheid. Het pakket wordt u aangeboden voor uw gemak, in de hoop dat dit nuttig zal zijn, en dat het u enig voordeel oplevert. Echter, of u het pakket gebruikt of implementeert, is uw eigen keuze. U bent niet gedwongen om het pakket te gebruiken of te implementeren, maar wanneer u dat doet, bent u verantwoordelijk voor dat besluit. Noch ik, noch andere bijdragers aan het pakket, zijn juridisch aansprakelijk voor de gevolgen van de beslissingen die u neemt, ongeacht of het direct, indirect, impliciet, of anderszins is.
+Zoals al vermeld in de licentie van het pakket, wordt het pakket geleverd zonder enige garantie. Dit omvat (maar is niet beperkt tot) elke vorm van aansprakelijkheid. Het pakket wordt u voor uw gemak aangeboden, in de hoop dat het nuttig zal zijn, en dat het u enig voordeel oplevert. Of u het pakket gebruikt of implementeert, is echter uw eigen keuze. U bent niet verplicht om het pakket te gebruiken of te implementeren, maar als u dat doet, bent u verantwoordelijk voor die beslissing. Noch ik, noch andere bijdragers aan het pakket, zijn juridisch aansprakelijk voor de gevolgen van de beslissingen die u neemt, ongeacht of deze direct, indirect, impliciet of anderszins zijn.
 
 #### 9.2 DERDEN
 
 Afhankelijk van de precieze configuratie en implementatie, kan het pakket in sommige gevallen communiceren en informatie delen met derden. Deze informatie kan in sommige contexten door sommige rechtsgebieden worden gedefinieerd als "[persoonsgegevens](https://nl.wikipedia.org/wiki/Persoonsgegevens)".
 
-Hoe deze informatie door deze derden kan worden gebruikt, is onderworpen aan de verschillende beleidsregels uiteengezet door deze derden, en valt buiten het bestek van deze documentatie. In al dergelijke gevallen echter, het delen van informatie met deze derden kan worden uitgeschakeld. In al dergelijke gevallen, als u ervoor kiest om het in te schakelen, is het uw verantwoordelijkheid om eventuele zorgen die u heeft met betrekking tot de privacy, veiligheid, en gebruik van persoonsgegevens door deze derden te onderzoeken. Als er twijfels bestaan, of als u niet tevreden bent met het gedrag van deze derden met betrekking tot persoonsgegevens, is het wellicht het beste om het delen van informatie met deze derden uit te schakelen.
+Hoe deze informatie door deze derden kan worden gebruikt, is onderworpen aan de verschillende beleidsregels van deze derden, en valt buiten het bestek van deze documentatie. In al deze gevallen kan het delen van informatie met deze derden echter worden uitgeschakeld. Als u ervoor kiest om het in te schakelen, is het in al deze gevallen uw verantwoordelijkheid om eventuele zorgen die u hebt over de privacy, de veiligheid en het gebruik van persoonsgegevens door deze derden te onderzoeken. Als er twijfels bestaan, of als u niet tevreden bent met de manier waarop deze derden met persoonsgegevens omgaan, is het wellicht het beste om het delen van informatie met deze derden volledig uit te schakelen.
 
-Met het oog op transparantie wordt het type informatie dat wordt gedeeld en met wie, hieronder beschreven.
+Met het oog op transparantie wordt hieronder beschreven welke soort informatie wordt gedeeld, en met wie.
 
-##### 9.2.0 HOSTNAAM LOOKUPS
+##### 9.2.0 HOSTNAAMLOOKUPS
 
-Als u functies of modules gebruikt die bedoeld zijn om met hostnamen te werken (zoals de "slechte hosts blokkermodule", "tor project exit nodes block module", of "zoekmachine verificatie", bijvoorbeeld), moet CIDRAM in staat zijn om de hostnaam van inkomende verzoeken op de een of andere manier. Dit gebeurt meestal door de hostnaam van het IP-adres van inkomende verzoeken van een DNS-server op te vragen, of door de informatie op te vragen via functionaliteit die wordt geboden door het systeem waarop CIDRAM is geïnstalleerd (dit wordt meestal een "hostnaam lookup" verwezen naar). De DNS-servers die standaard worden gedefinieerd, behoren tot de [Google DNS](https://dns.google.com/)-service (maar dit kan eenvoudig via de configuratie worden gewijzigd). De exacte services waarmee wordt gecommuniceerd, kunnen worden geconfigureerd en zijn afhankelijk van de manier waarop u het pakket configureert. In het geval dat u functionaliteit gebruikt die wordt geboden door het systeem waarop CIDRAM is geïnstalleerd, moet u contact opnemen met uw systeembeheerder om te bepalen naar welke routes hostnaam lookups moeten worden gebruikt. Hostnaam lookups kunnen worden voorkomen in CIDRAM door de betreffende modules te vermijden of door de pakketconfiguratie aan te passen aan uw behoeften.
+Als u functies of modules gebruikt die bedoeld zijn om met hostnamen te werken (zoals bijvoorbeeld de "slechte hosts blokkermodule", "tor project exit nodes block module", of "zoekmachineverificatie"), moet CIDRAM op de een of andere manier de hostnaam van inkomende verzoeken kunnen verkrijgen. Meestal doet het dit door de hostnaam van het IP-adres van inkomende verzoeken bij een DNS-server op te vragen, of door de informatie op te vragen via functionaliteit van het systeem waarop CIDRAM is geïnstalleerd (dit wordt meestal een "hostnaamlookup" genoemd). De DNS-servers die standaard zijn gedefinieerd, behoren tot de [Google DNS](https://dns.google.com/)-service (maar dit kan eenvoudig via de configuratie worden gewijzigd). Met welke services precies wordt gecommuniceerd, is configureerbaar en hangt af van hoe u het pakket configureert. Als u functionaliteit gebruikt van het systeem waarop CIDRAM is geïnstalleerd, moet u contact opnemen met uw systeembeheerder om te bepalen welke routes hostnaamlookups gebruiken. Hostnaamlookups kunnen in CIDRAM worden voorkomen door de betreffende modules te vermijden, of door de pakketconfiguratie aan uw behoeften aan te passen.
 
-*Relevante configuratie-opties:*
+*Relevante configuratierichtlijnen:*
 - `general` -> `allow_gethostbyaddr_lookup`
 - `general` -> `default_dns`
 - `general` -> `force_hostname_lookup`
@@ -2350,51 +2350,51 @@ Als u functies of modules gebruikt die bedoeld zijn om met hostnamen te werken (
 
 ##### 9.2.1 VERIFICATIE VAN ZOEKMACHINES EN SOCIALE MEDIA
 
-Wanneer verificatie van zoekmachines is ingeschakeld, probeert CIDRAM "forward DNS-lookups" uit te voeren om te verifiëren of verzoeken die claimen afkomstig te zijn van zoekmachines authentiek zijn. Hetzelfde, wanneer verificatie van sociale media is ingeschakeld, CIDRAM doet hetzelfde voor schijnbare verzoeken van sociale media. Hiertoe gebruikt het de [Google DNS](https://dns.google.com/)-service om IP-adressen van de hostnamen van deze inkomende verzoeken op te lossen (in dit proces worden de hostnamen van deze inkomende verzoeken gedeeld met de service).
+Wanneer verificatie van zoekmachines is ingeschakeld, probeert CIDRAM "forward DNS-lookups" uit te voeren om te controleren of verzoeken die beweren van zoekmachines afkomstig te zijn, authentiek zijn. Wanneer verificatie van sociale media is ingeschakeld, doet CIDRAM hetzelfde voor ogenschijnlijke verzoeken van sociale media. Hiervoor gebruikt het de [Google DNS](https://dns.google.com/)-service om te proberen IP-adressen op te zoeken op basis van de hostnamen van deze inkomende verzoeken (in dit proces worden de hostnamen van deze inkomende verzoeken met de service gedeeld).
 
-*Relevante configuratie-opties:*
+*Relevante configuratierichtlijnen:*
 - `verification` -> `other`
 - `verification` -> `search_engines`
 - `verification` -> `social_media`
 
 ##### 9.2.2 CAPTCHA's
 
-CIDRAM ondersteunt CAPTCHA's. Ze nodig API-sleutels om correct te werken. Ze zijn standaard uitgeschakeld, maar kunnen worden ingeschakeld door de vereiste API-sleutels te configureren. Indien ingeschakeld, kan er communicatie plaatsvinden tussen de service en CIDRAM of de browser van de gebruiker. Dit kan mogelijk informatie overbrengen zoals het IP-adres van de gebruiker, de user-agent, het besturingssysteem, en andere details die beschikbaar zijn voor het verzoek.
+CIDRAM ondersteunt CAPTCHA's. Deze hebben API-sleutels nodig om correct te werken. Ze zijn standaard uitgeschakeld, maar kunnen worden ingeschakeld door de vereiste API-sleutels te configureren. Wanneer ze zijn ingeschakeld, kan er communicatie plaatsvinden tussen de service en CIDRAM of de browser van de gebruiker. Hierbij kan mogelijk informatie worden overgedragen zoals het IP-adres van de gebruiker, de user-agent, het besturingssysteem, en andere gegevens die bij het verzoek beschikbaar zijn.
 
 ##### 9.2.3 STOP FORUM SPAM
 
-[Stop Forum Spam](https://www.stopforumspam.com/) is een fantastische, vrij beschikbare service die kan helpen forums, blogs, en websites van spammers te beschermen. Het doet dit door een database van bekende spammers aan te bieden, en een API die kan worden gebruikt om te controleren of een IP-adres, gebruikersnaam, of e-mailadres in de database wordt vermeld.
+[Stop Forum Spam](https://www.stopforumspam.com/) is een fantastische, vrij beschikbare service die kan helpen om forums, blogs en websites tegen spammers te beschermen. Dit doet het door een database met bekende spammers aan te bieden, en een API die kan worden gebruikt om te controleren of een IP-adres, gebruikersnaam of e-mailadres in de database voorkomt.
 
-CIDRAM biedt een optionele module die gebruikmaakt van deze API om te controleren of het IP-adres van inkomende verzoeken bij een verdachte spammer hoort. Wanneer de module is geïnstalleerd en geactiveerd, kunnen de gebruikers IP-adressen worden gedeeld met de service in overeenstemming met de configuratie en het beoogde doel van de module.
+CIDRAM biedt een optionele module die deze API gebruikt om te controleren of het IP-adres van inkomende verzoeken van een vermoedelijke spammer is. Wanneer de module is geïnstalleerd en geactiveerd, kunnen IP-adressen van gebruikers met de service worden gedeeld, in overeenstemming met de configuratie en het beoogde doel van de module.
 
 ##### 9.2.4 ABUSEIPDB
 
-CIDRAM biedt een optionele module om misbruik van IP-adressen te blokkeren met behulp van de [AbuseIPDB](https://www.abuseipdb.com/) API. Wanneer de module is geïnstalleerd en geactiveerd, kunnen de gebruikers IP-adressen worden gedeeld met de service in overeenstemming met de configuratie en het beoogde doel van de module.
+CIDRAM biedt een optionele module om misbruikende IP-adressen te blokkeren met behulp van de [AbuseIPDB](https://www.abuseipdb.com/) API. Wanneer de module is geïnstalleerd en geactiveerd, kunnen IP-adressen van gebruikers met de service worden gedeeld, in overeenstemming met de configuratie en het beoogde doel van de module.
 
 ##### 9.2.5 BGPVIEW, IP-API
 
-CIDRAM biedt optionele modules voor het uitvoeren van ASN en landcode zoekopdrachten met behulp van de [BGPView](https://bgpview.io/) API en de [IP-API](https://ip-api.com/) API. Deze zoekopdrachten bieden de mogelijkheid om verzoeken te blokkeren of op de witte lijst te zetten op basis van hun ASN of land van herkomst. Wanneer een van deze is geïnstalleerd en geactiveerd, kunnen de gebruikers IP-adressen worden gedeeld met de service in overeenstemming met de configuratie en het beoogde doel van de module.
+CIDRAM biedt optionele modules om ASN- en landcode-lookups uit te voeren met behulp van de [BGPView](https://bgpview.io/) API en de [IP-API](https://ip-api.com/) API. Deze lookups maken het mogelijk om verzoeken te blokkeren of op de witte lijst te zetten op basis van hun ASN of land van herkomst. Wanneer een van deze modules is geïnstalleerd en geactiveerd, kunnen IP-adressen van gebruikers met de service worden gedeeld, in overeenstemming met de configuratie en het beoogde doel van de module.
 
 ##### 9.2.6 PROJECT HONEYPOT
 
-CIDRAM biedt een optionele module om misbruik van IP-adressen te blokkeren met behulp van de [Project Honeypot](https://www.projecthoneypot.org/) API. Wanneer de module is geïnstalleerd en geactiveerd, kunnen de gebruikers IP-adressen worden gedeeld met de service in overeenstemming met de configuratie en het beoogde doel van de module.
+CIDRAM biedt een optionele module om misbruikende IP-adressen te blokkeren met behulp van de [Project Honeypot](https://www.projecthoneypot.org/) API. Wanneer de module is geïnstalleerd en geactiveerd, kunnen IP-adressen van gebruikers met de service worden gedeeld, in overeenstemming met de configuratie en het beoogde doel van de module.
 
-#### 9.3 LOGGEN
+#### 9.3 LOGGING
 
-Te loggen is om een aantal redenen een belangrijk onderdeel van CIDRAM. Het kan moeilijk zijn om valse positieven te diagnosticeren en op te lossen wanneer de blokgebeurtenissen die deze veroorzaken niet worden vastgelegd. Zonder blokgebeurtenissen te loggen, kan het moeilijk zijn om precies vast te stellen hoe performant CIDRAM zich in een bepaalde context bevindt, en het kan moeilijk zijn om te bepalen waar zijn tekortkomingen kunnen zijn, en welke veranderingen nodig kunnen zijn voor de configuratie of signatures dienovereenkomstig, zodat het blijft functioneren zoals bedoeld. Ongeacht, loggen is misschien niet wenselijk voor alle gebruikers, en blijft volledig optioneel. In CIDRAM te loggen is standaard uitgeschakeld. Om dit in te schakelen, moet CIDRAM dienovereenkomstig worden geconfigureerd.
+Logging is om een aantal redenen een belangrijk onderdeel van CIDRAM. Het kan moeilijk zijn om valse positieven te diagnosticeren en op te lossen wanneer de blokgebeurtenissen die ze veroorzaken niet worden gelogd. Zonder blokgebeurtenissen te loggen, kan het moeilijk zijn om precies vast te stellen hoe goed CIDRAM in een bepaalde context presteert, en om te bepalen waar de tekortkomingen kunnen liggen, en welke wijzigingen in de configuratie of signatures nodig kunnen zijn, zodat het blijft functioneren zoals bedoeld. Desondanks is logging misschien niet voor alle gebruikers wenselijk, en blijft het volledig optioneel. In CIDRAM is logging standaard uitgeschakeld. Om dit in te schakelen, moet CIDRAM dienovereenkomstig worden geconfigureerd.
 
-Ook, als te loggen wettelijk toegestaan is, en voor zover dat wettelijk toegestaan is (bijvoorbeeld, de soorten informatie die kan worden vastgelegd, voor hoelang, en onder welke omstandigheden), kan variëren, afhankelijk van het rechtsgebied en de context waarin CIDRAM wordt geïmplementeerd (bijvoorbeeld, of u als een individu, als een bedrijf, en op commerciële of niet-commerciële basis opereert). Het kan daarom nuttig zijn om dit gedeelte zorgvuldig door te lezen.
+Daarnaast kan het, afhankelijk van het rechtsgebied en de context waarin CIDRAM wordt geïmplementeerd (bijvoorbeeld of u als individu of als rechtspersoon opereert, en al dan niet op commerciële basis), verschillen of logging wettelijk is toegestaan, en in welke mate (b.v., welke soorten informatie mogen worden gelogd, hoe lang, en onder welke omstandigheden). Het kan daarom nuttig zijn om dit gedeelte zorgvuldig door te lezen.
 
-CIDRAM kan informatie op verschillende manieren loggen, wat verschillende soorten informatie inhoudt, om verschillende redenen.
+CIDRAM kan op meerdere manieren loggen. Verschillende soorten logging betreffen verschillende soorten informatie, om verschillende redenen.
 
 ##### 9.3.0 BLOKGEBEURTENISSEN
 
-Het primaire type loggen dat CIDRAM kan uitvoeren, heeft betrekking op "blokgebeurtenissen". Dit type loggen heeft betrekking op wanneer CIDRAM een verzoek blokkeert, en kan in drie verschillende indelingen worden aangeboden:
+Het belangrijkste type logging dat CIDRAM kan uitvoeren, heeft betrekking op "blokgebeurtenissen". Dit type logging vindt plaats wanneer CIDRAM een verzoek blokkeert, en kan in drie verschillende indelingen worden aangeboden:
 - Door mensen leesbare logbestanden.
-- Apache-stijl logbestanden.
+- Logbestanden in Apache-stijl.
 - Geserialiseerde logbestanden.
 
-Een blokgebeurtenis, vastgelegd in een door mensen leesbaar logbestand, ziet er meestal als volgt uit (bijvoorbeeld):
+Een blokgebeurtenis die in een voor mensen leesbaar logbestand is vastgelegd, ziet er bijvoorbeeld meestal zo uit:
 
 ```
 ID: 1234
@@ -2410,157 +2410,160 @@ Gereconstrueerde URI: https://your-site.tld/index.php
 CAPTCHA State: Enabled.
 ```
 
-Diezelfde blokgebeurtenis, geregistreerd in een Apache-stijl logbestand, ziet er ongeveer zo uit:
+Dezelfde blokgebeurtenis, vastgelegd in een logbestand in Apache-stijl, zou er ongeveer zo uitzien:
 
 ```
 x.x.x.x - - [Day, dd Mon 20xx hh:ii:ss +0000] "GET /index.php HTTP/1.1" 200 xxxx "-" "Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.181 Safari/537.36"
 ```
 
-Een geregistreerde blokgebeurtenis bevat meestal de volgende informatie:
+Een gelogde blokgebeurtenis bevat meestal de volgende informatie:
 - Een ID-nummer dat verwijst naar de blokgebeurtenis.
 - De versie van CIDRAM die momenteel wordt gebruikt.
 - De datum en tijd waarop de blokgebeurtenis plaatsvond.
 - Het IP-adres van het geblokkeerde verzoek.
 - De hostnaam van het IP-adres van het geblokkeerde verzoek (indien beschikbaar).
 - Het aantal signatures dat door het verzoek is geactiveerd.
-- Verwijzingen naar de geactiveerd signatures.
-- Verwijzingen naar de redenen voor de blokgebeurtenis, en enkele standaard, gerelateerde foutopsporingsinformatie.
-- De user agent van het geblokkeerde verzoek (d.w.z., hoe de verzoekende entiteit zichzelf identificeerde bij het verzoek).
-- Een reconstructie van de identifier voor de oorspronkelijk aangevraagde bron.
-- De CAPTCHA state voor de huidige verzoek (indien relevant).
+- Verwijzingen naar de getriggerde signatures.
+- Verwijzingen naar de redenen voor de blokgebeurtenis, en enige bijbehorende basisinformatie voor foutopsporing.
+- De user-agent van het geblokkeerde verzoek (d.w.z., hoe de verzoekende entiteit zichzelf in het verzoek identificeerde).
+- Een reconstructie van de identifier van de oorspronkelijk aangevraagde bron.
+- De CAPTCHA-status van het huidige verzoek (indien relevant).
 
-*De configuratie richtlijnen die verantwoordelijk zijn voor dit type loggen, en voor elk van de drie beschikbare indelingen, zijn:*
+*De configuratierichtlijnen die verantwoordelijk zijn voor dit type logging, en voor elk van de drie beschikbare indelingen, zijn:*
 - `logging` -> `apache_style_log`
 - `logging` -> `serialised_log`
 - `logging` -> `standard_log`
 
-Wanneer deze richtlijnen leeg worden gelaten, blijft dit type logboek uitgeschakeld.
+Wanneer deze richtlijnen leeg worden gelaten, blijft dit type logging uitgeschakeld.
 
-##### 9.3.1 CAPTCHA LOGGEN
+##### 9.3.1 CAPTCHA-LOGGING
 
-Dit type loggen heeft specifiek betrekking op CAPTCHA-instanties, en gebeurt alleen op wanneer een gebruiker een CAPTCHA-instantie probeert te voltooien.
+Dit type logging heeft specifiek betrekking op CAPTCHA-instanties, en vindt alleen plaats wanneer een gebruiker een CAPTCHA-instantie probeert te voltooien.
 
-Een CAPTCHA-logsinvoer bevat het IP-adres van de gebruiker die probeert een CAPTCHA-instantie te voltooien, de datum en tijd waarop de poging heeft plaatsgevonden, en de CAPTCHA state. Een CAPTCHA-logsinvoer ziet er meestal als volgt uit (bijvoorbeeld):
+Een CAPTCHA-logvermelding bevat het IP-adres van de gebruiker die een CAPTCHA-instantie probeert te voltooien, de datum en tijd van de poging, en de CAPTCHA-status. Een CAPTCHA-logvermelding ziet er bijvoorbeeld meestal zo uit:
 
 ```
 IP-adres: x.x.x.x - Datum/Tijd: Day, dd Mon 20xx hh:ii:ss +0000 - CAPTCHA State: Succes!
 ```
 
-*De configuratie richtlijn die verantwoordelijk is voor CAPTCHA loggen is:*
+*De configuratierichtlijn die verantwoordelijk is voor CAPTCHA-logging is:*
 - `captcha` -> `log`
 
-##### 9.3.2 FRONTEND LOGGEN
+##### 9.3.2 FRONT-END-LOGGING
 
-Dit type loggen is bedoeld voor pogingen om bij de frontend in te loggen, en gebeurt alleen op wanneer een gebruiker zich probeert in te loggen bij de frontend (ervan uitgaande dat de frontend-toegang is ingeschakeld).
+Dit type logging heeft betrekking op inlogpogingen bij de front-end, en vindt alleen plaats wanneer een gebruiker probeert in te loggen bij de front-end (ervan uitgaande dat de toegang tot de front-end is ingeschakeld).
 
-Een frontend logsinvoer bevat het IP-adres van de gebruiker die probeert in te loggen, de datum en tijd waarop de poging heeft plaatsgevonden, en de resultaten van de poging (ingelogd succesvol of niet). Een frontend logsinvoer ziet er meestal als volgt uit (bijvoorbeeld):
+Een front-end-logvermelding bevat het IP-adres van de gebruiker die probeert in te loggen, de datum en tijd van de poging, en het resultaat van de poging (met succes ingelogd, of inloggen mislukt). Een front-end-logvermelding ziet er bijvoorbeeld meestal zo uit:
 
 ```
 x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Ingelogd.
 ```
 
-*De configuratie-optie die verantwoordelijk is voor de frontend toegang te loggen is:*
+*De configuratierichtlijn die verantwoordelijk is voor front-end-logging is:*
 - `frontend` -> `frontend_log`
 
 ##### 9.3.3 LOGROTATIE
 
-Mogelijk wilt u logs na een bepaalde periode opschonen, of mogelijk bent u wettelijk verplicht (d.w.z., de hoeveelheid tijd die het wettelijk toelaatbaar is om logs te bewaren, kan bij wet beperkt zijn). U kunt dit bereiken door datum/tijd-markeringen op te nemen in de namen van uw logbestanden, zoals gespecificeerd door uw pakketconfiguratie (b.v., `{yyyy}-{mm}-{dd}.log`), en vervolgens logrotatie in te schakelen (logrotatie stelt u in staat om enige actie in logbestanden uit te voeren wanneer de gespecificeerde limieten worden overschreden).
+Mogelijk wilt u logbestanden na een bepaalde periode opschonen, of bent u daartoe wettelijk verplicht (d.w.z., de tijd dat u logbestanden wettelijk mag bewaren, kan bij wet beperkt zijn). U kunt dit bereiken door datum/tijd-markeringen op te nemen in de namen van uw logbestanden, zoals gespecificeerd in uw pakketconfiguratie (b.v., `{yyyy}-{mm}-{dd}.log`), en vervolgens logrotatie in te schakelen (met logrotatie kunt u een actie op logbestanden uitvoeren wanneer opgegeven limieten worden overschreden).
 
-Bijvoorbeeld: Als ik wettelijk verplicht was om logs na 30 dagen te verwijderen, kon ik `{dd}.log` opgeven in de namen van mijn logbestanden (`{dd}` verwijst naar de dagen), de waarde van `log_rotation_limit` op 30 zetten, en de waarde van `log_rotation_action` op `Delete` zetten.
+Bijvoorbeeld: Als ik wettelijk verplicht was om logbestanden na 30 dagen te verwijderen, zou ik `{dd}.log` in de namen van mijn logbestanden kunnen opgeven (`{dd}` staat voor dagen), de waarde van `log_rotation_limit` op 30 kunnen zetten, en de waarde van `log_rotation_action` op `Delete` kunnen zetten.
 
-Omgekeerd, als u verplicht bent om logs gedurende langere tijd te bewaren, kunt u überhaupt geen logrotatie gebruiken, of kunt u de waarde van `log_rotation_action` op `Archive` zetten, om logbestanden te comprimeren, waardoor de totale hoeveelheid schijfruimte die ze innemen, wordt verminderd.
+Omgekeerd, als u verplicht bent om logbestanden gedurende lange tijd te bewaren, kunt u ofwel helemaal geen logrotatie gebruiken, ofwel de waarde van `log_rotation_action` op `Archive` zetten om logbestanden te comprimeren, waardoor ze in totaal minder schijfruimte innemen.
 
-*Relevante configuratie-opties:*
+*Relevante configuratierichtlijnen:*
 - `logging` -> `log_rotation_action`
 - `logging` -> `log_rotation_limit`
 
 ##### 9.3.4 LOGTRUNCATIE
 
-Het is ook mogelijk om afzonderlijke logbestanden af te kappen als ze een bepaalde grootte overschrijden, als dit iets is dat u misschien nodig heeft, of zou willen doen.
+Het is ook mogelijk om afzonderlijke logbestanden af te kappen wanneer ze een bepaalde grootte overschrijden, als dit iets is dat u misschien nodig hebt of zou willen doen.
 
-*Relevante configuratie-opties:*
+*Relevante configuratierichtlijnen:*
 - `logging` -> `truncate`
 
-##### 9.3.5 IP-ADRES PSEUDONIMISATIE
+##### 9.3.5 PSEUDONIMISERING VAN IP-ADRESSEN
 
-Ten eerste, als u niet bekend bent met de term, "pseudonimisatie" verwijst naar de verwerking van persoonsgegevens als zodanig, zodat deze niet meer kan worden geïdentificeerd aan een specifieke persoon zonder aanvullende informatie, en op voorwaarde dat dergelijke aanvullende informatie afzonderlijk wordt bijgehouden en onderworpen wordt aan technische en organisatorische maatregelen om ervoor te zorgen dat persoonsgegevens niet kunnen worden geïdentificeerd aan een natuurlijke persoon.
+Ten eerste, als u niet bekend bent met de term: "pseudonimisering" verwijst naar het zodanig verwerken van persoonsgegevens dat ze zonder aanvullende informatie niet meer aan een specifieke betrokkene kunnen worden gekoppeld, op voorwaarde dat die aanvullende informatie afzonderlijk wordt bewaard en onderworpen is aan technische en organisatorische maatregelen om ervoor te zorgen dat persoonsgegevens niet aan een natuurlijke persoon kunnen worden gekoppeld.
 
-De volgende bronnen kunnen helpen om het in meer detail uit te leggen:
+De volgende bronnen kunnen helpen om dit in meer detail uit te leggen:
 - [[privacycompany.eu] Wat is het verschil tussen pseudonimiseren en anonimiseren van persoonsgegevens en wat zijn de gevolgen?](https://www.privacycompany.eu/blog-wat-is-het-verschil-tussen-pseudonimiseren-en-anonimiseren-van-persoonsgegevens-en-wat-zijn-de-gevolgen/)
 - [[nen.nl] Pseudonimisatie](https://www.nen.nl/Normontwikkeling/Pseudonimisatie.htm)
 - [[considerati.com] Anonimiseren en pseudonimiseren: wat is het verschil en wat is het belang ervan?](https://www.considerati.com/nl/publicaties/blog/anonimiseren-en-pseudonimiseren-wat-is-het-verschil-en-wat-is-het-belang-ervan/)
 - [[Wikipedia] Pseudonimiseren](https://nl.wikipedia.org/wiki/Pseudonimiseren)
 
-In sommige omstandigheden kan het wettelijk verplicht zijn om PII die is verzameld, verwerkt, of opgeslagen, te anonimiseren of te pseudonimiseren. Hoewel dit concept al geruime tijd bestaat, GDPR/DSGVO vermeldt, en moedigt specifiek "pseudonimisatie".
+In sommige omstandigheden kunt u wettelijk verplicht zijn om PII die is verzameld, verwerkt of opgeslagen, te anonimiseren of te pseudonimiseren. Hoewel dit concept al geruime tijd bestaat, wordt "pseudonimisering" met name in de GDPR/DSGVO/AVG genoemd en specifiek aangemoedigd.
 
-CIDRAM kan IP-adressen pseudonimiseren wanneer ze worden geregistreerd, als dit iets is dat u misschien nodig heeft, of zou willen doen. Wanneer CIDRAM IP-adressen pseudonimiseert, wanneer geregistreerd, het laatste octet van IPv4-adressen, en alles na het tweede deel van IPv6-adressen wordt weergegeven door een "x" (effectief afronding van IPv4-adressen naar het initiële adres van het 24e subnet waar ze in factoreren, en IPv6-adressen naar het initiële adres van het 32e subnet waar ze in factoreren).
+CIDRAM kan IP-adressen pseudonimiseren wanneer ze worden gelogd, als dit iets is dat u misschien nodig hebt of zou willen doen. Wanneer CIDRAM IP-adressen bij het loggen pseudonimiseert, worden het laatste octet van IPv4-adressen, en alles na het tweede deel van IPv6-adressen, weergegeven als een "x" (waarmee IPv4-adressen in feite worden afgerond naar het beginadres van het 24e subnet waarvan ze deel uitmaken, en IPv6-adressen naar het beginadres van het 32e subnet waarvan ze deel uitmaken).
 
-*Notitie: Het pseudonimisatieproces van het IP-adres van CIDRAM heeft geen invloed op de IP-trackingfunctie van CIDRAM. Als dit een probleem voor u is, is het misschien het beste om IP-tracking volledig uit te schakelen.*
+*Notitie: De pseudonimisering van IP-adressen door CIDRAM heeft geen invloed op de IP-trackingfunctie van CIDRAM. Als dit een probleem voor u is, is het misschien het beste om IP-tracking volledig uit te schakelen.*
 
-*Relevante configuratie-opties:*
+*Relevante configuratierichtlijnen:*
 - `legal` -> `pseudonymise_ip_addresses`
 
-##### 9.3.6 HET WEGLATEN VAN LOGINFORMATIE
+##### 9.3.6 LOGINFORMATIE WEGLATEN
 
-Als u nog een stap verder wilt gaan door te voorkomen dat specifieke soorten informatie volledig worden vastgelegd, is dit ook mogelijk. Raadpleeg op de configuratiepagina de configuratierichtlijn `fields` om te bepalen welke velden worden weergegeven in logboekvermeldingen en op de pagina "Toegang Geweigerd".
+Als u nog een stap verder wilt gaan door te voorkomen dat bepaalde soorten informatie überhaupt worden gelogd, is dit ook mogelijk. Raadpleeg op de configuratiepagina de configuratierichtlijn `fields` om te bepalen welke velden in logboekvermeldingen en op de pagina "Toegang Geweigerd" verschijnen.
 
 ![fields](https://raw.githubusercontent.com/CIDRAM/Docs/master/assets/fields.png)
 
-*Notitie: Er is geen reden om IP-adressen te pseudonimiseren wanneer ze volledig uit logs worden weggelaten.*
+*Notitie: Er is geen reden om IP-adressen te pseudonimiseren wanneer ze helemaal niet in logbestanden worden opgenomen.*
 
-*Relevante configuratie-opties:*
+*Relevante configuratierichtlijnen:*
 - `general` -> `fields`
 
 ##### 9.3.7 STATISTIEKEN
 
-CIDRAM is optioneel in staat om statistieken bij te houden, zoals het totale aantal blokgebeurtenissen of CAPTCHA-instanties die zijn opgetreden sinds een bepaald tijdstip. Deze functie is standaard uitgeschakeld, maar kan worden ingeschakeld via de pakketconfiguratie. Deze functie houdt alleen het totale aantal opgetreden gebeurtenissen bij en bevat geen informatie over specifieke gebeurtenissen (en moet daarom niet als PII worden beschouwd).
+CIDRAM kan optioneel statistieken bijhouden, zoals het totale aantal blokgebeurtenissen of CAPTCHA-instanties die sinds een bepaald tijdstip hebben plaatsgevonden. Deze functie is standaard uitgeschakeld, maar kan via de pakketconfiguratie worden ingeschakeld. Deze functie houdt alleen het totale aantal gebeurtenissen bij, en bevat geen informatie over specifieke gebeurtenissen (en moet daarom niet als PII worden beschouwd).
 
-*Relevante configuratie-opties:*
+*Relevante configuratierichtlijnen:*
 - `general` -> `statistics`
 
 ##### 9.3.8 ENCRYPTIE
 
-CIDRAM codeert de cache of logboekinformatie niet. [Encryptie](https://nl.wikipedia.org/wiki/Encryptie) voor de cache en logs kunnen in de toekomst worden geïntroduceerd, maar er zijn momenteel geen specifieke plannen voor. Als u zich zorgen maakt over ongeautoriseerde derden die toegang krijgen tot delen van CIDRAM die mogelijk PII of gevoelige informatie bevatten, zoals de cache of logbestanden, raad ik CIDRAM aan niet te installeren op een openbare locatie (b.v., installeer CIDRAM buiten de standaard `public_html` directory of gelijkwaardig daarvan beschikbaar voor de meeste standaard webservers) en dat de juiste beperkende machtigingen worden afgedwongen voor de directory waar deze zich bevindt (in het bijzonder, voor de vault directory). Als dat niet voldoende is om uw zorgen weg te nemen, configureer dan CIDRAM als zodanig dat de soorten informatie die uw zorgen veroorzaken, niet zullen worden verzameld of ingelogd (zoals door loggen uit te schakelen).
+CIDRAM versleutelt de cache of logboekinformatie niet. [Encryptie](https://nl.wikipedia.org/wiki/Encryptie) van de cache en logbestanden wordt mogelijk in de toekomst ingevoerd, maar er zijn momenteel geen specifieke plannen voor. Als u zich zorgen maakt over onbevoegde derden die toegang krijgen tot delen van CIDRAM die PII of gevoelige informatie kunnen bevatten, zoals de cache of logbestanden, raad ik u aan CIDRAM niet op een openbaar toegankelijke locatie te installeren (installeer CIDRAM b.v. buiten de standaard map `public_html`, of het equivalent daarvan bij de meeste standaard webservers), en op de map waarin het zich bevindt (in het bijzonder de vault-map) passende, beperkende machtigingen af te dwingen. Als dat niet voldoende is om uw zorgen weg te nemen, configureer CIDRAM dan zo dat de soorten informatie die uw zorgen veroorzaken, überhaupt niet worden verzameld of gelogd (zoals door logging uit te schakelen).
 
 #### 9.4 COOKIES
 
-CIDRAM zet [cookies](https://nl.wikipedia.org/wiki/Cookie_(internet)) op twee punten in zijn codebase. Ten eerste, afhankelijk van hoe `lockto` is geconfigureerd, kan CIDRAM een cookie plaatsen om te onthouden wanneer een gebruiker een CAPTCHA heeft voltooid. Ten tweede, wanneer een gebruiker zich met succes ingelogd bij de frontend, stelt CIDRAM een cookie in om de gebruiker te kunnen onthouden voor volgende verzoeken (d.w.z., cookies worden gebruikt om de gebruiker te authenticeren voor een login-sessie).
+CIDRAM plaatst op twee punten in zijn codebase [cookies](https://nl.wikipedia.org/wiki/Cookie_(internet)). Ten eerste kan CIDRAM, afhankelijk van hoe `lockto` is geconfigureerd, een cookie plaatsen om te onthouden wanneer een gebruiker een CAPTCHA heeft voltooid. Ten tweede plaatst CIDRAM, wanneer een gebruiker met succes inlogt bij de front-end, een cookie om de gebruiker bij volgende verzoeken te kunnen onthouden (d.w.z., cookies worden gebruikt om de gebruiker voor een inlogsessie te authenticeren).
 
-In beide gevallen worden cookiewaarschuwingen prominent weergegeven (als het relevant is), waardoor de gebruiker wordt gewaarschuwd dat cookies worden ingesteld als deze zich bezighouden met de relevante acties. Cookies zijn niet ingesteld op andere punten in de codebase.
+In beide gevallen worden cookiewaarschuwingen duidelijk weergegeven (indien van toepassing), die de gebruiker waarschuwen dat er cookies worden geplaatst als deze de betreffende handelingen verricht. Op andere punten in de codebase worden geen cookies geplaatst.
 
-*Notitie: De "onzichtbare" CAPTCHA-API's zijn mogelijk incompatibel met de cookiewetgeving in sommige rechtsgebieden, en moet worden vermeden door websites die onder dergelijke wetgeving vallen. Kiezen om in plaats daarvan de andere meegeleverde API's te gebruiken, of gewoon CAPTCHA volledig uitschakelen, kan de voorkeur hebben.*
+*Notitie: De "onzichtbare" CAPTCHA-API's zijn in sommige rechtsgebieden mogelijk niet verenigbaar met de cookiewetgeving, en moeten worden vermeden door websites die onder dergelijke wetgeving vallen. Het kan de voorkeur hebben om in plaats daarvan de andere aangeboden API's te gebruiken, of CAPTCHA's gewoon volledig uit te schakelen.*
 
-*Relevante configuratie-opties:*
+*Relevante configuratierichtlijnen:*
 - `captcha` -> `lockto`
 - `captcha` -> `api`
 
 #### 9.5 MARKETING EN ADVERTEREN
 
-CIDRAM verzamelt of verwerkt geen informatie voor marketing of advertentie doeleinden, en verkoopt of profiteert niet van verzamelde of geregistreerde informatie. CIDRAM is geen commerciële onderneming, en houdt geen verband met commerciële belangen, dus het zou geen zin hebben om deze dingen te doen. Dit is sinds het begin van het project het geval geweest, en is nog steeds het geval. Bovendien zou het doen van deze dingen contraproductief zijn ten opzichte van de geest en het beoogde doel van het project als geheel, en zolang ik het project blijf onderhouden, zal het nooit gebeuren.
+CIDRAM verzamelt of verwerkt geen informatie voor marketing- of advertentiedoeleinden, en verkoopt verzamelde of gelogde informatie niet en verdient er niets aan. CIDRAM is geen commerciële onderneming, en houdt geen verband met commerciële belangen, dus het zou geen zin hebben om deze dingen te doen. Dit is al sinds het begin van het project het geval, en is nog steeds het geval. Bovendien zou het doen van deze dingen indruisen tegen de geest en het beoogde doel van het project als geheel, en zolang ik het project blijf onderhouden, zal dit nooit gebeuren.
 
 #### 9.6 PRIVACYBELEID
 
-In sommige omstandigheden kan het wettelijk verplicht zijn om duidelijk een link naar uw privacybeleid te tonen op alle pagina's en secties van uw website. Dit kan belangrijk zijn als middel om ervoor te zorgen dat gebruikers goed geïnformeerd zijn over uw exacte privacypraktijken, de soorten PII die u verzamelt, en hoe u van plan bent om het te gebruiken. Om een dergelijke link op de pagina "Toegang Geweigerd" van CIDRAM te kunnen opnemen, wordt een configuratie-optie verstrekt om de URL van uw privacybeleid op te geven.
+In sommige omstandigheden kunt u wettelijk verplicht zijn om op alle pagina's en onderdelen van uw website duidelijk een link naar uw privacybeleid weer te geven. Dit kan belangrijk zijn om ervoor te zorgen dat gebruikers goed geïnformeerd zijn over uw exacte privacypraktijken, de soorten PII die u verzamelt, en hoe u van plan bent deze te gebruiken. Om zo'n link op de pagina "Toegang Geweigerd" van CIDRAM te kunnen opnemen, is er een configuratierichtlijn waarmee u de URL van uw privacybeleid kunt opgeven.
 
-*Notitie: Het wordt ten zeerste aanbevolen dat uw pagina met privacybeleid niet achter de bescherming van CIDRAM wordt geplaatst. Als CIDRAM uw privacybeleid pagina beschermt, en een door CIDRAM geblokkeerde gebruiker op de koppeling naar uw privacybeleid klikt, worden ze gewoon opnieuw geblokkeerd, en kunnen ze uw privacybeleid niet zien. Idealiter moet u een koppeling maken naar een statische kopie van uw privacybeleid, zoals een HTML-pagina of een niet-gecodeerd bestand dat niet door CIDRAM wordt beschermd.*
+*Notitie: Het wordt ten zeerste aanbevolen om uw pagina met het privacybeleid niet achter de bescherming van CIDRAM te plaatsen. Als CIDRAM uw privacybeleidspagina beschermt, en een door CIDRAM geblokkeerde gebruiker op de link naar uw privacybeleid klikt, wordt deze gewoon opnieuw geblokkeerd, en kan uw privacybeleid niet zien. Idealiter linkt u naar een statische kopie van uw privacybeleid, zoals een HTML-pagina of een plattetekstbestand dat niet door CIDRAM wordt beschermd.*
 
-*Relevante configuratie-opties:*
+*Relevante configuratierichtlijnen:*
 - `legal` -> `privacy_policy`
 
 #### 9.7 GDPR/DSGVO/AVG
 
-De Algemene Verordening Gegevensbescherming (AVG, of GDPR/DSGVO) is een verordening van de Europese Unie, die met ingang van 25 Mei 2018 in werking treedt. Het primaire doel van de verordening is om burgers en inwoners van de EU controle te geven over hun eigen persoonsgegevens, en om regelgeving binnen de EU te verenigen met betrekking tot privacy en persoonsgegevens.
+De Algemene Verordening Gegevensbescherming (AVG, of GDPR/DSGVO) is een verordening van de Europese Unie, die op 25 mei 2018 van toepassing is geworden. Het primaire doel van de verordening is om burgers en inwoners van de EU controle te geven over hun eigen persoonsgegevens, en om de regelgeving binnen de EU met betrekking tot privacy en persoonsgegevens te harmoniseren.
 
-De verordening bevat specifieke bepalingen met betrekking tot de verwerking van "[persoonsgegevens](https://nl.wikipedia.org/wiki/Persoonsgegevens)" (PII) van alle "betrokkenen" (elke geïdentificeerde of identificeerbare natuurlijke persoon) vanuit of binnen de EU. Om aan de regelgeving te voldoen, moeten "ondernemingen" (zoals bepaald door de verordening), en alle relevante systemen en processen moeten standaard "[privacy by design](https://autoriteitpersoonsgegevens.nl/nl/zelf-doen/privacycheck/privacy-design)" implementeren, moet de hoogst mogelijke privacy-instellingen gebruiken, moet de nodige waarborgen implementeren voor alle opgeslagen of verwerkte informatie (inclusief, maar niet beperkt tot, de implementatie van pseudonimisering of volledige anonimisering van gegevens), moet duidelijk en ondubbelzinnig verklaren welke soorten gegevens zij verzamelen, hoe zij deze verwerken, om welke redenen, hoe lang zij deze bewaren, en of zij deze gegevens delen met derden, de soorten gegevens die met derden worden gedeeld, hoe, waarom, enzovoort.
+De verordening bevat specifieke bepalingen over de verwerking van "[persoonsgegevens](https://nl.wikipedia.org/wiki/Persoonsgegevens)" (PII) van "betrokkenen" (elke geïdentificeerde of identificeerbare natuurlijke persoon) vanuit of binnen de EU. Om aan de verordening te voldoen, moeten "ondernemingen" (zoals gedefinieerd door de verordening), en alle relevante systemen en processen, standaard "[privacy by design](https://autoriteitpersoonsgegevens.nl/nl/zelf-doen/privacycheck/privacy-design)" implementeren, de hoogst mogelijke privacy-instellingen gebruiken, de nodige waarborgen implementeren voor alle opgeslagen of verwerkte informatie (inclusief, maar niet beperkt tot, pseudonimisering of volledige anonimisering van gegevens), en duidelijk en ondubbelzinnig verklaren welke soorten gegevens zij verzamelen, hoe zij deze verwerken, om welke redenen, hoe lang zij deze bewaren, en of zij deze gegevens met derden delen, welke soorten gegevens met derden worden gedeeld, hoe, waarom, enzovoort.
 
-Gegevens worden mogelijk niet verwerkt tenzij er een wettelijke basis is om dit te doen, zoals bepaald door de verordening. In het algemeen betekent dit dat om de gegevens van een betrokkene op een wettige basis te verwerken, dit moet worden gedaan in overeenstemming met wettelijke verplichtingen, of alleen moet worden gedaan nadat de betrokkene expliciete, goed geïnformeerde, ondubbelzinnige toestemming heeft verkregen.
+Gegevens mogen niet worden verwerkt, tenzij daarvoor een wettelijke grondslag bestaat, zoals gedefinieerd door de verordening. In het algemeen betekent dit dat de gegevens van een betrokkene alleen rechtmatig kunnen worden verwerkt om aan wettelijke verplichtingen te voldoen, of nadat de betrokkene uitdrukkelijke, goed geïnformeerde en ondubbelzinnige toestemming heeft gegeven.
 
-Omdat aspecten van de verordening in de loop van de tijd kunnen evolueren, om de verspreiding van verouderde informatie te voorkomen, is het wellicht beter om de verordening te leren van een gezaghebbende bron, in tegenstelling tot het simpelweg opnemen van de relevante informatie hier in de documentatie van het pakket (die uiteindelijk verouderd kan raken naarmate de regelgeving evolueert).
+Omdat aspecten van de verordening in de loop van de tijd kunnen veranderen, is het, om de verspreiding van verouderde informatie te voorkomen, wellicht beter om via een gezaghebbende bron kennis te nemen van de verordening, in plaats van de relevante informatie simpelweg hier in de documentatie van het pakket op te nemen (die uiteindelijk verouderd kan raken naarmate de verordening verandert).
 
-[EUR-Lex](https://eur-lex.europa.eu/) (een deel van de officiële website van de Europese Unie dat informatie biedt over EU-wetgeving) biedt uitgebreide informatie over GDPR/DSGVO/AVG, beschikbaar in 24 verschillende talen (op het moment dat dit wordt geschreven), en beschikbaar om te downloaden in PDF-formaat. Ik zou zeker aanraden om de informatie die ze bieden te lezen, om meer te leren over GDPR/DSGVO/AVG:
+[EUR-Lex](https://eur-lex.europa.eu/) (een onderdeel van de officiële website van de Europese Unie dat informatie biedt over EU-wetgeving) biedt uitgebreide informatie over GDPR/DSGVO/AVG, beschikbaar in 24 verschillende talen (op het moment van schrijven), en te downloaden in PDF-formaat. Ik raad zeker aan om de informatie die zij bieden te lezen, om meer te leren over GDPR/DSGVO/AVG:
 - [VERORDENING (EU) 2016/679 VAN HET EUROPEES PARLEMENT EN DE RAAD](https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=celex:32016R0679)
 
-Als alternatief is er een kort (niet-gezaghebbende) overzicht van GDPR/DSGVO/AVG beschikbaar op Wikipedia:
+[Intersoft Consulting](https://www.intersoft-consulting.de/) biedt ook uitgebreide informatie over GDPR/DSGVO/AVG, beschikbaar in het Duits en Engels, die nuttig kan zijn om meer te leren over GDPR/DSGVO/AVG:
+- [General Data Protection Regulation (GDPR) – Final text neatly arranged](https://gdpr-info.eu/)
+
+Als alternatief is er op Wikipedia een kort (niet-gezaghebbend) overzicht van GDPR/DSGVO/AVG beschikbaar:
 - [Algemene verordening gegevensbescherming](https://nl.wikipedia.org/wiki/Algemene_verordening_gegevensbescherming)
 
 ---
@@ -2570,47 +2573,47 @@ Als alternatief is er een kort (niet-gezaghebbende) overzicht van GDPR/DSGVO/AVG
 
 #### 10.0 Upgraden naar CIDRAM v3
 
-Er zijn aanzienlijke verschillen tussen v3 en eerdere hoofdversies. Belangrijk is dat de manier waarop ingangspunten werken, de manier waarop modules zijn gestructureerd, en de manier waarop de updater werkt voor v3 anders is dan de manier waarop die dingen werkten voor eerdere hoofdversies. Vanwege deze verschillen is het uitvoeren van een nieuwe installatie de beste manier om te upgraden naar v3 van eerdere hoofdversies.
+Er zijn aanzienlijke verschillen tussen v3 en eerdere hoofdversies. Belangrijk is dat de manier waarop ingangspunten werken, de manier waarop modules zijn gestructureerd, en de manier waarop de updater werkt, in v3 anders zijn dan in eerdere hoofdversies. Vanwege deze verschillen is een nieuwe installatie de beste manier om van eerdere hoofdversies naar v3 te upgraden.
 
-Als u uw configuratie en uw aanvullende regels wilt behouden, gaat u voordat u met het upgradeproces begint naar de front-end back-up-pagina. Van daaruit kunnen configuratie en aanvullende regels worden geëxporteerd. Bij het exporteren wordt een bestand gedownload. Na het upgraden naar de nieuwe hoofdversie kan dat bestand worden gebruikt om de eerder geëxporteerde gegevens naar de installatie te importeren.
+Als u uw configuratie en uw aanvullende regels wilt behouden, gaat u, voordat u met het upgraden begint, naar de back-up-pagina van de front-end. Van daaruit kunnen de configuratie en aanvullende regels worden geëxporteerd. Bij het exporteren wordt een bestand gedownload. Na het upgraden naar de nieuwe hoofdversie kan dat bestand worden gebruikt om de eerder geëxporteerde gegevens in de installatie te importeren.
 
-Vanwege wijzigingen in de manier waarop modules zijn gestructureerd, zouden modules die bedoeld waren voor eerdere hoofdversies moeten worden herschreven om correct te werken voor v3. Directe migratie werkt niet. Hetzelfde geldt voor evenementen.
+Vanwege wijzigingen in de manier waarop modules zijn gestructureerd, moeten modules die voor eerdere hoofdversies bedoeld waren, worden herschreven om correct te werken in v3. Directe migratie werkt niet. Hetzelfde geldt voor gebeurtenissen.
 
-De manier waarop signatuurbestanden zijn gestructureerd, is niet veranderd, dus signatuurbestanden die bedoeld zijn voor eerdere hoofdversies kunnen zonder problemen rechtstreeks naar v3 worden gemigreerd.
+De manier waarop signatuurbestanden zijn gestructureerd, is niet veranderd, dus signatuurbestanden die voor eerdere hoofdversies bedoeld zijn, kunnen rechtstreeks naar v3 worden gemigreerd, zonder dat er problemen worden verwacht.
 
-Een nieuwe toevoeging sinds v3, modules, signatuurbestanden, en gebeurtenissen hebben elk hun eigen speciale mappen (dus voor v3 zouden ze elk naar hun respectievelijke speciale mappen gaan, in plaats van naar de root van de vault).
+Sinds v3 hebben modules, signatuurbestanden en gebeurtenissen elk hun eigen speciale map (in v3 gaan ze dus elk naar hun eigen map, in plaats van naar de root van de vault).
 
-Sommige signatuurbestanden, modules, en blokkeerlijsten die openbaar beschikbaar waren voor eerdere hoofdversies, zijn verouderd, dus niet alles zal beschikbaar zijn voor v3. In de meeste gevallen zullen ze toch niet nodig zijn, vanwege nieuwe functies en kernfunctionaliteit die zijn toegevoegd sinds v3.
+Sommige signatuurbestanden, modules en blokkeerlijsten die openbaar beschikbaar waren voor eerdere hoofdversies, zijn verouderd, dus niet alles zal beschikbaar zijn voor v3. In de meeste gevallen zullen ze toch niet nodig zijn, vanwege de nieuwe functies en kernfunctionaliteit die sinds v3 zijn toegevoegd.
 
-Er zijn enkele subtiele wijzigingen in de manier waarop aanvullende regels zijn gestructureerd en er zijn wijzigingen in de configuratie, maar als u de import/export functie op de front-end back-up-pagina gebruikt, hoeft u niets handmatig te herschrijven, aan te passen, of opnieuw te maken. Bij het importeren weet CIDRAM wat er nodig is en regelt het automatisch voor u.
+Er zijn enkele subtiele wijzigingen in de manier waarop aanvullende regels zijn gestructureerd, en er zijn wijzigingen in de configuratie, maar als u de import/export-functie op de back-up-pagina van de front-end gebruikt, hoeft u niets handmatig te herschrijven, aan te passen of opnieuw te maken. Bij het importeren weet CIDRAM wat er nodig is, en regelt het dit automatisch voor u.
 
-Raadpleeg het [v3-changelog](https://github.com/CIDRAM/CIDRAM/blob/v3/Changelog.md#v300) voor een lijst met de wijzigingen die door v3 zijn geïntroduceerd (b.v., toegevoegde functies, verwijderde functies, enz).
+Raadpleeg de [v3-changelog](https://github.com/CIDRAM/CIDRAM/blob/v3/Changelog.md#v300) voor een lijst met de wijzigingen die door v3 zijn geïntroduceerd (b.v., toegevoegde functies, verwijderde functies, enz.).
 
 #### 10.1 Upgraden naar CIDRAM v4 vanaf een versie ouder dan CIDRAM v3
 
 Zie hierboven: Een nieuwe installatie wordt aanbevolen.
 
-#### 10.2 Upgraden naar CIDRAM v4 van CIDRAM v3
+#### 10.2 Upgraden naar CIDRAM v4 vanaf CIDRAM v3
 
-1. Ga eerst naar de front-end updates pagina en zorg ervoor dat u alle beschikbare updates installeert. Hiermee wordt gegarandeerd dat code die recentelijk is geschreven en die nodig is voor het correct upgraden van hoofdversies is beschikbaar voor de updater. Bovendien wordt hiermee de hoeveelheid werk verminderd die de updater moet uitvoeren bij het later upgraden van hoofdversies.
+1. Ga eerst naar de updates-pagina van de front-end, en als er updates beschikbaar zijn, installeer deze dan allemaal. Zo is recenter geschreven code die nodig kan zijn om hoofdversies correct te upgraden, beschikbaar voor de updater, en wordt ook de hoeveelheid werk verminderd die de updater later bij het upgraden van hoofdversies moet verrichten.
 
-2. Ga naar de front-end configuratie pagina en zoek naar __`frontend➡remotes`__. Verander de `/v3/` in de lijst naar `/v4/`. Klik op bijwerken om uw configuratie op te slaan. Hiermee wordt de updater verteld dat hij op de juiste locatie naar updates moet zoeken.
+2. Ga naar de configuratiepagina van de front-end en zoek __`frontend➡remotes`__. Verander in de lijst `/v3/` in `/v4/`. Klik op "Bijwerken" om uw configuratie op te slaan. Deze wijziging vertelt de updater dat hij bij het zoeken naar updates de bedoelde hoofdversie moet gebruiken.
 
-3. Ga naar de front-end back-up pagina. Selecteer exporteer, vink de selectievakjes voor configuratie, statistieken, en aanvullende regels aan, en druk vervolgens op OK om een back-up te downloaden. Er zijn enkele wijzigingen. B.v., de actie "log niet het verzoek" is verwijderd uit de aanvullende regels (de optie "onderdrukken logboekregistratie" kan in plaats daarvan worden gebruikt om hetzelfde te bereiken). U moet deze back-up na de upgrade importeren naar CIDRAM.
+3. Ga naar de back-up-pagina van de front-end. Selecteer "Exporteer", vink de selectievakjes voor configuratie, statistieken en aanvullende regels aan, en druk vervolgens op OK om een back-up te downloaden. Er zijn enkele wijzigingen. B.v., de actie "log niet het verzoek" is uit de aanvullende regels verwijderd (de optie "Onderdrukken logboekregistratie" kan in plaats daarvan worden gebruikt om hetzelfde te bereiken). U moet deze back-up na het upgraden weer in CIDRAM importeren.
 
-4. Ga terug naar de front-end updates pagina. Updates voor de nieuwe hoofdversie zouden nu moeten verschijnen. Om time-outs te voorkomen, eerst proberen om alleen de CIDRAM Core of de CIDRAM Front-End bij te werken voordat u alles bijwerkt (omdat beide afhankelijk zijn van elkaar, bijwerken van één ervan sowieso automatisch beide moeten bijwerken). Omdat de paginastructuur en CSS-stijl voor de front-end aanzienlijk zijn gewijzigd tussen de grote versies, na de update kan het in eerste instantie kapot lijken. Dat is niet het geval. Ga naar een andere front-end pagina en druk op Ctrl+F5 om een harde vernieuwing uit te voeren (dat wil zeggen een vernieuwing waarbij de browser een nieuwe kopie van de CSS-stijl en andere randapparatuur ophaalt in plaats van te vertrouwen op de cache). De paginastructuur en CSS-stijl zouden dan correct moeten verschijnen. Als dat niet het geval is, probeer dan de cache van uw browser te wissen.
+4. Ga terug naar de updates-pagina van de front-end. Nu zouden de updates voor de nieuwe hoofdversie moeten verschijnen. Om time-outs te voorkomen, probeert u eerst alleen de CIDRAM Core of de CIDRAM Front-End bij te werken voordat u alles bijwerkt (omdat beide van elkaar afhankelijk zijn, zou het bijwerken van één ervan hoe dan ook automatisch beide moeten bijwerken). Omdat de paginastructuur en CSS-opmaak van de front-end tussen de hoofdversies aanzienlijk zijn veranderd, kan deze na het bijwerken in eerste instantie kapot lijken; dit is te verwachten. Ga naar een andere pagina van de front-end en druk op Ctrl+F5 om te proberen een harde vernieuwing uit te voeren (d.w.z., een vernieuwing waarbij de browser een nieuwe kopie van de CSS-opmaak en andere bestanden ophaalt, in plaats van op de cache te vertrouwen). De paginastructuur en CSS-opmaak zouden dan correct moeten worden weergegeven. Als dat niet het geval is, probeer dan de cache van uw browser te wissen.
 
-5. Nu de core en de front-end zijn bijgewerkt en de paginastructuur en CSS-opmaak correct worden weergegeven, u kan de rest bijwerken. Ga terug naar de front-end updates pagina en, als u de knop bovenaan de pagina ziet, klik op bijwerken alles.
+5. Nu de core en de front-end zijn bijgewerkt, en de paginastructuur en CSS-opmaak correct worden weergegeven, kunt u al het overige bijwerken. Ga terug naar de updates-pagina van de front-end, en als u de knop bovenaan de pagina ziet, klik dan op "Bijwerken alles".
 
-6. Om er zeker van te zijn dat er geen slechte updates of corrupte bestanden in de installatie zitten en dat alles in orde is, klikt u op repareren alles. Dit zal zelden een echt probleem zijn, maar het is beter om het zekere voor het onzekere te nemen.
+6. Om er zeker van te zijn dat er geen slechte updates of corrupte bestanden in de installatie zijn achtergebleven, en dat alles in orde is, klikt u op "Repareren alles". Dit is zelden nodig, maar het is een zinvolle voorzorgsmaatregel.
 
-7. Ga terug naar de front-end back-up pagina. Selecteer importeer, vink de selectievakjes voor configuratie, statistieken, en aanvullende regels aan, klik op de knop om een bestand te selecteren, zoek en selecteer de back-up die u eerder hebt gedownload, en druk op OK om die back-up te importeren. CIDRAM voert automatisch de benodigde aanpassingen uit om de wijzigingen door te voeren.
+7. Ga terug naar de back-up-pagina van de front-end. Selecteer "Importeer", vink de selectievakjes voor configuratie, statistieken en aanvullende regels aan, klik op de knop om een bestand te selecteren, zoek en selecteer de back-up die u eerder hebt gedownload, en druk op OK om die back-up te importeren. CIDRAM voert automatisch de nodige aanpassingen uit om de wijzigingen te verwerken.
 
-8. Nu u de hoofdversies succesvol hebt geüpgraded, wilt u wellicht kort de front-end configuratie-pagina bekijken vanwege de wijzigingen die zijn doorgevoerd door de nieuwe hoofdversie (b.v., voor nieuw geïntroduceerde functies). Dat terzijde, u hebt de upgrade voltooid. De nieuwe hoofdversie brengt geen wijzigingen aan in signatuurbestanden, modules, of gebeurtenissen, zo u hoeft zich daarover geen zorgen te maken bij een upgrade.
+8. Nu u met succes van hoofdversie bent geüpgraded, wilt u wellicht kort de configuratiepagina van de front-end bekijken vanwege de wijzigingen die de nieuwe hoofdversie met zich meebrengt (b.v., voor nieuw geïntroduceerde functies). Dat terzijde, u hebt de upgrade voltooid. De nieuwe hoofdversie brengt geen wijzigingen aan in signatuurbestanden, modules of gebeurtenissen, dus daar hoeft u zich bij het upgraden geen zorgen over te maken.
 
-Raadpleeg het [v4-changelog](https://github.com/CIDRAM/CIDRAM/blob/v4/Changelog.md#v400) voor een lijst met de wijzigingen die door v4 zijn geïntroduceerd (b.v., toegevoegde functies, verwijderde functies, enz).
+Raadpleeg de [v4-changelog](https://github.com/CIDRAM/CIDRAM/blob/v4/Changelog.md#v400) voor een lijst met de wijzigingen die door v4 zijn geïntroduceerd (b.v., toegevoegde functies, verwijderde functies, enz.).
 
 ---
 
 
-Laatste Bijgewerkt: 15 December 2026 (2026.12.15).
+Laatst Bijgewerkt: 15 December 2026 (2026.12.15).
