@@ -1542,6 +1542,28 @@ Profile: Example;Just some generic stuff;Foo;Bar
 Origin: BB
 ```
 
+##### 6.1.5 DATUMBEREIKEN VOOR AFZONDERLIJKE SIGNATURES
+
+Vervaltijd etiketten gelden voor een hele signatuursectie. Om een afzonderlijke signature tot een datumbereik te beperken, voegt u `from`, `until` of beide toe aan het einde van de signatureregel.
+
+```
+# Actief vanaf het begin van 1 januari 2027.
+1.2.3.4/32 Deny Generic from 2027.01.01
+
+# Actief tot het begin van 1 februari 2027.
+2.3.4.5/32 Deny Generic until 2027.02.01
+
+# Alleen actief in januari 2027.
+4.5.6.7/32 Deny Generic from 2027.01.01 until 2027.02.01
+```
+
+- Datums moeten het formaat `YYYY.MM.DD` of `YYYY-MM-DD` gebruiken.
+- Een signature wordt actief om 00:00 uur op de `from`-datum, en is niet meer actief vanaf 00:00 uur op de `until`-datum (de `until`-datum zelf valt er niet onder). De tijdzone wordt bepaald door de configuratierichtlijn `general➡timezone`.
+- Als u beide gebruikt, moet `from` vóór `until` staan. In de omgekeerde volgorde wordt `until` niet herkend als datumbeperking, en blijft het onderdeel van de `[Param]`-waarde.
+- Vanaf CIDRAM v4.2.4 werken datumbeperkingen met of zonder `[Param]`-waarde (b.v., `1.2.3.4/32 Whitelist until 2027.02.01`). In eerdere versies worden ze genegeerd bij signatures zonder `[Param]`-waarde, waardoor een `Whitelist`- of `Greylist`-signature met een datum altijd actief is. Voeg voor die versies een willekeurig woord toe als `[Param]`-waarde (b.v., `1.2.3.4/32 Whitelist Temporary until 2027.02.01`).
+
+Aanvullende regels ondersteunen ook datumbeperkingen (zie [start- en vervaldatums van aanvullende regels](#user-content-AUX_DATES)).
+
 #### 6.2 YAML
 
 ##### 6.2.0 YAML BASICS
@@ -1610,6 +1632,168 @@ Dit kan ook worden bereikt door de interface te gebruiken die wordt geboden door
 ##### 6.3.1 AANVULLENDE REGELS
 
 Als u vindt dat het schrijven van uw eigen aangepaste signatuurbestanden of aangepaste modules te ingewikkeld voor u is, kan een eenvoudiger alternatief zijn om de interface te gebruiken die wordt geboden door de "aanvullende regels"-pagina van de front-end van CIDRAM. Door de juiste opties te selecteren en details over specifieke soorten verzoeken op te geven, kunt u CIDRAM instrueren hoe op die verzoeken moet worden gereageerd. "Aanvullende regels" worden uitgevoerd nadat alle signatuurbestanden en modules al zijn uitgevoerd.
+
+###### 6.3.1.1 VOORWAARDEN VAN AANVULLENDE REGELS
+
+Elke aanvullende regel kan waarden van een verzoek testen, zoals het IP-adres, de gebruikersagent, de URI, het aantal signatures, of de reden voor blokkering. Kies voor elke voorwaarde een vergelijkingsmethode en voer een of meer waarden in. Een voorwaarde kan ook worden omgekeerd door de optie "niet gelijk" (≠) te kiezen in plaats van de optie "gelijk" (=) (bij andere vergelijkingsmethoden kunnen deze worden weergegeven als ≇ en ≅, of als ≉ en ≈). In de gegevens van aanvullende regels staan deze onder respectievelijk `But not if matches` en `If matches`.
+
+De volgende vergelijkingsmethoden zijn beschikbaar:
+
+- **Directe stringvergelijking** vergelijkt de waarde van de voorwaarde rechtstreeks met de opgegeven waarde. Numerieke vergelijkingen worden ook ondersteund wanneer de opgegeven waarde begint met `>`, `>=`, `<`, of `<=`, gevolgd door een getal. Voorbeelden zijn `>1000`, `>=100`, `<10`, en `<=1`. Directe en numerieke vergelijkingen zijn nuttig voor waarden zoals `SignatureCount` en `Infractions`.
+- **Wildcards in Windows-stijl** gebruiken `*` om met nul of meer tekens overeen te komen. Zo komt `Mozilla*Firefox*` overeen met gebruikersagenten die zowel de aanduiding Mozilla als Firefox bevatten. De vergelijking is hoofdlettergevoelig en geldt voor de hele waarde. Deze methode gebruikt geen `?` of andere wildcardtekens.
+- **Reguliere expressies** gebruiken PHP/PCRE-patronen. Het patroon moet scheidingstekens bevatten en kan vlaggen bevatten, bijvoorbeeld `/^Cloud service.*$/i`. Vanggroepen kunnen in de naam van de regel of in de gedetailleerde reden voor blokkering worden gebruikt met terugverwijzingen zoals `\1`.
+- **Automatisch detecteren** herkent de syntaxis van reguliere expressies wanneer de opgegeven waarde de vorm heeft van een geldig patroon met scheidingstekens. Anders worden wildcards in Windows-stijl gebruikt als de waarde `*` bevat, of een directe of numerieke vergelijking als dat niet zo is. Gebruik deze methode wanneer de waarden van een regel waarschijnlijk verschillende formaten vereisen, of kies uitdrukkelijk een methode wanneer voorspelbare, ondubbelzinnige vergelijking belangrijk is.
+
+De vergelijkingsvelden gebruiken **Waarom geblokkeerd** en **Waarom geblokkeerd (gedetailleerd)** voor verschillende soorten informatie:
+
+- **Waarom geblokkeerd** is de korte, cumulatieve reden die in de logboeken wordt vastgelegd. Deze kan de korte naam van de reden, gegevens over herkomst of aanbieder, en gegevens over de locatie van de signature bevatten. Bijvoorbeeld: `Cloud service ("UK-2 Limited", L19762:F0, [AE])`.
+- **Waarom geblokkeerd (gedetailleerd)** is het langere bericht dat de blokkering aan de gebruiker moet uitleggen. Het kan gewone tekst of HTML bevatten en kan per taal of signature verschillen.
+
+Om bijvoorbeeld overeen te komen met het voorvoegsel `Cloud service` van de gedetailleerde reden, kiest u **Wildcards in Windows-stijl** en voert u `Cloud service*` in. Om alleen met de exacte tekst van de korte reden overeen te komen, kiest u **Directe stringvergelijking** en voert u de volledige korte reden in zonder de afsluitende `!`, omdat de interface dat leesteken buiten de opgeslagen veldwaarde kan toevoegen.
+
+De vergelijkingslogica bepaalt of een regel wordt geactiveerd:
+
+- **Any** activeert de regel wanneer aan ten minste één `If matches`-voorwaarde wordt voldaan. `But not if matches`-voorwaarden waaraan wordt voldaan, sluiten de regel uit.
+- **All** vereist dat aan elke `If matches`-voorwaarde wordt voldaan en dat aan geen enkele `But not if matches`-voorwaarde wordt voldaan.
+
+Een regel zonder `If matches`-voorwaarden en met alleen `But not if matches`-voorwaarden kan met de logica **All** ook als uitsluitingsregel werken: de regel wordt geactiveerd als aan geen van de uitgesloten voorwaarden wordt voldaan.
+
+De volgende gegevens van een aanvullende regel komen bijvoorbeeld overeen met een verzoek met een hoog aantal signatures van een niet-strikt profiel, en blokkeren het:
+
+```yaml
+Block high-signature requests:
+ Logic: "All"
+ Block:
+  If matches:
+   Profiles:
+    - "Non-strict"
+   SignatureCount:
+    - ">=3"
+ Reason: "High-signature-count request"
+```
+
+De regel combineert een profielvoorwaarde met de numerieke voorwaarde `>=3` voor het aantal signatures. Omdat de regel de logica **All** gebruikt, moet aan beide voorwaarden worden voldaan.
+
+###### 6.3.1.2 <a name="AUX_DATES"></a>START- EN VERVALDATUMS VAN AANVULLENDE REGELS
+
+Een aanvullende regel kan optioneel een startdatum, een vervaldatum, of beide krijgen. Op de pagina met aanvullende regels zijn dit de velden voor wanneer de regel moet beginnen en wanneer deze moet verlopen. In de gegevens van aanvullende regels heten ze `From` en `Expiry`:
+
+```yaml
+Block example bot during January:
+ Logic: "Any"
+ Method: "WinEx"
+ From: "2027.01.01"
+ Expiry: "2027.02.01"
+ Block:
+  If matches:
+   UA:
+    - "*ExampleBot*"
+```
+
+Net als bij de datumbeperkingen voor signatures is het formaat `YYYY.MM.DD` of `YYYY-MM-DD`, en is de regel actief vanaf het begin van de `From`-datum tot het begin van de `Expiry`-datum.
+
+*`Method` bepaalt de vergelijkingsmethode: `RegEx` voor reguliere expressies, `WinEx` voor wildcards in Windows-stijl, of `Auto` voor automatische detectie. Als u dit weglaat, wordt directe stringvergelijking gebruikt.*
+
+###### 6.3.1.3 VANGGROEPEN EN TERUGVERWIJZINGEN
+
+Tekst die door een reguliere expressie is opgevangen, kan worden ingevoegd in de naam van de regel (die de korte reden wordt) en in de gedetailleerde reden voor blokkering. Gebruik `\1` voor de eerste vanggroep, `\2` voor de tweede, enzovoort.
+
+```yaml
+Unwanted agent \1:
+ Logic: "Any"
+ Method: "RegEx"
+ Block:
+  If matches:
+   UA:
+    - "~(EvilBot|BadBot)/([0-9.]+)~"
+ Reason: "Requests from \1 (version \2) aren't permitted."
+```
+
+Bij een verzoek met de gebruikersagent `Mozilla EvilBot/2.1` is de korte reden `Unwanted agent EvilBot`, en de gedetailleerde reden `Requests from EvilBot (version 2.1) aren't permitted.`.
+
+Welke voorwaarde de opgevangen tekst levert, hangt af van de vergelijkingslogica:
+
+- **Any**: De eerste voorwaarde waaraan wordt voldaan, levert de opgevangen tekst.
+- **All**: Alleen de voorwaarde die als laatste wordt geëvalueerd, levert de opgevangen tekst. CIDRAM evalueert voorwaarden in een eigen, vaste volgorde, niet in de volgorde waarin ze in de regel staan (b.v., de query wordt vóór de referrer geëvalueerd, en de referrer vóór de gebruikersagent). Als de laatst geëvalueerde voorwaarde geen reguliere expressie met vanggroepen is, worden de terugverwijzingen niet vervangen.
+
+Opgevangen tekst is afkomstig uit het verzoek, en kan daarom vrij worden gekozen door wie het verzoek verstuurt. Vanaf CIDRAM v4.2.4 worden speciale HTML-tekens in opgevangen tekst ge-escaped (ze kunnen daarom in de logboeken als entiteiten verschijnen, zoals `&lt;`). Eerdere versies voegen opgevangen tekst ongewijzigd in, ook in de pagina die aan geblokkeerde gebruikers wordt getoond. In beide gevallen kunt u vanggroepen het beste beperken tot de tekens die u verwacht (zoals `[0-9.]+`), in plaats van alles op te vangen (zoals `.+`).
+
+###### 6.3.1.4 <a name="AUX_EMAIL"></a>E-MAILMELDINGEN
+
+Een aanvullende regel kan u een e-mail sturen wanneer deze wordt geactiveerd.
+
+1. Installeer de component PHPMailer via de updates-pagina van de front-end, en vul de bijbehorende configuratierichtlijnen in.
+2. Vul zowel `general➡email_notification_address` als `general➡email_notification_name` in. Als een van beide leeg is, worden er geen meldingen aangemaakt.
+3. Schakel op de pagina met aanvullende regels voor de regel de optie **Stuur een triggermelding naar het geconfigureerde e-mailmeldingsadres** in. In de gegevens van aanvullende regels is dit `Email: true`.
+4. Houd de fase **Verwerk de wachtrij van triggermelding e-mails** ingeschakeld bij `general➡stages`.
+
+De richtlijn `general➡email_notification_when` bepaalt wanneer meldingen worden verzonden:
+
+Waarde | Gedrag
+:--|:--
+`Immediately` | Voor elk verzoek dat een melding activeert, wordt één e-mail verzonden.
+`After24Hours` | Meldingen worden in een wachtrij geplaatst, en gebundeld verzonden door het eerste verzoek dat ten minste 24 uur na de vorige verzending wordt verwerkt.
+`ManuallyOnly` | Meldingen blijven in de wachtrij totdat de verzending handmatig wordt gestart.
+
+*Waarschuwing: `Immediately` kent geen limiet. Een regel die vaak overeenkomt, kan zeer veel e-mails genereren. Gebruik dit alleen voor regels die naar verwachting zelden overeenkomen.*
+
+Elke melding bevat gegevens over het verzoek, waaronder het volledige IP-adres, ook wanneer pseudonimisering van IP-adressen is ingeschakeld.
+
+**Meldingen in de wachtrij handmatig verzenden.** Meldingen in de wachtrij kunnen ook vanuit uw eigen PHP-script worden verzonden, bijvoorbeeld via cron. Dit werkt met zowel `After24Hours` als `ManuallyOnly`.
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+$CIDRAM = new \CIDRAM\CIDRAM\Core();
+$CIDRAM->initialiseCache();
+$CIDRAM->manuallyTrigger();
+```
+
+Vóór CIDRAM v4.2.4 moet `initialiseCache` vóór `manuallyTrigger` worden aangeroepen (latere versies doen dit automatisch). Als uw configuratie- of cachebestand niet op de standaardlocatie staat (bijvoorbeeld wanneer u voor elk domein een apart configuratiebestand gebruikt), geef dan de paden door aan de constructor: `new \CIDRAM\CIDRAM\Core($ConfigurationPath, $CachePath)`.
+
+Bij `ManuallyOnly` wordt de wachtrij verwijderd als er zeven dagen lang geen nieuwe melding aan wordt toegevoegd. Plan het script daarom zo in dat het vaker wordt uitgevoerd (b.v., dagelijks):
+
+```
+0 6 * * * php /path/to/your/send-notifications.php
+```
+
+###### 6.3.1.5 WEBHOOKS
+
+Een webhook is een URL waarnaar CIDRAM gegevens verzendt wanneer een regel wordt geactiveerd, zodat andere software over de gebeurtenis kan worden geïnformeerd. Gebruik op de pagina met aanvullende regels de optie **Webhook toevoegen**. In de gegevens van aanvullende regels:
+
+```yaml
+Report example bot:
+ Logic: "Any"
+ Method: "WinEx"
+ Profile:
+  If matches:
+   UA:
+    - "*ExampleBot*"
+ Webhooks:
+  - "https://example.com/hook?ip={IPAddr}"
+```
+
+- CIDRAM verzendt een `POST`-verzoek met informatie over het verzoek, zoals `ID`, `DateTime`, `IPAddr`, `UA`, `rURI`, `SignatureCount`, en `WhyReason`.
+- Plaatsaanduidingen zoals `{IPAddr}` of `{UA}` in de URL worden vervangen door de bijbehorende waarden (URL-gecodeerd).
+- Webhooks worden toegepast ongeacht of het verzoek wordt geblokkeerd.
+- De fase **Webhooks uitvoeren** moet zijn ingeschakeld bij `general➡stages` (standaard is deze ingeschakeld).
+- Webhooks worden aangeroepen terwijl het verzoek van de bezoeker wordt verwerkt, waardoor een traag eindpunt het antwoord vertraagt. De standaardtijdslimiet wordt bepaald door `general➡default_timeout`.
+- De verzonden gegevens bevatten het volledige IP-adres van de bezoeker, ook wanneer pseudonimisering van IP-adressen is ingeschakeld. Verzend ze alleen naar eindpunten die u vertrouwt, bij voorkeur via HTTPS, en houd rekening met uw privacyverplichtingen.
+
+Signatuursecties kunnen ook een webhook definiëren, via [YAML](#user-content-SECTION6):
+
+```
+1.2.3.4/32 Deny Generic
+Tag: Example
+---
+Webhook:
+ URL: "https://example.com/hook"
+ Timeout: 3
+ Params:
+  summary: "{IPAddr} - {WhyReason}"
+```
+
+`Params` voegt extra velden toe aan de verzonden gegevens, en plaatsaanduidingen in de waarden ervan worden vervangen door de bijbehorende waarden. Hiervoor is CIDRAM v4.2.4 of later vereist (in eerdere versies veroorzaakt het gebruik ervan een fatale fout).
 
 ##### 6.3.2 AANGEPASTE SIGNATUURBESTANDEN OPSLAAN EN ACTIVEREN
 
@@ -1706,6 +1890,66 @@ Variabele | Beschrijving
 `$this->BlockInfo['Request_Method']` | De aanvraagmethode voor de huidige aanvraag.
 `$this->BlockInfo['Protocol']` | Het protocol voor de huidige aanvraag.
 
+#### 6.7 <a name="REPORTING"></a>RAPPORTAGE
+
+Modules kunnen IP-adressen rapporteren, en kunnen "rapporthandlers" registreren om te bepalen wat er met die rapporten gebeurt (b.v., ze naar een externe dienst verzenden).
+
+##### 6.7.0 EEN RAPPORT INDIENEN
+
+`$this->Reporter->report` accepteert 3 parameters: `$Categories` (een geheel getal of een array van gehele getallen), `$Comments` (een string of een array van strings), en `$IP` (het IP-adres dat wordt gerapporteerd). De categorienummers volgen de [rapportcategorieën van AbuseIPDB](https://www.abuseipdb.com/categories).
+
+Rapporten voor hetzelfde IP-adres worden tijdens een verzoek samengevoegd.
+
+##### 6.7.1 EEN RAPPORTHANDLER REGISTREREN
+
+`$this->Reporter->addHandler` accepteert een `callable`, die 2 parameters ontvangt:
+
+- `array $Report`, met `Categories` (een array van categorienummers), `Comments` (één string, die begint met `Automated report` en de datum en tijd), en `IP`.
+- `string $DateTime`, het tijdstip van het rapport in ISO 8601-formaat.
+
+Deze voorbeeldmodule blokkeert verzoeken om een bepaald bestand, rapporteert ze, en schrijft elk rapport naar een bestand:
+
+```PHP
+<?php
+$this->Reporter->addHandler(function (array $Report, string $DateTime) {
+    \file_put_contents($this->Vault . 'my-reports.log', $Report['IP'] . ' ' . $Report['Comments'] . "\n", \FILE_APPEND);
+});
+
+if ($this->trigger(\strpos($this->BlockInfo['rURI'], '/secret.sql') !== false, 'Probe')) {
+    $this->Reporter->report([15, 21], ['Probe for SQL dumps detected.'], $this->BlockInfo['IPAddr']);
+}
+```
+
+##### 6.7.2 WANNEER HANDLERS WORDEN AANGEROEPEN
+
+Handlers worden eenmaal aangeroepen voor elk gerapporteerd IP-adres, nadat de modules en aanvullende regels zijn uitgevoerd. Let op:
+
+- Een rapport wordt alleen aan handlers doorgegeven als het ten minste één categorie en ten minste één opmerking bevat.
+- Er worden geen handlers aangeroepen voor verzoeken op de witte lijst, wanneer een aanvullende regel rapporten onderdrukt, of wanneer de fase **Rapportage uitvoeren** is uitgeschakeld.
+- Als er geen handler is geregistreerd, worden rapporten nergens naartoe verzonden. Als `logging➡report_log` is ingesteld, worden rapporten met opmerkingen toch gelogd (gemarkeerd als mislukt).
+
+#### 6.8 <a name="READING_IP_TRACKING"></a>IP-TRACKINGGEGEVENS LEZEN VANUIT ANDERE PHP-CODE
+
+Andere PHP-code kan de IP-trackinggegevens van CIDRAM lezen via de cache ervan (CIDRAM v4+):
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+$CIDRAM = new \CIDRAM\CIDRAM\Core();
+$CIDRAM->initialiseCache();
+
+// Het aantal overtredingen van één IP-adres, of false als het niet wordt getrackt.
+$Infractions = $CIDRAM->Cache->getEntry('Tracking-192.0.2.1');
+
+// Alle getrackte IP-adressen.
+$Entries = $CIDRAM->Cache->getAllEntriesWhere('~^Tracking-(?!.*-MinimumTime$)(.+)$~', '\1');
+foreach ($Entries as $IPAddr => $Entry) {
+    echo $IPAddr . ': ' . $Entry['Data'] . ' infractions, expires ' . date('c', $Entry['Time']) . "\n";
+}
+```
+
+Een IP-adres wordt verbannen wanneer het aantal overtredingen ervan `signatures➡infraction_limit` bereikt. Als uw configuratie- of cachebestand niet op de standaardlocatie staat, geef dan de paden door aan de constructor, zoals beschreven bij [e-mailmeldingen](#user-content-AUX_EMAIL).
+
 ---
 
 
@@ -1747,6 +1991,7 @@ Modules zijn beschikbaar gemaakt om ervoor te zorgen dat de volgende pakketten e
 - [Wanneer ik modules of signatuurbestanden activeer of deactiveer via de updates-pagina, sorteert deze ze alfanumeriek in de configuratie. Kan ik de manier wijzigen waarop ze worden gesorteerd?](#user-content-CHANGE_COMPONENT_SORT_ORDER)
 - [Wat is een "PDO DSN"? Hoe kan ik PDO gebruiken met CIDRAM?](#user-content-HOW_TO_USE_PDO)
 - [CIDRAM blokkeert cronjobs; Hoe dit op te lossen?](#user-content-BLOCK_CRON)
+- [Wat betekenen "binnen de signaturelimiet" en "gemarkeerd voor gebruik" bij CAPTCHA's?](#user-content-SIGNATURE_LIMIT_AND_MARKED)
 
 #### <a name="BLOCK_ENTIRE_COUNTRIES"></a>Kan CIDRAM blok hele landen?
 
@@ -2059,6 +2304,14 @@ Als u een toegewijd bestand gebruikt voor cronjobs, en als dat bestand niet hoef
 Als alternatief, als dat niet mogelijk is, maar het IP-adres van uw cron-server is relatief consistent en voorspelbaar, u kunt proberen het IP-adres van uw cron-server op de witte lijst te zetten door er een signature op de witte lijst voor te maken in een aangepast signatuurbestand of door er een aanvullende regel voor te maken. Als het IP-adres van uw cron-server regelmatig roteert en niet bijzonder voorspelbaar is, maar blijft toch binnen hetzelfde netwerk, u zou kunnen proberen in uw `ignore.dat` bestand de naam te vermelden van de signatuursectie die verantwoordelijk is voor het blokkeren van het in de eerste plaats.
 
 Als u al die ideeën hebt geprobeerd en geen van hen voor jou werkte, of als u hulp nodig hebt om uit te vinden hoe u het moet doen, u kunt een nieuw issue maken op de issues-pagina van CIDRAM om hulp te vragen.
+
+#### <a name="SIGNATURE_LIMIT_AND_MARKED"></a>Wat betekenen "binnen de signaturelimiet" en "gemarkeerd voor gebruik" bij CAPTCHA's?
+
+Deze termen komen voor in de beschrijvingen van de opties van `captcha➡usemode`.
+
+Telkens wanneer een signature wordt getriggerd, neemt het "aantal signatures" van het verzoek met één toe (bypasses verlagen het). Een verzoek valt __binnen de signaturelimiet__ wanneer het aantal signatures niet hoger is dan `captcha➡signature_limit`. Bij een limiet van `1` kan bijvoorbeeld een geblokkeerd verzoek dat één signature heeft getriggerd een CAPTCHA aangeboden krijgen, maar een geblokkeerd verzoek dat er twee heeft getriggerd niet. Zo kunnen CAPTCHA's worden aangeboden aan verzoeken die slechts licht verdacht zijn, maar niet aan verzoeken die om meerdere redenen worden geblokkeerd.
+
+Een verzoek is __gemarkeerd voor gebruik__ met een CAPTCHA wanneer iets het specifiek voor die CAPTCHA heeft geselecteerd, zoals een aanvullende regel waarbij de optie **Markeer voor gebruik met …** voor die CAPTCHA is ingeschakeld. Met `usemode` 2 krijgen geblokkeerde verzoeken de CAPTCHA alleen aangeboden als ze gemarkeerd zijn voor gebruik. Met `usemode` 5 geldt hetzelfde voor geblokkeerde verzoeken, en krijgen niet-geblokkeerde verzoeken de CAPTCHA ook aangeboden.
 
 ---
 

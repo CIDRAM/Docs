@@ -343,8 +343,8 @@ fields───[Soll dieses Feld in Protokolleinträgen erscheinen?]─[Soll die
 ├─UALC ("Benutzeragent (kleingeschrieben)")
 ├─SignatureCount ("Zählung den Signaturen")
 ├─Signatures ("Referenz für den Signaturen")
-├─WhyReason ("Warum blockierte")
-├─ReasonMessage ("Warum blockierte (detailliert)")
+├─WhyReason ("Warum blockiert")
+├─ReasonMessage ("Warum blockiert (detailliert)")
 ├─rURI ("Rekonstruierte URI")
 ├─Infractions ("Verstöße")
 ├─ASNLookup ("** ASN-Suche")
@@ -1549,6 +1549,28 @@ Profile: Example;Just some generic stuff;Foo;Bar
 Origin: BB
 ```
 
+##### 6.1.5 DATUMSBEREICHE FÜR EINZELNE SIGNATUREN
+
+Ablauf-Tags gelten für eine ganze Signatur-Sektion. Um eine einzelne Signatur auf einen Datumsbereich zu beschränken, fügen Sie am Ende der Signaturzeile `from`, `until` oder beides hinzu.
+
+```
+# Aktiv ab Beginn des 1. Januar 2027.
+1.2.3.4/32 Deny Generic from 2027.01.01
+
+# Aktiv bis zum Beginn des 1. Februar 2027.
+2.3.4.5/32 Deny Generic until 2027.02.01
+
+# Nur im Januar 2027 aktiv.
+4.5.6.7/32 Deny Generic from 2027.01.01 until 2027.02.01
+```
+
+- Datumsangaben müssen das Format `YYYY.MM.DD` oder `YYYY-MM-DD` verwenden.
+- Eine Signatur wird um 00:00 Uhr an ihrem `from`-Datum aktiv und ist ab 00:00 Uhr an ihrem `until`-Datum nicht mehr aktiv (das `until`-Datum selbst ist nicht eingeschlossen). Die Zeitzone wird durch die Konfigurationsdirektive `general➡timezone` festgelegt.
+- Wenn beide verwendet werden, muss `from` vor `until` stehen. In umgekehrter Reihenfolge wird `until` nicht als Datumsbegrenzung erkannt und bleibt Teil des `[Param]`-Werts.
+- Datumsbegrenzungen funktionieren ab CIDRAM v4.2.4 mit und ohne `[Param]`-Wert (z.B. `1.2.3.4/32 Whitelist until 2027.02.01`). In früheren Versionen werden sie bei Signaturen ohne `[Param]`-Wert ignoriert, sodass eine datierte `Whitelist`- oder `Greylist`-Signatur immer aktiv ist. Fügen Sie bei diesen Versionen ein beliebiges Wort als `[Param]`-Wert hinzu (z.B. `1.2.3.4/32 Whitelist Temporary until 2027.02.01`).
+
+Auch Hilfsregeln unterstützen Datumsbegrenzungen (siehe [Start- und Ablaufdatum von Hilfsregeln](#user-content-AUX_DATES)).
+
 #### 6.2 YAML
 
 ##### 6.2.0 YAML GRUNDLAGEN
@@ -1618,6 +1640,168 @@ Dies kann auch erreicht werden, indem die Schnittstelle verwendet wird, die auf 
 
 Wenn Sie das Schreiben Ihrer eigenen benutzerdefinierten Signaturdateien oder benutzerdefinierten Module für zu kompliziert halten, könnte die Verwendung der unter „Hilfsregeln“ im CIDRAM-Frontend bereitgestellten Schnittstelle eine hilfe sein. Indem Sie die entsprechenden Optionen auswählen und Details zu bestimmten Anforderungsarten angeben, können Sie CIDRAM anweisen, wie auf diese Anfragen zu reagieren ist. „Hilfsregeln“ werden ausgeführt, nachdem die Ausführung alle der Signaturdateien und Module bereits abgeschlossen ist.
 
+###### 6.3.1.1 BEDINGUNGEN VON HILFSREGELN
+
+Jede Hilfsregel kann Werte einer Anfrage prüfen, wie z.B. die IP-Adresse, den Benutzeragenten, die URI, die Anzahl der Signaturen oder den Blockierungsgrund. Wählen Sie für jede Bedingung eine Vergleichsmethode und geben Sie einen oder mehrere Werte ein. Eine Bedingung kann auch umgekehrt werden, indem Sie die Option „nicht gleich“ (≠) anstelle der Option „gleich“ (=) wählen (bei anderen Vergleichsmethoden werden diese möglicherweise als ≇ und ≅ oder als ≉ und ≈ angezeigt). In den Daten der Hilfsregeln stehen diese unter `But not if matches` bzw. `If matches`.
+
+Die folgenden Vergleichsmethoden stehen zur Verfügung:
+
+- **Direkter String-Vergleich** vergleicht den Wert der Bedingung direkt mit dem angegebenen Wert. Numerische Vergleiche werden ebenfalls unterstützt, wenn der angegebene Wert mit `>`, `>=`, `<` oder `<=`, gefolgt von einer Zahl, beginnt. Beispiele sind `>1000`, `>=100`, `<10` und `<=1`. Direkte und numerische Vergleiche sind für Werte wie `SignatureCount` und `Infractions` nützlich.
+- **Wildcards im Windows-Stil** verwenden `*`, um null oder mehr Zeichen zu entsprechen. Zum Beispiel entspricht `Mozilla*Firefox*` Benutzeragenten, die sowohl die Kennung Mozilla als auch Firefox enthalten. Der Vergleich berücksichtigt die Groß- und Kleinschreibung und gilt für den gesamten Wert. Diese Methode verwendet weder `?` noch andere Wildcard-Zeichen.
+- **Reguläre Ausdrücke** verwenden PHP/PCRE-Muster. Das Muster muss Begrenzungszeichen enthalten und kann Flags enthalten, z.B. `/^Cloud service.*$/i`. Erfassungsgruppen können im Regelnamen oder im detaillierten Blockierungsgrund mit Rückverweisen wie `\1` verwendet werden.
+- **Automatisch erkennen** erkennt die Syntax regulärer Ausdrücke, wenn der angegebene Wert die Form eines gültigen Musters mit Begrenzungszeichen hat. Andernfalls werden Wildcards im Windows-Stil verwendet, wenn der Wert `*` enthält, oder ein direkter bzw. numerischer Vergleich, wenn dies nicht der Fall ist. Verwenden Sie diese Methode, wenn die Werte einer Regel wahrscheinlich unterschiedliche Formate erfordern, oder wählen Sie eine Methode ausdrücklich aus, wenn ein vorhersehbarer, eindeutiger Vergleich wichtig ist.
+
+Die Vergleichsfelder verwenden **Warum blockiert** und **Warum blockiert (detailliert)** für unterschiedliche Arten von Informationen:
+
+- **Warum blockiert** ist der kurze, kumulative Grund, der in den Protokollen erfasst wird. Er kann den Kurznamen des Grunds, Herkunfts- oder Anbieterdaten und Angaben zur Position der Signatur enthalten. Zum Beispiel: `Cloud service ("UK-2 Limited", L19762:F0, [AE])`.
+- **Warum blockiert (detailliert)** ist die längere Nachricht, die dem Benutzer die Blockierung erklären soll. Sie kann Fließtext oder HTML enthalten und sich je nach Sprache oder Signatur unterscheiden.
+
+Um beispielsweise dem Präfix `Cloud service` des detaillierten Grunds zu entsprechen, wählen Sie **Wildcards im Windows-Stil** und geben Sie `Cloud service*` ein. Um dem kurzen Grund nur anhand des exakten Texts zu entsprechen, wählen Sie **Direkter String-Vergleich** und geben Sie den vollständigen kurzen Grund ohne das abschließende `!` ein, da die Oberfläche dieses Satzzeichen außerhalb des gespeicherten Feldwerts anhängen kann.
+
+Die Vergleichslogik bestimmt, ob eine Regel ausgelöst wird:
+
+- **Any** löst aus, wenn mindestens eine `If matches`-Bedingung zutrifft. Zutreffende `But not if matches`-Bedingungen schließen die Regel aus.
+- **All** erfordert, dass jede `If matches`-Bedingung zutrifft und keine `But not if matches`-Bedingung zutrifft.
+
+Eine Regel ohne `If matches`-Bedingungen und nur mit `But not if matches`-Bedingungen kann mit der Logik **All** auch als Ausschlussregel dienen: Sie wird ausgelöst, wenn keine der ausgeschlossenen Bedingungen zutrifft.
+
+Die folgenden Daten einer Hilfsregel erfassen zum Beispiel eine Anfrage mit hoher Signaturanzahl von einem nicht strikten Profil und blockieren sie:
+
+```yaml
+Block high-signature requests:
+ Logic: "All"
+ Block:
+  If matches:
+   Profiles:
+    - "Non-strict"
+   SignatureCount:
+    - ">=3"
+ Reason: "High-signature-count request"
+```
+
+Die Regel kombiniert eine Profilbedingung mit der numerischen Bedingung `>=3` für die Signaturanzahl. Da sie die Logik **All** verwendet, müssen beide Bedingungen zutreffen.
+
+###### 6.3.1.2 <a name="AUX_DATES"></a>START- UND ABLAUFDATUM VON HILFSREGELN
+
+Eine Hilfsregel kann optional ein Startdatum, ein Ablaufdatum oder beides erhalten. Auf der Seite „Hilfsregeln“ sind dies die Felder dafür, wann die Regel beginnen und wann sie ablaufen soll. In den Daten der Hilfsregeln heißen sie `From` und `Expiry`:
+
+```yaml
+Block example bot during January:
+ Logic: "Any"
+ Method: "WinEx"
+ From: "2027.01.01"
+ Expiry: "2027.02.01"
+ Block:
+  If matches:
+   UA:
+    - "*ExampleBot*"
+```
+
+Wie bei den Datumsbegrenzungen für Signaturen ist das Format `YYYY.MM.DD` oder `YYYY-MM-DD`, und die Regel ist vom Beginn des `From`-Datums bis zum Beginn des `Expiry`-Datums aktiv.
+
+*`Method` legt die Vergleichsmethode fest: `RegEx` für reguläre Ausdrücke, `WinEx` für Wildcards im Windows-Stil oder `Auto` für die automatische Erkennung. Wird die Angabe weggelassen, wird der direkte String-Vergleich verwendet.*
+
+###### 6.3.1.3 ERFASSUNGSGRUPPEN UND RÜCKVERWEISE
+
+Von einem regulären Ausdruck erfasster Text kann in den Regelnamen (der zum kurzen Grund wird) und in den detaillierten Blockierungsgrund eingefügt werden. Verwenden Sie `\1` für die erste Erfassungsgruppe, `\2` für die zweite und so weiter.
+
+```yaml
+Unwanted agent \1:
+ Logic: "Any"
+ Method: "RegEx"
+ Block:
+  If matches:
+   UA:
+    - "~(EvilBot|BadBot)/([0-9.]+)~"
+ Reason: "Requests from \1 (version \2) aren't permitted."
+```
+
+Bei einer Anfrage mit dem Benutzeragenten `Mozilla EvilBot/2.1` lautet der kurze Grund `Unwanted agent EvilBot` und der detaillierte Grund `Requests from EvilBot (version 2.1) aren't permitted.`.
+
+Welche Bedingung den erfassten Text liefert, hängt von der Vergleichslogik ab:
+
+- **Any**: Die erste zutreffende Bedingung liefert den erfassten Text.
+- **All**: Nur die zuletzt ausgewertete Bedingung liefert den erfassten Text. CIDRAM wertet Bedingungen in einer eigenen, festen Reihenfolge aus, nicht in der Reihenfolge, in der sie in der Regel stehen (z.B. wird die Query vor dem Referrer ausgewertet, und dieser vor dem Benutzeragenten). Ist die zuletzt ausgewertete Bedingung kein regulärer Ausdruck mit Erfassungsgruppen, werden die Rückverweise nicht ersetzt.
+
+Erfasster Text stammt aus der Anfrage und kann daher vom Absender der Anfrage frei gewählt werden. Ab CIDRAM v4.2.4 werden HTML-Sonderzeichen im erfassten Text maskiert (sie können daher in den Protokollen als Entitäten wie `&lt;` erscheinen). Frühere Versionen fügen erfassten Text unverändert ein, auch in die Seite, die blockierten Benutzern angezeigt wird. In beiden Fällen ist es am besten, Erfassungsgruppen auf die erwarteten Zeichen zu beschränken (z.B. `[0-9.]+`), anstatt alles zu erfassen (z.B. `.+`).
+
+###### 6.3.1.4 <a name="AUX_EMAIL"></a>E-MAIL-BENACHRICHTIGUNGEN
+
+Eine Hilfsregel kann Ihnen eine E-Mail senden, wenn sie ausgelöst wird.
+
+1. Installieren Sie die Komponente PHPMailer über die Aktualisierungsseite im Frontend und füllen Sie deren Konfigurationsdirektiven aus.
+2. Füllen Sie sowohl `general➡email_notification_address` als auch `general➡email_notification_name` aus. Ist eine der beiden leer, werden keine Benachrichtigungen erzeugt.
+3. Aktivieren Sie auf der Seite „Hilfsregeln“ für die Regel die Option **Auslöserbenachrichtigung an die konfigurierte E-Mail-Benachrichtigungsadresse senden**. In den Daten der Hilfsregeln entspricht dies `Email: true`.
+4. Lassen Sie die Phase **Verarbeiten der Warteschlange für E-Mail-Auslösung-Benachrichtigungen** unter `general➡stages` aktiviert.
+
+Die Direktive `general➡email_notification_when` bestimmt, wann Benachrichtigungen gesendet werden:
+
+Wert | Verhalten
+:--|:--
+`Immediately` | Für jede Anfrage, die eine Benachrichtigung auslöst, wird eine E-Mail gesendet.
+`After24Hours` | Benachrichtigungen werden in eine Warteschlange gestellt und gebündelt von der ersten Anfrage gesendet, die mindestens 24 Stunden nach dem vorherigen Versand verarbeitet wird.
+`ManuallyOnly` | Benachrichtigungen verbleiben in der Warteschlange, bis der Versand manuell ausgelöst wird.
+
+*Warnung: `Immediately` hat keine Begrenzung. Eine Regel, die häufig zutrifft, kann sehr viele E-Mails erzeugen. Verwenden Sie diesen Wert nur für Regeln, die voraussichtlich selten zutreffen.*
+
+Jede Benachrichtigung enthält Angaben zur Anfrage, einschließlich der vollständigen IP-Adresse, auch wenn die Pseudonymisierung von IP-Adressen aktiviert ist.
+
+**Benachrichtigungen in der Warteschlange manuell versenden.** Die Benachrichtigungen in der Warteschlange können auch aus Ihrem eigenen PHP-Skript versendet werden, beispielsweise über Cron. Dies funktioniert sowohl mit `After24Hours` als auch mit `ManuallyOnly`.
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+$CIDRAM = new \CIDRAM\CIDRAM\Core();
+$CIDRAM->initialiseCache();
+$CIDRAM->manuallyTrigger();
+```
+
+Vor CIDRAM v4.2.4 muss `initialiseCache` vor `manuallyTrigger` aufgerufen werden (spätere Versionen erledigen dies automatisch). Befindet sich Ihre Konfigurations- oder Cache-Datei nicht am Standardort (z.B. wenn Sie für jede Domain eine eigene Konfigurationsdatei verwenden), übergeben Sie deren Pfade an den Konstruktor: `new \CIDRAM\CIDRAM\Core($ConfigurationPath, $CachePath)`.
+
+Bei `ManuallyOnly` wird die Warteschlange verworfen, wenn sieben Tage lang keine neue Benachrichtigung hinzugefügt wird. Planen Sie das Skript daher so ein, dass es häufiger ausgeführt wird (z.B. täglich):
+
+```
+0 6 * * * php /path/to/your/send-notifications.php
+```
+
+###### 6.3.1.5 WEBHOOKS
+
+Ein Webhook ist eine URL, an die CIDRAM Daten sendet, wenn eine Regel ausgelöst wird. Damit kann andere Software über das Ereignis informiert werden. Verwenden Sie auf der Seite „Hilfsregeln“ die Option **Webhook hinzufügen**. In den Daten der Hilfsregeln:
+
+```yaml
+Report example bot:
+ Logic: "Any"
+ Method: "WinEx"
+ Profile:
+  If matches:
+   UA:
+    - "*ExampleBot*"
+ Webhooks:
+  - "https://example.com/hook?ip={IPAddr}"
+```
+
+- CIDRAM sendet eine `POST`-Anfrage mit Informationen zur Anfrage, wie z.B. `ID`, `DateTime`, `IPAddr`, `UA`, `rURI`, `SignatureCount` und `WhyReason`.
+- Platzhalter wie `{IPAddr}` oder `{UA}` in der URL werden durch die entsprechenden Werte ersetzt (URL-kodiert).
+- Webhooks werden unabhängig davon angewendet, ob die Anfrage blockiert wird.
+- Die Phase **Webhooks ausführen** muss unter `general➡stages` aktiviert sein (standardmäßig ist sie aktiviert).
+- Webhooks werden während der Verarbeitung der Anfrage des Besuchers aufgerufen, sodass ein langsamer Endpunkt die Antwort verzögert. Das Standardzeitlimit wird durch `general➡default_timeout` festgelegt.
+- Die gesendeten Daten enthalten die vollständige IP-Adresse des Besuchers, auch wenn die Pseudonymisierung von IP-Adressen aktiviert ist. Senden Sie sie nur an Endpunkte, denen Sie vertrauen, vorzugsweise über HTTPS, und berücksichtigen Sie Ihre Datenschutzpflichten.
+
+Auch Signatur-Sektionen können über [YAML](#user-content-SECTION6) einen Webhook definieren:
+
+```
+1.2.3.4/32 Deny Generic
+Tag: Example
+---
+Webhook:
+ URL: "https://example.com/hook"
+ Timeout: 3
+ Params:
+  summary: "{IPAddr} - {WhyReason}"
+```
+
+`Params` fügt den gesendeten Daten zusätzliche Felder hinzu, und Platzhalter in deren Werten werden durch die entsprechenden Werte ersetzt. Dies erfordert CIDRAM v4.2.4 oder höher (in früheren Versionen führt die Verwendung zu einem fatalen Fehler).
+
 ##### 6.3.2 SPEICHERN UND AKTIVIEREN BENUTZERDEFINIERTER SIGNATURDATEIEN
 
 Für CIDRAM v2 und ältere Versionen finden Sie im Vault zwei Dateien: `ipv4_custom.dat.RenameMe` und `ipv6_custom.dat.RenameMe`. Sie können benutzerdefinierte Signaturen in diesen Dateien speichern oder, falls Sie dies bevorzugen, neue Dateien für Ihre benutzerdefinierten Signaturen erstellen und diese beliebig benennen. Bei CIDRAM v2 und früheren müssen benutzerdefinierte Signaturdateien im Stammverzeichnis des Vault gespeichert werden.
@@ -1650,7 +1834,7 @@ Modul-Signaturen werden typischerweise mit `$this->trigger` geschrieben. In den 
 
 Die Wahrheit von `$Condition` wird ausgewertet, und wenn dies wahr/true, wird die Signatur „ausgelöst“. Wenn falsch/false, wird die Signatur *nicht* „ausgelöst“. `$Condition` enthält typischerweise PHP-Code, um eine Bedingung auszuwerten, die dazu führen sollte, dass eine Anfrage blockiert wird.
 
-`$ReasonShort` wird im Feld „Warum blockierte“ angegeben, wenn die Signatur „ausgelöst“ wird.
+`$ReasonShort` wird im Feld „Warum blockiert“ angegeben, wenn die Signatur „ausgelöst“ wird.
 
 `$ReasonLong` ist eine optionale Nachricht, die dem Benutzer/Client angezeigt wird, wenn sie blockiert werden, um zu erklären, warum sie blockiert wurden. „Zugriff verweigert“ wenn leer.
 
@@ -1666,7 +1850,7 @@ Signatur-Bypass wird normalerweise mit `$this->bypass` geschrieben.
 
 Die Wahrheit von `$Condition` wird ausgewertet, und wenn dies wahr/true, wird die Signatur „ausgelöst“. Wenn falsch/false, wird die Signatur *nicht* „ausgelöst“. `$Condition` enthält typischerweise PHP-Code, um eine Bedingung auszuwerten, die dazu führen sollte, dass eine Anfrage *nicht* blockiert wird.
 
-`$ReasonShort` wird im Feld „Warum blockierte“ angegeben, wenn der Bypass „ausgelöst“ wird.
+`$ReasonShort` wird im Feld „Warum blockiert“ angegeben, wenn der Bypass „ausgelöst“ wird.
 
 `$DefineOptions` ist ein optionales Array, das Schlüssel/Wert-Paare enthält, mit denen Konfigurationsoptionen definiert werden, die für die Anforderungsinstanz spezifisch sind. Konfigurationsoptionen werden angewendet, wenn die Bypass „ausgelöst“ wird.
 
@@ -1713,6 +1897,66 @@ Variable | Beschreibung
 `$this->BlockInfo['Request_Method']` | Die Anforderungsmethode die aktuelle Anfrage.
 `$this->BlockInfo['Protocol']` | Das Protokoll die aktuelle Anfrage.
 
+#### 6.7 <a name="REPORTING"></a>MELDEN VON IP-ADRESSEN
+
+Module können IP-Adressen melden und „Report-Handler“ registrieren, die entscheiden, was mit diesen Meldungen geschieht (z.B. das Senden an einen externen Dienst).
+
+##### 6.7.0 EINE MELDUNG ÜBERMITTELN
+
+`$this->Reporter->report` akzeptiert 3 Parameter: `$Categories` (eine Ganzzahl oder ein Array von Ganzzahlen), `$Comments` (eine Zeichenkette oder ein Array von Zeichenketten) und `$IP` (die zu meldende IP-Adresse). Die Kategorienummern entsprechen den [Meldekategorien von AbuseIPDB](https://www.abuseipdb.com/categories).
+
+Meldungen zur selben IP-Adresse werden während einer Anfrage zusammengefasst.
+
+##### 6.7.1 EINEN REPORT-HANDLER REGISTRIEREN
+
+`$this->Reporter->addHandler` akzeptiert ein `callable`, das 2 Parameter erhält:
+
+- `array $Report`, mit `Categories` (ein Array von Kategorienummern), `Comments` (eine einzelne Zeichenkette, die mit `Automated report` sowie Datum und Uhrzeit beginnt) und `IP`.
+- `string $DateTime`, der Zeitpunkt der Meldung im Format ISO 8601.
+
+Dieses Beispielmodul blockiert Anfragen nach einer bestimmten Datei, meldet sie und schreibt jede Meldung in eine Datei:
+
+```PHP
+<?php
+$this->Reporter->addHandler(function (array $Report, string $DateTime) {
+    \file_put_contents($this->Vault . 'my-reports.log', $Report['IP'] . ' ' . $Report['Comments'] . "\n", \FILE_APPEND);
+});
+
+if ($this->trigger(\strpos($this->BlockInfo['rURI'], '/secret.sql') !== false, 'Probe')) {
+    $this->Reporter->report([15, 21], ['Probe for SQL dumps detected.'], $this->BlockInfo['IPAddr']);
+}
+```
+
+##### 6.7.2 WANN HANDLER AUFGERUFEN WERDEN
+
+Handler werden einmal für jede gemeldete IP-Adresse aufgerufen, nachdem die Ausführung der Module und Hilfsregeln abgeschlossen ist. Beachten Sie:
+
+- Eine Meldung wird nur an Handler weitergegeben, wenn sie mindestens eine Kategorie und mindestens einen Kommentar enthält.
+- Für Anfragen auf der Whitelist, bei Unterdrückung der Berichte durch eine Hilfsregel oder bei deaktivierter Phase **Berichterstattung ausführen** werden keine Handler aufgerufen.
+- Ist kein Handler registriert, werden Meldungen nirgendwohin gesendet. Ist `logging➡report_log` gesetzt, werden Meldungen mit Kommentaren dennoch protokolliert (als fehlgeschlagen markiert).
+
+#### 6.8 <a name="READING_IP_TRACKING"></a>IP-TRACKING-DATEN AUS ANDEREM PHP-CODE LESEN
+
+Anderer PHP-Code kann die IP-Tracking-Daten von CIDRAM über dessen Cache lesen (CIDRAM v4+):
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+$CIDRAM = new \CIDRAM\CIDRAM\Core();
+$CIDRAM->initialiseCache();
+
+// Die Anzahl der Verstöße einer IP-Adresse, oder false, wenn sie nicht verfolgt wird.
+$Infractions = $CIDRAM->Cache->getEntry('Tracking-192.0.2.1');
+
+// Alle verfolgten IP-Adressen.
+$Entries = $CIDRAM->Cache->getAllEntriesWhere('~^Tracking-(?!.*-MinimumTime$)(.+)$~', '\1');
+foreach ($Entries as $IPAddr => $Entry) {
+    echo $IPAddr . ': ' . $Entry['Data'] . ' infractions, expires ' . date('c', $Entry['Time']) . "\n";
+}
+```
+
+Eine IP-Adresse wird gesperrt, wenn die Anzahl ihrer Verstöße `signatures➡infraction_limit` erreicht. Befindet sich Ihre Konfigurations- oder Cache-Datei nicht am Standardort, übergeben Sie deren Pfade an den Konstruktor, wie bei den [E-Mail-Benachrichtigungen](#user-content-AUX_EMAIL) beschrieben.
+
 ---
 
 
@@ -1754,6 +1998,7 @@ Module wurden zur Verfügung gestellt, um sicherzustellen, dass die folgenden Pa
 - [Wenn ich Module oder Signaturdateien über die Aktualisierungsseite aktiviere oder deaktiviere, sortiert sich diese alphanumerisch in der Konfiguration. Kann ich die Art der Sortierung ändern?](#user-content-CHANGE_COMPONENT_SORT_ORDER)
 - [Was ist ein „PDO DSN“? Wie kann ich PDO mit CIDRAM verwenden?](#user-content-HOW_TO_USE_PDO)
 - [CIDRAM blockiert Cronjobs; Wie kann das behoben werden?](#user-content-BLOCK_CRON)
+- [Was bedeuten „innerhalb des Signaturlimits“ und „zur Verwendung markiert“ bei CAPTCHAs?](#user-content-SIGNATURE_LIMIT_AND_MARKED)
 
 #### <a name="BLOCK_ENTIRE_COUNTRIES"></a>Kann CIDRAM ganze Länder blockieren?
 
@@ -2063,6 +2308,14 @@ Alternative, wenn das nicht möglich ist, aber die IP-Adresse Ihres Cron-Servers
 
 Wenn Sie all diese Ideen ausprobiert haben und keine davon für Sie funktioniert hat, oder wenn Sie Hilfe brauchen um herauszufinden wie es geht, Sie können ein neues Issue auf der Issues-Seite von CIDRAM erstellen für Hilfe zu bitten.
 
+#### <a name="SIGNATURE_LIMIT_AND_MARKED"></a>Was bedeuten „innerhalb des Signaturlimits“ und „zur Verwendung markiert“ bei CAPTCHAs?
+
+Diese Begriffe kommen in den Beschreibungen der Optionen von `captcha➡usemode` vor.
+
+Jedes Mal, wenn eine Signatur ausgelöst wird, erhöht sich die „Signaturanzahl“ der Anfrage um eins (Bypasses verringern sie). Eine Anfrage liegt __innerhalb des Signaturlimits__, wenn ihre Signaturanzahl `captcha➡signature_limit` nicht überschreitet. Bei einem Limit von `1` kann beispielsweise einer blockierten Anfrage, die eine Signatur ausgelöst hat, ein CAPTCHA angeboten werden, einer blockierten Anfrage, die zwei ausgelöst hat, jedoch nicht. So können CAPTCHAs Anfragen angeboten werden, die nur leicht verdächtig sind, nicht aber Anfragen, die aus mehreren Gründen blockiert werden.
+
+Eine Anfrage ist für ein CAPTCHA __zur Verwendung markiert__, wenn sie gezielt für dieses CAPTCHA ausgewählt wurde, beispielsweise durch eine Hilfsregel, bei der die Option **Zur Verwendung mit … markieren** für dieses CAPTCHA aktiviert ist. Bei `usemode` 2 wird blockierten Anfragen das CAPTCHA nur angeboten, wenn sie zur Verwendung markiert sind. Bei `usemode` 5 gilt dasselbe für blockierte Anfragen, und nicht blockierten Anfragen wird das CAPTCHA ebenfalls angeboten.
+
 ---
 
 
@@ -2154,7 +2407,7 @@ IP-Adresse: x.x.x.x
 Hostname: dns.hostname.tld
 Zählung den Signaturen: 1
 Referenz für den Signaturen: x.x.x.x/xx
-Warum blockierte: Cloud-Service ("Netzwerkname", Lxx:Fx, [XX])!
+Warum blockiert: Cloud-Service ("Netzwerkname", Lxx:Fx, [XX])!
 Benutzeragent: Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.181 Safari/537.36
 Rekonstruierte URI: https://your-site.tld/index.php
 Status der CAPTCHA: Aktiviert.

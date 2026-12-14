@@ -1631,7 +1631,7 @@ If you find writing your own custom signature files or custom modules too compli
 
 ###### 6.3.1.1 AUXILIARY-RULE CONDITIONS
 
-Each auxiliary rule can test values from a request, such as its IP address, user agent, URI, signature count, or block reason. For each condition, choose a match method and enter one or more values. A condition can also be inverted by choosing **But not if matches** instead of **If matches**.
+Each auxiliary rule can test values from a request, such as its IP address, user agent, URI, signature count, or block reason. For each condition, choose a match method and enter one or more values. A condition can also be inverted by choosing its "not equals" option (≠) instead of its "equals" option (=) (with other match methods, these may be shown as ≇ and ≅, or as ≉ and ≈). In auxiliary-rule data, these are listed under `But not if matches` and `If matches` respectively.
 
 The available match methods are:
 
