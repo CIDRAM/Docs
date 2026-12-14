@@ -49,7 +49,6 @@ Because the documentation has been written slowly over numerous years, the taste
 *Progress (line removed when done):*
 - readme.ar.md
 - readme.de.md
-- readme.en.md <- Should start with English, because it's the authoritative source.
 - readme.es.md
 - readme.fr.md
 - readme.id.md

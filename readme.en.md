@@ -12,7 +12,7 @@
 - 9. [LEGAL INFORMATION](#user-content-SECTION9)
 - 10. [UPGRADING FROM PREVIOUS MAJOR VERSIONS](#user-content-SECTION10)
 
-*Regarding translations: My native language is English. Because this is a free and open-source hobby project which generates zero income, and translatable content is likely to change as the features and functionality supported by the project change, it doesn't make sense for me to spend money on translations. Because I'm the sole author/developer/maintainer for the project and I'm not a polyglot, any translations I produce are very likely to contain errors. Sorry, but realistically, that won't ever change. If you find any such errors/typos/mistakes/etc., your assistance to correct them would be very much appreciated. Pull requests are invited and encouraged. Otherwise, if you find these errors too much to handle, just stick with the original English source. If a translation is irredeemably incomprehensible, let me know which, and I can delete it. If you're not sure how to perform pull requests, ask. I can help.*
+*Regarding translations: My native language is English. Because this is a free and open-source hobby project which generates zero income, and translatable content is likely to change as the features and functionality supported by the project change, it doesn't make sense for me to spend money on translations. Because I'm the sole author/developer/maintainer for the project and I'm not a polyglot, any translations I produce are very likely to contain errors. Unfortunately, that isn't likely to change. If you find any such errors, your help in correcting them would be very much appreciated. Pull requests are invited and encouraged. Otherwise, if you find these errors too difficult to work with, please refer to the original English source. If a translation is incomprehensible beyond repair, let me know which, and I can delete it. If you're not sure how to create a pull request, please ask; I can help.*
 
 ---
 
@@ -46,7 +46,7 @@ This document and various translations of it can be found here:
 
 Firstly, you'll need a fresh copy of CIDRAM to work with. You can download an archive of the latest version of CIDRAM from the [CIDRAM/CIDRAM](https://github.com/CIDRAM/CIDRAM) repository. Specifically, you'll need a fresh copy of the "vault" directory (everything from the archive other than the "vault" directory and its contents can be safely deleted or disregarded).
 
-Prior to v3, it was necessary to install CIDRAM somewhere within your public root in order to be able to access the CIDRAM front-end. However, from v3 onwards, that isn't necessary, and in order to maximise security and to prevent unauthorised access to CIDRAM and its files, it's recommended instead to install CIDRAM *outside* your public root. It doesn't particularly matter exactly where you choose to install CIDRAM, as long as it's somewhere accessible by PHP, somewhere reasonably secure, and somewhere you're happy with. It's also not necessary to maintain the name of the "vault" directory anymore, so you can rename "vault" to whatever name you'd prefer (but for the sake of convenience, the documentation will continue to refer to it as the "vault" directory).
+Prior to v3, it was necessary to install CIDRAM somewhere within your public root in order to be able to access the CIDRAM front-end. However, from v3 onwards, that isn't necessary, and in order to maximise security and to prevent unauthorised access to CIDRAM and its files, it's recommended instead to install CIDRAM *outside* your public root. You can install CIDRAM wherever you like, as long as the location is accessible by PHP and reasonably secure. It's also not necessary to maintain the name of the "vault" directory anymore, so you can rename "vault" to whatever name you'd prefer (but for the sake of convenience, the documentation will continue to refer to it as the "vault" directory).
 
 When you're ready, upload the "vault" directory to your chosen location, and ensure that it has the permissions necessary in order for PHP to be able to write to the directory (depending on the system in question, sometimes you won't need to do anything, or sometimes you'll need to set CHMOD 755 to the directory, or if there are problems with 755, you can try 777, but 777 isn't recommended due to being less secure).
 
@@ -90,7 +90,7 @@ In other cases, the most appropriate place to create your entrypoint would be at
 
 #### 2.3 CONFIGURATION AND CUSTOMISATION
 
-It's strongly recommended for you to review the configuration of your new installation in order for you to be able to adjust it according to your needs. You may also want to install additional modules, signature files, create auxiliary rules, or implement other customisations in order for your installation to be able to best suit your needs. I recommend using the front-end to do these things.
+It's strongly recommended that you review the configuration of your new installation, and adjust it according to your needs. You may also want to install additional modules, signature files, create auxiliary rules, or implement other customisations so that your installation best suits your needs. I recommend using the front-end to do these things.
 
 ---
 
@@ -99,7 +99,7 @@ It's strongly recommended for you to review the configuration of your new instal
 
 CIDRAM should automatically block undesirable requests to your website without requiring any manual assistance, aside from its initial installation.
 
-You can customise your configuration and customise which CIDRs are blocked by modifying your configuration file and/or your signature files.
+You can customise your configuration and which CIDRs are blocked by modifying your configuration file and/or your signature files.
 
 CIDRAM can be updated manually or via the front-end. CIDRAM can also be updated via Composer or WordPress, if originally installed via those means.
 
@@ -110,11 +110,11 @@ CIDRAM can be updated manually or via the front-end. CIDRAM can also be updated 
 
 #### 4.0 WHAT IS THE FRONT-END?
 
-The front-end provides a convenient and easy way to maintain, manage, and update your CIDRAM installation. You can view, share, and download logfiles via the logs page, you can modify configuration via the configuration page, you can install and uninstall components via the updates page, and you can upload, download, and modify files in your vault via the file manager.
+The front-end provides a convenient way to maintain, manage, and update your CIDRAM installation. You can view, share, and download logfiles via the logs page, you can modify configuration via the configuration page, you can install and uninstall components via the updates page, and you can upload, download, and modify files in your vault via the file manager.
 
 #### 4.1 HOW TO ACCESS THE FRONT-END.
 
-Similar to how you needed to create an entrypoint in order for CIDRAM to protect your website, you'll also need to create an entrypoint in order to access the front-end. Such an entrypoint consists of three things:
+As with protecting your website, you'll need to create an entrypoint in order to access the front-end. Such an entrypoint consists of three things:
 
 1. Inclusion of the "loader.php" file at an appropriate point in your codebase or CMS.
 2. Instantiation of the CIDRAM front-end.
@@ -140,9 +140,9 @@ $CIDRAM->protect();
 $CIDRAM->view();
 ```
 
-The most appropriate place to create an entrypoint for the front-end is in its own dedicated file. Unlike your previously created entrypoint, you want your front-end entrypoint to be accessible only by requesting directly for the specific file where the entrypoint exists, so in this case, you won't want to use `auto_prepend_file` or `.htaccess`.
+The most appropriate place to create an entrypoint for the front-end is in its own dedicated file. Unlike your previously created entrypoint, you want your front-end entrypoint to be accessible only by directly requesting the file containing it, so in this case, you won't want to use `auto_prepend_file` or `.htaccess`.
 
-After having created your front-end entrypoint, use your browser to access it. You should be presented with a login page. At the login page, enter the default username and password (admin/password) and press the login button.
+After creating your front-end entrypoint, use your browser to access it. You should be presented with a login page. At the login page, enter the default username and password (admin/password) and press the login button.
 
 Note: After you've logged in for the first time, in order to prevent unauthorised access to the front-end, you should immediately change your username and password! This is very important, because it's possible to upload arbitrary PHP code to your website via the front-end.
 
@@ -150,11 +150,11 @@ Also, for optimal security, enabling "two-factor authentication" for all front-e
 
 #### 4.2 HOW TO USE THE FRONT-END.
 
-Instructions are provided on each page of the front-end, to explain the correct way to use it and its intended purpose. If you need further explanation or any special assistance, please contact support. Alternatively, there are some videos available on YouTube which could help by way of demonstration.
+Instructions are provided on each page of the front-end, to explain the correct way to use it and its intended purpose. If you need further explanation or any special assistance, please contact support. Alternatively, some demonstration videos are available on YouTube.
 
 #### 4.3 TWO-FACTOR AUTHENTICATION
 
-It's possible to make the front-end more secure by enabling two-factor authentication ("2FA"). When logging into a 2FA-enabled account, an email is sent to the email address associated with that account. This email contains a "2FA code", which the user must then enter, in addition to the username and password, in order to be able to log in using that account. This means that obtaining an account password would not be enough for any hacker or potential attacker to be able to log into that account, as they would also need to already have access to the email address associated with that account in order to be able to receive and utilise the 2FA code associated with the session, thus making the front-end more secure.
+It's possible to make the front-end more secure by enabling two-factor authentication ("2FA"). When logging into a 2FA-enabled account, an email is sent to the email address associated with that account. This email contains a "2FA code", which the user must then enter, in addition to the username and password, in order to log in using that account. This means that obtaining an account password would not be enough for an attacker to log into that account, as they would also need access to the email address associated with that account in order to receive the 2FA code associated with the session, thus making the front-end more secure.
 
 Firstly, to enable two-factor authentication, using the front-end updates page, install the PHPMailer component. CIDRAM utilises PHPMailer for sending emails.
 
@@ -162,7 +162,7 @@ After you've installed PHPMailer, you'll need to populate the configuration dire
 
 Next, you'll need to associate an email address with an account, so that CIDRAM knows where to send 2FA codes when logging in with that account. To do this, use the email address as the username for the account (like `foo@bar.tld`), or include the email address as part of the username in the same way that you would when sending an email normally (like `Foo Bar <foo@bar.tld>`).
 
-Note: Protecting your vault against unauthorised access (e.g., by hardening your server's security and public access permissions) is particularly important here, because unauthorised access to your configuration file (which is stored in your vault) could risk exposing your outbound SMTP settings (including SMTP username and password). You should ensure that your vault is properly secured before enabling two-factor authentication. If you're unable to do this, then at least, you should create a new email account, dedicated for this purpose, so as to reduce the risks associated with exposed SMTP settings.
+Note: Protecting your vault against unauthorised access (e.g., by hardening your server's security and public access permissions) is particularly important here, because unauthorised access to your configuration file (which is stored in your vault) could risk exposing your outbound SMTP settings (including SMTP username and password). You should ensure that your vault is properly secured before enabling two-factor authentication. If you're unable to do this, you should at least create a new email account dedicated to this purpose, so as to reduce the risks associated with exposed SMTP settings.
 
 ---
 
@@ -480,7 +480,7 @@ __*Placeholder – Explanation – Example based on 2024-04-30T18:27:49+08:00.*_
 `{t:z}` – The timezone (with colon) – E.g., +08:00.
 
 ##### "ipaddr" `[string]`
-- Where to find the IP address of connecting requests? (Useful for services such as Cloudflare.) Default = REMOTE_ADDR. WARNING: Don't change this unless you know what you're doing!
+- Where to find the IP address of connecting requests? (Useful for services such as Cloudflare.) Default = REMOTE_ADDR. WARNING: Don't change this unless you understand the consequences.
 
 ```
 ipaddr
@@ -520,8 +520,8 @@ http_response_header_code───[Default]─[Legal]─[Banned]
 │ Provided for amusement and convenience, but not generally recommended.
 ├─451 (451 Unavailable For Legal Reasons): Recommended when blocking primarily for legal reasons. Not recommended in
 │ other contexts.
-└─503 (503 Service Unavailable): Most robust, but least user-friendly. Recommended for when under attack, or
-  for when dealing with extremely persistent unwanted traffic.
+└─503 (503 Service Unavailable): Most robust, but least user-friendly. Recommended when under attack, or when
+  dealing with extremely persistent unwanted traffic.
 ```
 
 __1.__ When "silent mode" is in effect, the HTTP status message defined by `general➡silent_mode_response_header_code` will be used (this has the highest precedence).
@@ -668,7 +668,7 @@ numbers
 ```
 
 ##### "emailaddr" `[string]`
-- If you wish, you can supply an email address here to be given to users when they're blocked, for them to use as a point of contact for support and/or assistance in the event of them being blocked mistakenly or in error. WARNING: Whatever email address you supply here will most certainly be acquired by spambots and scrapers during the course of its being used here, and so, it's strongly recommended that, if you choose to supply an email address here, you ensure that the email address you supply here is a disposable address and/or an address that you don't mind being spammed (in other words, you probably don't want to use your primary personal or primary business email addresses).
+- If you wish, you can supply an email address here to be given to users when they're blocked, for them to use as a point of contact for support if they are blocked in error. WARNING: Any email address you supply here will almost certainly be harvested by spambots and scrapers. If you choose to supply one, it's strongly recommended that you use a disposable address, or an address where receiving spam isn't a concern (i.e., not your primary personal or business address).
 
 ##### "emailaddr_display_style" `[string]`
 - How would you prefer the email address to be presented to users?
@@ -680,7 +680,7 @@ emailaddr_display_style
 ```
 
 ##### "default_dns" `[string]`
-- A list of DNS servers to use for hostname lookups. WARNING: Don't change this unless you know what you're doing!
+- A list of DNS servers to use for hostname lookups. WARNING: Don't change this unless you understand the consequences.
 
 __FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.en.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="en-AU">What can I use for "default_dns"?</a>*
 
@@ -838,7 +838,7 @@ log_rotation_action
 - Include blocked requests from banned IPs in logs? True = Yes [Default]; False = No.
 
 ##### "log_sanitisation" `[bool]`
-- When using the front-end logs page to view log data, CIDRAM sanitises the log data before displaying it, to protect users from XSS attacks and other potential threats that log data could contain. However, by default, data isn't sanitised during logging. This is to ensure that log data is preserved accurately, to aid any heuristic or forensic analysis that might be necessary in the future. However, in the event that a user attempts to read log data using external tools, and if those external tools don't perform their own sanitisation process, the user could be exposed to XSS attacks. If necessary, you can change the default behaviour using this configuration directive. True = Sanitise data when logging it (data is preserved less accurately, but XSS risk is lower). False = Don't sanitise data when logging it (data is preserved more accurately, but XSS risk is higher) [Default].
+- When using the front-end logs page to view log data, CIDRAM sanitises the log data before displaying it, to protect users from XSS attacks and other potential threats that log data could contain. However, by default, data isn't sanitised during logging. This is to ensure that log data is preserved accurately, to aid any heuristic or forensic analysis that might be necessary in the future. If a user reads log data using external tools which don't perform their own sanitisation process, the user could be exposed to XSS attacks. If necessary, you can change the default behaviour using this configuration directive. True = Sanitise data when logging it (data is preserved less accurately, but XSS risk is lower). False = Don't sanitise data when logging it (data is preserved more accurately, but XSS risk is higher) [Default].
 
 #### "frontend" (Category)
 Configuration for the front-end.
@@ -919,11 +919,11 @@ shorthand───[Block it.]─[Profile it.]─[When blocked, suppress output t
 └─Other ("⁴ Other")
 ```
 
-__0.__ If your website needs access via LAN or localhost, don't block this. Otherwise though, you can block this.
+__0.__ If your website needs access via LAN or localhost, don't block this. Otherwise, you can block this.
 
-__1.__ None of the default signature files use this, but it's supported nonetheless in case it might be useful for some users.
+__1.__ None of the default signature files use this, but it's supported in case some users find it useful.
 
-__2.__ If you need users to be able to access your website via proxies, don't block this. Otherwise though, you can block this.
+__2.__ If you need users to be able to access your website via proxies, don't block this. Otherwise, you can block this.
 
 __3.__ Direct usage in signatures isn't supported, but it may be invoked by other means in particular circumstances.
 
@@ -933,7 +933,7 @@ __One per signature.__ A signature may invoke multiple profiles, but can use onl
 
 __Priority.__ An option selected always takes priority over an option not selected. E.g., if multiple shorthand words are in play but only one of them is set as being blocked, the request will still be blocked.
 
-__Human endpoints and cloud services.__ Cloud service may refer to webhosting providers, server farms, data centres, or any number of other things. Human endpoint refers to the means by which a human accesses the internet, such as by way of an internet service provider. A network usually provides just one or the other, but may sometimes provide both. We aim to never identify potential human endpoints as cloud services. Therefore, a cloud service may be identified as something else if its range is shared by known human endpoints. Conversely, we aim to always identify cloud services, whose ranges are not shared by any known human endpoints, as cloud services. Therefore, a request identified explicitly as a cloud service probably doesn't share its range with any known human endpoints. Likewise, a request identified explicitly as attacks or spam probably does. However, the internet is always in flux, the purposes of networks change over time, and ranges are always being bought or sold, so remain cognisant and vigilant in regards to false positives.
+__Human endpoints and cloud services.__ Cloud service may refer to webhosting providers, server farms, data centres, or other similar providers. Human endpoint refers to the means by which a human accesses the internet, such as by way of an internet service provider. A network usually provides just one or the other, but may sometimes provide both. We aim to never identify potential human endpoints as cloud services. Therefore, a cloud service may be identified as something else if its range is shared by known human endpoints. Conversely, we aim to always identify cloud services, whose ranges are not shared by any known human endpoints, as cloud services. Therefore, a request identified explicitly as a cloud service probably doesn't share its range with any known human endpoints. Likewise, a request identified explicitly as attacks or spam probably does. However, the internet changes constantly, the purposes of networks change over time, and ranges are regularly bought and sold, so remain vigilant in regards to false positives.
 
 ##### "default_tracktime" `[string]`
 - The duration that IP addresses should be tracked for. Default = 7d0°0′0″ (1 week).
@@ -950,10 +950,10 @@ __Human endpoints and cloud services.__ Cloud service may refer to webhosting pr
 ```
 conflict_response
 ├─0 (Don't block the request.): If you would prefer that requests be blocked only when you're certain
-│ they're malign, or to err on the side of caution regarding false positives
-│ (at the cost of unwanted traffic occasionally getting through), choose this.
-│ If you would prefer that requests be blocked if you're not certain they're
-│ benign, or to err on the side of vigilance (at the cost of occasional false
+│ they're malign, or if you would prefer to minimise false positives (at the
+│ cost of unwanted traffic occasionally getting through), choose this. If you
+│ would prefer that requests be blocked if you're not certain they're benign,
+│ or if you would prefer stricter blocking (at the cost of occasional false
 │ positives), choose one of the other available options.
 ├─409 (409 Conflict): Recommended for resource conflicts (e.g., merge conflicts, file access
 │ conflicts, etc). Not recommended in other contexts.
@@ -985,9 +985,9 @@ search_engines───[Attempt to verify?]─[Block negatives?]─[Block non-ve
 └─YoudaoBot ("YoudaoBot")
 ```
 
-__What are "positives" and "negatives"?__ When verifying the identity presented by a request, a successful outcome could be described as "positive" or "negative". In the case that the identity presented is confirmed to be the true identity, it would be described as "positive". In the case that the identity presented is confirmed to be falsified, it would be described as "negative". However, an unsuccessful outcome (e.g., verification fails, or the veracity of the identity presented isn't able to be determined) would not be described as "positive" or "negative". Instead, an unsuccessful outcome would be described simply as non-verified. When no attempt to verify the identity presented by a request is made, the request would likewise be described as non-verified. The terms make sense only in the context where the identity presented by a request is recognised, and therefore, where verification is possible. In cases where the identity presented doesn't match the options provided above, or where no identity is presented, the options provided above become irrelevant.
+__What are "positives" and "negatives"?__ When verifying the identity presented by a request, a successful outcome could be described as "positive" or "negative". If the identity presented is confirmed to be the true identity, it would be described as "positive". If the identity presented is confirmed to be falsified, it would be described as "negative". However, an unsuccessful outcome (e.g., verification fails, or the veracity of the identity presented isn't able to be determined) would not be described as "positive" or "negative". Instead, an unsuccessful outcome would be described simply as non-verified. When no attempt to verify the identity presented by a request is made, the request would likewise be described as non-verified. The terms make sense only in the context where the identity presented by a request is recognised, and therefore, where verification is possible. In cases where the identity presented doesn't match the options provided above, or where no identity is presented, the options provided above become irrelevant.
 
-__What are "single-hit bypasses"?__ In some cases, a positive-verified request may still be blocked as a result of the signature files, modules, or other conditions of the request, and bypasses may be necessary in order to avoid false positives. In the case where a bypass is intended to deal with exactly one infraction, no more and no less, such a bypass could be described as a "single-hit bypass".
+__What are "single-hit bypasses"?__ In some cases, a positive-verified request may still be blocked as a result of the signature files, modules, or other conditions of the request, and bypasses may be necessary in order to avoid false positives. In the case where a bypass is intended to deal with exactly one infraction, such a bypass could be described as a "single-hit bypass".
 
 * This option has a corresponding bypass under `bypasses➡used`. It's recommended to ensure that the checkbox for the corresponding bypass is marked the same way as the checkbox for attempting to verify this option.
 
@@ -1003,9 +1003,9 @@ social_media───[Attempt to verify?]─[Block negatives?]─[Block non-veri
 └─Twitterbot ("*!! Twitterbot")
 ```
 
-__What are "positives" and "negatives"?__ When verifying the identity presented by a request, a successful outcome could be described as "positive" or "negative". In the case that the identity presented is confirmed to be the true identity, it would be described as "positive". In the case that the identity presented is confirmed to be falsified, it would be described as "negative". However, an unsuccessful outcome (e.g., verification fails, or the veracity of the identity presented isn't able to be determined) would not be described as "positive" or "negative". Instead, an unsuccessful outcome would be described simply as non-verified. When no attempt to verify the identity presented by a request is made, the request would likewise be described as non-verified. The terms make sense only in the context where the identity presented by a request is recognised, and therefore, where verification is possible. In cases where the identity presented doesn't match the options provided above, or where no identity is presented, the options provided above become irrelevant.
+__What are "positives" and "negatives"?__ When verifying the identity presented by a request, a successful outcome could be described as "positive" or "negative". If the identity presented is confirmed to be the true identity, it would be described as "positive". If the identity presented is confirmed to be falsified, it would be described as "negative". However, an unsuccessful outcome (e.g., verification fails, or the veracity of the identity presented isn't able to be determined) would not be described as "positive" or "negative". Instead, an unsuccessful outcome would be described simply as non-verified. When no attempt to verify the identity presented by a request is made, the request would likewise be described as non-verified. The terms make sense only in the context where the identity presented by a request is recognised, and therefore, where verification is possible. In cases where the identity presented doesn't match the options provided above, or where no identity is presented, the options provided above become irrelevant.
 
-__What are "single-hit bypasses"?__ In some cases, a positive-verified request may still be blocked as a result of the signature files, modules, or other conditions of the request, and bypasses may be necessary in order to avoid false positives. In the case where a bypass is intended to deal with exactly one infraction, no more and no less, such a bypass could be described as a "single-hit bypass".
+__What are "single-hit bypasses"?__ In some cases, a positive-verified request may still be blocked as a result of the signature files, modules, or other conditions of the request, and bypasses may be necessary in order to avoid false positives. In the case where a bypass is intended to deal with exactly one infraction, such a bypass could be described as a "single-hit bypass".
 
 * This option has a corresponding bypass under `bypasses➡used`. It's recommended to ensure that the checkbox for the corresponding bypass is marked the same way as the checkbox for attempting to verify this option.
 
@@ -1026,13 +1026,13 @@ other───[Attempt to verify?]─[Block negatives?]─[Block non-verified re
 └─UptimeRobot ("UptimeRobot")
 ```
 
-__What are "positives" and "negatives"?__ When verifying the identity presented by a request, a successful outcome could be described as "positive" or "negative". In the case that the identity presented is confirmed to be the true identity, it would be described as "positive". In the case that the identity presented is confirmed to be falsified, it would be described as "negative". However, an unsuccessful outcome (e.g., verification fails, or the veracity of the identity presented isn't able to be determined) would not be described as "positive" or "negative". Instead, an unsuccessful outcome would be described simply as non-verified. When no attempt to verify the identity presented by a request is made, the request would likewise be described as non-verified. The terms make sense only in the context where the identity presented by a request is recognised, and therefore, where verification is possible. In cases where the identity presented doesn't match the options provided above, or where no identity is presented, the options provided above become irrelevant.
+__What are "positives" and "negatives"?__ When verifying the identity presented by a request, a successful outcome could be described as "positive" or "negative". If the identity presented is confirmed to be the true identity, it would be described as "positive". If the identity presented is confirmed to be falsified, it would be described as "negative". However, an unsuccessful outcome (e.g., verification fails, or the veracity of the identity presented isn't able to be determined) would not be described as "positive" or "negative". Instead, an unsuccessful outcome would be described simply as non-verified. When no attempt to verify the identity presented by a request is made, the request would likewise be described as non-verified. The terms make sense only in the context where the identity presented by a request is recognised, and therefore, where verification is possible. In cases where the identity presented doesn't match the options provided above, or where no identity is presented, the options provided above become irrelevant.
 
-__What are "single-hit bypasses"?__ In some cases, a positive-verified request may still be blocked as a result of the signature files, modules, or other conditions of the request, and bypasses may be necessary in order to avoid false positives. In the case where a bypass is intended to deal with exactly one infraction, no more and no less, such a bypass could be described as a "single-hit bypass".
+__What are "single-hit bypasses"?__ In some cases, a positive-verified request may still be blocked as a result of the signature files, modules, or other conditions of the request, and bypasses may be necessary in order to avoid false positives. In the case where a bypass is intended to deal with exactly one infraction, such a bypass could be described as a "single-hit bypass".
 
 * This option has a corresponding bypass under `bypasses➡used`. It's recommended to ensure that the checkbox for the corresponding bypass is marked the same way as the checkbox for attempting to verify this option.
 
-!! Most users will likely want this to be blocked, regardless of whether it's real or falsified. That can be achieved by having "attempt to verify" not be selected and "block non-verified requests" be selected. However, because some users may want to be able to verify such requests (in order to block negatives while allowing positives), instead of blocking such requests via modules, options for handling such requests are provided here.
+!! Most users will likely want this to be blocked, regardless of whether it's real or falsified. To do so, leave "attempt to verify" unselected, and select "block non-verified requests". However, because some users may want to be able to verify such requests (in order to block negatives while allowing positives), instead of blocking such requests via modules, options for handling such requests are provided here.
 
 ##### "adjust" `[string]`
 - Controls to adjust other features when in the context of verification.
@@ -1263,7 +1263,7 @@ captcha_title
 #### "rate_limiting" (Category)
 Configuration for rate limiting (not recommended for general use).
 
-Keep in mind that just as with all other CIDRAM features, CIDRAM's rate limiting feature can only be applied for those pages and resources to which CIDRAM is connected. That would typically mean that non-PHP resources would not be covered except where explicitly served by connected PHP resources. If you're able to use a server module, cPanel, or some other network tool to enforce rate limiting, it would be better to use that instead of CIDRAM's rate limiting feature. Also keep in mind that a keen and determined user could easily circumvent rate limiting by rotating their IP address, or by switching to a proxy or VPN provider which CIDRAM isn't yet aware of, and keep in mind that rate limiting can be very annoying for actual, real end-users. It may at times be necessary, but is rarely desirable.
+Keep in mind that, as with all other CIDRAM features, CIDRAM's rate limiting feature can only be applied for those pages and resources to which CIDRAM is connected. That would typically mean that non-PHP resources would not be covered except where explicitly served by connected PHP resources. If you're able to use a server module, cPanel, or some other network tool to enforce rate limiting, it would be better to use that instead of CIDRAM's rate limiting feature. Also keep in mind that a determined user could easily circumvent rate limiting by rotating their IP address, or by switching to a proxy or VPN provider which CIDRAM isn't yet aware of, and that rate limiting can be very frustrating for legitimate end-users. It may at times be necessary, but is rarely desirable.
 
 ##### "max_bandwidth" `[string]`
 - The maximum amount of bandwidth allowed within the allowance period before rate limiting future requests. A value of 0 disables this type of rate limiting. Default = 0KB.
@@ -1391,7 +1391,7 @@ The signature files for CIDRAM SHOULD use Unix-style linebreaks (`%0A`, or `\n`)
 
 Precise and correct CIDR notation is required, otherwise the script will NOT recognise the signatures. Additionally, all the CIDR signatures of this script MUST begin with an IP address whose IP number can divide evenly into the block division represented by its CIDR block size (e.g., if you wanted to block all IPs from `10.128.0.0` to `11.127.255.255`, `10.128.0.0/8` would NOT be recognised by the script, but `10.128.0.0/9` and `11.0.0.0/9` used in conjunction, WOULD be recognised by the script).
 
-Anything in the signature files not recognised as a signature nor as signature-related syntax by the script will be IGNORED, therefore meaning that you can safely put any non-signature data that you want into the signature files without breaking them and without breaking the script. Comments are acceptable in the signature files, and no special formatting is required for them. Shell-style hashing for comments is preferred, but not enforced; functionally, it makes no difference to the script whether or not you choose to use Shell-style hashing for comments, but using Shell-style hashing helps IDEs and plain-text editors to correctly highlight the various parts of the signature files (and so, Shell-style hashing can assist as a visual aid while editing).
+Anything in the signature files not recognised as a signature nor as signature-related syntax by the script will be IGNORED, meaning that you can safely put any non-signature data that you want into the signature files without breaking them and without breaking the script. Comments are acceptable in the signature files, and no special formatting is required for them. Shell-style hashing for comments is preferred, but not enforced; functionally, it makes no difference to the script either way, but using Shell-style hashing helps IDEs and plain-text editors to correctly highlight the various parts of the signature files (and so, Shell-style hashing can assist as a visual aid while editing).
 
 The possible values of `[Function]` are as follows:
 - Run
@@ -1413,9 +1413,9 @@ If "Greylist" is used, when the signature is triggered, the script will reset al
 
 Example: `127.0.0.1/32 Greylist`
 
-If "Deny" is used, when the signature is triggered, assuming no whitelist signature has been triggered for the given IP address and/or given CIDR, access to the protected page will be denied. "Deny" is what you'll want to use to actually block an IP address and/or CIDR range. When any signatures are triggered that make use of "Deny", the "Access Denied" page of the script will be generated and the request to the protected page killed.
+If "Deny" is used, when the signature is triggered, assuming no whitelist signature has been triggered for the given IP address and/or given CIDR, access to the protected page will be denied. "Deny" is what you'll want to use to actually block an IP address and/or CIDR range. When any signatures are triggered that make use of "Deny", the "Access Denied" page of the script will be generated and the request to the protected page terminated.
 
-The `[Param]` value accepted by "Deny" will be passed to the "Access Denied" page output, supplied to the client/user as the cited reason for their access to the requested page being denied. It can be either a short and simple sentence, explaining why you've chosen to block them (anything should suffice, even a simple "I don't want you on my website"), or one of a small handful of shorthand words supplied by the script, which, if used, will be replaced by the script with a pre-prepared explanation of why the client/user has been blocked.
+The `[Param]` value accepted by "Deny" will be passed to the "Access Denied" page output, supplied to the client/user as the cited reason for their access to the requested page being denied. It can be either a short and simple sentence, explaining why you've chosen to block them (anything should suffice, even a simple "Access to this website isn't permitted"), or one of a small set of shorthand words supplied by the script, which, if used, will be replaced by the script with a pre-prepared explanation of why the client/user has been blocked.
 
 The pre-prepared explanations have L10N support and can be translated by the script based upon the language you specify to the `lang` directive of the script configuration. Additionally, you can instruct the script to ignore "Deny" signatures based upon their `[Param]` value (if they're using these shorthand words) via the directives specified by the script configuration (each shorthand word has a corresponding directive to either process the corresponding signatures or to ignore them). `[Param]` values that don't use these shorthand words, however, don't have L10N support and therefore WON'T be translated by the script, and additionally, aren't directly controllable by the script configuration.
 
@@ -1473,7 +1473,7 @@ If you want signatures to expire after some time, in a similar manner to section
 Expires: 2016.12.31
 ```
 
-Expired signatures will never be triggered on any request, no matter what.
+Expired signatures are never triggered.
 
 ##### 6.1.2 ORIGIN TAGS
 
@@ -1617,7 +1617,7 @@ general:
 
 ##### 6.3.0 IGNORING SIGNATURE SECTIONS
 
-In addition, if you want CIDRAM to completely ignore some specific sections within any of the signature files, you can use the `ignore.dat` file to specify which sections to ignore. On a new line, write `Ignore`, followed by a space, followed by the name of the section that you want CIDRAM to ignore (see the example below).
+If you want CIDRAM to completely ignore some specific sections within any of the signature files, you can use the `ignore.dat` file to specify which sections to ignore. On a new line, write `Ignore`, followed by a space, followed by the name of the section that you want CIDRAM to ignore (see the example below).
 
 ```
 Ignore Section 1
@@ -1627,7 +1627,7 @@ This can also be achieved by using the interface provided by the "sections list"
 
 ##### 6.3.1 AUXILIARY RULES
 
-If you feel that writing your own custom signature files or custom modules is too complicated for you, a simpler alternative may be to use the interface provided by the "auxiliary rules" page of the CIDRAM front-end. By selecting the appropriate options and specifying details about specific types of requests, you can instruct CIDRAM how to respond to those requests. "Auxiliary rules" are executed after all signature files and modules have already finished executing.
+If you find writing your own custom signature files or custom modules too complicated, a simpler alternative may be to use the interface provided by the "auxiliary rules" page of the CIDRAM front-end. By selecting the appropriate options and specifying details about specific types of requests, you can instruct CIDRAM how to respond to those requests. "Auxiliary rules" are executed after all signature files and modules have already finished executing.
 
 ###### 6.3.1.1 AUXILIARY-RULE CONDITIONS
 
@@ -1807,7 +1807,7 @@ For CIDRAM v3 and onward, "ipv4" and "ipv6" are found under the "components" con
 
 Modules can be used to extend the functionality of CIDRAM, perform additional tasks, or process additional logic.
 
-Because modules are written as PHP files, if you're adequately familiar with the CIDRAM codebase, you can structure your modules however you want, and write your module signatures however you want (within reason of what is possible with PHP).
+Because modules are written as PHP files, if you're adequately familiar with the CIDRAM codebase, you can structure your modules however you want, and write your module signatures however you want (within the limits of what PHP allows).
 
 *Note: If you're not comfortable working with PHP code, writing your own modules is not recommended.*
 
@@ -1972,7 +1972,7 @@ Modules have been made available to ensure that the following packages and produ
 - [I've been blocked by CIDRAM from a website that I want to visit! Please help!](#user-content-BLOCKED_WHAT_TO_DO)
 - [I want to use CIDRAM v2~v4 with a PHP version older than 7.2; Can you help?](#user-content-MINIMUM_PHP_VERSION_V3)
 - [Can I use a single CIDRAM installation to protect multiple domains?](#user-content-PROTECT_MULTIPLE_DOMAINS)
-- [I don't want to mess around with installing this and getting it to work with my website; Can I just pay you to do it all for me?](#user-content-PAY_YOU_TO_DO_IT)
+- [I don't want to install and configure this myself; Can I pay you to do it all for me?](#user-content-PAY_YOU_TO_DO_IT)
 - [Can I hire you or any of the developers of this project for private work?](#user-content-HIRE_FOR_PRIVATE_WORK)
 - [I need specialist modifications, customisations, etc; Can you help?](#user-content-SPECIALIST_MODIFICATIONS)
 - [I'm a developer, website designer, or programmer. Can I accept or offer work relating to this project?](#user-content-ACCEPT_OR_OFFER_WORK)
@@ -1995,7 +1995,7 @@ Yes. The easiest way to do this would be by installing the BGPView module or the
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>How frequently are signatures updated?
 
-Update frequency varies depending on the signature files in question. All maintainers for CIDRAM signature files generally try to keep their signatures as up-to-date as is possible, but as all of us have various other commitments, our lives outside the project, and as none of us are financially compensated (i.e., paid) for our efforts on the project, a precise update schedule can't be guaranteed. Generally, signatures are updated whenever there's enough time to update them, and generally, maintainers try to prioritise based on necessity and on how frequently changes occur among ranges. Assistance is always appreciated if you're willing to offer any.
+Update frequency varies depending on the signature files in question. All maintainers for CIDRAM signature files generally try to keep their signatures as up-to-date as possible, but as we all have other commitments and lives outside the project, and as none of us are paid for our work on it, a precise update schedule can't be guaranteed. Generally, signatures are updated whenever there's enough time to update them, and generally, maintainers try to prioritise based on necessity and on how frequently changes occur among ranges. Assistance is always appreciated if you're willing to offer any.
 
 #### <a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>I've encountered a problem while using CIDRAM and I don't know what to do about it! Please help!
 
@@ -2006,7 +2006,7 @@ Update frequency varies depending on the signature files in question. All mainta
 
 #### <a name="BLOCKED_WHAT_TO_DO"></a>I've been blocked by CIDRAM from a website that I want to visit! Please help!
 
-CIDRAM provides a means for website owners to block undesirable traffic, but it's the responsibility of website owners to decide for themselves how they want to use CIDRAM. In the case of false positives relating to the signature files normally included with CIDRAM, corrections can be made, but in regards to being unblocked from specific websites, you'll need to take that up with the owners of the websites in question. In cases where corrections are made, at the very least, they'll need to update their signature files and/or installation, and in other cases (such as, for example, where they've modified their installation, created their own custom signatures, etc), the responsibility to solve your problem is entirely theirs, and is entirely outside our control.
+CIDRAM provides a means for website owners to block undesirable traffic, but it's the responsibility of website owners to decide for themselves how they want to use CIDRAM. In the case of false positives relating to the signature files normally included with CIDRAM, corrections can be made, but in regards to being unblocked from specific websites, you'll need to contact the owners of the websites in question. In cases where corrections are made, at the very least, they'll need to update their signature files and/or installation, and in other cases (such as, for example, where they've modified their installation, created their own custom signatures, etc), the responsibility to solve your problem is entirely theirs, as it's outside our control.
 
 #### <a name="MINIMUM_PHP_VERSION_V3"></a>I want to use CIDRAM v2~v4 with a PHP version older than 7.2; Can you help?
 
@@ -2018,7 +2018,7 @@ No. PHP≥7.2 is a minimum requirement for CIDRAM v2~v4.
 
 Yes. CIDRAM installations are not naturally locked to specific domains, and can therefore be used to protect multiple domains. Generally, we refer to CIDRAM installations protecting only one domain as "single-domain installations", and we refer to CIDRAM installations protecting multiple domains and/or sub-domains as "multi-domain installations". If you operate a multi-domain installation and need to use different sets of signature files for different domains, or need CIDRAM to be configured differently for different domains, it's possible to do this. After loading the configuration file (`config.yml`), CIDRAM will check for the existence of a "configuration overrides file" specific to the domain (or sub-domain) being requested (`the-domain-being-requested.tld.config.yml`), and if found, any configuration values defined by the configuration overrides file will be used for the execution instance instead of the configuration values defined by the configuration file. Configuration overrides files are identical to the configuration file, and at your discretion, may contain either the entirety of all configuration directives available to CIDRAM, or whichever small subsection is required which differs from the values normally defined by the configuration file. Configuration overrides files are named according to the domain that they are intended for (so, for example, if you need a configuration overrides file for the domain, `https://www.some-domain.tld/`, its configuration overrides file should be named as `some-domain.tld.config.yml`, and should be placed within the vault alongside the configuration file, `config.yml`). The domain name for the execution instance is derived from the `HTTP_HOST` header of the request; "www" is ignored.
 
-#### <a name="PAY_YOU_TO_DO_IT"></a>I don't want to mess around with installing this and getting it to work with my website; Can I just pay you to do it all for me?
+#### <a name="PAY_YOU_TO_DO_IT"></a>I don't want to install and configure this myself; Can I pay you to do it all for me?
 
 Maybe. This is considered on a case-by-case basis. Let us know what you need and what you're offering, and we'll let you know whether we can help.
 
@@ -2081,7 +2081,7 @@ IP | Operator
 
 #### <a name="PROTECT_OTHER_THINGS"></a>Can I use CIDRAM to protect things other than websites (e.g., email servers, FTP, SSH, IRC, etc)?
 
-You can (legally), but shouldn't (technically; practically). Our licence does not limit which technologies implement CIDRAM, but CIDRAM is a WAF (Web Application Firewall) and has always been intended to protect websites. Because it wasn't designed with other technologies in mind, it's unlikely to be effective or provide reliable protection for other technologies, implementation is likely to be difficult, and the risk of false positives and missed detections is very high.
+Legally, yes, but it isn't recommended for technical and practical reasons. Our licence does not limit which technologies implement CIDRAM, but CIDRAM is a WAF (Web Application Firewall) and has always been intended to protect websites. Because it wasn't designed with other technologies in mind, it's unlikely to be effective or provide reliable protection for other technologies, implementation is likely to be difficult, and the risk of false positives and missed detections is very high.
 
 #### <a name="CDN_CACHING_PROBLEMS"></a>Will problems occur if I use CIDRAM at the same time as using CDNs or caching services?
 
@@ -2095,7 +2095,7 @@ Slightly longer answer: CIDRAM will help reduce the impact that unwanted traffic
 
 Firstly, CIDRAM is a PHP package, and therefore operates at the machine where PHP is installed. This means that CIDRAM can only see and block a request *after* the server has already received it. Secondly, effective [DDoS mitigation](https://en.wikipedia.org/wiki/DDoS_mitigation) should filter requests *before* they reach the server targeted by the DDoS attack. Ideally, DDoS attacks should be detected and mitigated by solutions capable of dropping or rerouting traffic associated with attacks, before it reaches the targeted server in the first place.
 
-This can be implemented using dedicated, on-premise hardware solutions, and/or cloud-based solutions such as dedicated DDoS mitigation services, routing a domain's DNS through DDoS-resistant networks, cloud-based filtering, or some combination thereof. In any case though, this subject is a little too complex to explain thoroughly with just a mere paragraph or two, so I would recommend doing further research if this is a subject you want to pursue. When the true nature of DDoS attacks is properly understood, this answer will make more sense.
+This can be implemented using dedicated, on-premise hardware solutions, and/or cloud-based solutions such as dedicated DDoS mitigation services, routing a domain's DNS through DDoS-resistant networks, cloud-based filtering, or some combination thereof. In any case though, this subject is a little too complex to explain thoroughly with only a paragraph or two, so I would recommend doing further research if this is a subject you want to pursue. When the true nature of DDoS attacks is properly understood, this answer will make more sense.
 
 #### <a name="CHANGE_COMPONENT_SORT_ORDER"></a>When I activate or deactivate modules or signature files via the updates page, it sorts them alphanumerically in the configuration. Can I change the way that they get sorted?
 
@@ -2147,7 +2147,7 @@ CIDRAM provides the option to utilise PDO for caching purposes. In order for thi
 
 When a database connection is successful, but the necessary table doesn't exist, CIDRAM will attempt to create it automatically. However, this behaviour hasn't been extensively tested and success can't be guaranteed.
 
-This, of course, only applies if you actually want CIDRAM to use PDO. If you're happy enough for CIDRAM to use flatfile caching (per its default configuration), or any of the various other caching options provided, you won't need to trouble yourself with setting up databases, tables and so on.
+This, of course, only applies if you actually want CIDRAM to use PDO. If you're content for CIDRAM to use flatfile caching (per its default configuration), or any of the other caching options provided, you don't need to set up any databases or tables.
 
 The structure described below uses "cidram" as its database name, but you can use whichever name you want for your database, so long as that same name is replicated at your DSN configuration.
 
@@ -2278,7 +2278,7 @@ Depending on which database driver is used...
                    └The host to connect with to find the database.
 ```
 
-If you're not sure about what to use for some particular part of your DSN, try seeing firstly whether it works as is, without changing anything.
+If you're not sure about what to use for some particular part of your DSN, first check whether it works as is, without changing anything.
 
 Note that `pdo_username` and `pdo_password` should be the same as the username and password you've chosen for your database.
 
@@ -2307,7 +2307,7 @@ A request is __marked for use__ with a CAPTCHA when something has specifically s
 
 This section of the documentation is intended to describe possible legal considerations regarding the use and implementation of the package, and to provide some basic related information. This may be important for some users as a means to ensure compliance with any legal requirements that may exist in the countries that they operate in, and some users may need to adjust their website policies in accordance with this information.
 
-First and foremost, please realise that I (the package author) am not a lawyer, nor a qualified legal professional of any kind. Therefore, I am not legally qualified to provide legal advice. Also, in some cases, exact legal requirements may vary between different countries and jurisdictions, and these varying legal requirements may sometimes conflict (such as, for example, in the case of countries that favour [privacy rights](https://en.wikipedia.org/wiki/Right_to_privacy) and the [right to be forgotten](https://en.wikipedia.org/wiki/Right_to_be_forgotten), versus countries that favour extended [data retention](https://en.wikipedia.org/wiki/Data_retention)). Consider also that access to the package is not restricted to specific countries or jurisdictions, and therefore, the package userbase is likely to be geographically diverse. These points considered, I'm not in a position to state what it means to be "legally compliant" for all users, in all regards. However, I hope that the information herein will help you to come to a decision yourself regarding what you must do in order to remain legally compliant in the context of the package. If you have any doubts or concerns regarding the information herein, or if you need additional help and advice from a legal perspective, I would recommend consulting a qualified legal professional.
+Please note that I (the package author) am not a lawyer, nor a qualified legal professional of any kind. Therefore, I am not legally qualified to provide legal advice. Also, in some cases, exact legal requirements may vary between different countries and jurisdictions, and these varying legal requirements may sometimes conflict (such as, for example, in the case of countries that favour [privacy rights](https://en.wikipedia.org/wiki/Right_to_privacy) and the [right to be forgotten](https://en.wikipedia.org/wiki/Right_to_be_forgotten), versus countries that favour extended [data retention](https://en.wikipedia.org/wiki/Data_retention)). Consider also that access to the package is not restricted to specific countries or jurisdictions, and therefore, the package userbase is likely to be geographically diverse. These points considered, I'm not in a position to state what it means to be "legally compliant" for all users, in all regards. However, I hope that the information herein will help you to come to a decision yourself regarding what you must do in order to remain legally compliant in the context of the package. If you have any doubts or concerns regarding the information herein, or if you need additional help and advice from a legal perspective, I would recommend consulting a qualified legal professional.
 
 #### 9.1 LIABILITY AND RESPONSIBILITY
 
@@ -2486,7 +2486,7 @@ CIDRAM is able to pseudonymise IP addresses when logging them, if this is someth
 
 ##### 9.3.6 OMITTING LOG INFORMATION
 
-If you want to take it a step further by preventing specific types of information from being logged entirely, this is also possible to do. At the configuration page, please refer to the `fields` configuration directive to control which fields appear in log entries and on the "Access Denied" page.
+If you want to go further by preventing specific types of information from being logged entirely, this is also possible to do. At the configuration page, please refer to the `fields` configuration directive to control which fields appear in log entries and on the "Access Denied" page.
 
 ![fields](https://raw.githubusercontent.com/CIDRAM/Docs/master/assets/fields.png)
 
@@ -2585,11 +2585,11 @@ Refer to the above: A fresh installation is recommended.
 
 3. Go to the front-end backup page. Select export, tick the checkboxes for configuration, for statistics, and for auxiliary rules, and then press OK to download a backup. There've been some changes. E.g., the "don't log" action has been removed from auxiliary rules (the "suppress logging" option can be used instead to achieve the same thing). You'll need to import this backup back to CIDRAM after upgrading.
 
-4. Go back to the front-end updates page. Updates for the new major version should now appear. To avoid timeouts, before updating all, first try updating just the CIDRAM core or the CIDRAM front-end (as both are mutual dependencies of each other, updating one should automatically update both anyhow). As the page structure and CSS styling for the front-end have significantly changed between major versions, it may initially appear broken after updating; it isn't. Go to any other front-end page and press Ctrl+F5 to try performing a hard-refresh (i.e., a refresh whereby the browser fetches a fresh copy of the CSS styling and other peripherals instead of relying on its cache). The page structure and CSS styling should then appear correctly. If it doesn't, try clearing your browser's cache.
+4. Go back to the front-end updates page. Updates for the new major version should now appear. To avoid timeouts, before updating all, first try updating just the CIDRAM core or the CIDRAM front-end (as both are mutual dependencies of each other, updating one should automatically update both anyhow). As the page structure and CSS styling for the front-end have significantly changed between major versions, it may initially appear broken after updating; this is expected. Go to any other front-end page and press Ctrl+F5 to try performing a hard-refresh (i.e., a refresh whereby the browser fetches a fresh copy of the CSS styling and other peripherals instead of relying on its cache). The page structure and CSS styling should then appear correctly. If it doesn't, try clearing your browser's cache.
 
 5. Now that the core and the front-end have been updated, and the page structure and CSS styling appear correctly, you can update everything else. Go back to the front-end updates page, and if you see the button at the top of the page, click update all.
 
-6. To ensure there aren't any lingering bad updates either past or present, or any corrupt files in the installation, and to ensure everything is as it should be, click repair all. Very rarely should this ever be an actual issue, but better to play it safe.
+6. To ensure there aren't any lingering bad updates either past or present, or any corrupt files in the installation, and to ensure everything is as it should be, click repair all. This is rarely necessary, but is a worthwhile precaution.
 
 7. Go back to the front-end backup page. Select import, tick the checkboxes for configuration, for statistics, and for auxiliary rules, click the button to select a file, locate and select the backup you downloaded earlier, and press OK to import that backup. CIDRAM will automatically perform any adjustments necessary to accommodate the changes.
 
