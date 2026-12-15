@@ -19,11 +19,11 @@
 
 ### 1. <a name="SECTION1"></a>VORWORT
 
-CIDRAM (Classless Inter-Domain Routing Access Manager) ist ein PHP-Skript gestaltete für Websites zu schützen, durch das Blockieren von IP-Adressen als Quellen von unerwünschten Verkehr angesehen, einschließlich (aber nicht beschränkt auf) Datenverkehr von nicht-menschlichen Zugang Endpunkte, Cloud-Services, spambots, Website Schaber, u.s.w. Es tut dies durch die möglichen CIDRs von IP-Adressen zu berechnen, von eingehenden Anfragen geliefert, und dann versuchen, diese gegen ihre Signaturdateien zu entsprechen (Diese Signaturdateien enthalten Listen von CIDRs von IP-Adressen als Ursachen für unerwünschte Verkehrs angesehen); Wenn Übereinstimmungen gefunden werden, die Anfragen ist blockiert.
+CIDRAM (Classless Inter-Domain Routing Access Manager) ist ein PHP-Skript zum Schutz von Websites. Es blockiert IP-Adressen, die als Quellen unerwünschten Datenverkehrs gelten, darunter (aber nicht beschränkt auf) Datenverkehr von nicht-menschlichen Zugangsendpunkten, Cloud-Diensten, Spambots, Website-Scrapern usw. Dazu berechnet es die möglichen CIDRs der IP-Adressen eingehender Anfragen und versucht, diese mit seinen Signaturdateien abzugleichen (diese Signaturdateien enthalten Listen von CIDRs von IP-Adressen, die als Quellen unerwünschten Datenverkehrs gelten). Werden Übereinstimmungen gefunden, wird die Anfrage blockiert.
 
 [CIDRAM](https://cidram.github.io/) COPYRIGHT 2016 und darüber hinaus GNU/GPLv2 by [Caleb M (Maikuolan)](https://github.com/Maikuolan).
 
-Dieses Skript ist freie Software; Sie können Sie weitergeben und/oder modifizieren unter den Bedingungen der GNU General Public License, wie von der Free Software Foundation veröffentlicht; entweder unter Version 2 der Lizenz oder (nach Ihrer Wahl) jeder späteren Version. Dieses Skript wird in der Hoffnung verteilt, dass es nützlich sein wird, allerdings OHNE JEGLICHE GARANTIE; ohne implizite Garantien für VERMARKTUNG/VERKAUF/VERTRIEB oder FÜR EINEN BESTIMMTEN ZWECK. Lesen Sie die GNU General Public License für weitere Details, in der Datei `LICENSE.txt`, ebenfalls verfügbar auf:
+Dieses Skript ist freie Software; Sie können es unter den Bedingungen der GNU General Public License, wie von der Free Software Foundation veröffentlicht, weitergeben und/oder modifizieren; entweder unter Version 2 der Lizenz oder (nach Ihrer Wahl) jeder späteren Version. Dieses Skript wird in der Hoffnung verbreitet, dass es nützlich sein wird, allerdings OHNE JEGLICHE GARANTIE; ohne die implizite Garantie der MARKTGÄNGIGKEIT oder der EIGNUNG FÜR EINEN BESTIMMTEN ZWECK. Weitere Details finden Sie in der GNU General Public License, in der Datei `LICENSE.txt`, ebenfalls verfügbar unter:
 - <https://www.gnu.org/licenses/>.
 - <https://opensource.org/licenses/>.
 
@@ -32,7 +32,7 @@ CIDRAM kann hier kostenlos heruntergeladen werden:
 - [Bitbucket](https://bitbucket.org/Maikuolan/cidram).
 - [Codeberg](https://codeberg.org/Maikuolan/CIDRAM).
 
-Dieses Dokument und verschiedene Übersetzungen davon können sie hier finden:
+Dieses Dokument und verschiedene Übersetzungen davon finden Sie hier:
 - [GitHub](https://github.com/CIDRAM/Docs).
 - [Bitbucket](https://bitbucket.org/Maikuolan/cidram-docs).
 - [Codeberg](https://codeberg.org/Maikuolan/CIDRAM-Docs).
@@ -44,16 +44,16 @@ Dieses Dokument und verschiedene Übersetzungen davon können sie hier finden:
 
 #### 2.0 MANUELL INSTALLIEREN
 
-Zunächst benötigen Sie eine neue Kopie von CIDRAM um damit arbeiten zu können. Sie können ein Archiv der neuesten Version von CIDRAM aus dem [CIDRAM/CIDRAM](https://github.com/CIDRAM/CIDRAM)-Repository herunterladen. Insbesondere benötigen Sie eine neue Kopie des „vault“-Verzeichnis (alles aus dem Archiv außer dem „vault“-Verzeichnis und seinem Inhalt kann sicher gelöscht oder ignoriert werden).
+Zunächst benötigen Sie eine neue Kopie von CIDRAM, um damit arbeiten zu können. Sie können ein Archiv der neuesten Version von CIDRAM aus dem [CIDRAM/CIDRAM](https://github.com/CIDRAM/CIDRAM)-Repository herunterladen. Insbesondere benötigen Sie eine neue Kopie des „vault“-Verzeichnisses (alles aus dem Archiv außer dem „vault“-Verzeichnis und seinem Inhalt kann sicher gelöscht oder ignoriert werden).
 
-Vor v3 war es notwendig, CIDRAM irgendwo in Ihrem öffentlichen Root-Verzeichnis zu installieren, um auf das CIDRAM-Front-End zugreifen zu können. Jedoch, ab v3 ist das nicht mehr nötig, und um die Sicherheit zu maximieren und unbefugten Zugriff auf CIDRAM und seine Dateien zu verhindern, wird stattdessen empfohlen CIDRAM *außerhalb* Ihres öffentlichen Root-Verzeichnisses zu installieren. Es spielt keine besondere Rolle wo Sie CIDRAM installieren, solange es an einem Ort ist auf den PHP zugreifen kann, an einem einigermaßen sicheren Ort, und an einem Ort mit dem Sie zufrieden sind. Es ist auch nicht mehr erforderlich, den Name des „vault“-Verzeichnis beizubehalten, sodass Sie können „vault“ beliebig umbenennen (aber der Einfachheit halber wird es in der Dokumentation weiterhin als „vault“-Verzeichnis bezeichnet).
+Vor v3 war es notwendig, CIDRAM irgendwo in Ihrem öffentlichen Root-Verzeichnis zu installieren, um auf das CIDRAM-Frontend zugreifen zu können. Ab v3 ist das jedoch nicht mehr nötig, und um die Sicherheit zu maximieren und unbefugten Zugriff auf CIDRAM und seine Dateien zu verhindern, wird stattdessen empfohlen, CIDRAM *außerhalb* Ihres öffentlichen Root-Verzeichnisses zu installieren. Es spielt keine besondere Rolle, wo Sie CIDRAM installieren, solange es ein Ort ist, auf den PHP zugreifen kann, ein einigermaßen sicherer Ort und ein Ort, mit dem Sie zufrieden sind. Es ist auch nicht mehr erforderlich, den Namen des „vault“-Verzeichnisses beizubehalten, sodass Sie „vault“ beliebig umbenennen können (aber der Einfachheit halber wird es in der Dokumentation weiterhin als „vault“-Verzeichnis bezeichnet).
 
-Wenn du bist bereit, laden Sie das „vault“-Verzeichnis hoch an den von Ihnen gewählten Ort, und stellen Sie sicher dass es die erforderlichen Berechtigungen verfügt damit PHP in das Verzeichnis schreiben kann (je nach System, manchmal müssen Sie nichts tun, oder manchmal müssen Sie CHMOD 755 auf das Verzeichnis setzen, oder wenn es Probleme mit 755 gibt, können Sie 777 versuchen, aber 777 wird nicht empfohlen da es weniger sicher ist).
+Wenn Sie bereit sind, laden Sie das „vault“-Verzeichnis an den von Ihnen gewählten Ort hoch und stellen Sie sicher, dass es über die erforderlichen Berechtigungen verfügt, damit PHP in das Verzeichnis schreiben kann (je nach System müssen Sie manchmal nichts tun, oder Sie müssen CHMOD 755 auf das Verzeichnis setzen, oder, wenn es Probleme mit 755 gibt, können Sie 777 versuchen, aber 777 wird nicht empfohlen, da es weniger sicher ist).
 
-Nächst, damit CIDRAM Ihre Codebasis oder CMS schützen kann, müssen Sie einen „Einstiegspunkt“ erstellen. Ein solcher Einstiegspunkt besteht aus drei Dingen:
+Als Nächstes müssen Sie einen „Einstiegspunkt“ erstellen, damit CIDRAM Ihre Codebasis oder Ihr CMS schützen kann. Ein solcher Einstiegspunkt besteht aus drei Dingen:
 
 1. Einbindung der Datei „loader.php“ an geeigneter Stelle in Ihrer Codebase oder Ihrem CMS.
-2. Instanziierung des CIDRAM core.
+2. Instanziierung des CIDRAM-Cores.
 3. Aufruf der „protect“-Methode.
 
 Ein einfaches Beispiel:
@@ -64,17 +64,17 @@ require_once '/path/to/the/vault/directory/loader.php';
 (new \CIDRAM\CIDRAM\Core())->protect();
 ```
 
-Wenn Sie einen Apache-Webserver verwenden und Zugriff auf `php.ini` haben, können Sie die `auto_prepend_file`-Direktive verwenden um CIDRAM bei jeder PHP-Anfrage voranzustellen. In einem solchen Fall wäre der geeignetste Ort um Ihren Einstiegspunkt zu erstellen in seine eigene Datei, und Sie würden dann diese Datei bei der `auto_prepend_file`-Direktive zitieren.
+Wenn Sie einen Apache-Webserver verwenden und Zugriff auf `php.ini` haben, können Sie die Direktive `auto_prepend_file` verwenden, um CIDRAM bei jeder PHP-Anfrage voranzustellen. In einem solchen Fall wäre der geeignetste Ort, um Ihren Einstiegspunkt zu erstellen, eine eigene Datei, und Sie würden diese Datei dann in der Direktive `auto_prepend_file` angeben.
 
 Beispiel:
 
 `auto_prepend_file = "/path/to/your/entrypoint.php"`
 
-Oder das in der `.htaccess`-Datei:
+Oder dies in der `.htaccess`-Datei:
 
 `php_value auto_prepend_file "/path/to/your/entrypoint.php"`
 
-In anderen Fällen wäre der geeignetste Ort zum Erstellen Ihres Einstiegspunkts der frühestmögliche Punkt in Ihrer Codebasis oder Ihrem CMS, damit er immer geladen wird wenn jemand auf eine Seite Ihrer Website zugreift. Wenn Ihre Codebasis einen „Bootstrap“ verwendet, wäre ein gutes Beispiel ganz am Anfang Ihrer „Bootstrap“-Datei. Wenn Ihre Codebasis eine zentrale Datei hat die für die Verbindung zu Ihrer Datenbank verantwortlich ist, wäre ein weiteres gutes Beispiel ganz am Anfang dieser zentralen Datei.
+In anderen Fällen wäre der geeignetste Ort zum Erstellen Ihres Einstiegspunkts der frühestmögliche Punkt in Ihrer Codebasis oder Ihrem CMS, damit er immer geladen wird, wenn jemand auf eine Seite Ihrer Website zugreift. Wenn Ihre Codebasis einen „Bootstrap“ verwendet, wäre ein gutes Beispiel ganz am Anfang Ihrer „Bootstrap“-Datei. Wenn Ihre Codebasis eine zentrale Datei hat, die für die Verbindung zu Ihrer Datenbank verantwortlich ist, wäre ein weiteres gutes Beispiel ganz am Anfang dieser zentralen Datei.
 
 #### 2.1 INSTALLATION MIT COMPOSER
 
@@ -84,22 +84,22 @@ Da [CIDRAM bei Packagist registriert ist](https://packagist.org/packages/cidram/
 
 #### 2.2 FÜR WORDPRESS INSTALLIEREN
 
-Da [CIDRAM als Plugin in der WordPress Plugin Datenbank registriert ist](https://wordpress.org/plugins/cidram/) können Sie CIDRAM direkt aus dem Plugins-Dashboard installieren. CIRDAM kann auf demselben Wege wie jedes andere Plugin installiert werden, es sind keine weiteren Schritte erforderlich.
+Da [CIDRAM als Plugin in der WordPress-Plugin-Datenbank registriert ist](https://wordpress.org/plugins/cidram/), können Sie CIDRAM direkt über das Plugins-Dashboard installieren. CIDRAM kann auf demselben Weg wie jedes andere Plugin installiert werden, es sind keine weiteren Schritte erforderlich.
 
-*Warnung: Die Aktualisierung von CIDRAM über das Plugins-Dashboard führt zu einer sauberen Installation! Wenn Sie Ihre Installation angepasst haben (modifizierte Konfiguration, installierte Module, u.s.w.), gehen Anpassungen bei einer Aktualisierung über das Plugins-Dashboard verloren! Protokolldateien werden dabei ebenfalls gelöscht! Um Protokolldateien und Anpassungen zu erhalten, aktualisieren Sie CIDRAM über die CIDRAM-Frontend-Aktualisierungsseite.*
+*Warnung: Die Aktualisierung von CIDRAM über das Plugins-Dashboard führt zu einer sauberen Installation! Wenn Sie Ihre Installation angepasst haben (modifizierte Konfiguration, installierte Module usw.), gehen diese Anpassungen bei einer Aktualisierung über das Plugins-Dashboard verloren! Protokolldateien werden dabei ebenfalls gelöscht! Um Protokolldateien und Anpassungen zu erhalten, aktualisieren Sie CIDRAM über die Aktualisierungsseite des CIDRAM-Frontends.*
 
 #### 2.3 KONFIGURATION UND ANPASSUNG
 
-Es wird dringend empfohlen, dass Sie die Konfiguration Ihrer neuen Installation überprüfen. Möglicherweise möchten Sie auch zusätzliche Module oder Signaturdateien installieren, Hilfsregeln erstellen, oder andere Anpassungen vornehmen, damit Ihre Installation Ihren Anforderungen optimal entspricht. Ich empfehle die Verwendung des Front-Ends um diese Dinge zu tun.
+Es wird dringend empfohlen, die Konfiguration Ihrer neuen Installation zu überprüfen. Möglicherweise möchten Sie auch zusätzliche Module oder Signaturdateien installieren, Hilfsregeln erstellen oder andere Anpassungen vornehmen, damit Ihre Installation Ihren Anforderungen optimal entspricht. Ich empfehle, dafür das Frontend zu verwenden.
 
 ---
 
 
 ### 3. <a name="SECTION3"></a>BENUTZUNG
 
-CIDRAM sollte automatisch unerwünschte Verkehr auf Ihre Website blockieren, ohne manuelle Unterstützung erforderlich, abgesehen von seiner Erstinstallation.
+CIDRAM sollte unerwünschten Datenverkehr auf Ihrer Website automatisch blockieren, ohne dass abgesehen von der Erstinstallation manuelle Unterstützung erforderlich ist.
 
-Sie können Ihre Konfiguration anpassen, und Sie können welche CIDRs blockiert festlegen, durch Sie Ihre Konfigurationsdatei und/oder Signaturdateien Modifizieren.
+Sie können Ihre Konfiguration anpassen und festlegen, welche CIDRs blockiert werden, indem Sie Ihre Konfigurationsdatei und/oder Signaturdateien ändern.
 
 CIDRAM kann manuell oder über das Frontend aktualisiert werden. CIDRAM kann auch über Composer oder WordPress aktualisiert werden, wenn es ursprünglich mit diesen Mitteln installiert wurde.
 
@@ -108,16 +108,16 @@ CIDRAM kann manuell oder über das Frontend aktualisiert werden. CIDRAM kann auc
 
 ### 4. <a name="SECTION4"></a>FRONTEND-MANAGEMENT
 
-#### 4.0 WAS IST DAS FRONTEND.
+#### 4.0 WAS DAS FRONTEND IST
 
-Das Frontend bietet eine bequeme und einfache Möglichkeit, für Ihre CIDRAM-Installation zu pflegen, zu verwalten und zu aktualisieren. Sie können Protokolldateien über die Protokollseite anzeigen, teilen und herunterladen, Sie können die Konfiguration über die Konfigurationsseite ändern, Sie können Komponenten über die Aktualisierungsseite installieren und deinstallieren, und Sie können Dateien in Ihrem vault über den Dateimanager hochladen, herunterladen und ändern.
+Das Frontend bietet eine bequeme und einfache Möglichkeit, Ihre CIDRAM-Installation zu pflegen, zu verwalten und zu aktualisieren. Sie können Protokolldateien über die Protokollseite anzeigen, teilen und herunterladen, die Konfiguration über die Konfigurationsseite ändern, Komponenten über die Aktualisierungsseite installieren und deinstallieren und Dateien in Ihrem Vault über den Dateimanager hochladen, herunterladen und ändern.
 
-#### 4.1 WIE ZUGREIFEN SIE DAS FRONTEND.
+#### 4.1 WIE SIE AUF DAS FRONTEND ZUGREIFEN
 
-Ähnlich wie Sie einen Einstiegspunkt erstellen mussten, damit CIDRAM Ihre Website schützen kann, müssen Sie auch einen Einstiegspunkt erstellen um auf das Front-End zugreifen zu können. Ein solcher Einstiegspunkt besteht aus drei Dingen:
+Ähnlich wie Sie einen Einstiegspunkt erstellen mussten, damit CIDRAM Ihre Website schützen kann, müssen Sie auch einen Einstiegspunkt erstellen, um auf das Frontend zugreifen zu können. Ein solcher Einstiegspunkt besteht aus drei Dingen:
 
 1. Einbindung der Datei „loader.php“ an geeigneter Stelle in Ihrer Codebase oder Ihrem CMS.
-2. Instanziierung des CIDRAM Front-End.
+2. Instanziierung des CIDRAM-Frontends.
 3. Aufruf der „view“-Methode.
 
 Ein einfaches Beispiel:
@@ -128,7 +128,7 @@ require_once '/path/to/the/vault/directory/loader.php';
 (new \CIDRAM\CIDRAM\FrontEnd())->view();
 ```
 
-Die „FrontEnd“-Klasse erweitert die „Core“-Klasse, was bedeutet dass, wenn Sie möchten, Sie kannst die „protect“-Methode bevor die „view“-Methode aufrufen um potenziell unerwünschten Datenverkehr am Zugriff auf das Frontend zu hindern. Dies ist völlig optional.
+Die Klasse „FrontEnd“ erweitert die Klasse „Core“. Das bedeutet, dass Sie, wenn Sie möchten, die Methode „protect“ vor der Methode „view“ aufrufen können, um potenziell unerwünschten Datenverkehr am Zugriff auf das Frontend zu hindern. Dies ist völlig optional.
 
 Ein einfaches Beispiel:
 
@@ -140,29 +140,29 @@ $CIDRAM->protect();
 $CIDRAM->view();
 ```
 
-Der geeignetste Ort um einen Einstiegspunkt für das Front-End zu erstellen ist seine eigene dedizierte Datei. Im Gegensatz zu Ihrem zuvor erstellten Einstiegspunkt möchten Sie dass Ihren Front-End-Einstiegspunkt zugegriffen, nur direkt über die spezifische Datei in der der Einstiegspunkt vorhanden ist anfordern, daher möchten Sie weder `auto_prepend_file` noch `.htaccess` verwenden.
+Der geeignetste Ort für den Einstiegspunkt des Frontends ist eine eigene Datei. Im Gegensatz zu dem zuvor erstellten Einstiegspunkt soll der Einstiegspunkt des Frontends nur direkt über die Datei aufgerufen werden, in der er sich befindet. Daher sollten Sie weder `auto_prepend_file` noch `.htaccess` verwenden.
 
-Nachdem Sie Ihren Front-End-Einstiegspunkt erstellt haben, verwenden Sie Ihren Browser um darauf zuzugreifen. Es sollte eine Anmeldeseite angezeigt werden. Geben Sie auf der Anmeldeseite den Standardbenutzernamen und das Standardkennwort (admin/password) ein und drücken Sie die Anmeldeschaltfläche.
+Nachdem Sie den Einstiegspunkt des Frontends erstellt haben, rufen Sie ihn in Ihrem Browser auf. Es sollte eine Anmeldeseite angezeigt werden. Geben Sie auf der Anmeldeseite den Standardbenutzernamen und das Standardkennwort (admin/password) ein und klicken Sie auf die Anmeldeschaltfläche.
 
-Hinweis: **Um unautorisierten zugriff auf das Frontend zu verhindern, sollten sie sofort nach dem ersten Login ihren Benutzernamen und Passwort ändern. Dies ist notwendig, da mithilfe des Frontend möglich ist, beliebigen PHP-Code auf Ihre Webseite hochzuladen.**
+Hinweis: **Um unbefugten Zugriff auf das Frontend zu verhindern, sollten Sie Ihren Benutzernamen und Ihr Passwort sofort nach der ersten Anmeldung ändern. Das ist notwendig, da über das Frontend beliebiger PHP-Code auf Ihre Website hochgeladen werden kann.**
 
 Für eine optimale Sicherheit wird außerdem empfohlen, die „Zwei-Faktor-Authentifizierung“ für alle Frontend-Konten zu aktivieren (Anweisungen unten).
 
-#### 4.2 WIE MAN DAS FRONTEND BENUTZT.
+#### 4.2 WIE MAN DAS FRONTEND BENUTZT
 
-Anweisungen sind auf jeder Seite des Frontends vorhanden, um die richtige Verwendung und den vorgesehenen Zweck zu erläutern. Wenn Sie weitere Erklärungen oder spezielle Hilfe benötigen, wenden Sie sich bitte an den Support. Alternativ gibt es einige Videos auf YouTube, die durch Demonstration helfen könnten.
+Auf jeder Seite des Frontends gibt es Anweisungen, die die richtige Verwendung und den vorgesehenen Zweck erläutern. Wenn Sie weitere Erklärungen oder spezielle Hilfe benötigen, wenden Sie sich bitte an den Support. Alternativ gibt es einige Videos auf YouTube, die durch Demonstration helfen könnten.
 
 #### 4.3 ZWEI-FAKTOR-AUTHENTIFIZIERUNG
 
-Es ist möglich, das Frontend sicherer zu machen, indem Sie die Zwei-Faktor-Authentifizierung ("2FA") aktivieren. Wenn Sie sich bei einem 2FA-aktivierten Konto eingeloggt, wird eine E-Mail an die zugehörige E-Mail-Adresse gesendet. Diese E-Mail enthält einen „2FA-Code“, den der Nutzer zusätzlich zum Benutzernamen und Passwort eingeben muss, um sich mit diesem Konto einloggen zu können. Das bedeutet, dass das Erlangen eines Kontopassworts nicht ausreicht, um ein Konto zu übernehmen, da sie auch bereits Zugriff auf die mit diesem Konto verknüpfte E-Mail-Adresse haben müssen, um den mit der Sitzung verbundenen 2FA-Code empfangen und verwenden zu können, dadurch wird das Frontend sicherer.
+Es ist möglich, das Frontend sicherer zu machen, indem Sie die Zwei-Faktor-Authentifizierung („2FA“) aktivieren. Wenn Sie sich bei einem Konto mit aktivierter 2FA anmelden, wird eine E-Mail an die zugehörige E-Mail-Adresse gesendet. Diese E-Mail enthält einen „2FA-Code“, den der Benutzer zusätzlich zum Benutzernamen und Passwort eingeben muss, um sich mit diesem Konto anzumelden. Das bedeutet, dass das Erlangen eines Kontopassworts nicht ausreicht, um ein Konto zu übernehmen, da man auch bereits Zugriff auf die mit diesem Konto verknüpfte E-Mail-Adresse haben muss, um den mit der Sitzung verbundenen 2FA-Code empfangen und verwenden zu können. Dadurch wird das Frontend sicherer.
 
-Um die Zwei-Faktor-Authentifizierung zu aktivieren, verwenden Sie zunächst die Frontend-Aktualisierungsseite, um die PHPMailer-Komponente zu installieren. CIDRAM verwendet PHPMailer zum Senden von E-Mails.
+Um die Zwei-Faktor-Authentifizierung zu aktivieren, installieren Sie zunächst über die Aktualisierungsseite des Frontends die PHPMailer-Komponente. CIDRAM verwendet PHPMailer zum Senden von E-Mails.
 
-Nachdem Sie PHPMailer installiert haben, müssen Sie die Konfigurationsdirektiven für PHPMailer über die CIDRAM-Konfigurationsseite oder Konfigurationsdatei ausfüllen. Weitere Informationen zu diesen Konfigurationsdirektiven finden Sie im [Konfigurationsabschnitt](#user-content-SECTION5) dieses Dokuments. Nachdem Sie die PHPMailer-Konfigurationsdirektiven gefüllt haben, setzen Sie `enable_two_factor` auf `true`. Die Zwei-Faktor-Authentifizierung sollte jetzt aktiviert sein.
+Nachdem Sie PHPMailer installiert haben, müssen Sie die Konfigurationsdirektiven für PHPMailer über die CIDRAM-Konfigurationsseite oder die Konfigurationsdatei ausfüllen. Weitere Informationen zu diesen Konfigurationsdirektiven finden Sie im [Konfigurationsabschnitt](#user-content-SECTION5) dieses Dokuments. Nachdem Sie die PHPMailer-Konfigurationsdirektiven ausgefüllt haben, setzen Sie `enable_two_factor` auf `true`. Die Zwei-Faktor-Authentifizierung sollte jetzt aktiviert sein.
 
-Nächst, müssen Sie eine E-Mail-Adresse mit einem Konto verknüpfen, damit CIDRAM bei der Einloggen mit diesem Konto weiß, wohin die 2FA-Codes gesendet werden müssen. Um dies zu tun, verwenden Sie die E-Mail-Adresse als Nutzername für das Konto (wie `foo@bar.tld`), oder formatieren sie den Nutzernamen wie in Emails üblich (wie `Foo Bar <foo@bar.tld>`).
+Als Nächstes müssen Sie eine E-Mail-Adresse mit einem Konto verknüpfen, damit CIDRAM bei der Anmeldung mit diesem Konto weiß, wohin die 2FA-Codes gesendet werden müssen. Verwenden Sie dazu die E-Mail-Adresse als Benutzernamen für das Konto (wie `foo@bar.tld`) oder formatieren Sie den Benutzernamen wie in E-Mails üblich (wie `Foo Bar <foo@bar.tld>`).
 
-Hinweis: Besonders wichtig ist hier der Schutz Ihres Vault vor unbefugtem Zugriff (z.B., durch die Stärkung der Sicherheit Ihres Servers und die Einschränkung der öffentlichen Zugriffsrechte), da ein unbefugter Zugriff auf Ihre Konfigurationsdatei (die in Ihrem Vault gespeichert ist), Ihre Einstellungen für ausgehenden SMTP (einschließlich SMTP-Benutzername und Passwort) gefährden könnte. Sie sollten sicherstellen, dass Ihr Vault ordnungsgemäß gesichert ist, bevor Sie die Zwei-Faktor-Authentifizierung aktivieren. Wenn dies nicht möglich ist, sollten Sie zumindest ein neues E-Mail-Konto erstellen, das speziell für diesen Zweck vorgesehen ist, um die mit freiliegenden SMTP-Einstellungen verbundenen Risiken zu verringern.
+Hinweis: Besonders wichtig ist hier der Schutz Ihres Vaults vor unbefugtem Zugriff (z.B. durch die Stärkung der Sicherheit Ihres Servers und die Einschränkung der öffentlichen Zugriffsrechte), da unbefugter Zugriff auf Ihre Konfigurationsdatei (die in Ihrem Vault gespeichert ist) Ihre Einstellungen für ausgehendes SMTP (einschließlich SMTP-Benutzername und -Passwort) gefährden könnte. Sie sollten sicherstellen, dass Ihr Vault ordnungsgemäß gesichert ist, bevor Sie die Zwei-Faktor-Authentifizierung aktivieren. Wenn dies nicht möglich ist, sollten Sie zumindest ein neues E-Mail-Konto erstellen, das speziell für diesen Zweck vorgesehen ist, um die mit offengelegten SMTP-Einstellungen verbundenen Risiken zu verringern.
 
 ---
 
@@ -1385,22 +1385,22 @@ used
 #### 6.0 GRUNDLAGEN (FÜR SIGNATURDATEIEN)
 
 Alle IPv4-Signaturen folgen dem Format: `xxx.xxx.xxx.xxx/yy [Funktion] [Param]`.
-- `xxx.xxx.xxx.xxx` ist der Anfang des CIDR-Block (die Oktette der ursprünglichen IP-Adresse in dem Block).
-- `yy` ist die CIDR-Block-Größe [1-32].
-- `[Funktion]` weist das Skript an, was mit der Signatur zu tun ist (wie der Signatur zu betrachten).
-- `[Param]` ist für jeden Zusätzlichen Parameter der für `[Funktion]` erforderlich sein können.
+- `xxx.xxx.xxx.xxx` ist der Anfang des CIDR-Blocks (die Oktette der ersten IP-Adresse im Block).
+- `yy` ist die CIDR-Blockgröße [1-32].
+- `[Funktion]` weist das Skript an, was mit der Signatur zu tun ist (wie die Signatur zu behandeln ist).
+- `[Param]` steht für alle zusätzlichen Parameter, die für `[Funktion]` erforderlich sein können.
 
-Alle IPv6-Signaturen folgen dem Format: `xxx.xxx.xxx.xxx/yy [Funktion] [Param]`.
-- `xxxx:xxxx:xxxx:xxxx::xxxx` ist der Anfang des CIDR-Block (die Oktette der ursprünglichen IP-Adresse in dem Block). Sowohl die Komplette Notation als auch die abgekürzt Notation sind akzeptabel (und jeder MUSS den entsprechenden und relevanten Standards für die IPv6-Notation folgen, aber mit einer Ausnahme: Eine IPv6-Adresse darf nie mit einer Abkürzung beginnen wenn es in einer Signatur für dieses Skript verwendet wird, aufgrund der Art und Weise wie CIDRs durch das Script rekonstruiert; Beispielsweise, `::1/128` ausgedrückt sollte sein, wenn sie in einer Signatur verwendet werden, als `0::1/128`, und `::0/128` ausgedrückt als `0::/128`).
-- `yy` ist die CIDR-Block-Größe [1-128].
-- `[Funktion]` weist das Skript an, was mit der Signatur zu tun ist (wie der Signatur zu betrachten).
-- `[Param]` ist für jeden Zusätzlichen Parameter der für `[Funktion]` erforderlich sein können.
+Alle IPv6-Signaturen folgen dem Format: `xxxx:xxxx:xxxx:xxxx::xxxx/yy [Funktion] [Param]`.
+- `xxxx:xxxx:xxxx:xxxx::xxxx` ist der Anfang des CIDR-Blocks (die Oktette der ersten IP-Adresse im Block). Sowohl die vollständige als auch die abgekürzte Notation sind zulässig (und jede MUSS den entsprechenden und relevanten Standards für die IPv6-Notation folgen, mit einer Ausnahme: Eine IPv6-Adresse darf in einer Signatur für dieses Skript nie mit einer Abkürzung beginnen, aufgrund der Art und Weise, wie CIDRs vom Skript rekonstruiert werden; zum Beispiel sollte `::1/128` in einer Signatur als `0::1/128` ausgedrückt werden, und `::0/128` als `0::/128`).
+- `yy` ist die CIDR-Blockgröße [1-128].
+- `[Funktion]` weist das Skript an, was mit der Signatur zu tun ist (wie die Signatur zu behandeln ist).
+- `[Param]` steht für alle zusätzlichen Parameter, die für `[Funktion]` erforderlich sein können.
 
-Die Signaturdateien für CIDRAM SOLLTEN Unix-Stil-Zeilenumbrüche verwenden (`%0A`, oder `\n`)! Andere Arten/Stile von Zeilenumbrüchen (z.B., Windows `%0D%0A` oder `\r\n` Zeilenumbrüche, Mac `%0D` oder `\r` Zeilenumbrüche, u.s.w.) können verwendet werden, sind jedoch NICHT bevorzugt. Nicht-Unix-Stil-Zeilenumbrüche werden durch das Skript auf Unix-Stil-Zeilenumbrüche normalisiert.
+Die Signaturdateien für CIDRAM SOLLTEN Zeilenumbrüche im Unix-Stil verwenden (`%0A` oder `\n`)! Andere Arten von Zeilenumbrüchen (z.B. Windows `%0D%0A` oder `\r\n`, Mac `%0D` oder `\r` usw.) können verwendet werden, sind jedoch NICHT bevorzugt. Zeilenumbrüche, die nicht im Unix-Stil sind, werden vom Skript auf den Unix-Stil normalisiert.
 
-Präzise und korrekte CIDR-Notation ist erforderlich, andernfalls wird das Skript die Signaturen NICHT erkennen. Zusätzlich, alle CIDR-Signaturen dieses Skript MÜSSEN mit einer IP-Adresse beginnen deren IP-Nummer gleichmäßig geteilt in die Blockteilung dargestellt durch ihre CIDR-Blockgröße werden kann (z.B., wenn Sie alle IPs blockieren von `10.128.0.0` nach `11.127.255.255` wollten, `10.128.0.0/8` wurde erkennen durch das Skript NICHT, aber `10.128.0.0/9` und `11.0.0.0/9` verwendet in Verbindung, WURDE erkennen durch das Skript).
+Präzise und korrekte CIDR-Notation ist erforderlich, andernfalls erkennt das Skript die Signaturen NICHT. Zusätzlich MÜSSEN alle CIDR-Signaturen dieses Skripts mit einer IP-Adresse beginnen, deren IP-Nummer sich gleichmäßig durch die durch ihre CIDR-Blockgröße dargestellte Blockteilung teilen lässt (z.B. wenn Sie alle IPs von `10.128.0.0` bis `11.127.255.255` blockieren wollten, würde das Skript `10.128.0.0/8` NICHT erkennen, aber `10.128.0.0/9` und `11.0.0.0/9` zusammen verwendet WÜRDE das Skript erkennen).
 
-Alles in den Signaturdateien nicht als Signatur noch Signatur-bezogene Syntax anerkannt durch das Skript wird IGNORIERT, dies bedeutet dass sie jegliche nicht Signatur in die Signaturdateien schreiben können, ohne dass das Script in seiner Funktionalität beschädigt wird. Kommentare sind in den Signaturdateien akzeptabel, und keine weite spezielle Formatierung für diese erforderlich. Kommentare mit Rauten ('#') wie in der Shell wird bevorzugt, aber nicht gefordert. Kommentare auf diesen weg zu kennzeichnen hilft IDEs Kommentare auch visuell als solche zu kennzeichen.
+Alles in den Signaturdateien, was vom Skript weder als Signatur noch als signaturbezogene Syntax erkannt wird, wird IGNORIERT. Das bedeutet, dass Sie bedenkenlos beliebigen Nicht-Signatur-Inhalt in die Signaturdateien schreiben können, ohne die Funktionalität des Skripts zu beeinträchtigen. Kommentare sind in den Signaturdateien zulässig, und dafür ist keine besondere Formatierung erforderlich. Kommentare mit Rauten („#“) wie in der Shell werden bevorzugt, sind aber nicht erforderlich. Kommentare auf diese Weise zu kennzeichnen hilft IDEs, Kommentare auch visuell als solche zu kennzeichnen.
 
 Die möglichen Werte für `[Funktion]` sind wie folgt:
 - Run
@@ -1408,25 +1408,25 @@ Die möglichen Werte für `[Funktion]` sind wie folgt:
 - Greylist
 - Deny
 
-Wenn „Run“ verwendet wird, wenn die Signatur ausgelöst wird, das Skript ausgeführt (mittels `require_once`) welches durch `[Param]` angegeben wurde (das Arbeitsverzeichnis sollte das Verzeichnis "/vault/" des Skripts sein).
+Wenn „Run“ verwendet wird und die Signatur ausgelöst wird, führt das Skript (mittels `require_once`) das durch `[Param]` angegebene Skript aus (das Arbeitsverzeichnis sollte das Verzeichnis „/vault/“ des Skripts sein).
 
 *Beispiel: `127.0.0.0/8 Run example.php`*
 
-Das kann nützlich sein wenn Sie für einige spezifische IPs und/oder CIDRs eigene PHP-Scripte ausführen möchten.
+Das kann nützlich sein, wenn Sie für einige bestimmte IPs und/oder CIDRs eigene PHP-Skripte ausführen möchten.
 
-Wenn „Whitelist“ verwendet wird, wenn die Signatur ausgelöst wird, wird das Script alle Erkennungen zurücksetzen (wenn es Entdeckungen gab) und bricht die Testfunktion ab. `[Param]` wird ignoriert. Diese Funktion entspricht dem Whitelisting einer bestimmten IP oder CIDR so dass keine Erkennung stattfindet.
+Wenn „Whitelist“ verwendet wird und die Signatur ausgelöst wird, setzt das Skript alle Erkennungen zurück (falls es welche gab) und bricht die Testfunktion ab. `[Param]` wird ignoriert. Diese Funktion entspricht dem Whitelisting einer bestimmten IP oder CIDR, sodass keine Erkennung stattfindet.
 
 Beispiel: `127.0.0.1/32 Whitelist`
 
-Wenn „Greylist“ verwendet wird, wenn die Signatur ausgelöst wird, wird das Skript alle Erkennungen zurücksetzen (wenn es irgendwelche Entdeckungen gab) und springt zur nächsten Signaturdatei, um die Verarbeitung fortzusetzen. `[Param]` wird ignoriert.
+Wenn „Greylist“ verwendet wird und die Signatur ausgelöst wird, setzt das Skript alle Erkennungen zurück (falls es welche gab) und springt zur nächsten Signaturdatei, um die Verarbeitung fortzusetzen. `[Param]` wird ignoriert.
 
 Beispiel: `127.0.0.1/32 Greylist`
 
-Wenn „Deny“ verwendet wird, wenn die Signatur ausgelöst wird, vorausgesetzt keine Whitelist-Signatur für die angegebene IP-Adresse und/oder angegebene CIDR ausgelöst wurde, wird der Zugriff auf die geschützte Seite verweigert. „Deny“ ist was Sie verwenden möchten, um tatsächlich eine IP-Adresse und/oder CIDR zu blockieren. Wenn eine Signatur asugelöst wird, die „Deny“ verwendet, wird die „Zugriff verweigert“ Seite generiert und die Anforderung an die geschützte Seite getötet.
+Wenn „Deny“ verwendet wird und die Signatur ausgelöst wird, wird der Zugriff auf die geschützte Seite verweigert, vorausgesetzt, es wurde keine Whitelist-Signatur für die angegebene IP-Adresse und/oder CIDR ausgelöst. „Deny“ verwenden Sie, um tatsächlich eine IP-Adresse und/oder CIDR zu blockieren. Wenn eine Signatur ausgelöst wird, die „Deny“ verwendet, wird die Seite „Zugriff verweigert“ generiert und die Anfrage an die geschützte Seite abgebrochen.
 
-Der `[Param]`-Wert welcher von „Deny“ akzeptiert udn verarbeitet wird wird auf der „Zugriff verweigert“ Seite verwendet und wird dem Kunden/Benutzer als Sperrgrund zur Verfügung gestellt. Es kann ein kurzer und einfacher Satz sein um zu erklären, warum Sie sich dazu entschieden haben, diese Blockierregel zu erstellen (alles sollte genügen, sogar eine einfaches „Ich will Sie nicht auf meiner Website“), oder eines von einer Handvoll von Kurzwörter welche von dem Script zur Verfügung gestellt werden.
+Der `[Param]`-Wert, der von „Deny“ akzeptiert und verarbeitet wird, wird auf der Seite „Zugriff verweigert“ verwendet und dem Client/Benutzer als Blockierungsgrund angezeigt. Es kann ein kurzer, einfacher Satz sein, der erklärt, warum Sie sich entschieden haben, diese Blockierregel zu erstellen (alles sollte genügen, sogar ein einfaches „Ich will Sie nicht auf meiner Website“), oder eines von einer Handvoll Kurzwörtern, die vom Skript bereitgestellt werden.
 
-Die vorbereiteten Erklärungen haben L10N-Unterstützung und können durch das Skript übersetzt werden. Dies geschieht basierend auf der Sprache welche Sie in der `lang` Richtlinie der Skript-Konfiguration angeben. Zusätzlich, können Sie das Skript anweisen dies für „Deny“ Signaturen zu ignorieren, basierend auf ihrem `[Param]`-Wert (wenn sie diese Kurzwörter verwenden) über die in der Skript-Konfiguration spezifizierten Richtlinien (jedes Kurzwort hat eine entsprechende Richtlinie für die entsprechenden Signaturen diese entweder zu verarbeiten oder zu ignorieren). `[Param]`-Werte welche diese Kurzwörter nicht verwenden haben jedoch keine L10N-Unterstützung, und werden daher nicht NICHT durch das Skript übersetzt, und sind des weiteren nicht direkt durch die Skript-Konfiguration kontrollierbar.
+Die vorbereiteten Erklärungen haben L10N-Unterstützung und können vom Skript übersetzt werden. Dies geschieht anhand der Sprache, die Sie in der Direktive `lang` der Skript-Konfiguration angeben. Zusätzlich können Sie das Skript anweisen, dies für „Deny“-Signaturen anhand ihres `[Param]`-Werts (wenn Sie diese Kurzwörter verwenden) zu ignorieren, über die in der Skript-Konfiguration angegebenen Direktiven (jedes Kurzwort hat eine entsprechende Direktive, mit der die betreffenden Signaturen entweder verarbeitet oder ignoriert werden). `[Param]`-Werte, die diese Kurzwörter nicht verwenden, haben jedoch keine L10N-Unterstützung und werden daher NICHT vom Skript übersetzt und sind des Weiteren nicht direkt über die Skript-Konfiguration steuerbar.
 
 Die verfügbaren Kurzwörter sind:
 - Attacks   ("Angriffe")
@@ -1444,7 +1444,7 @@ Die Übersetzungen für die jeweilige Sprache können in der Datei `/vault/lang/
 
 ##### 6.1.0 SEKTION-TAGS
 
-Wenn Sie Ihre benutzerdefinierten Signaturen in einzelne Sektionen aufteilen möchten, können Sie diese einzelne Sektionen gegenüber dem Skript identifizieren indem sie einen „Sektions-Tag“ unmittelbar nach dem Signaturen der jeder Sektion, zusammen mit dem Namen ihrer Signatur-Sektion (siehe Beispiel unten), hinzufügen.
+Wenn Sie Ihre benutzerdefinierten Signaturen in einzelne Sektionen aufteilen möchten, können Sie diese Sektionen gegenüber dem Skript identifizieren, indem Sie unmittelbar nach den Signaturen jeder Sektion einen „Sektions-Tag“ hinzufügen, zusammen mit dem Namen der Signatursektion (siehe Beispiel unten).
 
 ```
 # Sektion 1.
@@ -1456,7 +1456,7 @@ Wenn Sie Ihre benutzerdefinierten Signaturen in einzelne Sektionen aufteilen mö
 Tag: Sektion 1
 ```
 
-Um das Abschnitts-Tagging zu unterbrechen und sicherzustellen, dass Tags nicht falsch für Signaturabschnitte aus früheren Signaturdateien identifiziert werden, stellen Sie einfach sicher, dass es mindestens zwei aufeinanderfolgende Zeilenumbrüche zwischen Ihrem Tag und Ihren früheren Signaturabschnitten gibt. Alle nicht markierten Signaturen werden standardmäßig entweder auf „IPv4“ oder „IPv6“ gesetzt (je nachdem, welche Arten von Signaturen ausgelöst werden).
+Um das Sektions-Tagging zu unterbrechen und sicherzustellen, dass Tags nicht fälschlicherweise Signatursektionen aus früheren Signaturdateien zugeordnet werden, stellen Sie einfach sicher, dass sich mindestens zwei aufeinanderfolgende Zeilenumbrüche zwischen Ihrem Tag und Ihren früheren Signatursektionen befinden. Alle Signaturen ohne Tag werden standardmäßig als „IPv4“ oder „IPv6“ markiert (je nachdem, welche Arten von Signaturen ausgelöst werden).
 
 ```
 1.2.3.4/32 Deny Bogon
@@ -1467,15 +1467,15 @@ Um das Abschnitts-Tagging zu unterbrechen und sicherzustellen, dass Tags nicht f
 Tag: Sektion 1
 ```
 
-In dem obigen Beispiel, wird `1.2.3.4/32` und `2.3.4.5/32` als „IPv4“ markiert werden, wohingegen `4.5.6.7/32` und `5.6.7.8/32` als „Sektion 1“ markiert wird.
+Im obigen Beispiel werden `1.2.3.4/32` und `2.3.4.5/32` als „IPv4“ markiert, wohingegen `4.5.6.7/32` und `5.6.7.8/32` als „Sektion 1“ markiert werden.
 
 Die gleiche Logik kann auch zum Trennen anderer Arten von Tags angewendet werden.
 
-Insbesondere, Sektion-Tags können beim Debuggen sehr nützlich sein, wenn Falsche-Positives auftreten, durch Bereitstellung einer Möglichkeit, die genaue Ursache des Problems zu finden, und können beim Filtern von Protokolleinträgen beim Anzeigen von Protokolldateien über die Frontend-Protokollseite sehr nützlich sein (Sektionsnamen sind über die Frontend-Protokollseite anklickbar und können als Filterkriterien verwendet werden). Wenn für bestimmte Signaturen Sektion-Tags weggelassen werden, verwendet CIDRAM beim Auslösen dieser Signaturen den Namen der Signaturdatei zusammen mit dem Typ der blockierten IP-Adresse (IPv4 oder IPv6) als Fallback, daher sind Sektion-Tags völlig optional. Sie können jedoch in einigen Fällen empfohlen werden, z.B. wenn die Signaturdateien vage benannt werden oder wenn es sonst schwierig ist, die Quelle der Signaturen eindeutig zu identifizieren, die eine verbannte Anforderung verursachen.
+Sektions-Tags können insbesondere beim Debuggen sehr nützlich sein, wenn falsch positive Ergebnisse auftreten, da sie eine Möglichkeit bieten, die genaue Ursache des Problems zu finden. Sie können auch beim Filtern von Protokolleinträgen sehr nützlich sein, wenn Protokolldateien über die Protokollseite des Frontends angezeigt werden (Sektionsnamen sind dort anklickbar und können als Filterkriterien verwendet werden). Wenn für bestimmte Signaturen Sektions-Tags weggelassen werden, verwendet CIDRAM beim Auslösen dieser Signaturen den Namen der Signaturdatei zusammen mit dem Typ der blockierten IP-Adresse (IPv4 oder IPv6) als Fallback, daher sind Sektions-Tags völlig optional. In einigen Fällen können sie jedoch empfehlenswert sein, z.B. wenn Signaturdateien vage benannt sind oder wenn es sonst schwierig wäre, eindeutig zu bestimmen, welche Signaturen eine Anfrage blockiert haben.
 
 ##### 6.1.1 ABLAUF-TAGS
 
-Wenn Sie möchten dass Signaturen nach einiger Zeit ablaufen, in einer Weise ähnlicher wie Sektion-Tags, können Sie ein „Ablauf-Tag“ verwenden um anzugeben wann Signaturen nicht mehr gültig sind. Ablauf-Tags verwenden das Format „JJJJ.MM.TT“ (siehe Beispiel unten).
+Wenn Sie möchten, dass Signaturen nach einiger Zeit ablaufen, können Sie, ähnlich wie bei Sektions-Tags, ein „Ablauf-Tag“ verwenden, um anzugeben, wann Signaturen nicht mehr gültig sind. Ablauf-Tags verwenden das Format „JJJJ.MM.TT“ (siehe Beispiel unten).
 
 ```
 # Sektion 1.
@@ -1484,15 +1484,15 @@ Wenn Sie möchten dass Signaturen nach einiger Zeit ablaufen, in einer Weise äh
 Expires: 2016.12.31
 ```
 
-Abgelaufene Signaturen werden niemals in Reaktion irgendeine Anfrage ausgelöst, egal was passiert.
+Abgelaufene Signaturen werden niemals als Reaktion auf eine Anfrage ausgelöst, egal was passiert.
 
 ##### 6.1.2 URSPRUNGS-TAGS
 
-Wenn Sie das Herkunftsland für eine bestimmte Signatur angeben möchten, können Sie dies mit einem „Ursprungs-Tag“ tun. Ein Ursprungs-Tag akzeptiert einen "[ISO 3166-1 Alpha-2](https://de.wikipedia.org/wiki/ISO-3166-1-Kodierliste)"-Code, der dem Ursprungsland für die Signaturen entspricht, auf die es angewendet wird. Diese Codes müssen in Großbuchstaben geschrieben werden (Kleinbuchstaben oder Groß-/Kleinschreibung werden nicht korrekt dargestellt). Wenn ein Ursprungs-Tag verwendet wird, wird es zum Log-Feld für alle Anfragen „Warum blockiert“ hinzugefügt, die aufgrund der Signaturen blockiert wurden, auf die das Tag angewendet wurde.
+Wenn Sie das Herkunftsland für eine bestimmte Signatur angeben möchten, können Sie dies mit einem „Ursprungs-Tag“ tun. Ein Ursprungs-Tag akzeptiert einen „[ISO 3166-1 Alpha-2](https://de.wikipedia.org/wiki/ISO-3166-1-Kodierliste)“-Code, der dem Ursprungsland der Signaturen entspricht, auf die er angewendet wird. Diese Codes müssen in Großbuchstaben geschrieben werden (Kleinbuchstaben werden nicht korrekt dargestellt). Wenn ein Ursprungs-Tag verwendet wird, wird er dem Protokollfeld „Warum blockiert“ für alle Anfragen hinzugefügt, die aufgrund der Signaturen blockiert wurden, auf die das Tag angewendet wurde.
 
-Wenn die optionale Komponente „flags CSS“ installiert ist, und Log-Dateien im Frontend angezeigt werden, werden die angehängten Ursprungs-Informationen in die Flaggen der entsprechenden Länder umgewandelt. Diese Information ist anklickbar um nach Ähnlichen Logeinträgen zu filtern (denjenigen, die auf die Protokollseite zugreifen, die Möglichkeit zu geben, nach dem Herkunftsland zu filtern).
+Wenn die optionale Komponente „flags CSS“ installiert ist, werden beim Anzeigen von Protokolldateien im Frontend die durch Ursprungs-Tags hinzugefügten Informationen in die Flaggen der entsprechenden Länder umgewandelt. Diese Information, in Rohform oder als Landesflagge, ist anklickbar, um nach ähnlich gekennzeichneten Protokolleinträgen zu filtern (so können Besucher der Protokollseite effektiv nach Herkunftsland filtern).
 
-Hinweis: Technisch gesehen ist, dies keine Form von Geolokalisierung, weil es keine spezifischen Informationen sucht in Bezug auf eingehende IPs, aber stattdessen, erlaubt uns einfach, ein Herkunftsland für alle Anfragen anzugeben, die durch bestimmte Signaturen blockiert werden. Innerhalb derselben Signatur-Sektionen sind mehrere Ursprungs-Tags zulässig.
+Hinweis: Technisch gesehen ist dies keine Form von Geolokalisierung, da keine spezifischen Informationen zu eingehenden IPs abgefragt werden; stattdessen können wir lediglich ein Herkunftsland für alle Anfragen angeben, die durch bestimmte Signaturen blockiert werden. Innerhalb derselben Signatursektion sind mehrere Ursprungs-Tags zulässig.
 
 Hypothetisches Beispiel:
 
@@ -1520,9 +1520,9 @@ Expires: 2016.12.31
 
 ##### 6.1.3 ABWERTUNGS-TAGS
 
-Wenn eine große Anzahl von Signaturdateien installiert und aktiviert verwendet wird, können Installationen sehr komplex werden, und es können einige Signaturen vorhanden sein, die sich überlappen. Um in diesen Fällen zu verhindern, dass während Blockereignissen mehrere überlappende Signaturen ausgelöst werden, können Abwertungs-Tags verwendet werden, um bestimmte Signatur-Sektionen in Fällen zu verschieben, in denen eine andere spezifische Signaturdateien installiert und aktiv verwendet werden. Dies kann nützlich sein, wenn einige Signaturen häufiger als andere aktualisiert werden, um die weniger häufig aktualisierten Signaturen zugunsten der häufiger aktualisierten Signaturen zu verschieben.
+Wenn eine große Anzahl von Signaturdateien installiert und aktiv verwendet wird, können Installationen sehr komplex werden, und es kann Signaturen geben, die sich überlappen. Um in diesen Fällen zu verhindern, dass bei Blockereignissen mehrere überlappende Signaturen ausgelöst werden, können Abwertungs-Tags verwendet werden, um bestimmte Signatursektionen zurückzustellen, wenn eine andere bestimmte Signaturdatei installiert ist und aktiv verwendet wird. Dies kann nützlich sein, wenn einige Signaturen häufiger aktualisiert werden als andere, um die seltener aktualisierten Signaturen zugunsten der häufiger aktualisierten zurückzustellen.
 
-Abwertungs-Tags werden ähnlich wie andere Tags verwendet. Der Wert des Tags sollte mit einer installierten und aktiv genutzten Signaturdatei übereinstimmen, auf die der Tag verschieben werden soll.
+Abwertungs-Tags werden ähnlich wie andere Arten von Tags verwendet. Der Wert des Tags sollte mit einer installierten und aktiv verwendeten Signaturdatei übereinstimmen, auf die zurückgestellt werden soll.
 
 Beispiel:
 
@@ -1538,7 +1538,7 @@ Defers to: preferred_signatures.dat
 
 Profil-Tags bieten eine Möglichkeit zusätzliche Informationen auf der IP-Testseite anzuzeigen, und können von Modulen und Hilfsregeln für ein komplexeres Verhalten und eine genauere Entscheidungsfindung genutzt werden.
 
-Profil-Tags werden ähnlich wie andere Arten von Tags verwendet. Die Werte von Profil-Tags können als Bedingung für Module und Hilfsregeln verwendet werden. Profil-Tags können mehrere Werte bereitstellen, durch Trennen dieser Werte durch ein Semikolon. Der Endbenutzer sieht niemals die Werte von Profil-Tags.
+Profil-Tags werden ähnlich wie andere Arten von Tags verwendet. Die Werte von Profil-Tags können als Bedingung für Module und Hilfsregeln verwendet werden. Profil-Tags können mehrere Werte bereitstellen, indem diese Werte durch ein Semikolon getrennt werden. Der Endbenutzer sieht die Werte von Profil-Tags nie.
 
 Beispiel:
 
@@ -1551,7 +1551,7 @@ Origin: BB
 
 ##### 6.1.5 DATUMSBEREICHE FÜR EINZELNE SIGNATUREN
 
-Ablauf-Tags gelten für eine ganze Signatur-Sektion. Um eine einzelne Signatur auf einen Datumsbereich zu beschränken, fügen Sie am Ende der Signaturzeile `from`, `until` oder beides hinzu.
+Ablauf-Tags gelten für eine ganze Signatursektion. Um eine einzelne Signatur auf einen Datumsbereich zu beschränken, fügen Sie am Ende der Signaturzeile `from`, `until` oder beides hinzu.
 
 ```
 # Aktiv ab Beginn des 1. Januar 2027.
@@ -1575,13 +1575,13 @@ Auch Hilfsregeln unterstützen Datumsbegrenzungen (siehe [Start- und Ablaufdatum
 
 ##### 6.2.0 YAML GRUNDLAGEN
 
-Eine vereinfachte Form von YAML-Markup kann in Signaturdateien verwendet werden, um Verhalten und Einstellungen spezifisch für einzelne Signatur-Sektionen zu definieren. Dies kann nützlich sein wenn Sie den Wert von Ihrer Konfiguration-Richtlinien variieren möchten auf der Grundlage von individuellen Signaturen und Signatur-Sektionen (beispielsweise; wenn Sie eine E-Mail-Adresse für Support-Tickets anbieten möchten, für irgendein Benutzer welche durch eine spezifische Signatur blockiert sind, aber Sie diese E-Mail-Adresse nicht für Nutzer welche durch andere Signaturen blockiert sind bieten möchten; wenn Sie möchten dass bestimmte Signaturen eine Seitenumleitung auslösen; wenn Sie einen Signatur-Sektion für die Verwendung mit hCaptcha freischalten möchten; wenn Sie um blockierte Zugriffsversuche zu protokollieren in einzelne Dateien auf der Grundlage von einzelnen Signaturen und/oder Signatur-Sektionen möchten).
+Eine vereinfachte Form von YAML-Markup kann in Signaturdateien verwendet werden, um Verhalten und Einstellungen speziell für einzelne Signatursektionen zu definieren. Dies kann nützlich sein, wenn Sie den Wert Ihrer Konfigurationsdirektiven anhand einzelner Signaturen und Signatursektionen variieren möchten (beispielsweise wenn Sie für Benutzer, die durch eine bestimmte Signatur blockiert werden, eine E-Mail-Adresse für Support-Tickets angeben möchten, nicht aber für Benutzer, die durch andere Signaturen blockiert werden; wenn bestimmte Signaturen eine Seitenumleitung auslösen sollen; wenn Sie eine Signatursektion für die Verwendung mit hCaptcha freischalten möchten; wenn Sie blockierte Zugriffsversuche anhand einzelner Signaturen und/oder Signatursektionen in separate Dateien protokollieren möchten).
 
-Die Verwendung von YAML-Markup in den Signaturdateien ist völlig optional (d.h., Sie können YAML-Markup verwenden, wenn Sie dies möchten, aber Sie sind nicht verpflichtet dies zu tun), und ist in der Lage die meisten (aber nicht alles) Konfigurations-Richtlinien zu nutzen.
+Die Verwendung von YAML-Markup in den Signaturdateien ist völlig optional (d.h. Sie können YAML-Markup verwenden, wenn Sie dies möchten, sind aber nicht dazu verpflichtet) und kann die meisten (aber nicht alle) Konfigurationsdirektiven nutzen.
 
-*Beachten: Die YAML-Markup-Implementierung in CIDRAM ist sehr einfach und sehr begrenzt; Es ist ausgelegt um die Anforderungen zu erfüllen welche spezifisch für CIDRAM sind, in einer Weise dass die Vertrautheit mit YAML-Markup gegeben ist, aber folgt nicht den offiziellen Spezifikationen (und wird sich daher nicht in der gleichen Weisewie wie gründlichere Implementierungen anderswo verhalten, und möglicherweise nicht für andere Projekte anderswo geeignet sein).*
+*Hinweis: Die YAML-Markup-Implementierung in CIDRAM ist sehr einfach und sehr begrenzt; sie ist darauf ausgelegt, die speziell für CIDRAM geltenden Anforderungen zu erfüllen, und zwar so, dass sie mit YAML-Markup vertraut wirkt, folgt aber nicht den offiziellen Spezifikationen (und verhält sich daher nicht in gleicher Weise wie gründlichere Implementierungen anderswo und ist möglicherweise nicht für andere Projekte geeignet).*
 
-In CIDRAM werden YAML-Markup-Segmente durch drei Bindestriche ("---") gegenüber dem Skript identifiziert und enden neben ihren enthaltenen Signaturabschnitten durch doppelte Zeilenumbrüche. Ein typisches YAML-Markup-Segment innerhalb eines Signaturabschnitts besteht aus drei Strichen in einer Zeile unmittelbar nach der Liste der CIDRs und aller Tags, gefolgt von einer zweidimensionalen Liste der Schlüssel-Wert-Paare (erste Dimension, Konfigurationsanweisungskategorien; zweite Dimension, Konfigurationsdirektiven), für die Konfigurationsdirektiven geändert werden sollten (und auf welche Werte), wenn eine Signatur innerhalb dieses Signaturabschnitts ausgelöst wird (siehe die folgenden Beispiele).
+In CIDRAM werden YAML-Markup-Segmente durch drei Bindestriche („---“) gegenüber dem Skript identifiziert und enden zusammen mit den Signatursektionen, in denen sie enthalten sind, bei einem doppelten Zeilenumbruch. Ein typisches YAML-Markup-Segment innerhalb einer Signatursektion besteht aus drei Bindestrichen in einer Zeile unmittelbar nach der Liste der CIDRs und aller Tags, gefolgt von einer zweidimensionalen Liste von Schlüssel-Wert-Paaren (erste Dimension: Kategorien von Konfigurationsdirektiven; zweite Dimension: Konfigurationsdirektiven), die angibt, welche Konfigurationsdirektiven (und auf welche Werte) geändert werden sollen, wenn eine Signatur innerhalb dieser Signatursektion ausgelöst wird (siehe die folgenden Beispiele).
 
 ```
 # Foobar 1.
@@ -1628,17 +1628,17 @@ general:
 
 ##### 6.3.0 IGNORIEREN VON SIGNATUR-SEKTIONEN
 
-In Ergänzung, wenn Sie möchten dass CIDRAM wird bestimmte Sektionen innerhalb irgendein der Signaturdateien vollständig ignoriert, können Sie die Datei `ignore.dat` verwenden, um festzulegen welche Sektionen zu ignorieren sind. Schreiben sie `Ignore` in eine neue Linie, gefolgt von einem Leerzeichen, gefolgt durch dem Namen der Sektion welche Sie CIDRAM Anweisen möchten zu ignorieren (siehe Beispiel unten).
+Wenn Sie möchten, dass CIDRAM bestimmte Sektionen innerhalb beliebiger Signaturdateien vollständig ignoriert, können Sie dies zusätzlich mit der Datei `ignore.dat` festlegen. Schreiben Sie `Ignore` in eine neue Zeile, gefolgt von einem Leerzeichen, gefolgt vom Namen der Sektion, die CIDRAM ignorieren soll (siehe Beispiel unten).
 
 ```
 Ignore Sektion 1
 ```
 
-Dies kann auch erreicht werden, indem die Schnittstelle verwendet wird, die auf der Seite „Sektionsliste“ des CIDRAM-Frontend bereitgestellt wird.
+Dies kann auch über die Schnittstelle erreicht werden, die auf der Seite „Sektionsliste“ des CIDRAM-Frontends bereitgestellt wird.
 
 ##### 6.3.1 HILFSREGELN
 
-Wenn Sie das Schreiben Ihrer eigenen benutzerdefinierten Signaturdateien oder benutzerdefinierten Module für zu kompliziert halten, könnte die Verwendung der unter „Hilfsregeln“ im CIDRAM-Frontend bereitgestellten Schnittstelle eine hilfe sein. Indem Sie die entsprechenden Optionen auswählen und Details zu bestimmten Anforderungsarten angeben, können Sie CIDRAM anweisen, wie auf diese Anfragen zu reagieren ist. „Hilfsregeln“ werden ausgeführt, nachdem die Ausführung alle der Signaturdateien und Module bereits abgeschlossen ist.
+Wenn Sie das Schreiben eigener benutzerdefinierter Signaturdateien oder Module für zu kompliziert halten, könnte die Verwendung der unter „Hilfsregeln“ im CIDRAM-Frontend bereitgestellten Schnittstelle eine Hilfe sein. Indem Sie die entsprechenden Optionen auswählen und Details zu bestimmten Arten von Anfragen angeben, können Sie CIDRAM anweisen, wie auf diese Anfragen zu reagieren ist. „Hilfsregeln“ werden ausgeführt, nachdem alle Signaturdateien und Module bereits ausgeführt wurden.
 
 ###### 6.3.1.1 BEDINGUNGEN VON HILFSREGELN
 
@@ -1729,7 +1729,7 @@ Erfasster Text stammt aus der Anfrage und kann daher vom Absender der Anfrage fr
 
 Eine Hilfsregel kann Ihnen eine E-Mail senden, wenn sie ausgelöst wird.
 
-1. Installieren Sie die Komponente PHPMailer über die Aktualisierungsseite im Frontend und füllen Sie deren Konfigurationsdirektiven aus.
+1. Installieren Sie die Komponente PHPMailer über die Aktualisierungsseite des Frontends und füllen Sie deren Konfigurationsdirektiven aus.
 2. Füllen Sie sowohl `general➡email_notification_address` als auch `general➡email_notification_name` aus. Ist eine der beiden leer, werden keine Benachrichtigungen erzeugt.
 3. Aktivieren Sie auf der Seite „Hilfsregeln“ für die Regel die Option **Auslöserbenachrichtigung an die konfigurierte E-Mail-Benachrichtigungsadresse senden**. In den Daten der Hilfsregeln entspricht dies `Email: true`.
 4. Lassen Sie die Phase **Verarbeiten der Warteschlange für E-Mail-Auslösung-Benachrichtigungen** unter `general➡stages` aktiviert.
@@ -1806,7 +1806,7 @@ Webhook:
 
 Für CIDRAM v2 und ältere Versionen finden Sie im Vault zwei Dateien: `ipv4_custom.dat.RenameMe` und `ipv6_custom.dat.RenameMe`. Sie können benutzerdefinierte Signaturen in diesen Dateien speichern oder, falls Sie dies bevorzugen, neue Dateien für Ihre benutzerdefinierten Signaturen erstellen und diese beliebig benennen. Bei CIDRAM v2 und früheren müssen benutzerdefinierte Signaturdateien im Stammverzeichnis des Vault gespeichert werden.
 
-Für CIDRAM v3 und höher gibt es keine vordefinierten Dateien für benutzerdefinierte Signaturen, aber Sie können ebenso neue Dateien für Ihre benutzerdefinierten Signaturen erstellen und diese beliebig benennen. Für CIDRAM v3 und höher müssen benutzerdefinierte Signaturdateien im vorbereiteten Verzeichnis „signatures“ Ihrer CIDRAM-Installation gespeichert werden.
+Für CIDRAM v3 und höher gibt es keine vordefinierten Dateien für benutzerdefinierte Signaturen, aber Sie können ebenso neue Dateien für Ihre benutzerdefinierten Signaturen erstellen und diese beliebig benennen. Bei CIDRAM v3 und höher müssen benutzerdefinierte Signaturdateien im vorbereiteten Verzeichnis „signatures“ Ihrer CIDRAM-Installation gespeichert werden.
 
 Um benutzerdefinierte Signaturdateien zu „aktivieren“, müssen diese in den Konfigurationsdirektiven „ipv4“ oder „ipv6“ Ihrer Konfigurationsdatei referenziert werden (je nachdem, ob die benutzerdefinierten Signaturdateien für IPv4 oder IPv6 Signaturen vorgesehen sind).
 
@@ -1818,11 +1818,11 @@ Bei CIDRAM v3 und höher befinden sich „ipv4“ und „ipv6“ unter der Konfi
 
 Module können verwendet werden, um die Funktionalität von CIDRAM zu erweitern, zusätzliche Aufgaben auszuführen oder zusätzliche Logik zu verarbeiten.
 
-Da Module als PHP-Dateien geschrieben werden, können Sie Ihre Module beliebig strukturieren und schreiben Sie Ihre Modul-Signaturen wie Sie wollen (im Rahmen des Zumutbaren für was mit PHP möglich ist), wenn Sie mit der CIDRAM-Codebasis ausreichend vertraut sind.
+Da Module als PHP-Dateien geschrieben werden, können Sie Ihre Module beliebig strukturieren und Ihre Modul-Signaturen nach Belieben schreiben (im Rahmen des Zumutbaren dessen, was mit PHP möglich ist), wenn Sie mit der CIDRAM-Codebasis ausreichend vertraut sind.
 
-*Beachten: Wenn Sie nicht komfortabel im Umgang mit PHP sind, wird das Schreiben eigener Module nicht empfohlen.*
+*Hinweis: Wenn Sie mit PHP nicht vertraut sind, wird vom Schreiben eigener Module abgeraten.*
 
-Einige Module für Funktionen werden von CIDRAM zur Verfügung gestellt, die es einfacher machen sollten eigene Module zu schreiben. Informationen zu dieser Funktionalität werden im Folgenden beschrieben.
+CIDRAM stellt einige Funktionen für Module bereit, die es einfacher machen sollen, eigene Module zu schreiben. Informationen zu dieser Funktionalität finden Sie im Folgenden.
 
 #### 6.5 MODUL-FUNKTIONALITÄT
 
@@ -1832,33 +1832,33 @@ Modul-Signaturen werden typischerweise mit `$this->trigger` geschrieben. In den 
 
 `$this->trigger` akzeptiert 4 Parameter: `$Condition`, `$ReasonShort`, `$ReasonLong` (optional), und `$DefineOptions` (optional).
 
-Die Wahrheit von `$Condition` wird ausgewertet, und wenn dies wahr/true, wird die Signatur „ausgelöst“. Wenn falsch/false, wird die Signatur *nicht* „ausgelöst“. `$Condition` enthält typischerweise PHP-Code, um eine Bedingung auszuwerten, die dazu führen sollte, dass eine Anfrage blockiert wird.
+Der Wahrheitswert von `$Condition` wird ausgewertet, und wenn er wahr/true ist, wird die Signatur „ausgelöst“. Wenn er falsch/false ist, wird die Signatur *nicht* „ausgelöst“. `$Condition` enthält typischerweise PHP-Code, der eine Bedingung auswertet, die dazu führen soll, dass eine Anfrage blockiert wird.
 
 `$ReasonShort` wird im Feld „Warum blockiert“ angegeben, wenn die Signatur „ausgelöst“ wird.
 
-`$ReasonLong` ist eine optionale Nachricht, die dem Benutzer/Client angezeigt wird, wenn sie blockiert werden, um zu erklären, warum sie blockiert wurden. „Zugriff verweigert“ wenn leer.
+`$ReasonLong` ist eine optionale Nachricht, die dem Benutzer/Client angezeigt wird, wenn er blockiert wird, um zu erklären, warum. Bei leerem Wert wird „Zugriff verweigert“ angezeigt.
 
-`$DefineOptions` ist ein optionales Array, das Schlüssel/Wert-Paare enthält, mit denen Konfigurationsoptionen definiert werden, die für die Anforderungsinstanz spezifisch sind. Konfigurationsoptionen werden angewendet, wenn die Signatur „ausgelöst“ wird.
+`$DefineOptions` ist ein optionales Array mit Schlüssel/Wert-Paaren, mit denen Konfigurationsoptionen definiert werden, die für die jeweilige Anfrage gelten. Konfigurationsoptionen werden angewendet, wenn die Signatur „ausgelöst“ wird.
 
-`$this->trigger` gibt wahr/true zurück, wenn die Signatur „ausgelöst“ wird, und falsch/false, wenn dies nicht der Fall ist.
+`$this->trigger` gibt wahr/true zurück, wenn die Signatur „ausgelöst“ wird, und falsch/false, wenn nicht.
 
 ##### 6.5.1 "$this->bypass"
 
-Signatur-Bypass wird normalerweise mit `$this->bypass` geschrieben.
+Signatur-Bypasses werden normalerweise mit `$this->bypass` geschrieben.
 
 `$this->bypass` akzeptiert 3 Parameter: `$Condition`, `$ReasonShort`, und `$DefineOptions` (optional).
 
-Die Wahrheit von `$Condition` wird ausgewertet, und wenn dies wahr/true, wird die Signatur „ausgelöst“. Wenn falsch/false, wird die Signatur *nicht* „ausgelöst“. `$Condition` enthält typischerweise PHP-Code, um eine Bedingung auszuwerten, die dazu führen sollte, dass eine Anfrage *nicht* blockiert wird.
+Der Wahrheitswert von `$Condition` wird ausgewertet, und wenn er wahr/true ist, wird der Bypass „ausgelöst“. Wenn er falsch/false ist, wird der Bypass *nicht* „ausgelöst“. `$Condition` enthält typischerweise PHP-Code, der eine Bedingung auswertet, die dazu führen soll, dass eine Anfrage *nicht* blockiert wird.
 
 `$ReasonShort` wird im Feld „Warum blockiert“ angegeben, wenn der Bypass „ausgelöst“ wird.
 
-`$DefineOptions` ist ein optionales Array, das Schlüssel/Wert-Paare enthält, mit denen Konfigurationsoptionen definiert werden, die für die Anforderungsinstanz spezifisch sind. Konfigurationsoptionen werden angewendet, wenn die Bypass „ausgelöst“ wird.
+`$DefineOptions` ist ein optionales Array mit Schlüssel/Wert-Paaren, mit denen Konfigurationsoptionen definiert werden, die für die jeweilige Anfrage gelten. Konfigurationsoptionen werden angewendet, wenn der Bypass „ausgelöst“ wird.
 
-`$this->bypass` gibt wahr/true zurück, wenn die Bypass „ausgelöst“ wird, und falsch/false, wenn dies nicht der Fall ist.
+`$this->bypass` gibt wahr/true zurück, wenn der Bypass „ausgelöst“ wird, und falsch/false, wenn nicht.
 
 ##### 6.5.2 "$this->dnsReverse"
 
-Dies kann verwendet werden, um den Hostnamen einer IP-Adresse abzurufen. Wenn Sie ein Modul zum Blockieren von Hostnamen erstellen möchten, könnte diese Method nützlich sein.
+Dies kann verwendet werden, um den Hostnamen einer IP-Adresse abzurufen. Wenn Sie ein Modul zum Blockieren von Hostnamen erstellen möchten, könnte diese Methode nützlich sein.
 
 Beispiel:
 ```PHP
@@ -1884,18 +1884,18 @@ Variable | Beschreibung
 ----|----
 `$this->BlockInfo['DateTime']` | Das aktuelle Datum und die Uhrzeit.
 `$this->BlockInfo['IPAddr']` | IP-Adresse für die aktuelle Anfrage.
-`$this->BlockInfo['IPAddrResolved']` | Wenn der IP-Adresse die aktuelle Anfrage eine 6to4, Teredo, oder ISATAP Adresse ist, wird diese Adresse in ihr IPv4-Äquivalent aufgelöst. Wenn nicht, dann die IP-Adresse für die aktuelle Anfrage.
-`$this->BlockInfo['ScriptIdent']` | CIDRAM Script-Version.
-`$this->BlockInfo['Query']` | Die Abfrage (query) für die aktuelle Anfrage.
-`$this->BlockInfo['Referrer']` | Der Referrer für die aktuelle Anfrage (falls vorhanden).
-`$this->BlockInfo['UA']` | Der Benutzeragent (user agent) für die aktuelle Anfrage.
-`$this->BlockInfo['UALC']` | Der Benutzeragent (user agent) für die aktuelle Anfrage (als Kleinbuchstaben).
-`$this->BlockInfo['ReasonMessage']` | Die Nachricht, die dem Benutzer/Client für die aktuelle Anfrage angezeigt wird, wenn sie blockiert sind.
+`$this->BlockInfo['IPAddrResolved']` | Wenn die IP-Adresse der aktuellen Anfrage eine 6to4-, Teredo- oder ISATAP-Adresse ist, wird diese Adresse in ihr IPv4-Äquivalent aufgelöst. Andernfalls ist es die IP-Adresse der aktuellen Anfrage.
+`$this->BlockInfo['ScriptIdent']` | CIDRAM-Skriptversion.
+`$this->BlockInfo['Query']` | Die Abfrage (Query) der aktuellen Anfrage.
+`$this->BlockInfo['Referrer']` | Der Referrer der aktuellen Anfrage (falls vorhanden).
+`$this->BlockInfo['UA']` | Der Benutzeragent (User Agent) der aktuellen Anfrage.
+`$this->BlockInfo['UALC']` | Der Benutzeragent (User Agent) der aktuellen Anfrage (in Kleinbuchstaben).
+`$this->BlockInfo['ReasonMessage']` | Die Nachricht, die dem Benutzer/Client bei einer Blockierung für die aktuelle Anfrage angezeigt wird.
 `$this->BlockInfo['SignatureCount']` | Die Anzahl der Signaturen, die für die aktuelle Anfrage ausgelöst wurden.
-`$this->BlockInfo['Signatures']` | Referenzinformationen für alle Signaturen, die für die aktuelle Anforderung ausgelöst wurden.
-`$this->BlockInfo['WhyReason']` | Referenzinformationen für alle Signaturen, die für die aktuelle Anforderung ausgelöst wurden.
-`$this->BlockInfo['Request_Method']` | Die Anforderungsmethode die aktuelle Anfrage.
-`$this->BlockInfo['Protocol']` | Das Protokoll die aktuelle Anfrage.
+`$this->BlockInfo['Signatures']` | Referenzinformationen zu allen Signaturen, die für die aktuelle Anfrage ausgelöst wurden.
+`$this->BlockInfo['WhyReason']` | Referenzinformationen zu allen Signaturen, die für die aktuelle Anfrage ausgelöst wurden.
+`$this->BlockInfo['Request_Method']` | Die Anfragemethode der aktuellen Anfrage.
+`$this->BlockInfo['Protocol']` | Das Protokoll der aktuellen Anfrage.
 
 #### 6.7 <a name="REPORTING"></a>MELDEN VON IP-ADRESSEN
 
@@ -2577,7 +2577,7 @@ Alternativ gibt es einen kurzen (nicht autoritativen) Überblick über die GDPR/
 
 Es gibt erhebliche Unterschiede zwischen v3 und früheren Hauptversionen. Einstiegspunkte, Module, und der Updater unterscheiden sich in v3 im Vergleich zu früheren Hauptversionen. Aufgrund der Unterschiede wäre die Durchführung einer Neuinstallation die beste Möglichkeit, von früheren Hauptversionen auf v3 zu aktualisieren.
 
-Wenn Sie Ihre Konfiguration und Ihre Hilfsregeln behalten möchten, rufen Sie vor Beginn des Upgrade-Vorgangs die Front-End-Datensicherung-Seite auf. Von dort aus können Konfigurations und Hilfsregeln exportiert werden. Beim Exportieren wird eine Datei heruntergeladen. Nach dem Upgrade auf die neue Hauptversion können mit dieser Datei die zuvor exportierten Daten in die Installation importiert werden.
+Wenn Sie Ihre Konfiguration und Ihre Hilfsregeln behalten möchten, rufen Sie vor Beginn des Upgrade-Vorgangs die Frontend-Datensicherung-Seite auf. Von dort aus können Konfigurations und Hilfsregeln exportiert werden. Beim Exportieren wird eine Datei heruntergeladen. Nach dem Upgrade auf die neue Hauptversion können mit dieser Datei die zuvor exportierten Daten in die Installation importiert werden.
 
 Module, die für frühere Hauptversionen vorgesehen waren, müssten aufgrund von Änderungen in der Struktur der Module umgeschrieben werden, damit sie für v3 ordnungsgemäß funktionieren. Eine direkte Migration wird nicht funktionieren. Dasselbe gilt auch für Ereignissen.
 
@@ -2587,7 +2587,7 @@ Seit v3 haben Module, Signaturdateien, und Ereignisse jeweils eigene Verzeichnis
 
 Einige der für frühere Hauptversionen öffentlich verfügbaren Signaturdateien, Module, und Blocklisten sind obsolet, so für v3 nicht alles verfügbar sein wird. In den meisten Fällen werden sie aufgrund der seit v3 hinzugefügten neuen Funktionen ohnehin nicht benötigt.
 
-Es gibt einige subtile Änderungen an der Struktur der Hilfsregeln und an der Konfiguration, aber wenn Sie die Import/Export Funktionalität auf der Front-End-Datensicherung-Seite verwenden, müssen Sie nichts manuell umschreiben, anpassen, oder neu erstellen. Beim Import weiß CIDRAM, was benötigt wird, und erledigt dies automatisch für Sie.
+Es gibt einige subtile Änderungen an der Struktur der Hilfsregeln und an der Konfiguration, aber wenn Sie die Import/Export Funktionalität auf der Frontend-Datensicherung-Seite verwenden, müssen Sie nichts manuell umschreiben, anpassen, oder neu erstellen. Beim Import weiß CIDRAM, was benötigt wird, und erledigt dies automatisch für Sie.
 
 Eine Liste der mit v3 eingeführten Änderungen (z.B., hinzugefügte oder entfernte Funktionen) finden Sie im [Änderungsprotokoll von v3](https://github.com/CIDRAM/CIDRAM/blob/v3/Changelog.md#v300).
 
@@ -2597,25 +2597,25 @@ Siehe oben: Eine Neuinstallation wird empfohlen.
 
 #### 10.2 Upgrade auf CIDRAM v4 von CIDRAM v3
 
-1. Gehen Sie zunächst zur Aktualisierungen-Seite des Front-Ends und installieren Sie alle verfügbaren Aktualisierungen. Dadurch wird sichergestellt, dass der kürzlich geschriebener Code der möglicherweise für die korrekte Aktualisierung der Hauptversionen erforderlich sein könnte, dem Updater zur Verfügung steht, und es kann auch den Arbeitsaufwand reduzieren der später vom Updater erledigt werden muss.
+1. Gehen Sie zunächst zur Aktualisierungen-Seite des Frontends und installieren Sie alle verfügbaren Aktualisierungen. Dadurch wird sichergestellt, dass der kürzlich geschriebener Code der möglicherweise für die korrekte Aktualisierung der Hauptversionen erforderlich sein könnte, dem Updater zur Verfügung steht, und es kann auch den Arbeitsaufwand reduzieren der später vom Updater erledigt werden muss.
 
-2. Gehen Sie zur Konfigurationsseite des Front-Ends und suchen Sie nach __`frontend➡remotes`__. Ändern Sie in der Liste das `/v3/` in `/v4/`. Klicken Sie auf „Aktualisieren“ um Ihre Konfiguration zu speichern. Diese Änderung weist den Updater an, bei der Suche nach Updates auf die gewünschte Hauptversion abzuzielen.
+2. Gehen Sie zur Konfigurationsseite des Frontends und suchen Sie nach __`frontend➡remotes`__. Ändern Sie in der Liste das `/v3/` in `/v4/`. Klicken Sie auf „Aktualisieren“ um Ihre Konfiguration zu speichern. Diese Änderung weist den Updater an, bei der Suche nach Updates auf die gewünschte Hauptversion abzuzielen.
 
-3. Gehen Sie zur Datensicherung-Seite des Front-Ends. Wählen Sie „Exportieren“, aktivieren Sie die Kontrollkästchen für die Konfiguration, für die Statistik, und für die Hilfsregeln, und drücken Sie anschließend „OK“ um ein Backup herunterzuladen. Es hat einige Änderungen gegeben. z.B., die Aktion „nicht protokollieren“ aus den Hilfsregeln entfernt (die Option „Protokollierung unterdrücken“ kann stattdessen verwendet werden um dasselbe zu erreichen). Sie müssen diese Sicherung nach dem Upgrade wieder in CIDRAM importieren.
+3. Gehen Sie zur Datensicherung-Seite des Frontends. Wählen Sie „Exportieren“, aktivieren Sie die Kontrollkästchen für die Konfiguration, für die Statistik, und für die Hilfsregeln, und drücken Sie anschließend „OK“ um ein Backup herunterzuladen. Es hat einige Änderungen gegeben. z.B., die Aktion „nicht protokollieren“ aus den Hilfsregeln entfernt (die Option „Protokollierung unterdrücken“ kann stattdessen verwendet werden um dasselbe zu erreichen). Sie müssen diese Sicherung nach dem Upgrade wieder in CIDRAM importieren.
 
-4. Gehen Sie zurück zur Aktualisierungen-Seite des Front-Ends. Aktualisierungen für die neue Hauptversion sollte erscheinen. Um Zeitüberschreitungen zu vermeiden, versuchen Sie vor der Aktualisierung aller Komponenten zunächst nur den CIDRAM Core oder das CIDRAM Front-End zu aktualisieren (da beide voneinander abhängig sind, sollte die Aktualisierung eines davon automatisch beide aktualisieren). Da sich die Seitenstruktur und das CSS-Styling für das Front-End zwischen den Hauptversionen erheblich geändert haben, kann es nach der Aktualisierung zunächst so aussehen als ob es nicht funktioniert; das ist jedoch nicht der Fall. Gehen Sie zu einer beliebigen anderen Front-End-Seite und drücken Sie Strg+F5 um einen Hard-Refresh durchzuführen (d.h., eine Aktualisierung bei der der Browser eine neue Kopie des CSS-Stylings und anderer Peripheriegeräte abruft, anstatt sich auf seinen Cache zu verlassen). Die Seitenstruktur und das CSS-Styling sollten dann korrekt angezeigt werden. Wenn dies nicht der Fall ist, leeren Sie den Cache Ihres Browsers.
+4. Gehen Sie zurück zur Aktualisierungen-Seite des Frontends. Aktualisierungen für die neue Hauptversion sollte erscheinen. Um Zeitüberschreitungen zu vermeiden, versuchen Sie vor der Aktualisierung aller Komponenten zunächst nur den CIDRAM Core oder das CIDRAM Frontend zu aktualisieren (da beide voneinander abhängig sind, sollte die Aktualisierung eines davon automatisch beide aktualisieren). Da sich die Seitenstruktur und das CSS-Styling für das Frontend zwischen den Hauptversionen erheblich geändert haben, kann es nach der Aktualisierung zunächst so aussehen als ob es nicht funktioniert; das ist jedoch nicht der Fall. Gehen Sie zu einer beliebigen anderen Frontend-Seite und drücken Sie Strg+F5 um einen Hard-Refresh durchzuführen (d.h., eine Aktualisierung bei der der Browser eine neue Kopie des CSS-Stylings und anderer Peripheriegeräte abruft, anstatt sich auf seinen Cache zu verlassen). Die Seitenstruktur und das CSS-Styling sollten dann korrekt angezeigt werden. Wenn dies nicht der Fall ist, leeren Sie den Cache Ihres Browsers.
 
-5. Nachdem der Core und die Front-Ends aktualisiert wurden und die Seitenstruktur und das CSS-Styling korrekt angezeigt werden, können Sie alles andere aktualisieren. Gehen Sie zurück zur Aktualisierung-Seite des Front-Ends und klicken Sie auf „Aktualisieren alles“ wenn Sie die Schaltfläche oben auf der Seite sehen.
+5. Nachdem der Core und die Frontends aktualisiert wurden und die Seitenstruktur und das CSS-Styling korrekt angezeigt werden, können Sie alles andere aktualisieren. Gehen Sie zurück zur Aktualisierung-Seite des Frontends und klicken Sie auf „Aktualisieren alles“ wenn Sie die Schaltfläche oben auf der Seite sehen.
 
 6. Um sicherzustellen dass keine fehlerhaften Aktualisierungen oder beschädigten Dateien in der Installation und dass alles so ist wie es sein sollte, klicken Sie auf „Reparieren alles“. Dies dürfte nur sehr selten ein tatsächliches Problem darstellen, aber es ist besser auf Nummer sicher zu gehen.
 
-7. Gehen Sie zurück zur Datensicherung-Seite des Front-Ends. Wählen Sie „Importieren“, aktivieren Sie die Kontrollkästchen für die Konfiguration, für die Statistik, und für die Hilfsregeln, klicken Sie auf die Schaltfläche um eine Datei auszuwählen, suchen und wählen Sie die zuvor heruntergeladene Sicherung aus, und drücken Sie „OK“ um diese Sicherung zu importieren. CIDRAM nimmt automatisch alle erforderlichen Anpassungen basierend auf den Änderungen vor.
+7. Gehen Sie zurück zur Datensicherung-Seite des Frontends. Wählen Sie „Importieren“, aktivieren Sie die Kontrollkästchen für die Konfiguration, für die Statistik, und für die Hilfsregeln, klicken Sie auf die Schaltfläche um eine Datei auszuwählen, suchen und wählen Sie die zuvor heruntergeladene Sicherung aus, und drücken Sie „OK“ um diese Sicherung zu importieren. CIDRAM nimmt automatisch alle erforderlichen Anpassungen basierend auf den Änderungen vor.
 
-8. Nachdem Sie die Hauptversionen erfolgreich aktualisiert haben, möchten Sie möglicherweise aufgrund der durch die neue Hauptversion eingeführten Änderungen (z.B., für neu eingeführte Funktionalität) kurz die Konfigurationsseite des Front-Ends erkunden. Abgesehen davon haben Sie das Upgrade abgeschlossen. Die neue Hauptversion führt keine Änderungen an Signaturdateien, Modulen, oder Ereignissen ein, also müssen Sie dir darüber keine Sorgen machen.
+8. Nachdem Sie die Hauptversionen erfolgreich aktualisiert haben, möchten Sie möglicherweise aufgrund der durch die neue Hauptversion eingeführten Änderungen (z.B., für neu eingeführte Funktionalität) kurz die Konfigurationsseite des Frontends erkunden. Abgesehen davon haben Sie das Upgrade abgeschlossen. Die neue Hauptversion führt keine Änderungen an Signaturdateien, Modulen, oder Ereignissen ein, also müssen Sie dir darüber keine Sorgen machen.
 
 Eine Liste der mit v4 eingeführten Änderungen (z.B., hinzugefügte oder entfernte Funktionen) finden Sie im [Änderungsprotokoll von v4](https://github.com/CIDRAM/CIDRAM/blob/v4/Changelog.md#v400).
 
 ---
 
 
-Zuletzt aktualisiert: 14. Dezember 2026 (2026.12.14).
+Zuletzt aktualisiert: 15. Dezember 2026 (2026.12.15).
