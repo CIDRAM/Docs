@@ -1966,7 +1966,7 @@ Die folgenden Pakete und Produkte haben sich als inkompatibel mit CIDRAM erwiese
 - __[Endurance Page Cache](https://github.com/CIDRAM/CIDRAM/issues/52)__
 - __[Mix.com](https://github.com/CIDRAM/CIDRAM/issues/80)__
 
-Module wurden zur Verfügung gestellt, um sicherzustellen, dass die folgenden Pakete und Produkte mit CIDRAM kompatibel sind:
+Es wurden Module bereitgestellt, um sicherzustellen, dass die folgenden Pakete und Produkte mit CIDRAM kompatibel sind:
 - __[BunnyCDN](https://github.com/CIDRAM/CIDRAM/issues/56)__
 - __[Quic cloud](https://wordpress.org/support/topic/quic-dot-cloud-requires-all-ips-allowed/)__
 
@@ -1979,45 +1979,45 @@ Module wurden zur Verfügung gestellt, um sicherzustellen, dass die folgenden Pa
 
 - [Kann CIDRAM ganze Länder blockieren?](#user-content-BLOCK_ENTIRE_COUNTRIES)
 - [Wie häufig werden Signaturen aktualisiert?](#user-content-SIGNATURE_UPDATE_FREQUENCY)
-- [Ich habe ein Problem bei der Verwendung von CIDRAM und ich weiß nicht was ich tun soll! Bitte helfen Sie!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
-- [CIDRAM hat mich von einer Website blockiert die ich besuchen möchte! Bitte helfen Sie!](#user-content-BLOCKED_WHAT_TO_DO)
+- [Ich bin bei der Verwendung von CIDRAM auf ein Problem gestoßen und weiß nicht, was ich tun soll! Bitte helfen Sie!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
+- [CIDRAM hat mich von einer Website blockiert, die ich besuchen möchte! Bitte helfen Sie!](#user-content-BLOCKED_WHAT_TO_DO)
 - [Ich möchte CIDRAM v2~v4 mit einer PHP-Version älter als 7.2 verwenden; Können Sie helfen?](#user-content-MINIMUM_PHP_VERSION_V3)
 - [Kann ich eine einzige CIDRAM-Installation verwenden, um mehrere Domains zu schützen?](#user-content-PROTECT_MULTIPLE_DOMAINS)
-- [Ich möchte keine Zeit damit verbringen (es zu installieren, es richtig zu ordnen, u.s.w.); Kann ich dich einfach bezahlen, um alles für mich zu tun?](#user-content-PAY_YOU_TO_DO_IT)
+- [Ich möchte keine Zeit damit verbringen, es zu installieren und einzurichten; Kann ich Sie bezahlen, damit Sie alles für mich erledigen?](#user-content-PAY_YOU_TO_DO_IT)
 - [Kann ich Sie oder einen der Entwickler dieses Projektes für private Arbeit einstellen?](#user-content-HIRE_FOR_PRIVATE_WORK)
-- [Ich brauche spezialisierte Modifikationen, Anpassungen, u.s.w.; Können Sie helfen?](#user-content-SPECIALIST_MODIFICATIONS)
+- [Ich brauche spezielle Modifikationen, Anpassungen usw.; Können Sie helfen?](#user-content-SPECIALIST_MODIFICATIONS)
 - [Ich bin ein Entwickler, Website-Designer oder Programmierer. Kann ich die Arbeit an diesem Projekt annehmen oder anbieten?](#user-content-ACCEPT_OR_OFFER_WORK)
-- [Ich möchte zum Projekt beitragen; Darf ich dies machen?](#user-content-WANT_TO_CONTRIBUTE)
+- [Ich möchte zum Projekt beitragen; Kann ich das tun?](#user-content-WANT_TO_CONTRIBUTE)
 - [Kann ich cron verwenden, um automatisch zu aktualisieren?](#user-content-CRON_TO_UPDATE_AUTOMATICALLY)
 - [Was sind „Verstöße“?](#user-content-WHAT_ARE_INFRACTIONS)
 - [Kann CIDRAM Hostnamen blockieren?](#user-content-BLOCK_HOSTNAMES)
 - [Was kann ich für „default_dns“ verwenden?](#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS)
-- [Kann ich CIDRAM verwenden, um andere Dinge als Websites zu schützen (z.B. E-Mail-Server, FTP, SSH, IRC u.s.w.)?](#user-content-PROTECT_OTHER_THINGS)
+- [Kann ich CIDRAM verwenden, um andere Dinge als Websites zu schützen (z.B. E-Mail-Server, FTP, SSH, IRC usw.)?](#user-content-PROTECT_OTHER_THINGS)
 - [Werden Probleme auftreten, wenn ich CIDRAM gleichzeitig mit CDNs oder Caching-Diensten verwende?](#user-content-CDN_CACHING_PROBLEMS)
 - [Wird CIDRAM meine Website vor DDoS-Angriffen schützen?](#user-content-DDOS_ATTACKS)
-- [Wenn ich Module oder Signaturdateien über die Aktualisierungsseite aktiviere oder deaktiviere, sortiert sich diese alphanumerisch in der Konfiguration. Kann ich die Art der Sortierung ändern?](#user-content-CHANGE_COMPONENT_SORT_ORDER)
+- [Wenn ich Module oder Signaturdateien über die Aktualisierungsseite aktiviere oder deaktiviere, werden sie in der Konfiguration alphanumerisch sortiert. Kann ich die Art der Sortierung ändern?](#user-content-CHANGE_COMPONENT_SORT_ORDER)
 - [Was ist ein „PDO DSN“? Wie kann ich PDO mit CIDRAM verwenden?](#user-content-HOW_TO_USE_PDO)
 - [CIDRAM blockiert Cronjobs; Wie kann das behoben werden?](#user-content-BLOCK_CRON)
 - [Was bedeuten „innerhalb des Signaturlimits“ und „zur Verwendung markiert“ bei CAPTCHAs?](#user-content-SIGNATURE_LIMIT_AND_MARKED)
 
 #### <a name="BLOCK_ENTIRE_COUNTRIES"></a>Kann CIDRAM ganze Länder blockieren?
 
-Ja. Der einfachste Weg ist das BGPView-Modul oder das IP-API-Modul zu installieren und es gemäß Ihren Anforderungen zu konfigurieren.
+Ja. Der einfachste Weg ist, das BGPView-Modul oder das IP-API-Modul zu installieren und es entsprechend Ihren Anforderungen zu konfigurieren.
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>Wie häufig werden Signaturen aktualisiert?
 
-Die Aktualisierungshäufigkeit hängt von den betreffenden Signaturdateien ab. In der Regel, versuchen alle Betreuer von CIDRAM Signaturen diese so aktuell wie möglich zu halten, aber da wir alle anderen Verpflichtungen in unserem Leben außerhalb des Projekts haben, und da für unsere Bemühungen um das Projekt keiner von uns finanziell entschädigt wird (d.h., bezahlt), kann kein genauer Aktualisierungs-Zeitplan garantiert werden. In der Regel, werden Signaturen aktualisiert, wann immer es genügend Zeit gibt sie zu aktualisieren, und Betreuer versuchen auf der Grundlage der Notwendigkeit und auf der Grundlage der häufigkeit der Veränderungen unter den Bereichen auftreten zu priorisieren. Hilfe wird immer geschätzt, wenn Sie bereit sind irgendwelche anzubieten.
+Die Aktualisierungshäufigkeit hängt von den betreffenden Signaturdateien ab. In der Regel versuchen alle Betreuer von CIDRAM-Signaturdateien, ihre Signaturen so aktuell wie möglich zu halten, aber da wir alle neben dem Projekt noch andere Verpflichtungen und ein Leben haben und keiner von uns für seine Arbeit daran bezahlt wird, kann kein genauer Aktualisierungszeitplan garantiert werden. In der Regel werden Signaturen aktualisiert, sobald genügend Zeit dafür vorhanden ist, und die Betreuer versuchen, nach Notwendigkeit und danach zu priorisieren, wie häufig sich Bereiche ändern. Hilfe wird immer geschätzt, wenn Sie bereit sind, welche anzubieten.
 
-#### <a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>Ich habe ein Problem bei der Verwendung von CIDRAM und ich weiß nicht was ich tun soll! Bitte helfen Sie!
+#### <a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>Ich bin bei der Verwendung von CIDRAM auf ein Problem gestoßen und weiß nicht, was ich tun soll! Bitte helfen Sie!
 
-- Verwenden Sie die neueste Version der Software? Verwenden Sie die neuesten Versionen Ihrer Signaturdateien? Wenn die Antwort auf eine dieser beiden Fragen nein ist, versuchen sie zuerst diese zu aktualisieren, und überprüfen Sie ob das Problem weiterhin besteht. Wenn es weiterhin besteht, lesen Sie weiter.
-- Haben Sie alles in der Dokumentation überprüft? Wenn nicht, bitte tun Sie dies. Wenn das Problem nicht mit der Dokumentation gelöst werden kann, lesen Sie weiter.
-- Haben Sie die **[Issues-Seite](https://github.com/CIDRAM/CIDRAM/issues)** überprüft, ob ein solches oder ähnliches Problem vorher erwähnt wurde? Wenn es vorher erwähnt wurde, überprüfen Sie, ob irgendwelche Vorschläge, Ideen und/oder Lösungen zur Verfügung gestellt wurden, und folgend Sie diesen um ihr Problem zu Lösen.
-- Wenn das Problem weiterhin besteht, bitte fragen Sie nach Hilfe, indem Sie auf der  **[Issues-Seite](https://github.com/CIDRAM/CIDRAM/issues)** ein neues Issue erstellen.
+- Verwenden Sie die neueste Version der Software? Verwenden Sie die neuesten Versionen Ihrer Signaturdateien? Wenn die Antwort auf eine dieser beiden Fragen nein lautet, versuchen Sie zuerst, alles zu aktualisieren, und prüfen Sie, ob das Problem weiterhin besteht. Wenn es weiterhin besteht, lesen Sie weiter.
+- Haben Sie die gesamte Dokumentation durchgesehen? Wenn nicht, tun Sie dies bitte. Wenn sich das Problem mithilfe der Dokumentation nicht lösen lässt, lesen Sie weiter.
+- Haben Sie die **[Issues-Seite](https://github.com/CIDRAM/CIDRAM/issues)** geprüft, ob das Problem bereits erwähnt wurde? Wenn es bereits erwähnt wurde, prüfen Sie, ob Vorschläge, Ideen und/oder Lösungen genannt wurden, und befolgen Sie diese bei Bedarf, um das Problem zu lösen.
+- Wenn das Problem weiterhin besteht, bitten Sie um Hilfe, indem Sie auf der **[Issues-Seite](https://github.com/CIDRAM/CIDRAM/issues)** ein neues Issue erstellen.
 
-#### <a name="BLOCKED_WHAT_TO_DO"></a>CIDRAM hat mich von einer Website blockiert die ich besuchen möchte! Bitte helfen Sie!
+#### <a name="BLOCKED_WHAT_TO_DO"></a>CIDRAM hat mich von einer Website blockiert, die ich besuchen möchte! Bitte helfen Sie!
 
-CIDRAM bietet ein Mittel für Website-Besitzer, um unerwünschten Verkehr zu blockieren, aber es liegt in der Verantwortung der Website-Besitzer, selbst zu entscheiden, wie sie CIDRAM nutzen wollen. Im Falle der falschen-Positiven in Bezug auf der Signaturdateien die normalerweise mit CIDRAM enthalten sind, können Korrekturen vorgenommen werden, aber in Bezug auf das entblockiert werden von bestimmten Websites, müssen Sie mit den Betreibern der Websites sprechen. In Fällen in denen Korrekturen vorgenommen werden, müssen diese ihre Signaturdateien und/oder Installationen aktualisieren, und in anderen Fällen (wie zum Beispiel, in welchen diese ihre Installation geändert haben, oder in wlchen sie ihre eigenen benutzerdefinierten Signaturen erstellt haben, u.s.w.). Die Verantwortung um dieses Problem zu lösen, liegt ganz bei ihnen und ist außerhalb unserer Kontrolle.
+CIDRAM bietet Website-Betreibern eine Möglichkeit, unerwünschten Datenverkehr zu blockieren, aber es liegt in der Verantwortung der Website-Betreiber, selbst zu entscheiden, wie sie CIDRAM nutzen wollen. Bei falsch positiven Ergebnissen in Bezug auf die Signaturdateien, die normalerweise mit CIDRAM geliefert werden, können Korrekturen vorgenommen werden, aber um auf bestimmten Websites entsperrt zu werden, müssen Sie sich an deren Betreiber wenden. In Fällen, in denen Korrekturen vorgenommen werden, müssen diese zumindest ihre Signaturdateien und/oder Installationen aktualisieren, und in anderen Fällen (wie zum Beispiel, wenn sie ihre Installation geändert oder ihre eigenen benutzerdefinierten Signaturen erstellt haben usw.) liegt die Verantwortung, Ihr Problem zu lösen, ganz bei ihnen und ist außerhalb unserer Kontrolle.
 
 #### <a name="MINIMUM_PHP_VERSION_V3"></a>Ich möchte CIDRAM v2~v4 mit einer PHP-Version älter als 7.2 verwenden; Können Sie helfen?
 
@@ -2027,37 +2027,37 @@ Nein. PHP≥7.2 ist eine Mindestanforderung für CIDRAM v2~v4.
 
 #### <a name="PROTECT_MULTIPLE_DOMAINS"></a>Kann ich eine einzige CIDRAM-Installation verwenden, um mehrere Domains zu schützen?
 
-Ja. CIDRAM-Installationen sind natürlich nicht auf bestimmte Domains festgelegt, und können daher zum Schutz mehrerer Domains verwendet werden. Allgemein, verweisen wir darauf, CIDRAM-Installationen die nur eine Domain schützen als „Single-Domain-Installationen“ zu Konfigurieren, und CIDRAM-Installationen die mehrere Domains und/oder Subdomains schützen als „Multi-Domain-Installationen“ zu Konfigurieren. Wenn Sie eine Multi-Domain-Installation betreiben und verschiedene Sätze von Signaturdateien für verschiedene Domains verwenden müssen, oder für verschiedene Domains unterschiedliche Konfigurationen verwenden müssen, ist dies möglich. Nach dem Laden der Konfigurationsdatei (`config.yml`), prüft CIDRAM auf die Existenz einer „Konfiguration-Überschreib Datei“, die für die angefordert Domain (oder Subdomain) spezifisch ist (`die-domain-angefordert.tld.config.yml`), und wenn gefunden, alle von der Konfiguration-Überschreibt Datei definierten Konfigurationswerte werden für die Ausführungsinstanz verwendet, anstelle der von der Konfigurationsdatei definierten Konfigurationswerten. Konfiguration-Überschreibt Dateien sind identisch mit der Konfigurationsdatei, und nach eigenem Ermessen, kann entweder die Gesamtheit aller Konfigurationsdirektiven für CIDRAM enthalten, oder was auch immer kleiner Unterabschnitt erforderlich ist, die sich normalerweise von den in der Konfigurationsdatei definierten Konfigurationswerte unterscheidet. Konfiguration-Überschreibt Dateien werden nach der Domain für die sie bestimmt sind benannt (so zum Beispiel, wenn Sie eine Konfiguration-Überschreibt Dateien benötigen für die Domäne, `https://www.some-domain.tld/`, seine Konfiguration-Überschreibt Datei sollte benannt werden als `some-domain.tld.config.yml`, und sollte in dem vault neben der Konfigurationsdatei `config.yml` platziert werden). Der Domains-Name für die Ausführungsinstanz wird aus dem `HTTP_HOST`-Header der Anforderung abgeleitet; „www“ wird ignoriert.
+Ja. CIDRAM-Installationen sind nicht von Natur aus an bestimmte Domains gebunden und können daher zum Schutz mehrerer Domains verwendet werden. Allgemein bezeichnen wir CIDRAM-Installationen, die nur eine Domain schützen, als „Single-Domain-Installationen“ und CIDRAM-Installationen, die mehrere Domains und/oder Subdomains schützen, als „Multi-Domain-Installationen“. Wenn Sie eine Multi-Domain-Installation betreiben und für verschiedene Domains unterschiedliche Signaturdateien verwenden müssen oder CIDRAM für verschiedene Domains unterschiedlich konfiguriert sein muss, ist dies möglich. Nach dem Laden der Konfigurationsdatei (`config.yml`) prüft CIDRAM, ob eine „Konfigurations-Überschreibungsdatei“ existiert, die speziell für die angeforderte Domain (oder Subdomain) gilt (`die-angeforderte-domain.tld.config.yml`), und wenn eine gefunden wird, werden die dort definierten Konfigurationswerte für die Ausführungsinstanz anstelle der in der Konfigurationsdatei definierten Werte verwendet. Konfigurations-Überschreibungsdateien sind genauso aufgebaut wie die Konfigurationsdatei und können nach eigenem Ermessen entweder alle für CIDRAM verfügbaren Konfigurationsdirektiven enthalten oder nur den kleinen Teil, der sich von den normalerweise in der Konfigurationsdatei definierten Werten unterscheidet. Konfigurations-Überschreibungsdateien werden nach der Domain benannt, für die sie bestimmt sind (wenn Sie also zum Beispiel eine Konfigurations-Überschreibungsdatei für die Domain `https://www.some-domain.tld/` benötigen, sollte sie `some-domain.tld.config.yml` heißen und im Vault neben der Konfigurationsdatei `config.yml` abgelegt werden). Der Domainname für die Ausführungsinstanz wird aus dem `HTTP_HOST`-Header der Anfrage abgeleitet; „www“ wird ignoriert.
 
-#### <a name="PAY_YOU_TO_DO_IT"></a>Ich möchte keine Zeit damit verbringen (es zu installieren, es richtig zu ordnen, u.s.w.); Kann ich dich einfach bezahlen, um alles für mich zu tun?
+#### <a name="PAY_YOU_TO_DO_IT"></a>Ich möchte keine Zeit damit verbringen, es zu installieren und einzurichten; Kann ich Sie bezahlen, damit Sie alles für mich erledigen?
 
-Vielleicht. Dies wird von Fall zu Fall bewertet. Sagen Sie uns was sie brauchen und was du anbietest. Danach können wir ihnen sagen, ob wir helfen können.
+Vielleicht. Dies wird von Fall zu Fall geprüft. Sagen Sie uns, was Sie brauchen und was Sie anbieten, und wir sagen Ihnen, ob wir helfen können.
 
-#### <a name="HIRE_FOR_PRIVATE_WORK"></a>Kann ich Sie oder einen der Entwickler dieses Projektes für private Arbeit einstellen?
-
-*Siehe oben.*
-
-#### <a name="SPECIALIST_MODIFICATIONS"></a>Ich brauche spezialisierte Modifikationen, Anpassungen, u.s.w.; Können Sie helfen?
+#### <a name="HIRE_FOR_PRIVATE_WORK"></a>Kann ich Sie oder einen der Entwickler dieses Projekts für private Arbeiten engagieren?
 
 *Siehe oben.*
 
-#### <a name="ACCEPT_OR_OFFER_WORK"></a>Ich bin ein Entwickler, Website-Designer oder Programmierer. Kann ich die Arbeit an diesem Projekt annehmen oder anbieten?
+#### <a name="SPECIALIST_MODIFICATIONS"></a>Ich brauche spezielle Modifikationen, Anpassungen usw.; Können Sie helfen?
+
+*Siehe oben.*
+
+#### <a name="ACCEPT_OR_OFFER_WORK"></a>Ich bin Entwickler, Website-Designer oder Programmierer. Kann ich Arbeit an diesem Projekt annehmen oder anbieten?
 
 Ja. Unsere Lizenz verbietet dies nicht.
 
-#### <a name="WANT_TO_CONTRIBUTE"></a>Ich möchte zum Projekt beitragen; Darf ich dies machen?
+#### <a name="WANT_TO_CONTRIBUTE"></a>Ich möchte zum Projekt beitragen; Kann ich das tun?
 
-Ja. Beiträge zum Projekt sind sehr willkommen. Bitte beachten Sie „CONTRIBUTING.md“ für weitere Informationen.
+Ja. Beiträge zum Projekt sind sehr willkommen. Weitere Informationen finden Sie in „CONTRIBUTING.md“.
 
 #### <a name="CRON_TO_UPDATE_AUTOMATICALLY"></a>Kann ich cron verwenden, um automatisch zu aktualisieren?
 
-Ja. Eine API ist in das Frontend integriert, um über externe Skripte mit der Aktualisierungsseite zu interagieren. Ein separates Skript, "[Cronable](https://github.com/Maikuolan/Cronable)", ist verfügbar, und kann von Ihrem Cron-Manager oder Cron-Scheduler verwendet werden, um dieses und andere unterstützte Pakete automatisch zu aktualisieren (dieses Skript enthält eine eigene Dokumentation).
+Ja. Im Frontend ist eine API eingebaut, um über externe Skripte mit der Aktualisierungsseite zu interagieren. Ein separates Skript, „[Cronable](https://github.com/Maikuolan/Cronable)“, ist verfügbar und kann von Ihrem Cron-Manager oder Cron-Scheduler verwendet werden, um dieses und andere unterstützte Pakete automatisch zu aktualisieren (dieses Skript enthält eine eigene Dokumentation).
 
 #### <a name="WHAT_ARE_INFRACTIONS"></a>Was sind „Verstöße“?
 
-„Zählung den Signaturen“ und „Verstöße“ beziehen sich beide auf die Schwere und die Anzahl der Signaturen, die während einer bestimmten Anfrage ausgelöst werden, sei es aufgrund von Signaturdateien, Modulen, Hilfsregeln, oder anderweitig, aber während die „Zählung den Signaturen“ nur für diese Spezifische Anfrage bestehen bleibt, können „Verstöße“ über eine beliebige Anzahl von Anfragen bestehen bleiben, solange dies durch das `default_tracktime` bestimmt wird.
+Die „Signaturanzahl“ und die „Verstöße“ beziehen sich beide auf die Schwere und die Anzahl der Signaturen, die während einer bestimmten Anfrage ausgelöst werden, sei es aufgrund von Signaturdateien, Modulen, Hilfsregeln oder anderweitig. Während die „Signaturanzahl“ jedoch nur für diese eine Anfrage bestehen bleibt, können „Verstöße“ über eine beliebige Anzahl von Anfragen bestehen bleiben, so lange, wie es durch `default_tracktime` bestimmt wird.
 
-Dies bietet einer Mechanismus um sicherzustellen dass Anforderungen von potenziell gefährlichen Quellen blockiert werden können, wobei diese Quelle bereits während einer vorherigen Anforderung mit einer ausreichenden Anzahl von Verstößen blockiert wurde.
+Dies bietet einen Mechanismus, um sicherzustellen, dass Anfragen von potenziell gefährlichen Quellen bei weiteren Anfragen blockiert werden können, wenn diese Quelle bereits bei einer früheren Anfrage mit einer ausreichenden Anzahl von Verstößen blockiert wurde.
 
 #### <a name="BLOCK_HOSTNAMES"></a>Kann CIDRAM Hostnamen blockieren?
 
@@ -2067,7 +2067,7 @@ Ja. Dies kann durch Erstellen einer Hilfsregel oder eines benutzerdefinierten Mo
 
 #### <a name="WHAT_CAN_I_USE_FOR_DEFAULT_DNS"></a>Was kann ich für „default_dns“ verwenden?
 
-Die IP eines jeden zuverlässigen DNS-Servers sollte in der Regel ausreichen. Wenn Sie nach Vorschlägen suchen, bieten [public-dns.info](https://public-dns.info/) und [OpenNIC](https://servers.opennic.org/) umfangreiche Listen bekannter öffentlicher DNS-Server. Alternativ, sehen Sie die folgende Tabelle:
+Die IP-Adresse eines beliebigen zuverlässigen DNS-Servers sollte in der Regel ausreichen. Wenn Sie nach Vorschlägen suchen, bieten [public-dns.info](https://public-dns.info/) und [OpenNIC](https://servers.opennic.org/) umfangreiche Listen bekannter öffentlicher DNS-Server. Oder sehen Sie in der folgenden Tabelle nach:
 
 IP | Operator
 ---|---
@@ -2088,31 +2088,31 @@ IP | Operator
 `89.233.43.71`<br />`91.239.100.100 `<br />`2001:67c:28a4::`<br />`2a01:3a0:53:53::` | [UncensoredDNS](https://blog.uncensoreddns.org/)
 `208.76.50.50`<br />`208.76.51.51` | [SmartViper](https://www.markosweb.com/free-dns/)
 
-*Hinweis: Ich mache keine Angaben oder Garantien in Bezug auf die Datenschutzpraktiken, die Sicherheit, die Wirksamkeit oder die Zuverlässigkeit von DNS-Diensten, die aufgelistet sind oder nicht. Bitte stellen Sie Ihre eigene Forschung an, wenn Sie Entscheidungen über die Wahl des DNS-Servers treffen.*
+*Hinweis: Ich mache keine Angaben und übernehme keine Garantien in Bezug auf die Datenschutzpraktiken, die Sicherheit, die Wirksamkeit oder die Zuverlässigkeit von DNS-Diensten, ob aufgelistet oder nicht. Bitte recherchieren Sie selbst, wenn Sie Entscheidungen über die Wahl eines DNS-Servers treffen.*
 
 #### <a name="PROTECT_OTHER_THINGS"></a>Kann ich CIDRAM verwenden, um andere Dinge als Websites zu schützen (z.B. E-Mail-Server, FTP, SSH, IRC u.s.w.)?
 
-Sie können (rechtlich), aber dies sollten Sie nicht (technisch; praktisch). Unsere Lizenz beschränkt nicht, welche Technologien CIDRAM implementieren, aber CIDRAM ist eine WAF (Web Application Firewall) und war schon immer zum Schutz von Webseiten gedacht. Da es nicht mit anderen Technologien entwickelt wurde, ist es unwahrscheinlich, dass es mit anderen Technologien effektiv ist, oder um für andere Technologien zuverlässigen Schutz bietet, die Umsetzung dürfte schwierig sein, und das Risiko von Falsch-Positivs und verpassten Erkennungen ist sehr hoch.
+Rechtlich gesehen ja, aber aus technischen und praktischen Gründen wird es nicht empfohlen. Unsere Lizenz beschränkt nicht, welche Technologien CIDRAM einsetzen, aber CIDRAM ist eine WAF (Web Application Firewall) und war schon immer zum Schutz von Websites gedacht. Da es nicht im Hinblick auf andere Technologien entwickelt wurde, ist es unwahrscheinlich, dass es für andere Technologien effektiv ist oder zuverlässigen Schutz bietet, die Implementierung dürfte schwierig sein, und das Risiko von falsch positiven Ergebnissen und verpassten Erkennungen ist sehr hoch.
 
 #### <a name="CDN_CACHING_PROBLEMS"></a>Werden Probleme auftreten, wenn ich CIDRAM gleichzeitig mit CDNs oder Caching-Diensten verwende?
 
-Möglicherweise. Dies hängt von der Art des Dienstes ab und davon, wie Sie es verwenden. Im Algemeinen, wenn Sie nur statische Assets im Cache speichern (Bilder, CSS, u.s.w.; alles, was sich im Laufe der Zeit nicht ändert), sollten keine Probleme auftreten. Es kann jedoch Probleme geben, wenn Sie Daten zwischenspeichern, die andernfalls, wenn angefordert, typischerweise dynamisch generiert würde, oder wenn Sie die Ergebnisse von POST-Anfragen zwischenspeichern (dies würde Ihre Website und ihre Umgebung im Wesentlichen statisch machen, und es ist unwahrscheinlich, dass CIDRAM in einer obligatorisch statischen Umgebung einen nennenswerten Nutzen bringt). Es kann auch spezifische Konfigurationsanforderungen für CIDRAM geben, abhängig davon, welchen CDN oder Caching-Service Sie verwenden (Sie müssen sicherstellen, dass CIDRAM für den bestimmten CDN oder Caching-Dienst, den Sie verwenden, korrekt konfiguriert ist). Wenn CIDRAM nicht richtig konfiguriert wird, kann dies zu erheblich problematischen Falsch-Positive und verpassten Erkennungen verursachen.
+Möglicherweise. Dies hängt von der Art des Dienstes ab und davon, wie Sie ihn verwenden. Im Allgemeinen sollten keine Probleme auftreten, wenn Sie nur statische Assets zwischenspeichern (Bilder, CSS usw.; alles, was sich im Laufe der Zeit nicht ändert). Es kann jedoch Probleme geben, wenn Sie Daten zwischenspeichern, die andernfalls typischerweise bei Bedarf dynamisch generiert würden, oder wenn Sie die Ergebnisse von POST-Anfragen zwischenspeichern (dies würde Ihre Website und ihre Umgebung im Wesentlichen zwangsläufig statisch machen, und es ist unwahrscheinlich, dass CIDRAM in einer zwangsläufig statischen Umgebung einen nennenswerten Nutzen bringt). Es kann auch spezifische Konfigurationsanforderungen für CIDRAM geben, abhängig davon, welches CDN oder welchen Caching-Dienst Sie verwenden (Sie müssen sicherstellen, dass CIDRAM für das jeweilige CDN oder den jeweiligen Caching-Dienst korrekt konfiguriert ist). Wenn CIDRAM nicht korrekt konfiguriert wird, kann dies zu erheblich problematischen falsch positiven Ergebnissen und verpassten Erkennungen führen.
 
 #### <a name="DDOS_ATTACKS"></a>Wird CIDRAM meine Website vor DDoS-Angriffen schützen?
 
 Kurze Antwort: Nein.
 
-Etwas längere Antwort: CIDRAM wird dazu beitragen, die Auswirkungen unerwünschten Verkehrs auf Ihre Website (dadurch reduzieren Sie die Bandbreitenkosten Ihrer Website) und Hardware (z.B., die Fähigkeit Ihres Servers, Anfragen zu bearbeiten und zu bedienen) zu reduzieren, und es kann helfen, verschiedene andere, möglicherweise negative Effekte zu reduzieren, die mit unerwünschtem Verkehr verbunden sind. Es gibt jedoch zwei wichtige Dinge, an die man sich erinnern muss, um diese Frage zu verstehen.
+Etwas längere Antwort: CIDRAM trägt dazu bei, die Auswirkungen unerwünschten Datenverkehrs auf Ihre Website (und senkt damit deren Bandbreitenkosten) und auf Ihre Hardware (z.B. die Fähigkeit Ihres Servers, Anfragen zu verarbeiten und zu bedienen) zu verringern, und kann helfen, verschiedene andere mögliche negative Auswirkungen unerwünschten Datenverkehrs zu verringern. Es gibt jedoch zwei wichtige Dinge, die man sich merken muss, um diese Frage zu verstehen.
 
-Erstens ist CIDRAM ein PHP-Paket, und arbeitet daher auf dem Rechner, auf dem PHP installiert ist. Dies bedeutet, dass CIDRAM eine Anfrage nur sehen und blockieren kann, nachdem der Server sie bereits erhalten hat. Zweitens sollte eine effektive DDoS-Mitigation Anfragen filtern, bevor sie den vom DDoS-Angriff betroffenen Server erreichen. Im Idealfall sollten DDoS-Angriffe durch Lösungen erkannt und gemildert werden, die in der Lage sind, den mit Angriffen verbundenen Datenverkehr zu löschen oder umzuleiten, bevor er den Zielserver überhaupt erreicht.
+Erstens ist CIDRAM ein PHP-Paket und arbeitet daher auf dem Rechner, auf dem PHP installiert ist. Das bedeutet, dass CIDRAM eine Anfrage erst sehen und blockieren kann, *nachdem* der Server sie bereits erhalten hat. Zweitens sollte eine effektive DDoS-Mitigation Anfragen filtern, *bevor* sie den vom DDoS-Angriff betroffenen Server erreichen. Im Idealfall sollten DDoS-Angriffe von Lösungen erkannt und abgewehrt werden, die in der Lage sind, den mit Angriffen verbundenen Datenverkehr zu verwerfen oder umzuleiten, bevor er den Zielserver überhaupt erreicht.
 
-Dies kann mit dedizierten Vor-Ort-Hardware-Lösungen, und/oder Cloud-basierte Lösungen wie dedizierten DDoS-Mitigationsdiensten, routing des DNS einer Domain über DDoS-resistente Netzwerke, Cloud-basierte Filterung, oder eine Kombination davon implementiert werden. Auf jeden Fall ist dieses Thema ein wenig zu komplex, um es mit nur ein oder zwei Paragraphen gründlich zu erklären, also würde ich empfehlen, weitere Nachforschungen anzustellen, wenn dies ein Thema ist, dem Sie nachgehen wollen. Wenn die wahre Natur von DDoS-Angriffen richtig verstanden wird, wird diese Antwort mehr Sinn machen.
+Dies kann mit dedizierten Hardwarelösungen vor Ort und/oder Cloud-basierten Lösungen wie dedizierten DDoS-Mitigationsdiensten, der Weiterleitung des DNS einer Domain über DDoS-resistente Netzwerke, Cloud-basierter Filterung oder einer Kombination davon umgesetzt werden. In jedem Fall ist dieses Thema jedoch etwas zu komplex, um es mit nur ein oder zwei Absätzen gründlich zu erklären, daher würde ich empfehlen, weitere Nachforschungen anzustellen, wenn Sie sich mit diesem Thema befassen möchten. Wenn die wahre Natur von DDoS-Angriffen richtig verstanden wird, ergibt diese Antwort mehr Sinn.
 
 #### <a name="CHANGE_COMPONENT_SORT_ORDER"></a>Wenn ich Module oder Signaturdateien über die Aktualisierungsseite aktiviere oder deaktiviere, sortiert sich diese alphanumerisch in der Konfiguration. Kann ich die Art der Sortierung ändern?
 
-Ja. Wenn Sie einige Dateien zwingen müssen, in einer bestimmten Reihenfolge ausgeführt zu werden, können Sie einige beliebige Daten vor ihren Namen in der Konfigurationsdirektive in der sie aufgeführt sind hinzufügen, durch einen Doppelpunkt getrennt. Wenn die Aktualisierungsseite anschließend die Dateien erneut sortiert, wirken sich diese zusätzlichen Daten auf die Sortierreihenfolge aus und führen dazu, dass sie in der von Ihnen gewünschten Reihenfolge ausgeführt werden, ohne diese umbenennen zu müssen.
+Ja. Wenn Sie einige Dateien zwingen müssen, in einer bestimmten Reihenfolge ausgeführt zu werden, können Sie in der Konfigurationsdirektive, in der sie aufgeführt sind, vor ihren Namen beliebige Daten hinzufügen, durch einen Doppelpunkt getrennt. Wenn die Aktualisierungsseite die Dateien anschließend erneut sortiert, wirken sich diese zusätzlichen Daten auf die Sortierreihenfolge aus, sodass die Dateien in der von Ihnen gewünschten Reihenfolge ausgeführt werden, ohne dass Sie sie umbenennen müssen.
 
-z.B., angenommen dass eine Konfigurationsdirektive mit den folgenden Dateien ist aufgeführt:
+Nehmen wir zum Beispiel eine Konfigurationsdirektive mit den folgenden aufgeführten Dateien an:
 
 ```YAML
 modules: |
@@ -2123,7 +2123,7 @@ modules: |
  file5.php
 ```
 
-Wenn Sie `file3.php` zuerst ausführen möchten, Sie könnten etwas wie `aaa:` vor dem Namen der Datei hinzufügen:
+Wenn Sie möchten, dass `file3.php` zuerst ausgeführt wird, könnten Sie vor dem Namen der Datei etwas wie `aaa:` hinzufügen:
 
 ```YAML
 modules: |
@@ -2134,7 +2134,7 @@ modules: |
  file5.php
 ```
 
-Wenn dann eine neue Datei `file6.php` aktiviert wird, wenn die Aktualisierungsseite sie alle wieder sortiert, sollte es so enden:
+Wenn dann eine neue Datei `file6.php` aktiviert wird und die Aktualisierungsseite alle Dateien erneut sortiert, sollte das Ergebnis so aussehen:
 
 ```YAML
 modules: |
@@ -2146,21 +2146,21 @@ modules: |
  file6.php
 ```
 
-Gleiche Situation, wenn eine Datei deaktiviert ist. Umgekehrt, wenn Sie möchten, dass die Datei zuletzt ausgeführt wird, Sie könnten etwas wie `zzz:` vor dem Namen der Datei hinzufügen. In jedem Fall müssen Sie die betreffende Datei nicht umbenennen.
+Dasselbe gilt, wenn eine Datei deaktiviert wird. Umgekehrt könnten Sie, wenn die Datei als Letzte ausgeführt werden soll, vor dem Namen der Datei etwas wie `zzz:` hinzufügen. In jedem Fall müssen Sie die betreffende Datei nicht umbenennen.
 
 #### <a name="HOW_TO_USE_PDO"></a>Was ist ein „PDO DSN“? Wie kann ich PDO mit CIDRAM verwenden?
 
-„PDO“ ist eine Akronym für "[PHP Data Objects](https://www.php.net/manual/de/intro.pdo.php)". Es bietet eine Schnittstelle zum Verbinden von PHP mit einigen Datenbanksystemen die häufig von verschiedenen PHP-Anwendungen verwendet werden.
+„PDO“ ist ein Akronym für „[PHP Data Objects](https://www.php.net/manual/de/intro.pdo.php)“. Es bietet PHP eine Schnittstelle, um sich mit einigen Datenbanksystemen zu verbinden, die häufig von verschiedenen PHP-Anwendungen verwendet werden.
 
-„DSN“ ist eine Akronym für "[data source name](https://de.wikipedia.org/wiki/Data_Source_Name)". Der „PDO DSN“ beschreibt wie PDO zum einer Datenbank verbindet.
+„DSN“ ist ein Akronym für „[data source name](https://de.wikipedia.org/wiki/Data_Source_Name)“. Der „PDO DSN“ beschreibt PDO, wie es sich mit einer Datenbank verbinden soll.
 
-CIDRAM bietet die Option, PDO für Caching-Zwecke zu verwenden. Damit dies ordnungsgemäß funktioniert, müssen Sie CIDRAM entsprechend konfigurieren, PDO aktivieren, eine neue Datenbank für CIDRAM erstellen (falls Sie noch keine Datenbank für CIDRAM in Betracht gezogen haben) und eine neue Tabelle erstellen in Ihrer Datenbank entsprechend der unten beschriebenen Struktur.
+CIDRAM bietet die Option, PDO für Caching-Zwecke zu verwenden. Damit dies ordnungsgemäß funktioniert, müssen Sie CIDRAM entsprechend konfigurieren (PDO aktivieren), eine neue Datenbank für CIDRAM erstellen (falls Sie noch keine Datenbank für CIDRAM vorgesehen haben) und in Ihrer Datenbank eine neue Tabelle gemäß der unten beschriebenen Struktur erstellen.
 
-Wenn eine Datenbankverbindung erfolgreich hergestellt wurde, aber die erforderliche Tabelle jedoch nicht vorhanden ist, wird versucht sie automatisch zu erstellen. Dieses Verhalten wurde jedoch nicht ausführlich getestet und der Erfolg kann nicht garantiert werden.
+Wenn eine Datenbankverbindung erfolgreich hergestellt wurde, die erforderliche Tabelle jedoch nicht vorhanden ist, versucht CIDRAM, sie automatisch zu erstellen. Dieses Verhalten wurde jedoch nicht ausführlich getestet, und der Erfolg kann nicht garantiert werden.
 
-Dies gilt natürlich nur, wenn CIDRAM tatsächlich PDO verwenden soll. Wenn Sie zufrieden sind, dass CIDRAM Flatfile-Caching (gemäß Standardkonfiguration) oder eine der verschiedenen anderen Caching-Optionen verwendet, müssen Sie sich nicht mit dem Einrichten von Datenbanken, Tabellen u.s.w. befassen.
+Dies gilt natürlich nur, wenn CIDRAM tatsächlich PDO verwenden soll. Wenn es für Sie in Ordnung ist, dass CIDRAM Flatfile-Caching (gemäß Standardkonfiguration) oder eine der anderen angebotenen Caching-Optionen verwendet, müssen Sie sich nicht mit dem Einrichten von Datenbanken, Tabellen usw. befassen.
 
-In der unten beschriebenen Struktur wird „cidram“ als Datenbankname verwendet. Sie können jedoch einen beliebigen Namen für Ihre Datenbank verwenden, sofern dieser Name in Ihrer DSN-Konfiguration repliziert wird.
+Die unten beschriebene Struktur verwendet „cidram“ als Datenbanknamen, aber Sie können für Ihre Datenbank einen beliebigen Namen verwenden, sofern derselbe Name in Ihrer DSN-Konfiguration verwendet wird.
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -2174,7 +2174,7 @@ In der unten beschriebenen Struktur wird „cidram“ als Datenbankname verwende
    ╚═════════════════════════════════════════════════╝
 ```
 
-Die Konfigurationsanweisung `pdo_dsn` von CIDRAM sollte wie folgt konfiguriert werden.
+Die Konfigurationsdirektive `pdo_dsn` von CIDRAM sollte wie folgt konfiguriert werden.
 
 ```
 Abhängig davon, welcher Datenbanktreiber verwendet wird...
@@ -2296,17 +2296,17 @@ Abhängig davon, welcher Datenbanktreiber verwendet wird...
                    └Der Host, auf dem sich die Datenbank befindet.
 ```
 
-Wenn Sie sich nicht sicher sind, was Sie für einen bestimmten Teil Ihres DSN verwenden sollen, prüfen Sie zunächst, ob der DSN so funktioniert, wie er ist, ohne etwas zu ändern.
+Wenn Sie sich nicht sicher sind, was Sie für einen bestimmten Teil Ihres DSN verwenden sollen, prüfen Sie zunächst, ob es unverändert funktioniert, ohne etwas zu ändern.
 
 Beachten Sie, dass `pdo_username` und `pdo_password` mit dem Benutzernamen und dem Passwort übereinstimmen sollten, die Sie für Ihre Datenbank ausgewählt haben.
 
 #### <a name="BLOCK_CRON"></a>CIDRAM blockiert Cronjobs; Wie kann das behoben werden?
 
-Wenn Sie eine dedizierte Datei für Cronjobs verwenden, und wenn diese Datei bei normalen Benutzeranforderungen nicht aufgerufen werden muss (d.h., außerhalb des Kontexts von Cronjobs), die einfachste Möglichkeit dies zu beheben ist sicherzustellen, dass CIDRAM während Ihrer Cronjobs überhaupt nicht ausgeführt wird (d.h., binden Sie CIDRAM nicht in die Datei die für die Verarbeitung Ihrer Cronjobs zuständig ist).
+Wenn Sie eine dedizierte Datei für Cronjobs verwenden und diese Datei bei normalen Benutzeranfragen (d.h. außerhalb des Kontexts von Cronjobs) nicht aufgerufen werden muss, besteht die einfachste Lösung darin, sicherzustellen, dass CIDRAM während Ihrer Cronjobs überhaupt nicht ausgeführt wird (d.h. binden Sie CIDRAM nicht in die Datei ein, die für die Verarbeitung Ihrer Cronjobs zuständig ist).
 
-Alternative, wenn das nicht möglich ist, aber die IP-Adresse Ihres Cron-Servers ist relativ konsistent und vorhersehbar, Sie können versuchen die IP-Adresse Ihres Cron-Servers auf eine Whiteliste zu setzen, entweder durch erstellen einer Whitelist-Signatur in einer benutzerdefinierten Signaturdatei oder durch erstellen einer Hilfsregel für es whitelistet wird. Wenn die IP-Adresse Ihres Cron-Servers regelmäßig wechselt und nicht besonders vorhersehbar ist, aber dennoch bleibt innerhalb des gleichen bestimmten Netzwerks, Sie können versuchen in Ihrer Datei `ignore.dat` den Namen des Signaturabschnitts auflisten, der für die Blockierung verantwortlich ist.
+Alternativ, wenn das nicht möglich ist, die IP-Adresse Ihres Cron-Servers aber relativ konstant und vorhersehbar ist, können Sie versuchen, die IP-Adresse Ihres Cron-Servers auf die Whitelist zu setzen, entweder indem Sie dafür in einer benutzerdefinierten Signaturdatei eine Whitelist-Signatur erstellen oder indem Sie eine Hilfsregel erstellen, die sie auf die Whitelist setzt. Wenn die IP-Adresse Ihres Cron-Servers regelmäßig wechselt und nicht besonders vorhersehbar ist, aber innerhalb desselben Netzwerks bleibt, können Sie versuchen, in Ihrer Datei `ignore.dat` den Namen der Signatursektion aufzuführen, die für die Blockierung verantwortlich ist.
 
-Wenn Sie all diese Ideen ausprobiert haben und keine davon für Sie funktioniert hat, oder wenn Sie Hilfe brauchen um herauszufinden wie es geht, Sie können ein neues Issue auf der Issues-Seite von CIDRAM erstellen für Hilfe zu bitten.
+Wenn Sie all diese Ideen ausprobiert haben und keine davon für Sie funktioniert hat oder wenn Sie Hilfe brauchen, um herauszufinden, wie es geht, können Sie auf der Issues-Seite von CIDRAM ein neues Issue erstellen, um um Hilfe zu bitten.
 
 #### <a name="SIGNATURE_LIMIT_AND_MARKED"></a>Was bedeuten „innerhalb des Signaturlimits“ und „zur Verwendung markiert“ bei CAPTCHAs?
 
@@ -2323,25 +2323,25 @@ Eine Anfrage ist für ein CAPTCHA __zur Verwendung markiert__, wenn sie gezielt 
 
 #### 9.0 ABSCHNITT VORWORT
 
-Dieser Abschnitt der Dokumentation beschreibt mögliche rechtliche Überlegungen zur Verwendung und Implementierung des Pakets, und um einige grundlegende verwandte Informationen zur Verfügung zu stellen. Dies kann für einige Benutzer wichtig sein, um sicherzustellen, dass die gesetzlichen Anforderungen in den Ländern eingehalten werden, in denen sie tätig sind, und einige Benutzer müssen möglicherweise ihre Website-Richtlinien in Übereinstimmung mit diesen Informationen anpassen.
+Dieser Abschnitt der Dokumentation soll mögliche rechtliche Überlegungen zur Verwendung und Implementierung des Pakets beschreiben und einige grundlegende damit verbundene Informationen bereitstellen. Dies kann für einige Benutzer wichtig sein, um die Einhaltung gesetzlicher Anforderungen in den Ländern sicherzustellen, in denen sie tätig sind, und einige Benutzer müssen möglicherweise ihre Website-Richtlinien entsprechend diesen Informationen anpassen.
 
-Zuallererst, bitte beachten Sie, dass ich (der Autor des Pakets) weder Rechtsanwalt noch qualifizierter Jurist bin. Daher bin ich rechtlich nicht zur Rechtsberatung qualifiziert. Auch, in einigen Fällen können die genauen rechtlichen Anforderungen zwischen verschiedenen Ländern und Rechtsordnungen variieren, und diese unterschiedlichen rechtlichen Anforderungen können sich manchmal widersprechen (wie zum Beispiel, in Ländern, die [Privatsphäre](https://de.wikipedia.org/wiki/Privatsph%C3%A4re) und das [Recht auf Vergessenwerden bevorzugen](https://de.wikipedia.org/wiki/Recht_auf_Vergessenwerden), gegenüber Ländern, die eine erweiterte [Vorratsdatenspeicherung](https://de.wikipedia.org/wiki/Vorratsdatenspeicherung) bevorzugen). Berücksichtigen Sie auch, dass der Zugriff auf das Paket nicht auf bestimmte Länder oder Gerichtsbarkeiten beschränkt ist und daher die Paket-Nutzerbasis wahrscheinlich geografisch-vielfältig ist. Nach diesen Punkten kann ich nicht sagen, was es heißt, in allen Belangen für alle Nutzer „rechtskonform“ zu sein. Jedoch, ich hoffe, dass die hier enthaltenen Informationen Ihnen helfen, selbst zu einer Entscheidung zu kommen, was Sie tun müssen, um im Kontext des Pakets rechtskonform zu bleiben. Wenn Sie Zweifel oder Bedenken hinsichtlich der hierin enthaltenen Informationen haben, oder wenn Sie aus rechtlicher Sicht zusätzliche Hilfe und Rat benötigen, würde ich Ihnen empfehlen, einen qualifizierten Rechtsberater zu konsultieren.
+Bitte beachten Sie zunächst, dass ich (der Autor des Pakets) weder Rechtsanwalt noch ein qualifizierter Jurist irgendeiner Art bin. Daher bin ich nicht rechtlich qualifiziert, Rechtsberatung zu erteilen. Außerdem können die genauen rechtlichen Anforderungen in einigen Fällen zwischen verschiedenen Ländern und Rechtsordnungen variieren, und diese unterschiedlichen rechtlichen Anforderungen können sich manchmal widersprechen (wie zum Beispiel bei Ländern, die [Privatsphäre](https://de.wikipedia.org/wiki/Privatsph%C3%A4re) und das [Recht auf Vergessenwerden](https://de.wikipedia.org/wiki/Recht_auf_Vergessenwerden) bevorzugen, gegenüber Ländern, die eine ausgedehnte [Vorratsdatenspeicherung](https://de.wikipedia.org/wiki/Vorratsdatenspeicherung) bevorzugen). Bedenken Sie auch, dass der Zugriff auf das Paket nicht auf bestimmte Länder oder Rechtsordnungen beschränkt ist und die Nutzerbasis des Pakets daher wahrscheinlich geografisch vielfältig ist. Vor diesem Hintergrund bin ich nicht in der Lage zu sagen, was es für alle Nutzer in jeder Hinsicht bedeutet, „rechtskonform“ zu sein. Ich hoffe jedoch, dass die hier enthaltenen Informationen Ihnen helfen, selbst zu entscheiden, was Sie tun müssen, um im Kontext des Pakets rechtskonform zu bleiben. Wenn Sie Zweifel oder Bedenken hinsichtlich der hier enthaltenen Informationen haben oder aus rechtlicher Sicht zusätzliche Hilfe und Beratung benötigen, würde ich Ihnen empfehlen, einen qualifizierten Rechtsberater zu konsultieren.
 
 #### 9.1 HAFTUNG UND VERANTWORTUNG
 
-Wie bereits in der Paketlizenz angegeben, wird das Paket ohne jegliche Gewährleistung bereitgestellt. Dies beinhaltet (aber ist nicht beschränkt auf) den gesamten Umfang der Haftung. Das Paket wird Ihnen zu Ihrer Bequemlichkeit zur Verfügung gestellt, in der Hoffnung, dass es nützlich sein wird, und dass es Ihnen einen Vorteil bringen wird. Sie das Paket verwenden oder implementieren, ist jedoch Ihre eigene Entscheidung. Sie sind nicht gezwungen, das Paket zu verwenden oder zu implementieren, aber wenn Sie dies tun, sind Sie für diese Entscheidung verantwortlich. Weder ich noch andere Mitwirkende des Pakets sind rechtlich verantwortlich für die Folgen der Entscheidungen, die Sie treffen, unabhängig davon, ob sie direkt, indirekt, implizit oder anderweitig sind.
+Wie bereits in der Lizenz des Pakets angegeben, wird das Paket ohne jegliche Gewährleistung bereitgestellt. Dies schließt (ist aber nicht beschränkt auf) den gesamten Umfang der Haftung ein. Das Paket wird Ihnen zu Ihrer Bequemlichkeit zur Verfügung gestellt, in der Hoffnung, dass es nützlich ist und Ihnen einen Nutzen bringt. Ob Sie das Paket verwenden oder implementieren, ist jedoch Ihre eigene Entscheidung. Sie sind nicht gezwungen, das Paket zu verwenden oder zu implementieren, aber wenn Sie es tun, sind Sie für diese Entscheidung verantwortlich. Weder ich noch andere Mitwirkende am Paket sind rechtlich für die Folgen der Entscheidungen verantwortlich, die Sie treffen, unabhängig davon, ob direkt, indirekt, stillschweigend oder anderweitig.
 
 #### 9.2 DRITTE
 
-Abhängig von seiner genauen Konfiguration und Implementierung kann das Paket in einigen Fällen mit Dritten kommunizieren und Informationen teilen. Diese Informationen können in einigen Kontexten von einigen Gerichtsbarkeiten als "[personenbezogene Daten](https://de.wikipedia.org/wiki/Personenbezogene_Daten)" (oder „PII“) definiert werden.
+Abhängig von seiner genauen Konfiguration und Implementierung kann das Paket in einigen Fällen mit Dritten kommunizieren und Informationen mit ihnen teilen. Diese Informationen können in einigen Kontexten von einigen Rechtsordnungen als „[personenbezogene Daten](https://de.wikipedia.org/wiki/Personenbezogene_Daten)“ (oder „PII“) definiert werden.
 
-Wie diese Informationen von diesen Dritten verwendet werden können, unterliegt den verschiedenen Richtlinien, die von diesen Dritten festgelegt wurden, und liegt außerhalb des Anwendungsbereichs dieser Dokumentation. In allen diesen Fällen jedoch kann der Austausch von Informationen mit diesen Dritten deaktiviert werden. In allen diesen Fällen liegt es in Ihrer Verantwortung, wenn Sie sich dafür entscheiden, Ihre Bedenken hinsichtlich der Vertraulichkeit, Sicherheit, und Verwendung von personenbezogenen Daten durch diese Dritten zu untersuchen. Wenn irgendwelche Zweifel bestehen oder wenn Sie mit dem Verhalten dieser Dritten in Bezug auf PII nicht zufrieden sind, ist es möglicherweise am besten, den gesamten Informationsaustausch mit diesen Dritten zu deaktivieren.
+Wie diese Informationen von diesen Dritten verwendet werden können, unterliegt den verschiedenen Richtlinien dieser Dritten und liegt außerhalb des Anwendungsbereichs dieser Dokumentation. In allen diesen Fällen kann das Teilen von Informationen mit diesen Dritten jedoch deaktiviert werden. Wenn Sie sich dafür entscheiden, es zu aktivieren, liegt es in allen diesen Fällen in Ihrer Verantwortung, Ihre Bedenken hinsichtlich des Datenschutzes, der Sicherheit und der Verwendung personenbezogener Daten durch diese Dritten zu prüfen. Wenn Zweifel bestehen oder wenn Sie mit dem Umgang dieser Dritten mit personenbezogenen Daten nicht zufrieden sind, ist es möglicherweise am besten, das Teilen von Informationen mit diesen Dritten ganz zu deaktivieren.
 
-Aus Gründen der Transparenz wird im Folgenden beschrieben, welche Art von Informationen, und mit wem, geteilt werden.
+Aus Gründen der Transparenz wird im Folgenden beschrieben, welche Art von Informationen mit wem geteilt wird.
 
-##### 9.2.0 HOSTNAME-SUCHE
+##### 9.2.0 HOSTNAMEN-ABFRAGE
 
-Wenn Sie Funktionen oder Module verwenden, die mit Hostnamen arbeiten (z.B., „Schlechte Hosts Blocker-Modul“, „tor project exit nodes block module“, oder „Suchmaschinen-Verifizierung“, u.s.w.), muss CIDRAM in der Lage sein, den Hostnamen eingehender Anfragen irgendwie zu erhalten. Typischerweise wird dazu der Hostname der IP-Adresse eingehender Anforderungen von einem DNS-Server angefordert, oder die Informationen über die Funktionalität angefordert, die vom System bereitgestellt werden, auf dem CIDRAM installiert ist (dies wird typischerweise als „Hostname-Suche“ bezeichnet). Die standardmäßig definierten DNS-Server gehören zu [Google DNS](https://dns.google.com/) (dies kann jedoch einfach über die Konfiguration geändert werden). Die genauen Dienste, mit denen kommuniziert wird, sind konfigurierbar und hängen von der Konfiguration des Pakets ab. Wenn Sie Funktionen verwenden, die von dem System bereitgestellt werden, auf dem CIDRAM installiert ist, müssen Sie sich an Ihren Systemadministrator wenden, um zu ermitteln, welche Routen Hostnamen-Lookups verwenden. Hostnamen-Suchen können in CIDRAM verhindert werden, indem die betroffenen Module vermieden oder die Paketkonfiguration entsprechend Ihren Anforderungen geändert wird.
+Wenn Sie Funktionen oder Module verwenden, die mit Hostnamen arbeiten (z.B. das „Bad-Hosts-Blocker-Modul“, das „Tor-Project-Exit-Nodes-Block-Modul“ oder die „Suchmaschinen-Verifizierung“), muss CIDRAM den Hostnamen eingehender Anfragen irgendwie ermitteln können. Typischerweise geschieht dies, indem der Hostname der IP-Adresse eingehender Anfragen bei einem DNS-Server abgefragt wird oder indem die Informationen über Funktionen des Systems abgefragt werden, auf dem CIDRAM installiert ist (dies wird typischerweise als „Hostnamen-Abfrage“ bezeichnet). Die standardmäßig definierten DNS-Server gehören zum Dienst [Google DNS](https://dns.google.com/) (dies kann jedoch einfach über die Konfiguration geändert werden). Die genauen Dienste, mit denen kommuniziert wird, sind konfigurierbar und hängen davon ab, wie Sie das Paket konfigurieren. Wenn Sie Funktionen des Systems verwenden, auf dem CIDRAM installiert ist, müssen Sie sich an Ihren Systemadministrator wenden, um zu ermitteln, welche Routen Hostnamen-Abfragen verwenden. Hostnamen-Abfragen können in CIDRAM verhindert werden, indem die betroffenen Module vermieden werden oder die Paketkonfiguration entsprechend Ihren Anforderungen geändert wird.
 
 *Relevante Konfigurationsdirektiven:*
 - `general` -> `allow_gethostbyaddr_lookup`
@@ -2353,7 +2353,7 @@ Wenn Sie Funktionen oder Module verwenden, die mit Hostnamen arbeiten (z.B., „
 
 ##### 9.2.1 VERIFIZIERUNG VON SUCHMASCHINEN UND SOCIAL MEDIA
 
-Wenn die Verifizierung von Suchmaschinen aktiviert ist, versucht CIDRAM „Forward-DNS-Lookups“ durchzuführen, um zu überprüfen, ob Anfragen, die behaupten, von Suchmaschinen zu stammen, authentisch sind. Gleichfalls, wenn die Verifizierung von Social Media aktiviert ist, macht CIDRAM das gleiche für scheinbare Social-Media-Anfragen. Um dies zu tun, verwendet es den [Google DNS](https://dns.google.com/)-Dienst, um IP-Adressen aus den Hostnamen dieser eingehenden Anfragen aufzulösen (in diesem Prozess werden die Hostnamen dieser eingehenden Anfragen für den Dienst freigegeben).
+Wenn die Verifizierung von Suchmaschinen aktiviert ist, versucht CIDRAM, „Forward-DNS-Lookups“ durchzuführen, um zu überprüfen, ob Anfragen, die vorgeben, von Suchmaschinen zu stammen, authentisch sind. Ebenso führt CIDRAM, wenn die Verifizierung von Social Media aktiviert ist, dasselbe für scheinbare Social-Media-Anfragen durch. Dazu verwendet es den Dienst [Google DNS](https://dns.google.com/), um IP-Adressen aus den Hostnamen dieser eingehenden Anfragen aufzulösen (bei diesem Vorgang werden die Hostnamen dieser eingehenden Anfragen mit dem Dienst geteilt).
 
 *Relevante Konfigurationsdirektiven:*
 - `verification` -> `other`
@@ -2362,42 +2362,42 @@ Wenn die Verifizierung von Suchmaschinen aktiviert ist, versucht CIDRAM „Forwa
 
 ##### 9.2.2 CAPTCHAs
 
-CIDRAM unterstützt CAPTCHAs. Sie benötigen API-Schlüssel, um ordnungsgemäß zu funktionieren. Sie sind standardmäßig deaktiviert, können jedoch durch Konfigurieren der erforderlichen API-Schlüssel aktiviert werden. Wenn diese Option aktiviert ist, kann eine Kommunikation zwischen dem Dienst und CIDRAM oder dem Browser des Benutzers erfolgen. Dies kann möglicherweise die Übermittlung von Informationen wie die IP-Adresse des Benutzers, den Benutzeragenten, das Betriebssystem und andere Details zur Anfrage verfügbar.
+CIDRAM unterstützt CAPTCHAs. Sie benötigen API-Schlüssel, um ordnungsgemäß zu funktionieren. Sie sind standardmäßig deaktiviert, können aber aktiviert werden, indem die erforderlichen API-Schlüssel konfiguriert werden. Wenn sie aktiviert sind, kann es zu Kommunikation zwischen dem Dienst und CIDRAM oder dem Browser des Benutzers kommen. Dabei können möglicherweise Informationen wie die IP-Adresse des Benutzers, der User Agent, das Betriebssystem und andere Details übermittelt werden, die zur Anfrage verfügbar sind.
 
 ##### 9.2.3 STOP FORUM SPAM
 
-[Stop Forum Spam](https://www.stopforumspam.com/) ist ein fantastischer, frei verfügbarer Dienst, mit dem Sie Foren, Blogs und Websites vor Spammern schützen können. Dies geschieht durch Bereitstellung einer Datenbank bekannter Spammer und einer API, mit der überprüft werden kann, ob eine IP-Adresse, ein Benutzername oder eine E-Mail-Adresse in der Datenbank aufgeführt ist.
+[Stop Forum Spam](https://www.stopforumspam.com/) ist ein fantastischer, frei verfügbarer Dienst, der helfen kann, Foren, Blogs und Websites vor Spammern zu schützen. Er tut dies, indem er eine Datenbank bekannter Spammer und eine API bereitstellt, mit der überprüft werden kann, ob eine IP-Adresse, ein Benutzername oder eine E-Mail-Adresse in der Datenbank aufgeführt ist.
 
-CIDRAM bietet ein optionales Modul, das diese API nutzt, um zu prüfen, ob die IP-Adresse eingehender Anfragen zu einem mutmaßlichen Spammer gehört. Wenn das Modul installiert und aktiviert ist, können Benutzer-IP-Adressen mit dem Dienst in Übereinstimmung mit dem Konfiguration und dem Verwendungszweck des Moduls geteilt werden.
+CIDRAM bietet ein optionales Modul, das diese API nutzt, um zu prüfen, ob die IP-Adresse eingehender Anfragen zu einem mutmaßlichen Spammer gehört. Wenn das Modul installiert und aktiviert ist, können die IP-Adressen der Benutzer entsprechend der Konfiguration und dem Verwendungszweck des Moduls mit dem Dienst geteilt werden.
 
 ##### 9.2.4 ABUSEIPDB
 
-CIDRAM bietet ein optionales Modul zum Blockieren missbräuchlicher IP-Adressen mithilfe der [AbuseIPDB](https://www.abuseipdb.com/) API. Wenn das Modul installiert und aktiviert ist, können Benutzer-IP-Adressen mit dem Dienst in Übereinstimmung mit dem Konfiguration und dem Verwendungszweck des Moduls geteilt werden.
+CIDRAM bietet ein optionales Modul zum Blockieren missbräuchlicher IP-Adressen mithilfe der [AbuseIPDB](https://www.abuseipdb.com/)-API. Wenn das Modul installiert und aktiviert ist, können die IP-Adressen der Benutzer entsprechend der Konfiguration und dem Verwendungszweck des Moduls mit dem Dienst geteilt werden.
 
 ##### 9.2.5 BGPVIEW, IP-API
 
-CIDRAM bietet optionale Module für die Suche nach ASNs und Ländercodes mithilfe der [BGPView](https://bgpview.io/)-API und der [IP-API](https://ip-api.com/)-API. Diese Suchvorgänge bieten die Möglichkeit, Anfragen auf der Grundlage ihres ASNs oder ihres Herkunftslandes zu blockieren oder auf die Whitelist zu setzen. Wenn eines der Module installiert und aktiviert ist, können Benutzer-IP-Adressen mit dem Dienst in Übereinstimmung mit dem Konfiguration und dem Verwendungszweck des Moduls geteilt werden.
+CIDRAM bietet optionale Module für die Suche nach ASNs und Ländercodes mithilfe der [BGPView](https://bgpview.io/)-API und der [IP-API](https://ip-api.com/)-API. Diese Abfragen bieten die Möglichkeit, Anfragen anhand ihres ASN oder ihres Herkunftslandes zu blockieren oder auf die Whitelist zu setzen. Wenn eines der Module installiert und aktiviert ist, können die IP-Adressen der Benutzer entsprechend der Konfiguration und dem Verwendungszweck des Moduls mit dem Dienst geteilt werden.
 
 ##### 9.2.6 PROJECT HONEYPOT
 
-CIDRAM bietet ein optionales Modul zum Blockieren missbräuchlicher IP-Adressen mithilfe der [Project Honeypot](https://www.projecthoneypot.org/) API. Wenn das Modul installiert und aktiviert ist, können Benutzer-IP-Adressen mit dem Dienst in Übereinstimmung mit dem Konfiguration und dem Verwendungszweck des Moduls geteilt werden.
+CIDRAM bietet ein optionales Modul zum Blockieren missbräuchlicher IP-Adressen mithilfe der [Project Honeypot](https://www.projecthoneypot.org/)-API. Wenn das Modul installiert und aktiviert ist, können die IP-Adressen der Benutzer entsprechend der Konfiguration und dem Verwendungszweck des Moduls mit dem Dienst geteilt werden.
 
 #### 9.3 PROTOKOLLIERUNG
 
-Protokollierung ist aus verschiedenen Gründen ein wichtiger Teil von CIDRAM. Es kann schwierig sein, falsche Positive zu diagnostizieren und zu beheben, wenn die Blockereignisse, die sie verursachen, nicht protokolliert werden. Ohne Blockereignisse zu protokollieren, kann es schwierig sein, exakt festzustellen, wie gut CIDRAM in einem bestimmten Kontext funktioniert, und es kann schwierig sein zu bestimmen, wo die Defizite liegen und welche Änderungen möglicherweise an der Konfiguration oder den Signaturen vorgenommen werden müssen, damit es weiterhin wie beabsichtigt funktioniert. Ungeachtet, die Protokollierung ist möglicherweise nicht für alle Benutzer wünschenswert und bleibt vollständig optional. In CIDRAM ist die Protokollierung standardmäßig deaktiviert. Um es zu aktivieren, muss CIDRAM entsprechend konfiguriert werden.
+Die Protokollierung ist aus mehreren Gründen ein wichtiger Teil von CIDRAM. Es kann schwierig sein, falsch positive Ergebnisse zu diagnostizieren und zu beheben, wenn die Blockereignisse, die sie verursachen, nicht protokolliert werden. Ohne die Protokollierung von Blockereignissen kann es schwierig sein, genau festzustellen, wie gut CIDRAM in einem bestimmten Kontext funktioniert, wo seine Schwächen liegen könnten und welche Änderungen an der Konfiguration oder den Signaturen erforderlich sein könnten, damit es weiterhin wie beabsichtigt funktioniert. Dennoch ist die Protokollierung möglicherweise nicht für alle Benutzer wünschenswert und bleibt vollständig optional. In CIDRAM ist die Protokollierung standardmäßig deaktiviert. Um sie zu aktivieren, muss CIDRAM entsprechend konfiguriert werden.
 
-Zusätzlich, ob Protokollierung rechtlich zulässig ist, und in welchem Umfang es rechtlich zulässig ist (z.B., die Arten von Informationen, die protokolliert werden können, für wie lange und unter welchen Umständen), kann je nach Rechtsprechung und Kontext (z.B., ob Sie als Einzelperson, als juristische Person tätig sind, und ob auf kommerzieller oder nichtkommerzieller Basis), in dem CIDRAM implementiert wird, variieren. Es kann daher sinnvoll sein, diesen Abschnitt sorgfältig durchzulesen.
+Außerdem kann es je nach Rechtsordnung und dem Kontext, in dem CIDRAM eingesetzt wird (z.B. ob Sie als Einzelperson oder als juristische Person tätig sind und ob auf kommerzieller oder nichtkommerzieller Basis), variieren, ob und in welchem Umfang die Protokollierung rechtlich zulässig ist (z.B. welche Arten von Informationen protokolliert werden dürfen, wie lange und unter welchen Umständen). Es kann daher sinnvoll sein, diesen Abschnitt sorgfältig durchzulesen.
 
-Es gibt mehrere Arten der Protokollierung, die CIDRAM ausführen kann. Verschiedene Arten der Protokollierung beinhalten verschiedene Arten von Informationen, aus verschiedenen Gründen.
+CIDRAM kann auf mehrere Arten protokollieren. Verschiedene Arten der Protokollierung betreffen verschiedene Arten von Informationen, aus verschiedenen Gründen.
 
 ##### 9.3.0 BLOCKEREIGNISSE
 
-Der primäre Art der Protokollierung, den CIDRAM ausführen kann, bezieht sich auf „Blockereignisse“. Diese Art der Protokollierung bezieht sich auf das Blockieren einer Anforderung durch CIDRAM und kann in drei verschiedenen Formaten bereitgestellt werden:
-- Menschenlesbar oder benutzerfreundliche Protokolldateien.
-- Apache-Stil Protokolldateien.
+Die primäre Art der Protokollierung, die CIDRAM durchführen kann, bezieht sich auf „Blockereignisse“. Diese Art der Protokollierung betrifft den Fall, dass CIDRAM eine Anfrage blockiert, und kann in drei verschiedenen Formaten bereitgestellt werden:
+- Menschenlesbare Protokolldateien.
+- Protokolldateien im Apache-Stil.
 - Serialisierte Protokolldateien.
 
-Ein Blockereignis, das in einer für menschenlesbaren Protokolldatei protokolliert wird, sieht in etwa wie folgt aus (als Beispiel):
+Ein Blockereignis, das in einer menschenlesbaren Protokolldatei protokolliert wird, sieht in etwa so aus (als Beispiel):
 
 ```
 ID: 1234
@@ -2423,79 +2423,79 @@ Ein protokolliertes Blockereignis enthält normalerweise die folgenden Informati
 - Eine ID-Nummer, die auf das Blockereignis verweist.
 - Die derzeit verwendete Version von CIDRAM.
 - Datum und Uhrzeit des Auftretens des Blockereignisses.
-- Die IP-Adresse der verbannten Anfrage.
-- Der Hostname der IP-Adresse der verbannten Anfrage (wenn verfügbar).
+- Die IP-Adresse der blockierten Anfrage.
+- Der Hostname der IP-Adresse der blockierten Anfrage (falls verfügbar).
 - Die Anzahl der Signaturen, die von der Anfrage ausgelöst wurden.
 - Verweise auf die ausgelösten Signaturen.
-- Verweise auf die Gründe für das Blockereignis und einige grundlegende Debuginformationen.
-- Der Benutzeragent der verbannten Anfrage (d.h., wie sich die anfragende Einheit gegenüber der Anfrage identifiziert hat).
-- Eine Rekonstruktion der Identifizierung für die ursprünglich angeforderte Ressource.
+- Verweise auf die Gründe für das Blockereignis und einige grundlegende zugehörige Debug-Informationen.
+- Der Benutzeragent der blockierten Anfrage (d.h. wie sich die anfragende Instanz in der Anfrage identifiziert hat).
+- Eine Rekonstruktion des Bezeichners der ursprünglich angeforderten Ressource.
 - Der CAPTCHA-Status für die aktuelle Anfrage (falls relevant).
 
-*Die Konfigurationsdirektiven, die für diese Art der Protokollierung und für jedes der drei verfügbaren Formate verantwortlich sind:*
+*Die Konfigurationsdirektiven, die für diese Art der Protokollierung und für jedes der drei verfügbaren Formate verantwortlich sind, lauten:*
 - `logging` -> `apache_style_log`
 - `logging` -> `serialised_log`
 - `logging` -> `standard_log`
 
 Wenn diese Direktiven leer bleiben, bleibt diese Art der Protokollierung deaktiviert.
 
-##### 9.3.1 CAPTCHA PROTOKOLLIERUNG
+##### 9.3.1 CAPTCHA-PROTOKOLLIERUNG
 
 Diese Art der Protokollierung bezieht sich speziell auf CAPTCHA-Instanzen und tritt nur auf, wenn ein Benutzer versucht, eine CAPTCHA-Instanz abzuschließen.
 
-Ein CAPTCHA-Protokolleintrag enthält die IP-Adresse des Benutzers, der versucht, eine CAPTCHA-Instanz abzuschließen, das Datum und die Uhrzeit des Versuchs, und der Status der CAPTCHA. Ein CAPTCHA-Protokolleintrag sieht in etwa wie folgt aus (als Beispiel):
+Ein CAPTCHA-Protokolleintrag enthält die IP-Adresse des Benutzers, der versucht, eine CAPTCHA-Instanz abzuschließen, das Datum und die Uhrzeit des Versuchs und den Status des CAPTCHAs. Ein CAPTCHA-Protokolleintrag sieht in etwa so aus (als Beispiel):
 
 ```
 IP-Adresse: x.x.x.x - Date/Time: Day, dd Mon 20xx hh:ii:ss +0000 - Status der CAPTCHA: Gelungen!
 ```
 
-*Die für die CAPTCHA-Protokollierung verantwortliche Konfigurationsdirektiven lautet:*
+*Die Konfigurationsdirektive, die für die CAPTCHA-Protokollierung verantwortlich ist, lautet:*
 - `captcha` -> `log`
 
-##### 9.3.2 FRONTEND PROTOKOLLIERUNG
+##### 9.3.2 FRONTEND-PROTOKOLLIERUNG
 
-Diese Art der Protokollierung bezieht sich auf Frontend-Einloggen-Versuchen und tritt nur auf, wenn ein Benutzer versucht, sich am Frontend anzumelden (vorausgesetzt, der Frontend-Zugriff ist aktiviert).
+Diese Art der Protokollierung betrifft Anmeldeversuche am Frontend und tritt nur auf, wenn ein Benutzer versucht, sich am Frontend anzumelden (vorausgesetzt, der Frontend-Zugriff ist aktiviert).
 
-Ein Frontend-Protokolleintrag enthält die IP-Adresse des Benutzers, der sich anzumelden versucht, das Datum und die Uhrzeit des Versuchs, und die Ergebnisse des Versuchs (erfolgreich eingeloggt oder könnte sich nicht einloggen). Ein Frontend-Protokolleintrag sieht in etwa wie folgt aus (als Beispiel):
+Ein Frontend-Protokolleintrag enthält die IP-Adresse des Benutzers, der sich anzumelden versucht, das Datum und die Uhrzeit des Versuchs und das Ergebnis des Versuchs (erfolgreich angemeldet oder Anmeldung fehlgeschlagen). Ein Frontend-Protokolleintrag sieht in etwa so aus (als Beispiel):
 
 ```
 x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - „admin“ - Eingeloggt.
 ```
 
-*Die für die Frontend-Protokollierung verantwortliche Konfigurationsdirektiven lautet:*
+*Die Konfigurationsdirektive, die für die Frontend-Protokollierung verantwortlich ist, lautet:*
 - `frontend` -> `frontend_log`
 
 ##### 9.3.3 PROTOKOLLROTATION
 
-Möglicherweise möchten Sie Protokolle nach einer gewissen Zeit löschen, oder müssen dies gesetzlich tun (d.h., die Zeitspanne, die für die Aufbewahrung von Protokolldateien gesetzlich zulässig ist, kann gesetzlich beschränkt sein). Sie können dies erreichen, indem Sie Datums/Zeitmarkierungen in die Namen Ihrer Protokolldateien einfügen, die in Ihrer Paketkonfiguration festgelegt sind (z.B., `{yyyy}-{mm}-{dd}.log`), und dann Aktivieren der Protokollrotation (Protokollrotation ermöglicht es Ihnen, einige Aktionen in Protokolldateien durchzuführen, wenn bestimmte Limits überschritten werden).
+Möglicherweise möchten Sie Protokolle nach einer bestimmten Zeit löschen oder sind gesetzlich dazu verpflichtet (d.h. die Zeitspanne, für die Sie Protokolle rechtmäßig aufbewahren dürfen, kann gesetzlich begrenzt sein). Sie können dies erreichen, indem Sie Datums-/Zeitmarkierungen in die Namen Ihrer Protokolldateien aufnehmen, wie in Ihrer Paketkonfiguration angegeben (z.B. `{yyyy}-{mm}-{dd}.log`), und dann die Protokollrotation aktivieren (mit der Protokollrotation können Sie eine Aktion auf Protokolldateien ausführen, wenn festgelegte Limits überschritten werden).
 
-Beispielsweise: Wenn ich gesetzlich dazu verpflichtet wäre, Protokolldateien nach 30 Tagen zu löschen, könnte ich `{dd}.log` in den Namen meiner Protokolldateien angeben (`{dd}` steht für Tage), setze den Wert von `log_rotation_limit` auf 30, und setze den Wert von `log_rotation_action` auf `Delete`.
+Beispielsweise: Wenn ich gesetzlich dazu verpflichtet wäre, Protokolle nach 30 Tagen zu löschen, könnte ich `{dd}.log` in den Namen meiner Protokolldateien angeben (`{dd}` steht für Tage), den Wert von `log_rotation_limit` auf 30 und den Wert von `log_rotation_action` auf `Delete` setzen.
 
-Umgekehrt, wenn Sie Protokolldateien für einen längeren Zeitraum aufbewahren müssen, Sie könnten entweder überhaupt keine Protokollrotation verwenden, oder Sie könnten den Wert von `log_rotation_action` auf `Archive` setzen, um Protokolldateien zu komprimieren, wodurch der Gesamtbetrag des belegten Speicherplatzes reduziert wird.
+Umgekehrt können Sie, wenn Sie Protokolle über einen längeren Zeitraum aufbewahren müssen, entweder überhaupt keine Protokollrotation verwenden oder den Wert von `log_rotation_action` auf `Archive` setzen, um Protokolldateien zu komprimieren und so den insgesamt belegten Speicherplatz zu verringern.
 
 *Relevante Konfigurationsdirektiven:*
 - `logging` -> `log_rotation_action`
 - `logging` -> `log_rotation_limit`
 
-##### 9.3.4 PROTOKOLL-TRUNKIERUNG
+##### 9.3.4 PROTOKOLL-KÜRZUNG
 
-Es ist auch möglich, um einzelne Protokolldateien zu trunkieren, wenn sie eine bestimmte Größe überschreiten, falls Sie dies benötigen oder tun möchten.
+Es ist auch möglich, einzelne Protokolldateien zu kürzen, wenn sie eine bestimmte Größe überschreiten, falls Sie dies benötigen oder möchten.
 
 *Relevante Konfigurationsdirektiven:*
 - `logging` -> `truncate`
 
-##### 9.3.5 IP-ADRESSE PSEUDONYMISIERUNG
+##### 9.3.5 PSEUDONYMISIERUNG VON IP-ADRESSEN
 
-Erstens, wenn Sie mit dem Begriff nicht vertraut sind, „Pseudonymisierung“ bezieht sich auf die Verarbeitung personenbezogener Daten, so dass sie ohne zusätzliche Informationen nicht mehr für eine bestimmte Person identifiziert werden können, und vorausgesetzt, dass diese zusätzlichen Informationen getrennt aufbewahrt werden, und vorbehaltlich technischer und organisatorischer Maßnahmen, um sicherzustellen, dass personenbezogene Daten für keine natürliche Person identifiziert werden können.
+Zunächst, falls Ihnen der Begriff nicht vertraut ist: „Pseudonymisierung“ bezeichnet die Verarbeitung personenbezogener Daten in einer Weise, dass sie ohne Hinzuziehung zusätzlicher Informationen nicht mehr einer bestimmten Person zugeordnet werden können, sofern diese zusätzlichen Informationen gesondert aufbewahrt werden und technischen und organisatorischen Maßnahmen unterliegen, die gewährleisten, dass die personenbezogenen Daten keiner natürlichen Person zugewiesen werden können.
 
-Die folgenden Ressourcen können helfen, es genauer zu erklären:
+Die folgenden Ressourcen können helfen, sie genauer zu erklären:
 - [[johner-institut.de] Anonymisierung und Pseudonymisierung](https://www.johner-institut.de/blog/gesundheitswesen/anonymisierung-und-pseudonymisierung/)
 - [[datenschutzbeauftragter-info.de] Pseudonymisierung – was ist das eigentlich?](https://www.datenschutzbeauftragter-info.de/pseudonymisierung-was-ist-das-eigentlich/)
 - [[Wikipedia] Anonymisierung und Pseudonymisierung](https://de.wikipedia.org/wiki/Anonymisierung_und_Pseudonymisierung)
 
-Unter gewissen Umständen sind Sie gesetzlich dazu verpflichtet, alle PII, die gesammelt, verarbeitet oder gespeichert werden, zu anonymisieren oder zu pseudonymisieren. Obwohl dieses Konzept schon seit einiger Zeit besteht, erwähnt und ermutigt die GDPR/DSGVO ausdrücklich die „Pseudonymisierung“ der PII.
+Unter bestimmten Umständen können Sie gesetzlich verpflichtet sein, alle erhobenen, verarbeiteten oder gespeicherten personenbezogenen Daten zu anonymisieren oder zu pseudonymisieren. Obwohl dieses Konzept schon seit einiger Zeit existiert, erwähnt die GDPR/DSGVO die „Pseudonymisierung“ ausdrücklich und fördert sie besonders.
 
-CIDRAM ist in der Lage, IP-Adressen zu pseudonymisieren, wenn Sie sie protokollieren, wenn Sie dies benötigen oder tun möchten. Wenn CIDRAM IP-Adressen pseudonymisiert, wird das letzte Oktett von IPv4-Adressen und alles nach dem zweiten Teil von IPv6-Adressen durch ein „x“ dargestellt (runden effektiv IPv4-Adressen in Subnetz 24 und IPv6-Adressen in Subnetz 32 ab).
+CIDRAM ist in der Lage, IP-Adressen beim Protokollieren zu pseudonymisieren, falls Sie dies benötigen oder möchten. Wenn CIDRAM IP-Adressen beim Protokollieren pseudonymisiert, werden das letzte Oktett von IPv4-Adressen und alles nach dem zweiten Teil von IPv6-Adressen durch ein „x“ ersetzt (wodurch IPv4-Adressen effektiv auf die Anfangsadresse des 24er-Subnetzes, zu dem sie gehören, und IPv6-Adressen auf die Anfangsadresse des 32er-Subnetzes, zu dem sie gehören, abgerundet werden).
 
 *Hinweis: Der IP-Adress-Pseudonymisierungsprozess von CIDRAM hat keinen Einfluss auf die IP-Tracking-Funktion von CIDRAM. Wenn dies ein Problem für Sie darstellt, ist es möglicherweise am besten, das IP-Tracking vollständig zu deaktivieren.*
 
@@ -2504,33 +2504,33 @@ CIDRAM ist in der Lage, IP-Adressen zu pseudonymisieren, wenn Sie sie protokolli
 
 ##### 9.3.6 WEGLASSUNG VON PROTOKOLLINFORMATIONEN
 
-Wenn Sie einen Schritt weiter gehen wollen, indem Sie verhindern, dass bestimmte Arten von Informationen vollständig protokolliert werden, ist dies ebenfalls möglich. Auf der Konfigurationsseite, beachten Sie bitte die Konfigurationsdirektive `fields`, um zu kontrollieren welche Felder in Protokolleinträgen und auf der „Zugriff verweigert“-Seite erscheinen.
+Wenn Sie noch einen Schritt weiter gehen und verhindern möchten, dass bestimmte Arten von Informationen überhaupt protokolliert werden, ist dies ebenfalls möglich. Sehen Sie auf der Konfigurationsseite die Konfigurationsdirektive `fields` ein, um zu steuern, welche Felder in Protokolleinträgen und auf der Seite „Zugriff verweigert“ erscheinen.
 
 ![fields](https://raw.githubusercontent.com/CIDRAM/Docs/master/assets/fields.png)
 
-*Hinweis: Es gibt keinen Grund, um IP-Adressen zu pseudonymisieren, wenn sie vollständig aus den Protokollen entfernt werden.*
+*Hinweis: Es gibt keinen Grund, IP-Adressen zu pseudonymisieren, wenn sie vollständig aus den Protokollen weggelassen werden.*
 
 *Relevante Konfigurationsdirektiven:*
 - `general` -> `fields`
 
 ##### 9.3.7 STATISTIKEN
 
-CIDRAM ist optional in der Lage, Statistiken wie die Gesamtzahl der seit einem bestimmten Zeitpunkt aufgetretenen Blockereignisse oder CAPTCHA-Instanzen zu verfolgen. Diese Funktion ist standardmäßig deaktiviert, kann jedoch über die Paketkonfiguration aktiviert werden. Diese Funktion verfolgt nur die Gesamtzahl der aufgetretenen Ereignisse, und enthält keine Informationen zu bestimmten Ereignissen (und sollten daher nicht als PII betrachtet werden).
+CIDRAM kann optional Statistiken erfassen, z.B. die Gesamtzahl der Blockereignisse oder CAPTCHA-Instanzen, die seit einem bestimmten Zeitpunkt aufgetreten sind. Diese Funktion ist standardmäßig deaktiviert, kann aber über die Paketkonfiguration aktiviert werden. Diese Funktion erfasst nur die Gesamtzahl der aufgetretenen Ereignisse und enthält keine Informationen zu bestimmten Ereignissen (und sollte daher nicht als PII betrachtet werden).
 
 *Relevante Konfigurationsdirektiven:*
 - `general` -> `statistics`
 
-##### 9.3.8 KRYPTOGRAPHIE
+##### 9.3.8 VERSCHLÜSSELUNG
 
-CIDRAM verwendet keine [Kryptografie](https://de.wikipedia.org/wiki/Kryptographie) zu den Cache oder Protokollierung. Kryptographie für den Cache oder Protokollierung kann in Zukunft eingeführt werden, aber es gibt derzeit keine konkreten Pläne dafür. Wenn Sie befürchten, dass unbefugte Dritte Zugang zu Teilen von CIDRAM erhalten, die PII oder vertrauliche Informationen wie Cache oder Protokolle enthalten, würde ich empfehlen, CIDRAM nicht an einem öffentlich zugänglichen Ort zu installieren (z.B., installieren Sie CIDRAM außerhalb des Standard-Verzeichnisses `public_html` oder eines entsprechenden Verzeichnisses, das für die meisten Standard-Webserver verfügbar ist) und dass entsprechend restriktive Berechtigungen für das Verzeichnis erzwungen werden, in dem sie sich befinden (insbesondere für das vault verzeichnis). Wenn dies nicht ausreicht, um Ihre Bedenken auszuräumen, konfigurieren Sie CIDRAM so, dass die Arten von Informationen, die Ihre Bedenken verursachen, nicht erfasst oder protokolliert werden (z.B. durch Deaktivieren der Protokollierung).
+CIDRAM verschlüsselt weder den Cache noch Protokollinformationen. Eine [Verschlüsselung](https://de.wikipedia.org/wiki/Verschl%C3%BCsselung) von Cache und Protokollen wird möglicherweise in Zukunft eingeführt, aber derzeit gibt es dafür keine konkreten Pläne. Wenn Sie befürchten, dass unbefugte Dritte Zugriff auf Teile von CIDRAM erhalten, die PII oder vertrauliche Informationen wie den Cache oder die Protokolle enthalten können, würde ich empfehlen, CIDRAM nicht an einem öffentlich zugänglichen Ort zu installieren (z.B. installieren Sie CIDRAM außerhalb des Standardverzeichnisses `public_html` oder des Äquivalents dazu, das den meisten Standard-Webservern zur Verfügung steht), und dass für das Verzeichnis, in dem es sich befindet (insbesondere für das Vault-Verzeichnis), entsprechend restriktive Berechtigungen durchgesetzt werden. Wenn das nicht ausreicht, um Ihre Bedenken auszuräumen, konfigurieren Sie CIDRAM so, dass die Arten von Informationen, die Ihre Bedenken verursachen, gar nicht erst erfasst oder protokolliert werden (z.B. durch Deaktivieren der Protokollierung).
 
 #### 9.4 COOKIES
 
-CIDRAM setzt [Cookies](https://de.wikipedia.org/wiki/HTTP-Cookie) an zwei Stellen in seiner Codebasis. Erstens, je nachdem wie `lockto` konfiguriert wurde, kann CIDRAM ein Cookie setzen um sich zu merken wann ein Benutzer ein CAPTCHA abgeschlossen hat. Zweitens, wenn sich ein Benutzer erfolgreich am Frontend eingeloggt, CIDRAM setzt eine einen Cookie, um sich den Benutzer für nachfolgende Anfragen merken zu können (d.h., Cookies dienen zur Authentifizierung des Benutzers bei einer Einloggen-Sitzung).
+CIDRAM setzt an zwei Stellen in seiner Codebasis [Cookies](https://de.wikipedia.org/wiki/HTTP-Cookie). Erstens kann CIDRAM, je nachdem, wie `lockto` konfiguriert wurde, ein Cookie setzen, um sich zu merken, wann ein Benutzer ein CAPTCHA abgeschlossen hat. Zweitens setzt CIDRAM, wenn sich ein Benutzer erfolgreich am Frontend anmeldet, ein Cookie, um sich den Benutzer für nachfolgende Anfragen merken zu können (d.h. Cookies werden verwendet, um den Benutzer für eine Anmeldesitzung zu authentifizieren).
 
-In beiden Fällen werden Cookie-Warnungen angezeigt (falls zutreffend), die den Benutzer warnen, dass Cookies gesetzt werden, wenn sie die relevanten Aktionen ausführt. An anderen Stellen in der Codebasis werden keine Cookies gesetzt.
+In beiden Fällen werden Cookie-Warnungen gut sichtbar angezeigt (falls zutreffend), die den Benutzer darauf hinweisen, dass Cookies gesetzt werden, wenn er die entsprechenden Aktionen ausführt. An anderen Stellen in der Codebasis werden keine Cookies gesetzt.
 
-*Hinweis: Die „unsichtbaren“ CAPTCHA-APIs sind in einigen Ländern möglicherweise nicht mit den Cookie-Gesetzen kompatibel, und sollte von Websites die solchen Gesetzen unterliegen vermieden werden. Es kann vorzuziehen sein stattdessen die anderen bereitgestellten APIs zu verwenden, oder CAPTCHA vollständig zu deaktivieren.*
+*Hinweis: Die „unsichtbaren“ CAPTCHA-APIs sind in einigen Rechtsordnungen möglicherweise nicht mit den Cookie-Gesetzen vereinbar und sollten von Websites, die solchen Gesetzen unterliegen, vermieden werden. Es kann vorzuziehen sein, stattdessen die anderen bereitgestellten APIs zu verwenden oder CAPTCHAs ganz zu deaktivieren.*
 
 *Relevante Konfigurationsdirektiven:*
 - `captcha` -> `lockto`
@@ -2538,34 +2538,34 @@ In beiden Fällen werden Cookie-Warnungen angezeigt (falls zutreffend), die den 
 
 #### 9.5 VERMARKTUNG UND WERBUNG
 
-CIDRAM sammelt und verarbeitet keine Informationen für der Zweck des Vermarktung oder Werbung, und weder verkauft noch profitiert von gesammelten oder protokolliert Informationen. CIDRAM ist kein kommerzielles Unternehmen, noch bezieht es sich auf irgendwelche kommerziellen Interessen, daher macht es keinen Sinn, diese Dinge zu tun. Dies ist seit Beginn des Projekts der Fall und ist auch heute noch der Fall. Außerdem, diese Dinge wären kontraproduktiv für den Geist und den beabsichtigten Zweck des gesamten Projekts, und so lange ich das Projekt weiterführen, wird nie passieren.
+CIDRAM erhebt oder verarbeitet keine Informationen für Marketing- oder Werbezwecke und verkauft erhobene oder protokollierte Informationen weder, noch zieht es daraus Gewinn. CIDRAM ist kein kommerzielles Unternehmen und steht auch in keinem Zusammenhang mit kommerziellen Interessen, daher wäre es sinnlos, diese Dinge zu tun. Dies war seit Beginn des Projekts der Fall und ist es bis heute. Außerdem wäre es kontraproduktiv für den Geist und den beabsichtigten Zweck des Projekts als Ganzes, diese Dinge zu tun, und solange ich das Projekt weiter betreue, wird es nie dazu kommen.
 
 #### 9.6 DATENSCHUTZERKLÄRUNG
 
-Unter bestimmten Umständen können Sie gesetzlich dazu verpflichtet sein, auf allen Seiten und Abschnitten Ihrer Website einen Link zu Ihrer Datenschutzerklärung deutlich anzuzeigen. Dies kann wichtig sein, um sicherzustellen, dass die Benutzer genau über Ihre genauen Datenschutzpraktiken, die Arten von personenbezogenen Daten, die Sie sammeln, und über Ihre beabsichtigte Verwendung informiert sind. Um einen solchen Link auf der Seite „Zugriff verweigert“ von CIDRAM einzubinden, wird eine Konfigurationsdirektive bereitgestellt, um die URL zu Ihrer Datenschutzerklärung anzugeben.
+Unter bestimmten Umständen können Sie gesetzlich verpflichtet sein, auf allen Seiten und Abschnitten Ihrer Website deutlich einen Link zu Ihrer Datenschutzerklärung anzuzeigen. Dies kann wichtig sein, um sicherzustellen, dass die Benutzer über Ihre genauen Datenschutzpraktiken, die Arten von personenbezogenen Daten, die Sie erheben, und die beabsichtigte Verwendung gut informiert sind. Um einen solchen Link auf der Seite „Zugriff verweigert“ von CIDRAM einbinden zu können, steht eine Konfigurationsdirektive zur Verfügung, mit der die URL Ihrer Datenschutzerklärung angegeben wird.
 
-*Hinweis: Es wird dringend empfohlen, dass Ihre Datenschutzerklärung nicht hinter dem Schutz von CIDRAM steht. Wenn CIDRAM Ihre Datenschutzerklärung schützt und ein von CIDRAM blockierter Benutzer auf den Link zu Ihrer Datenschutzerklärung klickt, sie werden nur erneut blockiert, und können Ihre Datenschutzerklärung nicht sehen. Idealerweise sollten Sie eine Link zu einer statischen Kopie Ihrer Datenschutzerklärung erstellen, z.B. eine HTML-Seite oder eine Nur-Text-Datei, die nicht durch CIDRAM geschützt ist.*
+*Hinweis: Es wird dringend empfohlen, Ihre Seite mit der Datenschutzerklärung nicht hinter den Schutz von CIDRAM zu stellen. Wenn CIDRAM Ihre Seite mit der Datenschutzerklärung schützt und ein von CIDRAM blockierter Benutzer auf den Link zu Ihrer Datenschutzerklärung klickt, wird er einfach erneut blockiert und kann Ihre Datenschutzerklärung nicht sehen. Idealerweise sollten Sie auf eine statische Kopie Ihrer Datenschutzerklärung verlinken, z.B. eine HTML-Seite oder eine Nur-Text-Datei, die nicht durch CIDRAM geschützt ist.*
 
 *Relevante Konfigurationsdirektiven:*
 - `legal` -> `privacy_policy`
 
 #### 9.7 GDPR/DSGVO
 
-Die Datenschutz-Grundverordnung (DSGVO) ist eine Verordnung der Europäischen Union, die am 25. Mai 2018 in Kraft tritt. Das Hauptziel der Verordnung besteht darin, den EU-Bürgern und EU-Anwohnern die Kontrolle über ihre eigenen personenbezogenen Daten zu ermöglichen und die Regulierung innerhalb der EU in Bezug auf Privatsphäre und personenbezogene Daten zu vereinheitlichen.
+Die Datenschutz-Grundverordnung (DSGVO, englisch GDPR) ist eine Verordnung der Europäischen Union, die am 25. Mai 2018 in Kraft getreten ist. Das Hauptziel der Verordnung besteht darin, EU-Bürgern und -Einwohnern die Kontrolle über ihre eigenen personenbezogenen Daten zu geben und die Regelungen innerhalb der EU zu Privatsphäre und personenbezogenen Daten zu vereinheitlichen.
 
-Die Verordnung enthält spezifische Bestimmungen für die Verarbeitung "[personenbezogenen Daten](https://de.wikipedia.org/wiki/Personenbezogene_Daten)" (PII) von „betroffenen Personen“ (jede identifizierte oder identifizierbare natürliche Person) aus oder innerhalb der EU. Um der Verordnung zu entsprechen, müssen „Unternehmen“ (gemäß der Definition in der Verordnung) und alle relevanten Systeme und Prozesse "[Datenschutz durch Design](https://digitalcourage.de/blog/2015/was-ist-privacy-design)" standardmäßig implementieren, müssen die höchstmögliche Privatsphäre Einstellungen verwenden, müssen die erforderlichen Sicherheitsmaßnahmen für gespeicherte oder verarbeitete Informationen implementieren (einschließlich, aber nicht beschränkt auf die Durchführung der Pseudonymisierung oder vollständigen Anonymisierung von Daten), müssen die Art der Daten, die sie sammeln, eindeutig und eindeutig angeben, aus welchen Gründen, für wie lange sie diese Daten speichern und ob sie diese Daten an Dritte weitergeben, die Arten von Daten, die mit Dritten geteilt werden, wie, warum, u.s.w.
+Die Verordnung enthält spezifische Bestimmungen zur Verarbeitung „[personenbezogener Daten](https://de.wikipedia.org/wiki/Personenbezogene_Daten)“ (PII) von „betroffenen Personen“ (jede identifizierte oder identifizierbare natürliche Person) aus oder innerhalb der EU. Um der Verordnung zu entsprechen, müssen „Unternehmen“ (im Sinne der Verordnung) und alle relevanten Systeme und Prozesse standardmäßig „[Datenschutz durch Technikgestaltung](https://digitalcourage.de/blog/2015/was-ist-privacy-design)“ umsetzen, die höchstmöglichen Datenschutzeinstellungen verwenden, die erforderlichen Schutzmaßnahmen für alle gespeicherten oder verarbeiteten Informationen umsetzen (einschließlich, aber nicht beschränkt auf die Pseudonymisierung oder vollständige Anonymisierung von Daten), klar und eindeutig angeben, welche Arten von Daten sie erheben, wie sie diese verarbeiten, aus welchen Gründen, wie lange sie diese speichern und ob sie diese Daten an Dritte weitergeben, welche Arten von Daten an Dritte weitergegeben werden, wie, warum und so weiter.
 
-Daten dürfen nicht verarbeitet werden, es sei denn, es gibt eine gesetzliche Grundlage dafür, wie in der Verordnung definiert. Im Allgemeinen bedeutet dies, dass die Verarbeitung der Daten eines Datensubjekts auf gesetzlicher Grundlage gemäß den gesetzlichen Verpflichtungen oder nur nach ausdrücklicher, gut informierter und eindeutiger Zustimmung der betroffenen Person erfolgen muss.
+Daten dürfen nur verarbeitet werden, wenn dafür eine Rechtsgrundlage im Sinne der Verordnung besteht. Im Allgemeinen bedeutet dies, dass die Daten einer betroffenen Person nur dann rechtmäßig verarbeitet werden können, wenn dies in Erfüllung rechtlicher Verpflichtungen geschieht oder erst nachdem die betroffene Person ihre ausdrückliche, in Kenntnis der Sachlage erteilte und eindeutige Einwilligung gegeben hat.
 
-Da sich Aspekte der Verordnung mit der Zeit weiterentwickeln können, um die Verbreitung veralteter Informationen zu vermeiden, ist es möglicherweise besser, die Vorschrift von einer autoritativen Quelle zu erfahren, als einfach die relevanten Informationen hier in die Paketdokumentation einzubeziehen (was eventuell mit der Entwicklung der Verordnung veraltet).
+Da sich Aspekte der Verordnung im Laufe der Zeit weiterentwickeln können, ist es, um die Verbreitung veralteter Informationen zu vermeiden, möglicherweise besser, sich über die Verordnung aus einer maßgeblichen Quelle zu informieren, anstatt die relevanten Informationen einfach hier in die Paketdokumentation aufzunehmen (die mit der Weiterentwicklung der Verordnung irgendwann veralten könnte).
 
-[EUR-Lex](https://eur-lex.europa.eu/) (ein Teil der offiziellen Website der Europäischen Union, die Informationen über EU-Recht bietet) bietet umfangreiche Informationen zu GDPR/DSGVO, die zum Zeitpunkt der Erstellung in 24 Sprachen verfügbar sind, und im PDF-Format heruntergeladen werden können. Ich würde definitiv empfehlen, die Informationen zu lesen, die sie zur Verfügung stellen, um mehr über GDPR/DSGVO zu erfahren:
+[EUR-Lex](https://eur-lex.europa.eu/) (ein Teil der offiziellen Website der Europäischen Union, der Informationen zum EU-Recht bietet) stellt umfangreiche Informationen zur GDPR/DSGVO bereit, die (zum Zeitpunkt der Erstellung dieses Textes) in 24 Sprachen verfügbar sind und im PDF-Format heruntergeladen werden können. Ich würde auf jeden Fall empfehlen, die dort bereitgestellten Informationen zu lesen, um mehr über die GDPR/DSGVO zu erfahren:
 - [VERORDNUNG (EU) 2016/679 DES EUROPÄISCHEN PARLAMENTS UND DES RATES](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=celex:32016R0679)
 
-[Intersoft Consulting](https://www.intersoft-consulting.de/) bietet auch umfassende Informationen über DSGVO, die in deutscher und englischer Sprache verfügbar sind und die nützlich sein könnten, um mehr über GDPR/DSGVO zu erfahren:
+[Intersoft Consulting](https://www.intersoft-consulting.de/) bietet ebenfalls umfangreiche Informationen zur DSGVO, die auf Deutsch und Englisch verfügbar sind und nützlich sein könnten, um mehr über die GDPR/DSGVO zu erfahren:
 - [Datenschutz-Grundverordnung (EU-DSGVO) als übersichtliche Website](https://dsgvo-gesetz.de/)
 
-Alternativ gibt es einen kurzen (nicht autoritativen) Überblick über die GDPR/DSGVO bei Wikipedia:
+Alternativ gibt es bei Wikipedia einen kurzen (nicht maßgeblichen) Überblick über die GDPR/DSGVO:
 - [Datenschutz-Grundverordnung](https://de.wikipedia.org/wiki/Datenschutz-Grundverordnung)
 
 ---
@@ -2575,21 +2575,21 @@ Alternativ gibt es einen kurzen (nicht autoritativen) Überblick über die GDPR/
 
 #### 10.0 Upgrade auf CIDRAM v3
 
-Es gibt erhebliche Unterschiede zwischen v3 und früheren Hauptversionen. Einstiegspunkte, Module, und der Updater unterscheiden sich in v3 im Vergleich zu früheren Hauptversionen. Aufgrund der Unterschiede wäre die Durchführung einer Neuinstallation die beste Möglichkeit, von früheren Hauptversionen auf v3 zu aktualisieren.
+Es gibt erhebliche Unterschiede zwischen v3 und früheren Hauptversionen. Wichtig ist, dass sich die Funktionsweise der Einstiegspunkte, der Aufbau der Module und die Funktionsweise des Updaters in v3 von denen in früheren Hauptversionen unterscheiden. Aufgrund dieser Unterschiede wäre eine Neuinstallation die beste Möglichkeit, von früheren Hauptversionen auf v3 zu aktualisieren.
 
-Wenn Sie Ihre Konfiguration und Ihre Hilfsregeln behalten möchten, rufen Sie vor Beginn des Upgrade-Vorgangs die Frontend-Datensicherung-Seite auf. Von dort aus können Konfigurations und Hilfsregeln exportiert werden. Beim Exportieren wird eine Datei heruntergeladen. Nach dem Upgrade auf die neue Hauptversion können mit dieser Datei die zuvor exportierten Daten in die Installation importiert werden.
+Wenn Sie Ihre Konfiguration und Ihre Hilfsregeln behalten möchten, rufen Sie vor Beginn des Upgrade-Vorgangs die Datensicherungsseite des Frontends auf. Von dort aus können Konfiguration und Hilfsregeln exportiert werden. Beim Exportieren wird eine Datei heruntergeladen. Nach dem Upgrade auf die neue Hauptversion können mit dieser Datei die zuvor exportierten Daten in die Installation importiert werden.
 
-Module, die für frühere Hauptversionen vorgesehen waren, müssten aufgrund von Änderungen in der Struktur der Module umgeschrieben werden, damit sie für v3 ordnungsgemäß funktionieren. Eine direkte Migration wird nicht funktionieren. Dasselbe gilt auch für Ereignissen.
+Aufgrund von Änderungen am Aufbau der Module müssten Module, die für frühere Hauptversionen vorgesehen waren, umgeschrieben werden, damit sie in v3 ordnungsgemäß funktionieren. Eine direkte Migration funktioniert nicht. Dasselbe gilt für Ereignisse.
 
-v3 bringt keine Änderungen an Signaturdateien, so Signaturdateien die für frühere Hauptversionen gedacht waren, ohne zu erwartende Probleme direkt in v3 migriert werden können.
+Der Aufbau der Signaturdateien hat sich nicht geändert, sodass Signaturdateien, die für frühere Hauptversionen gedacht waren, ohne zu erwartende Probleme direkt nach v3 migriert werden können.
 
-Seit v3 haben Module, Signaturdateien, und Ereignisse jeweils eigene Verzeichnisse (so Sie werden in diese Verzeichnisse und nicht in das Stammverzeichnis).
+Seit v3 haben Module, Signaturdateien und Ereignisse jeweils eigene Verzeichnisse (in v3 würden sie also jeweils in ihre eigenen Verzeichnisse und nicht in das Stammverzeichnis des Vaults gehören).
 
-Einige der für frühere Hauptversionen öffentlich verfügbaren Signaturdateien, Module, und Blocklisten sind obsolet, so für v3 nicht alles verfügbar sein wird. In den meisten Fällen werden sie aufgrund der seit v3 hinzugefügten neuen Funktionen ohnehin nicht benötigt.
+Einige der für frühere Hauptversionen öffentlich verfügbaren Signaturdateien, Module und Blocklisten sind veraltet, sodass nicht alles für v3 verfügbar sein wird. In den meisten Fällen werden sie aufgrund neuer Funktionen und Kernfunktionalität, die seit v3 hinzugefügt wurden, ohnehin nicht benötigt.
 
-Es gibt einige subtile Änderungen an der Struktur der Hilfsregeln und an der Konfiguration, aber wenn Sie die Import/Export Funktionalität auf der Frontend-Datensicherung-Seite verwenden, müssen Sie nichts manuell umschreiben, anpassen, oder neu erstellen. Beim Import weiß CIDRAM, was benötigt wird, und erledigt dies automatisch für Sie.
+Es gibt einige subtile Änderungen am Aufbau der Hilfsregeln und an der Konfiguration, aber wenn Sie die Import-/Export-Funktion auf der Datensicherungsseite des Frontends verwenden, müssen Sie nichts manuell umschreiben, anpassen oder neu erstellen. Beim Import weiß CIDRAM, was benötigt wird, und erledigt dies automatisch für Sie.
 
-Eine Liste der mit v3 eingeführten Änderungen (z.B., hinzugefügte oder entfernte Funktionen) finden Sie im [Änderungsprotokoll von v3](https://github.com/CIDRAM/CIDRAM/blob/v3/Changelog.md#v300).
+Eine Liste der mit v3 eingeführten Änderungen (z.B. hinzugefügte oder entfernte Funktionen) finden Sie im [Änderungsprotokoll von v3](https://github.com/CIDRAM/CIDRAM/blob/v3/Changelog.md#v300).
 
 #### 10.1 Upgrade auf CIDRAM v4 von einer Version vor CIDRAM v3
 
@@ -2597,23 +2597,23 @@ Siehe oben: Eine Neuinstallation wird empfohlen.
 
 #### 10.2 Upgrade auf CIDRAM v4 von CIDRAM v3
 
-1. Gehen Sie zunächst zur Aktualisierungen-Seite des Frontends und installieren Sie alle verfügbaren Aktualisierungen. Dadurch wird sichergestellt, dass der kürzlich geschriebener Code der möglicherweise für die korrekte Aktualisierung der Hauptversionen erforderlich sein könnte, dem Updater zur Verfügung steht, und es kann auch den Arbeitsaufwand reduzieren der später vom Updater erledigt werden muss.
+1. Gehen Sie zunächst zur Aktualisierungsseite des Frontends und installieren Sie alle verfügbaren Aktualisierungen. Dadurch wird sichergestellt, dass kürzlich geschriebener Code, der für ein korrektes Upgrade der Hauptversionen erforderlich sein könnte, dem Updater zur Verfügung steht, und es verringert auch den Arbeitsaufwand, den der Updater beim späteren Upgrade der Hauptversionen leisten muss.
 
-2. Gehen Sie zur Konfigurationsseite des Frontends und suchen Sie nach __`frontend➡remotes`__. Ändern Sie in der Liste das `/v3/` in `/v4/`. Klicken Sie auf „Aktualisieren“ um Ihre Konfiguration zu speichern. Diese Änderung weist den Updater an, bei der Suche nach Updates auf die gewünschte Hauptversion abzuzielen.
+2. Gehen Sie zur Konfigurationsseite des Frontends und suchen Sie nach __`frontend➡remotes`__. Ändern Sie in der Liste `/v3/` in `/v4/`. Klicken Sie auf „Aktualisieren“, um Ihre Konfiguration zu speichern. Diese Änderung weist den Updater an, bei der Suche nach Updates die gewünschte Hauptversion anzusteuern.
 
-3. Gehen Sie zur Datensicherung-Seite des Frontends. Wählen Sie „Exportieren“, aktivieren Sie die Kontrollkästchen für die Konfiguration, für die Statistik, und für die Hilfsregeln, und drücken Sie anschließend „OK“ um ein Backup herunterzuladen. Es hat einige Änderungen gegeben. z.B., die Aktion „nicht protokollieren“ aus den Hilfsregeln entfernt (die Option „Protokollierung unterdrücken“ kann stattdessen verwendet werden um dasselbe zu erreichen). Sie müssen diese Sicherung nach dem Upgrade wieder in CIDRAM importieren.
+3. Gehen Sie zur Datensicherungsseite des Frontends. Wählen Sie „Exportieren“, aktivieren Sie die Kontrollkästchen für Konfiguration, Statistiken und Hilfsregeln und drücken Sie anschließend „OK“, um eine Sicherung herunterzuladen. Es gab einige Änderungen. Z.B. wurde die Aktion „nicht protokollieren“ aus den Hilfsregeln entfernt (die Option „Protokollierung unterdrücken“ kann stattdessen verwendet werden, um dasselbe zu erreichen). Sie müssen diese Sicherung nach dem Upgrade wieder in CIDRAM importieren.
 
-4. Gehen Sie zurück zur Aktualisierungen-Seite des Frontends. Aktualisierungen für die neue Hauptversion sollte erscheinen. Um Zeitüberschreitungen zu vermeiden, versuchen Sie vor der Aktualisierung aller Komponenten zunächst nur den CIDRAM Core oder das CIDRAM Frontend zu aktualisieren (da beide voneinander abhängig sind, sollte die Aktualisierung eines davon automatisch beide aktualisieren). Da sich die Seitenstruktur und das CSS-Styling für das Frontend zwischen den Hauptversionen erheblich geändert haben, kann es nach der Aktualisierung zunächst so aussehen als ob es nicht funktioniert; das ist jedoch nicht der Fall. Gehen Sie zu einer beliebigen anderen Frontend-Seite und drücken Sie Strg+F5 um einen Hard-Refresh durchzuführen (d.h., eine Aktualisierung bei der der Browser eine neue Kopie des CSS-Stylings und anderer Peripheriegeräte abruft, anstatt sich auf seinen Cache zu verlassen). Die Seitenstruktur und das CSS-Styling sollten dann korrekt angezeigt werden. Wenn dies nicht der Fall ist, leeren Sie den Cache Ihres Browsers.
+4. Gehen Sie zurück zur Aktualisierungsseite des Frontends. Aktualisierungen für die neue Hauptversion sollten nun erscheinen. Um Zeitüberschreitungen zu vermeiden, versuchen Sie, vor dem Aktualisieren aller Komponenten zunächst nur den CIDRAM-Core oder das CIDRAM-Frontend zu aktualisieren (da beide voneinander abhängig sind, sollte die Aktualisierung eines davon ohnehin automatisch beide aktualisieren). Da sich die Seitenstruktur und das CSS-Styling des Frontends zwischen den Hauptversionen erheblich geändert haben, kann es nach der Aktualisierung zunächst kaputt aussehen; das ist zu erwarten. Gehen Sie zu einer beliebigen anderen Seite des Frontends und drücken Sie Strg+F5, um einen Hard-Refresh durchzuführen (d.h. eine Aktualisierung, bei der der Browser eine neue Kopie des CSS-Stylings und anderer Dateien abruft, anstatt sich auf seinen Cache zu verlassen). Die Seitenstruktur und das CSS-Styling sollten dann korrekt angezeigt werden. Wenn dies nicht der Fall ist, leeren Sie den Cache Ihres Browsers.
 
-5. Nachdem der Core und die Frontends aktualisiert wurden und die Seitenstruktur und das CSS-Styling korrekt angezeigt werden, können Sie alles andere aktualisieren. Gehen Sie zurück zur Aktualisierung-Seite des Frontends und klicken Sie auf „Aktualisieren alles“ wenn Sie die Schaltfläche oben auf der Seite sehen.
+5. Nachdem der Core und das Frontend aktualisiert wurden und die Seitenstruktur und das CSS-Styling korrekt angezeigt werden, können Sie alles andere aktualisieren. Gehen Sie zurück zur Aktualisierungsseite des Frontends und klicken Sie, wenn Sie die Schaltfläche oben auf der Seite sehen, auf „Aktualisieren alles“.
 
-6. Um sicherzustellen dass keine fehlerhaften Aktualisierungen oder beschädigten Dateien in der Installation und dass alles so ist wie es sein sollte, klicken Sie auf „Reparieren alles“. Dies dürfte nur sehr selten ein tatsächliches Problem darstellen, aber es ist besser auf Nummer sicher zu gehen.
+6. Um sicherzustellen, dass keine fehlerhaften Aktualisierungen oder beschädigten Dateien in der Installation verbleiben und alles so ist, wie es sein sollte, klicken Sie auf „Reparieren alles“. Dies ist selten wirklich notwendig, aber eine sinnvolle Vorsichtsmaßnahme.
 
-7. Gehen Sie zurück zur Datensicherung-Seite des Frontends. Wählen Sie „Importieren“, aktivieren Sie die Kontrollkästchen für die Konfiguration, für die Statistik, und für die Hilfsregeln, klicken Sie auf die Schaltfläche um eine Datei auszuwählen, suchen und wählen Sie die zuvor heruntergeladene Sicherung aus, und drücken Sie „OK“ um diese Sicherung zu importieren. CIDRAM nimmt automatisch alle erforderlichen Anpassungen basierend auf den Änderungen vor.
+7. Gehen Sie zurück zur Datensicherungsseite des Frontends. Wählen Sie „Importieren“, aktivieren Sie die Kontrollkästchen für Konfiguration, Statistiken und Hilfsregeln, klicken Sie auf die Schaltfläche zum Auswählen einer Datei, suchen und wählen Sie die zuvor heruntergeladene Sicherung aus und drücken Sie „OK“, um diese Sicherung zu importieren. CIDRAM nimmt automatisch alle erforderlichen Anpassungen vor, um die Änderungen zu berücksichtigen.
 
-8. Nachdem Sie die Hauptversionen erfolgreich aktualisiert haben, möchten Sie möglicherweise aufgrund der durch die neue Hauptversion eingeführten Änderungen (z.B., für neu eingeführte Funktionalität) kurz die Konfigurationsseite des Frontends erkunden. Abgesehen davon haben Sie das Upgrade abgeschlossen. Die neue Hauptversion führt keine Änderungen an Signaturdateien, Modulen, oder Ereignissen ein, also müssen Sie dir darüber keine Sorgen machen.
+8. Nachdem Sie die Hauptversionen erfolgreich aktualisiert haben, möchten Sie möglicherweise kurz die Konfigurationsseite des Frontends erkunden, da die neue Hauptversion Änderungen eingeführt hat (z.B. neu eingeführte Funktionen). Davon abgesehen haben Sie das Upgrade abgeschlossen. Die neue Hauptversion führt keine Änderungen an Signaturdateien, Modulen oder Ereignissen ein, sodass Sie sich darüber beim Upgrade keine Sorgen machen müssen.
 
-Eine Liste der mit v4 eingeführten Änderungen (z.B., hinzugefügte oder entfernte Funktionen) finden Sie im [Änderungsprotokoll von v4](https://github.com/CIDRAM/CIDRAM/blob/v4/Changelog.md#v400).
+Eine Liste der mit v4 eingeführten Änderungen (z.B. hinzugefügte oder entfernte Funktionen) finden Sie im [Änderungsprotokoll von v4](https://github.com/CIDRAM/CIDRAM/blob/v4/Changelog.md#v400).
 
 ---
 
