@@ -301,11 +301,11 @@ Konfiguration (v4)
 Allgemeine Konfiguration (jede Kernkonfiguration, die nicht zu anderen Kategorien gehört).
 
 ##### „stages“ `[string]`
-- Kontrollen für die Phasen der Ausführungskette (ob aktiviert, ob Fehler protokolliert, u.s.w.).
+- Einstellungen für die Phasen der Ausführungskette (ob aktiviert, ob Fehler protokolliert, usw.).
 
 ```
-stages───[Diese Phase aktivieren?]─[Alle Fehler generierte in dieser Phase protokollieren?]─[Zählen Verstöße generierte in dieser Phase zum IP-Tracking?]
-├─BanCheck ("Prüfen ob verbannt")
+stages───[Diese Phase aktivieren?]─[Alle in dieser Phase erzeugten Fehler protokollieren?]─[Zählen in dieser Phase erzeugte Verstöße zum IP-Tracking?]
+├─BanCheck ("Prüfen, ob verbannt")
 ├─Tests ("Signaturdatei-Tests ausführen")
 ├─Modules ("Module ausführen")
 ├─SearchEngineVerification ("Suchmaschinenverifizierung ausführen")
@@ -314,24 +314,24 @@ stages───[Diese Phase aktivieren?]─[Alle Fehler generierte in dieser Pha
 ├─Aux ("Hilfsregeln ausführen")
 ├─Tracking ("IP-Tracking ausführen")
 ├─RL ("Ratenbegrenzung ausführen")
-├─CAPTCHA ("Richten die CAPTCHAs ein (blockierte Anfragen)")
+├─CAPTCHA ("CAPTCHAs bereitstellen (blockierte Anfragen)")
 ├─Reporting ("Berichterstattung ausführen")
 ├─Statistics ("Statistiken aktualisieren")
 ├─Webhooks ("Webhooks ausführen")
-├─TriggerNotifications ("Verarbeiten der Warteschlange für E-Mail-Auslösung-Benachrichtigungen")
-├─PrepareFields ("Bereiten Felder für Ausgabe und Protokolle")
+├─TriggerNotifications ("Warteschlange für ausgelöste E-Mail-Benachrichtigungen verarbeiten")
+├─PrepareFields ("Felder für Ausgabe und Protokolle vorbereiten")
 ├─Output ("Ausgabe generieren (blockierte Anfragen)")
 ├─WriteLogs ("In Protokolle schreiben (blockierte Anfragen)")
 ├─Terminate ("Die Anfrage beenden (blockierte Anfragen)")
-├─AuxRedirect ("Umleitung nach Hilfsregeln")
-└─NonBlockedCAPTCHA ("Richten die CAPTCHAs ein (non-blockierte Anfragen)")
+├─AuxRedirect ("Gemäß Hilfsregeln umleiten")
+└─NonBlockedCAPTCHA ("CAPTCHAs bereitstellen (nicht blockierte Anfragen)")
 ```
 
 ##### „fields“ `[string]`
-- Kontrollen für die Felder während Blockereignissen (wenn eine Anfrage blockiert wird).
+- Einstellungen für die Felder während Blockereignissen (wenn eine Anfrage blockiert wird).
 
 ```
-fields───[Soll dieses Feld in Protokolleinträgen erscheinen?]─[Soll dieses Feld auf der „Zugriff verweigert“-Seite erscheinen?]─[Soll dieses Feld wenn es ist leer weggelassen werden?]
+fields───[Soll dieses Feld in Protokolleinträgen erscheinen?]─[Soll dieses Feld auf der „Zugriff verweigert“-Seite erscheinen?]─[Soll dieses Feld weggelassen werden, wenn es leer ist?]
 ├─ID ("ID")
 ├─ScriptIdent ("Script-Version")
 ├─DateTime ("Datum/Uhrzeit")
@@ -341,40 +341,40 @@ fields───[Soll dieses Feld in Protokolleinträgen erscheinen?]─[Soll die
 ├─Referrer ("Referrer")
 ├─UA ("Benutzeragent")
 ├─UALC ("Benutzeragent (kleingeschrieben)")
-├─SignatureCount ("Zählung den Signaturen")
-├─Signatures ("Referenz für den Signaturen")
+├─SignatureCount ("Anzahl der Signaturen")
+├─Signatures ("Signaturreferenz")
 ├─WhyReason ("Warum blockiert")
 ├─ReasonMessage ("Warum blockiert (detailliert)")
 ├─rURI ("Rekonstruierte URI")
 ├─Infractions ("Verstöße")
-├─ASNLookup ("** ASN-Suche")
-├─CCLookup ("** Ländercode-Suche")
+├─ASNLookup ("** ASN-Abfrage")
+├─CCLookup ("** Ländercode-Abfrage")
 ├─Verified ("Verifizierte Identität")
 ├─Expired ("Abgelaufen")
 ├─Ignored ("Ignoriert")
-├─Request_Method ("Methode anfordern")
+├─Request_Method ("Anfragemethode")
 ├─Protocol ("Protokoll")
 ├─SEC_CH_UA_PLATFORM ("!! SEC_CH_UA_PLATFORM")
 ├─SEC_CH_UA_MOBILE ("!! SEC_CH_UA_MOBILE")
 ├─SEC_CH_UA ("!! SEC_CH_UA")
 ├─Hostname ("Hostname")
-├─CAPTCHA ("Status der CAPTCHA")
+├─CAPTCHA ("CAPTCHA-Status")
 ├─Inspection ("* Überprüfung der Bedingungen")
 └─ClientL10NAccepted ("Sprachauflösung")
 ```
 
-* Nur zum Debuggen von Hilfsregeln vorgesehen. Blockierten Benutzern nicht angezeigt.
+* Nur zum Debuggen von Hilfsregeln vorgesehen. Wird blockierten Benutzern nicht angezeigt.
 
-** Erfordert ASN-Lookup-Funktionalität (z.B., über das IP-API-Modul oder BGPView-Modul).
+** Erfordert ASN-Abfragefunktionalität (z. B. über das IP-API-Modul oder das BGPView-Modul).
 
-!! Dies ist ein Client-Hinweis mit niedriger Entropie. Client-Hinweise sind eine neue, experimentelle Webtechnologie, die noch nicht von allen Browsern und wichtigen Clients allgemein unterstützt wird. *Sehen: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Client-Hinweise können für das Fingerprinting nützlich sein, aber da sie nicht allgemein unterstützt werden, sollte man weder davon ausgehen dass sie in Anfragen vorhanden sind, noch sich darauf verlassen (d.h., eine Blockierung aufgrund ihrer Abwesenheit ist keine gute Idee).
+!! Dies ist ein Client-Hinweis mit niedriger Entropie. Client-Hinweise sind eine neue, experimentelle Webtechnologie, die noch nicht von allen Browsern und wichtigen Clients allgemein unterstützt wird. *Siehe: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Client-Hinweise können für das Fingerprinting nützlich sein, aber da sie nicht allgemein unterstützt werden, sollte man weder davon ausgehen, dass sie in Anfragen vorhanden sind, noch sich darauf verlassen (d. h. eine Blockierung aufgrund ihrer Abwesenheit ist keine gute Idee).
 
 ##### „timezone“ `[string]`
-- Gibt welche Zeitzone verwendet werden soll an (z.B., Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, u.s.w.). Damit PHP dies automatisch für Sie erledigt, geben Sie „SYSTEM“ an.
+- Gibt an, welche Zeitzone verwendet werden soll (z. B. Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam usw.). Damit PHP dies automatisch für Sie erledigt, geben Sie „SYSTEM“ an.
 
 ```
 timezone
-├─SYSTEM ("System Standard-Zeitzone verwenden.")
+├─SYSTEM ("Standardzeitzone des Systems verwenden.")
 ├─UTC ("UTC")
 └─…Andere
 ```
@@ -383,7 +383,7 @@ timezone
 - Zeitzonenversatz in Minuten.
 
 ##### „time_format“ `[string]`
-- Das Datumsformat verwendet von CIDRAM. Zusätzliche Optionen können auf Anfrage hinzugefügt werden.
+- Das von CIDRAM verwendete Datumsformat. Zusätzliche Optionen können auf Anfrage hinzugefügt werden.
 
 ```
 time_format
@@ -461,26 +461,26 @@ time_format
 └─…Andere
 ```
 
-__*Platzhalter – Erläuterung – Beispiel basierend auf 2024-04-30T18:27:49+08:00.*__<br />
-`{yyyy}` – Das Jahr – Z.B., 2024.<br />
-`{yy}` – Das abgekürzte Jahr – Z.B., 24.<br />
-`{Mon}` – Der abgekürzte Name des Monats (auf Englisch) – Z.B., Apr.<br />
-`{mm}` – Der Monat mit führenden Nullen – Z.B., 04.<br />
-`{m}` – Der Monat – Z.B., 4.<br />
-`{Day}` – Der abgekürzte Name des Tages (auf Englisch) – Z.B., Tue.<br />
-`{dd}` – Der Tag mit führenden Nullen – Z.B., 30.<br />
-`{d}` – Der Tag – Z.B., 30.<br />
-`{hh}` – Die Stunde mit führenden Nullen (verwendet 24-Stunden-Zeit) – Z.B., 18.<br />
-`{h}` – Die Stunde (verwendet 24-Stunden-Zeit) – Z.B., 18.<br />
-`{ii}` – Die Minute mit führenden Nullen – Z.B., 27.<br />
-`{i}` – Die Minute – Z.B., 27.<br />
-`{ss}` – Die Sekunde mit führenden Nullen – Z.B., 49.<br />
-`{s}` – Die Sekunde – Z.B., 49.<br />
-`{tz}` – Die Zeitzone (ohne Doppelpunkt) – Z.B., +0800.<br />
-`{t:z}` – Die Zeitzone (mit Doppelpunkt) – Z.B., +08:00.
+__*Platzhalter – Erläuterung – Beispiel auf Grundlage von 2024-04-30T18:27:49+08:00.*__<br />
+`{yyyy}` – Das Jahr – Z. B. 2024.<br />
+`{yy}` – Das abgekürzte Jahr – Z. B. 24.<br />
+`{Mon}` – Der abgekürzte Name des Monats (auf Englisch) – Z. B. Apr.<br />
+`{mm}` – Der Monat mit führenden Nullen – Z. B. 04.<br />
+`{m}` – Der Monat – Z. B. 4.<br />
+`{Day}` – Der abgekürzte Name des Tages (auf Englisch) – Z. B. Tue.<br />
+`{dd}` – Der Tag mit führenden Nullen – Z. B. 30.<br />
+`{d}` – Der Tag – Z. B. 30.<br />
+`{hh}` – Die Stunde mit führenden Nullen (im 24-Stunden-Format) – Z. B. 18.<br />
+`{h}` – Die Stunde (im 24-Stunden-Format) – Z. B. 18.<br />
+`{ii}` – Die Minute mit führenden Nullen – Z. B. 27.<br />
+`{i}` – Die Minute – Z. B. 27.<br />
+`{ss}` – Die Sekunde mit führenden Nullen – Z. B. 49.<br />
+`{s}` – Die Sekunde – Z. B. 49.<br />
+`{tz}` – Die Zeitzone (ohne Doppelpunkt) – Z. B. +0800.<br />
+`{t:z}` – Die Zeitzone (mit Doppelpunkt) – Z. B. +08:00.
 
 ##### „ipaddr“ `[string]`
-- Ort der IP-Adresse der aktuellen Verbindung im gesamten Datenstrom (nützlich für Dienste wie Cloudflare). Standardeinstellung = REMOTE_ADDR. ACHTUNG: Ändern Sie diesen Wert nur, wenn Sie wissen, was Sie tun!
+- Ort der IP-Adresse der verbindenden Anfragen (nützlich für Dienste wie Cloudflare). Standardeinstellung = REMOTE_ADDR. ACHTUNG: Ändern Sie diesen Wert nur, wenn Sie wissen, was Sie tun!
 
 ```
 ipaddr
@@ -500,67 +500,67 @@ Siehe auch:
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 
 ##### „http_response_header_code“ `[int]`
-- Welche HTTP-Status-Message sollte CIDRAM senden, wenn Anfragen blockiert werden?
+- Welche HTTP-Statusmeldung sollte CIDRAM senden, wenn Anfragen blockiert werden?
 
 ```
-http_response_header_code───[Standardeinstellung]─[Gesetzliche]─[Verbannt]
-├─200 (200 OK): Wenigsten robust, aber benutzerfreundlichsten. Automatisierte Anfragen
+http_response_header_code───[Standardeinstellung]─[Gesetzlich]─[Verbannt]
+├─200 (200 OK): Am wenigsten robust, aber am benutzerfreundlichsten. Automatisierte Anfragen
 │ werden dies höchstwahrscheinlich als erfolgreich interpretieren. Empfohlen
-│ für non-blockierte Anfragen.
+│ für nicht blockierte Anfragen.
 ├─403 (403 Forbidden (Verboten)): Robuster, aber weniger benutzerfreundlich. Empfohlen für die meisten
 │ allgemeinen Umstände.
-├─410 (410 Gone (Gegangen)): Beim Auflösen von Falsch-Positive können Probleme auftreten, aufgrund
-│ einiger Browser diese Statusmeldung zwischenspeichern und keine
-│ nachfolgenden Anfragen senden, selbst nachdem sie entsperrt wurden. Kann in
-│ einigen Kontexten für bestimmte Arten von Datenverkehr am besten sein.
+├─410 (410 Gone (Gegangen)): Beim Beheben von Falsch-Positiven können Probleme auftreten, weil einige
+│ Browser diese Statusmeldung zwischenspeichern und keine weiteren Anfragen
+│ senden, selbst nachdem der Zugriff wieder freigegeben wurde. Kann in manchen
+│ Kontexten für bestimmte Arten von Datenverkehr am besten geeignet sein.
 ├─418 (418 I'm a teapot (Ich bin eine Teekanne)): Bezieht sich auf einen Aprilscherz (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
 │ rel="noopener noreferrer external" target="_blank">RFC 2324</a>). Es ist
-│ sehr unwahrscheinlich, dass es von einem Client, Bot, Browser, oder anderem
-│ verstanden wird. Zur Unterhaltung und Bequemlichkeit bereitgestellt, aber
-│ nicht allgemein empfohlen.
+│ sehr unwahrscheinlich, dass es von einem Client, Bot, Browser oder
+│ Ähnlichem verstanden wird. Zur Unterhaltung und Bequemlichkeit
+│ bereitgestellt, aber nicht allgemein empfohlen.
 ├─451 (451 Unavailable For Legal Reasons (Aus rechtlichen Gründen nicht verfügbar)): Empfohlen beim Blockieren vor allem aus rechtlichen Gründen. Nicht in
 │ anderen Kontexten empfohlen.
-└─503 (503 Service Unavailable (Dienst nicht verfügbar)): Robustesten, aber wenigsten benutzerfreundlich. Empfohlen wenn Sie
-  angegriffen werden, oder wenn Sie mit extrem hartnäckigem unerwünschtem
-  Datenverkehr umgehen.
+└─503 (503 Service Unavailable (Dienst nicht verfügbar)): Am robustesten, aber am wenigsten benutzerfreundlich. Empfohlen, wenn Sie
+  angegriffen werden oder wenn Sie es mit extrem hartnäckigem unerwünschtem
+  Datenverkehr zu tun haben.
 ```
 
 __1.__ Wenn der „Silent-Modus“ aktiv ist, wird die durch `general➡silent_mode_response_header_code` definierte HTTP-Statusmeldung verwendet (diese hat die höchste Priorität).
 
-__2.__ Wenn die anfordernde Entität aufgrund der Überschreitung des Verstoßlimits verbannt wurde, wird die HTTP-Statusmeldung für „verbannt“ verwendet.
+__2.__ Wenn die anfragende Entität aufgrund der Überschreitung des Verstoßlimits verbannt wurde, wird die HTTP-Statusmeldung für „verbannt“ verwendet.
 
 __3.__ Bei einer Blockierung aufgrund einer Ratenbegrenzung wird 429 verwendet, bei einer Blockierung aufgrund von Ressourcenkonflikten wird die durch `signatures➡conflict_response` definierte HTTP-Statusmeldung verwendet (Ratenbegrenzung und Ressourcenkonflikte haben in diesem Zusammenhang die gleiche Priorität).
 
-__4.__ Bei einer Blockierung aufgrund einer Hilfsregel die eine „Überschreibung für den HTTP-Statuscode“ festlegt, wird diese Überschreibung für den HTTP-Statuscode verwendet.
+__4.__ Bei einer Blockierung aufgrund einer Hilfsregel, die eine „Überschreibung für den HTTP-Statuscode“ festlegt, wird diese Überschreibung für den HTTP-Statuscode verwendet.
 
-__5.__ Bei einer Blockierung aus rechtlichen Gründen (d.h., bei einer Blockierung aufgrund einer benutzerdefinierten Signatur die das Kurzwort „Gesetzliche“ verwendet), wird die HTTP-Statusmeldung für „Gesetzliche“ verwendet.
+__5.__ Bei einer Blockierung aus rechtlichen Gründen (d. h. bei einer Blockierung aufgrund einer benutzerdefinierten Signatur, die das Kurzwort „Gesetzlich“ verwendet), wird die HTTP-Statusmeldung für „Gesetzlich“ verwendet.
 
 __6.__ Für alle anderen blockierten Anfragen wird die HTTP-Statusmeldung für „Standardeinstellung“ verwendet (dies hat die niedrigste Priorität).
 
 ##### „silent_mode“ `[string]`
-- Anstatt die „Zugriff verweigert“ Meldung auszugeben, sollte CIDRAM leise die Zugriffe umleiten? Wenn ja, geben Sie den Speicherort an auf welchen die Zugriffe umgeleitet werden sollen. Wenn nein, diese Variable leer lassen.
+- Soll CIDRAM, anstatt die „Zugriff verweigert“-Meldung auszugeben, die Zugriffe stillschweigend umleiten? Wenn ja, geben Sie den Ort an, an den die Zugriffe umgeleitet werden sollen. Wenn nein, lassen Sie diese Variable leer.
 
 ##### „silent_mode_response_header_code“ `[int]`
-- Welche HTTP-Status-Message sollte CIDRAM senden, wenn blockierte Zugriffsversuche stillschweigend umgeleitet werden?
+- Welche HTTP-Statusmeldung sollte CIDRAM senden, wenn blockierte Zugriffsversuche stillschweigend umgeleitet werden?
 
 ```
 silent_mode_response_header_code
-├─301 (301 Moved Permanently (Dauerhaft umgezogen)): Weist den Client an, dass die Weiterleitung DAUERHAFT ist, und die
-│ Anfragemethode der Weiterleitung KANN sich von der der ursprünglichen
-│ Anfrage unterscheiden.
-├─302 (302 Found (Gefunden)): Weist den Client an, dass die Weiterleitung TEMPORÄR ist, und die
-│ Anfragemethode der Weiterleitung KANN sich von der der ursprünglichen
-│ Anfrage unterscheiden.
-├─307 (307 Temporary Redirect (Temporäre Weiterleitung)): Weist den Client an, dass die Weiterleitung TEMPORÄR ist, und die
-│ Anfragemethode der Weiterleitung kann NICHT sich von der der ursprünglichen
-│ Anfrage unterscheiden.
-└─308 (308 Permanent Redirect (Permanente Weiterleitung)): Weist den Client an, dass die Weiterleitung DAUERHAFT ist, und die
-  Anfragemethode der Weiterleitung kann NICHT sich von der der ursprünglichen
-  Anfrage unterscheiden.
+├─301 (301 Moved Permanently (Dauerhaft umgezogen)): Weist den Client an, dass die Weiterleitung DAUERHAFT ist und dass sich die
+│ Anfragemethode der Weiterleitung von der der ursprünglichen Anfrage
+│ unterscheiden KANN.
+├─302 (302 Found (Gefunden)): Weist den Client an, dass die Weiterleitung TEMPORÄR ist und dass sich die
+│ Anfragemethode der Weiterleitung von der der ursprünglichen Anfrage
+│ unterscheiden KANN.
+├─307 (307 Temporary Redirect (Temporäre Weiterleitung)): Weist den Client an, dass die Weiterleitung TEMPORÄR ist und dass sich die
+│ Anfragemethode der Weiterleitung von der der ursprünglichen Anfrage NICHT
+│ unterscheiden DARF.
+└─308 (308 Permanent Redirect (Permanente Weiterleitung)): Weist den Client an, dass die Weiterleitung DAUERHAFT ist und dass sich die
+  Anfragemethode der Weiterleitung von der der ursprünglichen Anfrage NICHT
+  unterscheiden DARF.
 ```
 
-Egal was wir dem Client sagen, Es ist wichtig zu bedenken, dass wir letztendlich keine Kontrolle darüber haben, was der Client tut, und es gibt keine Garantie dafür, dass der Client unseren Anweisungen Folge leistet.
+Unabhängig davon, was wir dem Client mitteilen: Es ist wichtig zu bedenken, dass wir letztendlich keine Kontrolle darüber haben, was der Client tut, und dass es keine Garantie dafür gibt, dass der Client unseren Anweisungen Folge leistet.
 
 ##### „lang“ `[string]`
 - Gibt die Standardsprache für CIDRAM an.
@@ -616,10 +616,10 @@ lang
 ```
 
 ##### „lang_override“ `[bool]`
-- Nach HTTP_ACCEPT_LANGUAGE lokalisieren wann möglich? True = Ja [Standardeinstellung]; False = Nein.
+- Wenn möglich, nach HTTP_ACCEPT_LANGUAGE lokalisieren? True = Ja [Standardeinstellung]; False = Nein.
 
 ##### „numbers“ `[string]`
-- Wie willst du Nummern anzeigen? Wählen Sie das Beispiel aus, das Ihnen am besten entspricht.
+- Wie sollen Zahlen angezeigt werden? Wählen Sie das Beispiel aus, das Ihnen am besten entspricht.
 
 ```
 numbers
@@ -670,10 +670,10 @@ numbers
 ```
 
 ##### „emailaddr“ `[string]`
-- Wenn Sie möchten, können Sie hier eine E-Mail-Adresse angeben, um den Benutzern zu geben wenn sie blockiert sind, für Unterstützung im Falle dass sie versehentlich oder im Fehler blockiert sind. WARNUNG: Jede E-Mail-Adresse die Sie hier angeben wird sicherlich durch Spambots erworben werden im Zuge ihrer Verwendung hier, und so, es wird dringend empfohlen, wenn Sie hier eine E-Mail-Adresse angeben, dass die E-Mail-Adresse die Sie hier angeben, eine Einwegadresse ist, und/oder eine Adresse die Sie nichts dagegen haben Spam (mit anderen Worten, möchten Sie wahrscheinlich nicht Ihre primären persönlichen oder primären geschäftlichen E-Mail-Adressen verwenden).
+- Wenn Sie möchten, können Sie hier eine E-Mail-Adresse angeben, die Benutzern genannt wird, wenn sie blockiert sind, damit sie Unterstützung erhalten, falls sie versehentlich oder irrtümlich blockiert wurden. WARNUNG: Jede E-Mail-Adresse, die Sie hier angeben, wird mit Sicherheit von Spambots erfasst werden, weil sie hier verwendet wird. Daher wird dringend empfohlen, dass es sich bei der hier angegebenen Adresse um eine Einwegadresse handelt und/oder um eine Adresse, bei der Spam Sie nicht stört (mit anderen Worten: Sie sollten wahrscheinlich nicht Ihre primäre private oder geschäftliche E-Mail-Adresse verwenden).
 
 ##### „emailaddr_display_style“ `[string]`
-- Wie möchten Sie die E-Mail-Adresse für die Nutzer anzeigen?
+- Wie möchten Sie die E-Mail-Adresse für die Benutzer anzeigen?
 
 ```
 emailaddr_display_style
@@ -682,7 +682,7 @@ emailaddr_display_style
 ```
 
 ##### „default_dns“ `[string]`
-- Eine Liste von DNS-Servern, die für Hostnamen-Lookups verwendet werden sollen. ACHTUNG: Ändern Sie diesen Wert nur, wenn Sie wissen, was Sie tun!
+- Eine Liste von DNS-Servern, die für Hostnamen-Abfragen verwendet werden sollen. ACHTUNG: Ändern Sie diesen Wert nur, wenn Sie wissen, was Sie tun!
 
 __FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.de.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="de-DE">Was kann ich für „default_dns“ verwenden?</a>*
 
@@ -698,7 +698,7 @@ default_algo
 ```
 
 ##### „statistics“ `[string]`
-- Kontrollen für welche statistischen Informationen nachverfolgt werden sollen.
+- Einstellungen dafür, welche statistischen Informationen nachverfolgt werden sollen.
 
 ```
 statistics───[IPv4]─[IPv6]─[Andere]
@@ -706,33 +706,33 @@ statistics───[IPv4]─[IPv6]─[Andere]
 ├─Banned ("Anfragen verbannt")
 ├─Passed ("Anfragen erlaubt")
 ├─ReportOK ("An externe APIs gemeldete Anfragen – OK")
-└─ReportFailed ("An externe APIs gemeldete Anfragen – Gescheitert")
+└─ReportFailed ("An externe APIs gemeldete Anfragen – Fehlgeschlagen")
 ```
 
-Hinweis: Ob Statistiken für Hilfsregeln verfolgt werden sollen, kann auf der Seite „Hilfsregeln“ kontrolliert werden.
+Hinweis: Ob Statistiken für Hilfsregeln verfolgt werden sollen, kann auf der Seite „Hilfsregeln“ festgelegt werden.
 
 ##### „statistics_captchas“ `[string]`
-- Kontrollen für welche statistischen Informationen für CAPTCHAs nachverfolgt werden sollen.
+- Einstellungen dafür, welche statistischen Informationen für CAPTCHAs nachverfolgt werden sollen.
 
 ```
-statistics_captchas───[Gescheitert]─[Bestanden]─[Serviert]
+statistics_captchas───[Fehlgeschlagen]─[Bestanden]─[Angezeigt]
 ├─HCaptcha ("hCaptcha")
 ├─FriendlyCaptcha ("Friendly Captcha")
 └─CloudflareTurnstile ("Cloudflare Turnstile")
 ```
 
-Hinweis: Ob Statistiken für Hilfsregeln verfolgt werden sollen, kann auf der Seite „Hilfsregeln“ kontrolliert werden.
+Hinweis: Ob Statistiken für Hilfsregeln verfolgt werden sollen, kann auf der Seite „Hilfsregeln“ festgelegt werden.
 
 ##### „force_hostname_lookup“ `[bool]`
-- Hostnamen-Suchen werden normalerweise auf einer „wie benötigt“-Basis durchgeführt, können jedoch für alle Anforderungen erzwungen werden. Dies kann nützlich sein, um detailliertere Informationen in der Protokolldateien bereitzustellen, aber auch kann sich leicht negativ auf die Performance auswirken. Erzwinge Hostnamen-Suche? True = Ja; False = Nein [Standardeinstellung].
+- Hostnamen-Abfragen werden normalerweise nach Bedarf durchgeführt, können aber für alle Anfragen erzwungen werden. Dies kann nützlich sein, um detailliertere Informationen in den Protokolldateien bereitzustellen, kann sich aber auch leicht negativ auf die Performance auswirken. Hostnamen-Abfragen erzwingen? True = Ja; False = Nein [Standardeinstellung].
 
 ##### „allow_gethostbyaddr_lookup“ `[bool]`
-- gethostbyaddr-Suche erlauben, wenn UDP nicht verfügbar ist? True = Ja [Standardeinstellung]; False = Nein.
+- gethostbyaddr-Abfrage erlauben, wenn UDP nicht verfügbar ist? True = Ja [Standardeinstellung]; False = Nein.
 
-Hinweis: IPv6-Lookups funktionieren auf einigen 32-Bit-Systemen möglicherweise nicht richtig.
+Hinweis: IPv6-Abfragen funktionieren auf einigen 32-Bit-Systemen möglicherweise nicht richtig.
 
 ##### „disabled_channels“ `[string]`
-- Dies kann verwendet werden, um zu verhindern, dass CIDRAM beim Senden von Anforderungen bestimmte Kanäle verwendet (z.B., beim Aktualisieren, beim Abrufen von Komponentenmetadaten, u.s.w.).
+- Dies kann verwendet werden, um zu verhindern, dass CIDRAM beim Senden von Anfragen bestimmte Kanäle verwendet (z. B. beim Aktualisieren, beim Abrufen von Komponentenmetadaten, usw.).
 
 ```
 disabled_channels
@@ -743,35 +743,35 @@ disabled_channels
 ```
 
 ##### „request_proxy“ `[string]`
-- Wenn Sie möchten dass ausgehende Anfragen über einen Proxy gesendet werden, geben Sie diesen Proxy hier an. Wenn nicht, lassen Sie dieses Feld leer.
+- Wenn Sie möchten, dass ausgehende Anfragen über einen Proxy gesendet werden, geben Sie diesen Proxy hier an. Wenn nicht, lassen Sie dieses Feld leer.
 
 ##### „request_proxyauth“ `[string]`
-- Wenn Sie ausgehende Anfragen über einen Proxy senden und dieser Proxy einen Benutzernamen und ein Passwort erfordert, geben Sie diesen Benutzernamen und dieses Passwort hier an (z.B., `user:pass`). Wenn nicht, lassen Sie dieses Feld leer.
+- Wenn Sie ausgehende Anfragen über einen Proxy senden und dieser Proxy einen Benutzernamen und ein Passwort erfordert, geben Sie diesen Benutzernamen und dieses Passwort hier an (z. B. `user:pass`). Wenn nicht, lassen Sie dieses Feld leer.
 
 ##### „default_timeout“ `[int]`
-- Standardzeitlimit für externe Anforderungen? Standardeinstellung = 12 Sekunden.
+- Standardzeitlimit für externe Anfragen? Standardeinstellung = 12 Sekunden.
 
 ##### „sensitive“ `[string]`
-- Eine Liste von Pfaden die als vertrauliche Seiten betrachtet werden sollen. Jeder aufgelistete Pfad wird bei Bedarf mit dem rekonstruierten URI verglichen. Ein Pfad, der mit einem Schrägstrich beginnt, wird als Literal behandelt und ab der Pfadkomponente der Anforderung abgeglichen. Andernfalls wird ein Pfad, der mit einem nicht alphanumerischen Zeichen beginnt, und mit demselben Zeichen (oder demselben Zeichen plus einem optionalen „i“-Flag) endet, als regulärer Ausdruck behandelt. Jede andere Art von Pfad wird als Literal behandelt, und kann mit jedem Teil des URI abgeglichen. Ob ein Pfad als sensible Seite betrachtet wird, kann sich auf das Verhalten einiger Module auswirken, aber hat ansonsten keine Auswirkungen.
+- Eine Liste von Pfaden, die als sensible Seiten betrachtet werden sollen. Jeder aufgelistete Pfad wird bei Bedarf mit dem rekonstruierten URI verglichen. Ein Pfad, der mit einem Schrägstrich beginnt, wird als Literal behandelt und ab der Pfadkomponente der Anfrage abgeglichen. Andernfalls wird ein Pfad, der mit einem nicht alphanumerischen Zeichen beginnt, und mit demselben Zeichen (oder demselben Zeichen plus einem optionalen „i“-Flag) endet, als regulärer Ausdruck behandelt. Jede andere Art von Pfad wird als Literal behandelt, und kann mit jedem Teil des URI abgeglichen werden. Ob ein Pfad als sensible Seite betrachtet wird, kann sich auf das Verhalten einiger Module auswirken, hat aber ansonsten keine Auswirkungen.
 
 ##### „email_notification_address“ `[string]`
-- Wenn Sie Benachrichtigungen von CIDRAM per E-Mail wünschen, z.B., wenn bestimmte Hilfsregeln ausgelöst werden, hier können Sie die Empfängeradresse für diese Benachrichtigungen angeben.
+- Wenn Sie Benachrichtigungen von CIDRAM per E-Mail wünschen, z. B. wenn bestimmte Hilfsregeln ausgelöst werden, können Sie hier die Empfängeradresse für diese Benachrichtigungen angeben.
 
 ##### „email_notification_name“ `[string]`
-- Wenn Sie Benachrichtigungen von CIDRAM per E-Mail wünschen, z.B., wenn bestimmte Hilfsregeln ausgelöst werden, hier können Sie den Empfängernamen für diese Benachrichtigungen angeben.
+- Wenn Sie Benachrichtigungen von CIDRAM per E-Mail wünschen, z. B. wenn bestimmte Hilfsregeln ausgelöst werden, können Sie hier den Empfängernamen für diese Benachrichtigungen angeben.
 
 ##### „email_notification_when“ `[string]`
-- Wann sollen Benachrichtigungen nach der Generierung gesendet werden.
+- Wann sollen Benachrichtigungen nach ihrer Erzeugung gesendet werden?
 
 ```
 email_notification_when
 ├─Immediately ("Sofort.")
-├─After24Hours ("Nach 24 Stunden, gebündelt (oder bei manueller Auslösung, z.B., über Cron).")
-└─ManuallyOnly ("Nur bei manueller Auslösung (z.B., über Cron).")
+├─After24Hours ("Nach 24 Stunden, gebündelt (oder bei manueller Auslösung, z. B. über Cron).")
+└─ManuallyOnly ("Nur bei manueller Auslösung (z. B. über Cron).")
 ```
 
 #### „components“ (Kategorie)
-Konfiguration zur Aktivierung und Deaktivierung der von CIDRAM verwendeten Komponenten. Wird normalerweise von der Update-Seite ausgefüllt, aber kann auch von hier aus verwaltet werden, um eine genauere Kontrolle zu haben und für benutzerdefinierte Komponenten die von der Update-Seite nicht erkannt werden.
+Konfiguration zur Aktivierung und Deaktivierung der von CIDRAM verwendeten Komponenten. Wird normalerweise von der Update-Seite ausgefüllt, kann aber auch von hier aus verwaltet werden, für eine genauere Kontrolle und für benutzerdefinierte Komponenten, die von der Update-Seite nicht erkannt werden.
 
 ##### „ipv4“ `[string]`
 - IPv4-Signaturdateien.
@@ -783,83 +783,83 @@ Konfiguration zur Aktivierung und Deaktivierung der von CIDRAM verwendeten Kompo
 - Module.
 
 ##### „imports“ `[string]`
-- Importe. Wird normalerweise verwendet um die Konfigurationsinformationen einer Komponente an CIDRAM zu liefern.
+- Importe. Wird normalerweise verwendet, um die Konfigurationsinformationen einer Komponente an CIDRAM zu liefern.
 
 ##### „events“ `[string]`
-- Ereignishandler. Wird normalerweise verwendet um das interne Verhalten von CIDRAM zu ändern oder um zusätzliche Funktionen bereitzustellen.
+- Ereignishandler. Wird normalerweise verwendet, um das interne Verhalten von CIDRAM zu ändern oder um zusätzliche Funktionen bereitzustellen.
 
 #### „logging“ (Kategorie)
-Konfiguration im Zusammenhang mit der Protokollierung (mit Ausnahme der Konfiguration die für andere Kategorien gilt).
+Konfiguration im Zusammenhang mit der Protokollierung (mit Ausnahme der Konfiguration, die für andere Kategorien gilt).
 
 ##### „standard_log“ `[string]`
-- Name einer Datei in welcher Menschenlesbar alle blockierten zugriffsversuche protokolliert werden. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
+- Name einer Datei, in der alle blockierten Zugriffsversuche in menschenlesbarer Form protokolliert werden. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
 
-Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
+Nützlicher Tipp: Sie können dem Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
 
 ##### „apache_style_log“ `[string]`
-- Name einer Apache-Stil-Datei in welcher alle blockierten zugriffsversuche protokolliert werden. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
+- Name einer Datei im Apache-Stil, in der alle blockierten Zugriffsversuche protokolliert werden. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
 
-Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
+Nützlicher Tipp: Sie können dem Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
 
 ##### „serialised_log“ `[string]`
-- Name einer Datei zu protokollieren alle blockierten Zugriffsversuche (Format ist serialisiert). Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
+- Name einer Datei, in der alle blockierten Zugriffsversuche protokolliert werden (Format ist serialisiert). Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
 
-Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
+Nützlicher Tipp: Sie können dem Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
 
 ##### „error_log“ `[string]`
-- Einer Datei zum Protokollieren aller erkannten Fehler, die nicht schwerwiegend sind. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
+- Eine Datei zum Protokollieren aller erkannten Fehler, die nicht schwerwiegend sind. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
 
-Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
+Nützlicher Tipp: Sie können dem Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
 
 ##### „outbound_request_log“ `[string]`
-- Eine Datei zum Protokollieren der Ergebnisse aller ausgehenden Anforderungen. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
+- Eine Datei zum Protokollieren der Ergebnisse aller ausgehenden Anfragen. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
 
-Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
+Nützlicher Tipp: Sie können dem Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
 
 ##### „report_log“ `[string]`
 - Eine Datei zum Protokollieren aller an externe APIs gesendeten Berichte. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
 
-Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
+Nützlicher Tipp: Sie können dem Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
 
 ##### „truncate“ `[string]`
-- Protokolldateien kürzen wenn diese eine bestimmte Größe erreichen? Wert ist die maximale Größe in B/KB/MB/GB/TB, die eine Protokolldatei erreichen kann, bevor sie gekürtzt wird. Der Standardwert von 0KB deaktiviert die Kürzung (Protokolldateien können unbegrenzt wachsen). Beachten: Gilt für einzelne Protokolldateien! Die Größe der Protokolldateien gilt nicht in der Summe aller Protokolldateien.
+- Protokolldateien kürzen, wenn diese eine bestimmte Größe erreichen? Der Wert ist die maximale Größe in B/KB/MB/GB/TB, die eine Protokolldatei erreichen kann, bevor sie gekürzt wird. Der Standardwert von 0KB deaktiviert die Kürzung (Protokolldateien können unbegrenzt wachsen). Hinweis: Gilt für einzelne Protokolldateien! Die Gesamtgröße aller Protokolldateien wird nicht berücksichtigt.
 
 ##### „log_rotation_limit“ `[int]`
-- Die Protokollrotation begrenzt die Anzahl der Protokolldateien, die gleichzeitig vorhanden sein dürfen. Wenn neue Protokolldateien erstellt werden, und wenn die Gesamtzahl der Protokolldateien den angegebenen Limit überschreitet, wird die angegebene Aktion ausgeführt. Sie können hier das gewünschte Limit angeben. Ein Wert von 0 deaktiviert die Protokollrotation.
+- Die Protokollrotation begrenzt die Anzahl der Protokolldateien, die gleichzeitig vorhanden sein dürfen. Wenn neue Protokolldateien erstellt werden, und wenn die Gesamtzahl der Protokolldateien das angegebene Limit überschreitet, wird die angegebene Aktion ausgeführt. Sie können hier das gewünschte Limit angeben. Ein Wert von 0 deaktiviert die Protokollrotation.
 
 ##### „log_rotation_action“ `[string]`
-- Die Protokollrotation begrenzt die Anzahl der Protokolldateien, die gleichzeitig vorhanden sein sollten. Wenn neue Protokolldateien erstellt werden, und wenn die Gesamtzahl der Protokolldateien den angegebenen Limit überschreitet, wird die angegebene Aktion ausgeführt. Sie können hier die gewünschte Aktion angeben.
+- Die Protokollrotation begrenzt die Anzahl der Protokolldateien, die gleichzeitig vorhanden sein sollten. Wenn neue Protokolldateien erstellt werden, und wenn die Gesamtzahl der Protokolldateien das angegebene Limit überschreitet, wird die angegebene Aktion ausgeführt. Sie können hier die gewünschte Aktion angeben.
 
 ```
 log_rotation_action
-├─Delete ("Löschen Sie die ältesten Protokolldateien, bis das Limit nicht mehr überschritten wird.")
-└─Archive ("Zuerst archivieren, und dann löschen Sie die ältesten Protokolldateien, bis das Limit nicht mehr überschritten wird.")
+├─Delete ("Die ältesten Protokolldateien löschen, bis das Limit nicht mehr überschritten wird.")
+└─Archive ("Zuerst archivieren und dann die ältesten Protokolldateien löschen, bis das Limit nicht mehr überschritten wird.")
 ```
 
 ##### „log_banned_ips“ `[bool]`
 - Sollen auch blockierte Anfragen von verbannten IPs protokolliert werden? True = Ja [Standardeinstellung]; False = Nein.
 
 ##### „log_sanitisation“ `[bool]`
-- Wenn Sie die Frontend Protokolldateien-Seite verwenden, um Protokolldaten anzuzeigen, saniert CIDRAM die Protokolldaten vor der Anzeige, um Benutzer vor XSS-Angriffen und anderen potenziellen Bedrohungen zu schützen, die Protokolldaten enthalten könnten. Standardmäßig werden Daten während der Protokollierung jedoch nicht saniert. Dadurch wird sichergestellt, dass die Protokolldaten genau aufbewahrt werden, um eine eventuell erforderliche heuristische oder forensische Analyse zu unterstützen. Falls jedoch ein Benutzer versucht, Protokolldaten mit externen Werkzeuge zu lesen, und wenn diese externen Werkzeuge keinen eigenen Sanierungsprozess durchführen, der Benutzer könnte XSS-Angriffen ausgesetzt sein. Bei Bedarf können Sie das Standardverhalten mithilfe dieser Konfigurationsanweisung ändern. True = Sanieren der Daten, wenn der Daten protokolliert (Daten werden weniger genau aufbewahrt, jedoch das XSS-Risiko ist geringer). False = Sanieren der Daten nicht, wenn der Daten protokolliert (Daten werden genauer aufbewahrt, jedoch das XSS-Risiko ist höher) [Standardeinstellung].
+- Wenn Sie die Frontend-Protokolldateien-Seite verwenden, um Protokolldaten anzuzeigen, saniert CIDRAM die Protokolldaten vor der Anzeige, um Benutzer vor XSS-Angriffen und anderen potenziellen Bedrohungen zu schützen, die Protokolldaten enthalten könnten. Standardmäßig werden Daten während der Protokollierung jedoch nicht saniert. Dadurch wird sichergestellt, dass die Protokolldaten genau aufbewahrt werden, um eine eventuell erforderliche heuristische oder forensische Analyse zu unterstützen. Falls jedoch ein Benutzer versucht, Protokolldaten mit externen Werkzeugen zu lesen, und diese Werkzeuge keinen eigenen Sanierungsprozess durchführen, könnte der Benutzer XSS-Angriffen ausgesetzt sein. Bei Bedarf können Sie das Standardverhalten mithilfe dieser Konfigurationsanweisung ändern. True = Daten werden bei der Protokollierung saniert (Daten werden weniger genau aufbewahrt, aber das XSS-Risiko ist geringer). False = Daten werden bei der Protokollierung nicht saniert (Daten werden genauer aufbewahrt, aber das XSS-Risiko ist höher) [Standardeinstellung].
 
 #### „frontend“ (Kategorie)
-Konfiguration für das Front-End.
+Konfiguration für das Frontend.
 
 ##### „frontend_log“ `[string]`
-- Datei für die Protokollierung von Frontend Anmelde-Versuchen. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
+- Datei für die Protokollierung von Frontend-Anmeldeversuchen. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
 
-Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
+Nützlicher Tipp: Sie können dem Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
 
 ##### „signatures_update_event_log“ `[string]`
-- Einer Datei zum Protokollieren wenn Signaturen über das Front-End aktualisiert werden. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
+- Eine Datei zum Protokollieren, wenn Signaturen über das Frontend aktualisiert werden. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
 
-Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
+Nützlicher Tipp: Sie können dem Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
 
 ##### „max_login_attempts“ `[int]`
-- Maximale Anzahl der Versucht zum Anmelden (Frontend). Standardeinstellung = 5.
+- Maximale Anzahl von Anmeldeversuchen (Frontend). Standardeinstellung = 5.
 
 ##### „theme“ `[string]`
-- Thema für das Front-End zu verwenden.
+- Für das Frontend zu verwendendes Thema.
 
 ```
 theme
@@ -875,7 +875,7 @@ theme
 ```
 
 ##### „theme_mode“ `[string]`
-- Der Modus für das Thema für das Front-End zu verwenden.
+- Für das Thema des Frontends zu verwendender Modus.
 
 ```
 theme_mode
@@ -887,93 +887,91 @@ theme_mode
 - Schriftvergrößerung. Standardeinstellung = 1.
 
 ##### „custom_header“ `[string]`
-- Als HTML ganz am Anfang aller Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
+- Wird als HTML ganz am Anfang aller Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte oder Ähnliches einfügen möchten.
 
 ##### „custom_footer“ `[string]`
-- Als HTML ganz am Unten aller Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten einen rechtlichen Hinweis, einen Kontaktlink, Geschäftsinformationen, oder ähnliches einfügen möchten.
+- Wird als HTML ganz unten in alle Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten einen rechtlichen Hinweis, einen Kontaktlink, Geschäftsinformationen oder Ähnliches einfügen möchten.
 
 ##### „remotes“ `[string]`
-- Eine Liste der Adressen an denen der Updater Komponenten-Metadaten abruft. Dies muss möglicherweise beim Upgrade auf eine neue Hauptversion oder beim Erwerb einer neuen Quelle für Aktualisierungen angepasst werden, aber sollte unter normalen Umständen in Ruhe gelassen werden.
+- Eine Liste der Adressen, von denen der Updater Komponentenmetadaten abruft. Dies muss möglicherweise beim Upgrade auf eine neue Hauptversion oder beim Erwerb einer neuen Quelle für Aktualisierungen angepasst werden, sollte aber unter normalen Umständen unverändert bleiben.
 
 ##### „enable_two_factor“ `[bool]`
 - Diese Direktive bestimmt, ob 2FA für Frontend-Konten verwendet werden soll.
 
 #### „signatures“ (Kategorie)
-Konfiguration für Signaturen, Signaturdateien, Module, u.s.w.
+Konfiguration für Signaturen, Signaturdateien, Module, usw.
 
 ##### „shorthand“ `[string]`
-- Kontrollen für was mit einer Anfrage zu tun wenn es gibt eine positive Übereinstimmung mit einer Signatur die die angegebenen Kurzwörter verwendet.
+- Einstellungen dafür, was mit einer Anfrage geschehen soll, wenn sie mit einer Signatur übereinstimmt, die die angegebenen Kurzwörter verwendet.
 
 ```
-shorthand───[Blockieren es.]─[Profilieren es.]─[Wenn blockiert, Ausgabevorlage unterdrücken.]
+shorthand───[Blockieren?]─[Profilieren?]─[Wenn blockiert, Ausgabevorlage unterdrücken.]
 ├─Attacks ("Angriffe")
 ├─Bogon ("⁰ Bogon-IP")
 ├─Cloud ("Cloud-Service")
 ├─Generic ("Generisches")
-├─Legal ("¹ Gesetzliche")
+├─Legal ("¹ Gesetzlich")
 ├─Malware ("Malware")
 ├─Proxy ("² Proxy-Service")
 ├─Spam ("Spam")
 ├─Banned ("³ Verbannt")
 ├─BadIP ("³ Ungültige IP")
-├─RL ("³ Rate begrenzt")
+├─RL ("³ Ratenbegrenzung")
 ├─Conflict ("³ Konflikt")
 └─Other ("⁴ Andere")
 ```
 
 __0.__ Wenn Ihre Website Zugriff über LAN oder localhost benötigt, blockieren Sie dies nicht. Andernfalls können Sie dies blockieren.
 
-__1.__ Keine der Standard-Signaturdateien verwendet dies, aber es wird trotzdem unterstützt für in dem Fall es für einige Benutzer nützlich sein könnte.
+__1.__ Keine der Standard-Signaturdateien verwendet dies, aber es wird trotzdem unterstützt, falls es für einige Benutzer nützlich sein könnte.
 
-__2.__ Wenn Sie möchten dass Benutzer können über Proxys auf Ihre Website zugreifen können, blockieren Sie dies nicht. Andernfalls können Sie dies blockieren.
+__2.__ Wenn Sie möchten, dass Benutzer über Proxys auf Ihre Website zugreifen können, blockieren Sie dies nicht. Andernfalls können Sie dies blockieren.
 
 __3.__ Die direkte Verwendung in Signaturen wird nicht unterstützt, aber es kann unter bestimmten Umständen auf andere Weise aufgerufen werden.
 
-__4.__ Dies bezieht auf Fälle, in denen Kurzwörter überhaupt nicht verwendet werden, oder von CIDRAM nicht erkannt werden.
+__4.__ Dies bezieht sich auf Fälle, in denen Kurzwörter überhaupt nicht verwendet werden oder von CIDRAM nicht erkannt werden.
 
-__Eine pro Signature.__ Eine Signatur kann mehrere Profile aufrufen, aber kann nur ein Kurzwort verwenden. Es ist möglich dass mehrere Kurzwörter geeignet sind, aber da nur eines verwendet werden kann, wir bemühen immer nur das geeignetste zu verwenden.
+__Eine pro Signature.__ Eine Signatur kann mehrere Profile aufrufen, aber nur ein Kurzwort verwenden. Es ist möglich, dass mehrere Kurzwörter geeignet sind, aber da nur eines verwendet werden kann, bemühen wir uns immer, nur das geeignetste zu verwenden.
 
-__Priorität.__ Eine ausgewählte Option hat immer Vorrang vor eine nicht ausgewählte Option. Wenn beispielsweise mehrere Kurzwörter im Spiel sind, aber nur eines davon als blockiert festgelegt ist, die Anfrage trotzdem blockiert wird sein.
+__Priorität.__ Eine ausgewählte Option hat immer Vorrang vor einer nicht ausgewählten Option. Wenn beispielsweise mehrere Kurzwörter im Spiel sind, aber nur eines davon als blockiert festgelegt ist, wird die Anfrage trotzdem blockiert.
 
-__Menschliche Endpunkte und Cloud-Service.__ Cloud-Service können sich auf Webhosting-Anbieter, Serverfarmen, Rechenzentren, oder eine Reihe anderer Dinge beziehen. Menschliche Endpunkt bezieht sich auf die Mittel mit denen ein Mensch auf das Internet zugreift, beispielsweise über einen Internetdienstanbieter. Ein Netzwerk bietet normalerweise nur eine oder das andere, aber manchmal bietet beides. Wir bemühen potenzielle menschliche Endpunkte niemals als Cloud-Service zu identifizieren. Daher ein Cloud-Service als etwas anderes identifiziert werden kann wenn sein Bereiche von bekannten menschlichen Endpunkten geteilt wird. Ebenso, wir bemühen immer zum Cloud-Service, deren Bereiche mit keiner bekannten Menschlichen-Endpunkten geteilt werden, als Cloud-Service zu identifizieren. Daher eine Anfrage explizit als Cloud-Service identifizierte, wahrscheinlich ihren Bereich geteilt wird mit keiner bekannten menschlichen Endpunkten. Ebenso, eine Anfrage explizit als Angriffe oder Spam Risiko identifiziert wurde wahrscheinlich ihren Bereich doch teilt. Das Internet ist jedoch ständig in Bewegung, die Zwecke von Netzwerken ändern sich im Laufe der Zeit, und Bereiche werden ständig gekauft oder verkauft, also bleiben Sie aufmerksam und wachsam in Bezug auf Falsch-Positive.
+__Menschliche Endpunkte und Cloud-Service.__ Cloud-Services können sich auf Webhosting-Anbieter, Serverfarmen, Rechenzentren oder eine Reihe anderer Dinge beziehen. Menschliche Endpunkte beziehen sich auf die Mittel, mit denen ein Mensch auf das Internet zugreift, beispielsweise über einen Internetdienstanbieter. Ein Netzwerk bietet normalerweise nur das eine oder das andere, manchmal aber auch beides. Wir bemühen uns, potenzielle menschliche Endpunkte niemals als Cloud-Service zu identifizieren. Daher kann ein Cloud-Service als etwas anderes identifiziert werden, wenn seine Bereiche mit bekannten menschlichen Endpunkten geteilt werden. Ebenso bemühen wir uns, Cloud-Services, deren Bereiche mit keinen bekannten menschlichen Endpunkten geteilt werden, immer als Cloud-Service zu identifizieren. Wurde eine Anfrage daher ausdrücklich als Cloud-Service identifiziert, teilt sie ihren Bereich wahrscheinlich mit keinen bekannten menschlichen Endpunkten. Ebenso teilt eine Anfrage, die ausdrücklich als Angriff oder Spam identifiziert wurde, ihren Bereich wahrscheinlich doch. Das Internet ist jedoch ständig in Bewegung, die Zwecke von Netzwerken ändern sich im Laufe der Zeit, und Bereiche werden ständig gekauft oder verkauft. Bleiben Sie daher aufmerksam und wachsam in Bezug auf Falsch-Positive.
 
 ##### „default_tracktime“ `[string]`
-- Die Dauer für die IP-Adressen getrackt werden sollen. Standardeinstellung = 7d0°0′0″ (1 Woche).
+- Die Dauer, für die IP-Adressen getrackt werden sollen. Standardeinstellung = 7d0°0′0″ (1 Woche).
 
 ##### „infraction_limit“ `[int]`
-- Maximale Anzahl von Verstöße, die eine IP zulassen darf, bevor sie durch IP-Tracking verbannt ist. Standardeinstellung = 10.
+- Maximale Anzahl von Verstößen, die eine IP ansammeln darf, bevor sie durch IP-Tracking verbannt wird. Standardeinstellung = 10.
 
 ##### „tracking_override“ `[bool]`
-- Sollten Module erlaubt sein Tracking-Optionen zu überschreiben? True = Ja [Standardeinstellung]; False = Nein.
+- Sollen Module die Tracking-Optionen überschreiben dürfen? True = Ja [Standardeinstellung]; False = Nein.
 
 ##### „conflict_response“ `[int]`
-- Wenn es zu viele gleichzeitige Versuche gibt auf dieselben Ressourcen zuzugreifen (z.B., gleichzeitige Anforderungen an mehrere PHP-Prozesse auf demselben Computer für dieselben Ressourcen), können einige dieser Versuche fehlschlagen. In dem seltenen und unwahrscheinlichen Fall dass Signaturdateien oder Module hiervon betroffen sind, kann CIDRAM möglicherweise keine wirksame Entscheidung über die Anfrage treffen. Wenn dies geschieht, sollte die Anforderung blockiert werden, und welche HTTP-Statusmeldung sollte CIDRAM senden?
+- Wenn zu viele gleichzeitige Versuche unternommen werden, auf dieselben Ressourcen zuzugreifen (z. B. gleichzeitige Anfragen an mehrere PHP-Prozesse auf demselben Computer für dieselben Ressourcen), können einige dieser Versuche fehlschlagen. Sollten in dem seltenen und unwahrscheinlichen Fall Signaturdateien oder Module davon betroffen sein, kann CIDRAM möglicherweise keine wirksame Entscheidung über die Anfrage treffen. Falls dies geschieht: Soll die Anfrage blockiert werden, und welche HTTP-Statusmeldung soll CIDRAM senden?
 
 ```
 conflict_response
-├─0 (Blockieren die Anfrage nicht.): Wenn Sie es vorziehen dass Anfragen nur dann blockiert werden wenn Sie
-│ sicher dass sie bösartig sind, oder wenn Sie auf Nummer sicher in Bezug auf
-│ Falsche-Positives möchten (auf Kosten dessen, dass gelegentlich
-│ unerwünschter Datenverkehr durchkommt), wählen Sie diese. Wenn Sie es
-│ vorziehen dass Anfragen blockiert werden wenn Sie nicht sicher ob sie
-│ harmlos sind, oder wenn Sie möchten lieber wachsam bleiben (auf Kosten
-│ gelegentlicher Falsche-Positives), wählen Sie eine der anderen verfügbaren
-│ Optionen.
-├─409 (409 Konflikt): Empfohlen für Ressourcenkonflikte (z.B., Zusammenführungskonflikte,
-│ Dateizugriffskonflikte, u.s.w.). Nicht in anderen Kontexten empfohlen.
-└─429 (429 Too Many Requests (Zu viele Anfragen)): Empfohlen zur Ratenbegrenzung, beim Umgang mit DDoS-Angriffen, und zur
-  Verhinderung von Netzüberschwemmungen. Nicht in anderen Kontexten
-  empfohlen.
+├─0 (Die Anfrage nicht blockieren.): Wenn Sie bevorzugen, dass Anfragen nur dann blockiert werden, wenn sicher
+│ ist, dass sie bösartig sind, oder wenn Sie bei Falsch-Positiven auf Nummer
+│ sicher gehen möchten (auf Kosten gelegentlich durchkommenden unerwünschten
+│ Datenverkehrs), wählen Sie diese Option. Wenn Sie bevorzugen, dass Anfragen
+│ blockiert werden, wenn nicht sicher ist, dass sie harmlos sind, oder wenn
+│ Sie lieber wachsam bleiben möchten (auf Kosten gelegentlicher
+│ Falsch-Positive), wählen Sie eine der anderen verfügbaren Optionen.
+├─409 (409 Conflict (Konflikt)): Empfohlen für Ressourcenkonflikte (z. B. Zusammenführungskonflikte,
+│ Dateizugriffskonflikte usw.). Nicht in anderen Kontexten empfohlen.
+└─429 (429 Too Many Requests (Zu viele Anfragen)): Empfohlen für die Ratenbegrenzung, im Umgang mit DDoS-Angriffen und zur
+  Verhinderung von Flooding. Nicht in anderen Kontexten empfohlen.
 ```
 
 #### „verification“ (Kategorie)
-Konfiguration zur Verifizierung woher Anfragen stammen.
+Konfiguration zur Verifizierung der Herkunft von Anfragen.
 
 ##### „search_engines“ `[string]`
-- Kontrollen für die Verifizierung von Anfragen von Suchmaschinen.
+- Einstellungen für die Verifizierung von Anfragen von Suchmaschinen.
 
 ```
-search_engines───[Versuchen zu verifizieren?]─[Negative blockieren?]─[Nicht verifizierte Anfragen blockieren?]─[Single-Hit-Bypass zulassen?]─[Beenden das Tracking für Positive?]
+search_engines───[Verifizierung versuchen?]─[Negative blockieren?]─[Nicht verifizierte Anfragen blockieren?]─[Single-Hit-Bypass zulassen?]─[Tracking für Positive beenden?]
 ├─Amazonbot ("Amazonbot")
 ├─Applebot ("Applebot")
 ├─Baidu ("* Baiduspider/百度")
@@ -990,17 +988,17 @@ search_engines───[Versuchen zu verifizieren?]─[Negative blockieren?]─[
 └─YoudaoBot ("YoudaoBot")
 ```
 
-__Was sind „Positive“ und „Negative“?__ Das erfolgreiche Ergebnis der Verifizierung der durch eine Anfrage präsentierten Identität könnte als „positiv“ oder „negativ“ beschrieben werden. In dem Fall dass die präsentierte Identität als die wahre Identität bestätigt wird, würde sie als „positiv“ bezeichnet werden. In dem Fall dass die präsentierten Identität als gefälscht bestätigt, würde sie als „negativ“ bezeichnet werden. Ein erfolgloses Ergebnis (z.B., die Verifizierung fehlschlägt, oder die Echtheit der präsentierten Identität kann nicht festgestellt werden) würde jedoch nicht als „positiv“ oder „negativ“ beschrieben. Stattdessen würde ein erfolgloses Ergebnis einfach als nicht verifiziert beschrieben. Wenn kein Versuch unternommen wird für die durch eine Anfrage präsentierte Identität zu verifizieren, würde die Anfrage ebenfalls als nicht verifiziert beschrieben. Die Begriffe sind nur in dem Kontext sinnvoll, in dem die durch eine Anfrage präsentierte Identität anerkannt wird und daher der Verifizierung möglich ist. In dem Fall in denen die präsentierte Identität nicht mit den oben bereitgestellten Optionen übereinstimmt, oder wenn keine Identität präsentiert wird, werden die oben bereitgestellten Optionen irrelevant.
+__Was sind „Positive“ und „Negative“?__ Das erfolgreiche Ergebnis der Verifizierung der durch eine Anfrage präsentierten Identität könnte als „positiv“ oder „negativ“ beschrieben werden. Wird die präsentierte Identität als die wahre Identität bestätigt, wird sie als „positiv“ bezeichnet. Wird die präsentierte Identität als gefälscht bestätigt, wird sie als „negativ“ bezeichnet. Ein erfolgloses Ergebnis (z. B. die Verifizierung schlägt fehl oder die Echtheit der präsentierten Identität kann nicht festgestellt werden) würde jedoch weder als „positiv“ noch als „negativ“ beschrieben, sondern einfach als nicht verifiziert. Wenn kein Versuch unternommen wird, die durch eine Anfrage präsentierte Identität zu verifizieren, würde die Anfrage ebenfalls als nicht verifiziert beschrieben. Die Begriffe sind nur in dem Kontext sinnvoll, in dem die durch eine Anfrage präsentierte Identität anerkannt wird und daher verifiziert werden kann. Entspricht die präsentierte Identität nicht den oben bereitgestellten Optionen oder wird keine Identität präsentiert, sind die oben bereitgestellten Optionen irrelevant.
 
-__Was sind „Single-Hit-Bypässe“?__ In einigen Fällen kann eine positiv verifizierte Anfrage aufgrund der Signaturdateien, Module, oder anderer Bedingungen der Anfrage immer noch blockiert werden, und Bypässe können erforderlich sein um Falsch-Positive zu vermeiden. In dem Fall in dem eine Bypass genau einen Verstoß behandeln beabsichtigt ist, nicht mehr und nicht weniger, könnte solche eine Bypass als „Single-Hit-Bypass“ beschrieben werden.
+__Was sind „Single-Hit-Bypässe“?__ In einigen Fällen kann eine positiv verifizierte Anfrage aufgrund der Signaturdateien, Module oder anderer Bedingungen immer noch blockiert werden, und Bypässe können erforderlich sein, um Falsch-Positive zu vermeiden. Ist ein Bypass dazu gedacht, genau einen Verstoß zu behandeln, nicht mehr und nicht weniger, könnte er als „Single-Hit-Bypass“ beschrieben werden.
 
-* Diese Option hat einen entsprechenden Bypass unter `bypasses➡used`. Es wird empfohlen sicherzustellen dass das Kontrollkästchen für die entsprechende Bypass genauso markiert ist wie das Kontrollkästchen für den Versuch aus diese Option zu überprüfen.
+* Diese Option hat einen entsprechenden Bypass unter `bypasses➡used`. Es wird empfohlen sicherzustellen, dass das Kontrollkästchen für den entsprechenden Bypass genauso markiert ist wie das Kontrollkästchen für den Versuch, diese Option zu überprüfen.
 
 ##### „social_media“ `[string]`
-- Kontrollen für die Verifizierung von Anfragen von Social-Media-Plattformen.
+- Einstellungen für die Verifizierung von Anfragen von Social-Media-Plattformen.
 
 ```
-social_media───[Versuchen zu verifizieren?]─[Negative blockieren?]─[Nicht verifizierte Anfragen blockieren?]─[Single-Hit-Bypass zulassen?]─[Beenden das Tracking für Positive?]
+social_media───[Verifizierung versuchen?]─[Negative blockieren?]─[Nicht verifizierte Anfragen blockieren?]─[Single-Hit-Bypass zulassen?]─[Tracking für Positive beenden?]
 ├─Embedly ("* Embedly")
 ├─Facebook ("** Facebook")
 ├─Pinterest ("* Pinterest")
@@ -1008,21 +1006,21 @@ social_media───[Versuchen zu verifizieren?]─[Negative blockieren?]─[Ni
 └─Twitterbot ("*!! Twitterbot")
 ```
 
-__Was sind „Positive“ und „Negative“?__ Das erfolgreiche Ergebnis der Verifizierung der durch eine Anfrage präsentierten Identität könnte als „positiv“ oder „negativ“ beschrieben werden. In dem Fall dass die präsentierte Identität als die wahre Identität bestätigt wird, würde sie als „positiv“ bezeichnet werden. In dem Fall dass die präsentierten Identität als gefälscht bestätigt, würde sie als „negativ“ bezeichnet werden. Ein erfolgloses Ergebnis (z.B., die Verifizierung fehlschlägt, oder die Echtheit der präsentierten Identität kann nicht festgestellt werden) würde jedoch nicht als „positiv“ oder „negativ“ beschrieben. Stattdessen würde ein erfolgloses Ergebnis einfach als nicht verifiziert beschrieben. Wenn kein Versuch unternommen wird für die durch eine Anfrage präsentierte Identität zu verifizieren, würde die Anfrage ebenfalls als nicht verifiziert beschrieben. Die Begriffe sind nur in dem Kontext sinnvoll, in dem die durch eine Anfrage präsentierte Identität anerkannt wird und daher der Verifizierung möglich ist. In dem Fall in denen die präsentierte Identität nicht mit den oben bereitgestellten Optionen übereinstimmt, oder wenn keine Identität präsentiert wird, werden die oben bereitgestellten Optionen irrelevant.
+__Was sind „Positive“ und „Negative“?__ Das erfolgreiche Ergebnis der Verifizierung der durch eine Anfrage präsentierten Identität könnte als „positiv“ oder „negativ“ beschrieben werden. Wird die präsentierte Identität als die wahre Identität bestätigt, wird sie als „positiv“ bezeichnet. Wird die präsentierte Identität als gefälscht bestätigt, wird sie als „negativ“ bezeichnet. Ein erfolgloses Ergebnis (z. B. die Verifizierung schlägt fehl oder die Echtheit der präsentierten Identität kann nicht festgestellt werden) würde jedoch weder als „positiv“ noch als „negativ“ beschrieben, sondern einfach als nicht verifiziert. Wenn kein Versuch unternommen wird, die durch eine Anfrage präsentierte Identität zu verifizieren, würde die Anfrage ebenfalls als nicht verifiziert beschrieben. Die Begriffe sind nur in dem Kontext sinnvoll, in dem die durch eine Anfrage präsentierte Identität anerkannt wird und daher verifiziert werden kann. Entspricht die präsentierte Identität nicht den oben bereitgestellten Optionen oder wird keine Identität präsentiert, sind die oben bereitgestellten Optionen irrelevant.
 
-__Was sind „Single-Hit-Bypässe“?__ In einigen Fällen kann eine positiv verifizierte Anfrage aufgrund der Signaturdateien, Module, oder anderer Bedingungen der Anfrage immer noch blockiert werden, und Bypässe können erforderlich sein um Falsch-Positive zu vermeiden. In dem Fall in dem eine Bypass genau einen Verstoß behandeln beabsichtigt ist, nicht mehr und nicht weniger, könnte solche eine Bypass als „Single-Hit-Bypass“ beschrieben werden.
+__Was sind „Single-Hit-Bypässe“?__ In einigen Fällen kann eine positiv verifizierte Anfrage aufgrund der Signaturdateien, Module oder anderer Bedingungen immer noch blockiert werden, und Bypässe können erforderlich sein, um Falsch-Positive zu vermeiden. Ist ein Bypass dazu gedacht, genau einen Verstoß zu behandeln, nicht mehr und nicht weniger, könnte er als „Single-Hit-Bypass“ beschrieben werden.
 
-* Diese Option hat einen entsprechenden Bypass unter `bypasses➡used`. Es wird empfohlen sicherzustellen dass das Kontrollkästchen für die entsprechende Bypass genauso markiert ist wie das Kontrollkästchen für den Versuch aus diese Option zu überprüfen.
+* Diese Option hat einen entsprechenden Bypass unter `bypasses➡used`. Es wird empfohlen sicherzustellen, dass das Kontrollkästchen für den entsprechenden Bypass genauso markiert ist wie das Kontrollkästchen für den Versuch, diese Option zu überprüfen.
 
-** Erfordert ASN-Lookup-Funktionalität (z.B., über das IP-API-Modul oder BGPView-Modul).
+** Erfordert ASN-Abfragefunktionalität (z. B. über das IP-API-Modul oder das BGPView-Modul).
 
-*!! Aufgrund von iMessage Falsch-Positive zu verursachen Wahrscheinlichkeit Hohe ist.
+*!! Hohe Wahrscheinlichkeit, aufgrund von iMessage Falsch-Positive zu verursachen.
 
 ##### „other“ `[string]`
-- Kontrollen für die Verifizierung die anderer Arten von Anfragen sofern möglich.
+- Einstellungen für die Verifizierung anderer Arten von Anfragen, sofern möglich.
 
 ```
-other───[Versuchen zu verifizieren?]─[Negative blockieren?]─[Nicht verifizierte Anfragen blockieren?]─[Single-Hit-Bypass zulassen?]─[Beenden das Tracking für Positive?]
+other───[Verifizierung versuchen?]─[Negative blockieren?]─[Nicht verifizierte Anfragen blockieren?]─[Single-Hit-Bypass zulassen?]─[Tracking für Positive beenden?]
 ├─AdSense ("AdSense")
 ├─AmazonAdBot ("* AmazonAdBot")
 ├─ChatGPT-User ("!! ChatGPT-User")
@@ -1031,69 +1029,68 @@ other───[Versuchen zu verifizieren?]─[Negative blockieren?]─[Nicht ver
 └─UptimeRobot ("UptimeRobot")
 ```
 
-__Was sind „Positive“ und „Negative“?__ Das erfolgreiche Ergebnis der Verifizierung der durch eine Anfrage präsentierten Identität könnte als „positiv“ oder „negativ“ beschrieben werden. In dem Fall dass die präsentierte Identität als die wahre Identität bestätigt wird, würde sie als „positiv“ bezeichnet werden. In dem Fall dass die präsentierten Identität als gefälscht bestätigt, würde sie als „negativ“ bezeichnet werden. Ein erfolgloses Ergebnis (z.B., die Verifizierung fehlschlägt, oder die Echtheit der präsentierten Identität kann nicht festgestellt werden) würde jedoch nicht als „positiv“ oder „negativ“ beschrieben. Stattdessen würde ein erfolgloses Ergebnis einfach als nicht verifiziert beschrieben. Wenn kein Versuch unternommen wird für die durch eine Anfrage präsentierte Identität zu verifizieren, würde die Anfrage ebenfalls als nicht verifiziert beschrieben. Die Begriffe sind nur in dem Kontext sinnvoll, in dem die durch eine Anfrage präsentierte Identität anerkannt wird und daher der Verifizierung möglich ist. In dem Fall in denen die präsentierte Identität nicht mit den oben bereitgestellten Optionen übereinstimmt, oder wenn keine Identität präsentiert wird, werden die oben bereitgestellten Optionen irrelevant.
+__Was sind „Positive“ und „Negative“?__ Das erfolgreiche Ergebnis der Verifizierung der durch eine Anfrage präsentierten Identität könnte als „positiv“ oder „negativ“ beschrieben werden. Wird die präsentierte Identität als die wahre Identität bestätigt, wird sie als „positiv“ bezeichnet. Wird die präsentierte Identität als gefälscht bestätigt, wird sie als „negativ“ bezeichnet. Ein erfolgloses Ergebnis (z. B. die Verifizierung schlägt fehl oder die Echtheit der präsentierten Identität kann nicht festgestellt werden) würde jedoch weder als „positiv“ noch als „negativ“ beschrieben, sondern einfach als nicht verifiziert. Wenn kein Versuch unternommen wird, die durch eine Anfrage präsentierte Identität zu verifizieren, würde die Anfrage ebenfalls als nicht verifiziert beschrieben. Die Begriffe sind nur in dem Kontext sinnvoll, in dem die durch eine Anfrage präsentierte Identität anerkannt wird und daher verifiziert werden kann. Entspricht die präsentierte Identität nicht den oben bereitgestellten Optionen oder wird keine Identität präsentiert, sind die oben bereitgestellten Optionen irrelevant.
 
-__Was sind „Single-Hit-Bypässe“?__ In einigen Fällen kann eine positiv verifizierte Anfrage aufgrund der Signaturdateien, Module, oder anderer Bedingungen der Anfrage immer noch blockiert werden, und Bypässe können erforderlich sein um Falsch-Positive zu vermeiden. In dem Fall in dem eine Bypass genau einen Verstoß behandeln beabsichtigt ist, nicht mehr und nicht weniger, könnte solche eine Bypass als „Single-Hit-Bypass“ beschrieben werden.
+__Was sind „Single-Hit-Bypässe“?__ In einigen Fällen kann eine positiv verifizierte Anfrage aufgrund der Signaturdateien, Module oder anderer Bedingungen immer noch blockiert werden, und Bypässe können erforderlich sein, um Falsch-Positive zu vermeiden. Ist ein Bypass dazu gedacht, genau einen Verstoß zu behandeln, nicht mehr und nicht weniger, könnte er als „Single-Hit-Bypass“ beschrieben werden.
 
-* Diese Option hat einen entsprechenden Bypass unter `bypasses➡used`. Es wird empfohlen sicherzustellen dass das Kontrollkästchen für die entsprechende Bypass genauso markiert ist wie das Kontrollkästchen für den Versuch aus diese Option zu überprüfen.
+* Diese Option hat einen entsprechenden Bypass unter `bypasses➡used`. Es wird empfohlen sicherzustellen, dass das Kontrollkästchen für den entsprechenden Bypass genauso markiert ist wie das Kontrollkästchen für den Versuch, diese Option zu überprüfen.
 
-!! Die meisten Benutzer möchten wahrscheinlich dass dies blockiert wird, unabhängig davon ob es echt oder gefälscht ist. Dies kann dadurch erreicht werden, dass „versuchen zu verifizieren“ nicht ausgewählt wird und „nicht verifizierte Anfragen blockieren“ ausgewählt wird. Da einige Benutzer jedoch möglicherweise in der Lage sein möchten, solche Anfragen zu verifizieren (um Negative zu blockieren und gleichzeitig Positive zuzulassen), werden hier Optionen für die Bearbeitung solcher Anfragen bereitgestellt, anstatt solche Anfragen über Module blockieren.
+!! Die meisten Benutzer möchten wahrscheinlich, dass dies blockiert wird, unabhängig davon, ob es echt oder gefälscht ist. Dies kann erreicht werden, indem „Verifizierung versuchen?“ nicht ausgewählt und „Nicht verifizierte Anfragen blockieren?“ ausgewählt wird. Da einige Benutzer jedoch möglicherweise solche Anfragen verifizieren können möchten (um Negative zu blockieren und gleichzeitig Positive zuzulassen), werden hier Optionen für die Bearbeitung solcher Anfragen bereitgestellt, anstatt solche Anfragen über Module zu blockieren.
 
 ##### „adjust“ `[string]`
-- Kontrollen zum Anpassen anderer Funktionen im Zusammenhang mit der Verifizierung.
+- Einstellungen zum Anpassen anderer Funktionen im Zusammenhang mit der Verifizierung.
 
 ```
-adjust───[HCaptcha unterdrücken]─[Friendly Captcha unterdrücken]─[Cloudflare Turnstile unterdrücken]
+adjust───[hCaptcha unterdrücken]─[Friendly Captcha unterdrücken]─[Cloudflare Turnstile unterdrücken]
 ├─Negatives ("Blockierte Negative")
 └─NonVerified ("Blockierte nicht verifizierte")
 ```
 
 #### „captcha“ (Kategorie)
-Konfiguration für CAPTCHAs (bietet eine Möglichkeit für Menschen den Zugang wiederherzustellen, wenn sie blockiert sind).
+Konfiguration für CAPTCHAs (bietet Menschen eine Möglichkeit, den Zugang wiederherzustellen, wenn sie blockiert sind).
 
 ##### „usemode“ `[int]`
 - Wann sollten CAPTCHAs angeboten werden? Hier können Sie für jeden unterstützten Anbieter das gewünschte Verhalten festlegen.
 
 ```
 usemode───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─0 (Noch nie.)
-├─1 (Nur wenn blockiert, innerhalb des Signaturgrenze, und nicht verbannt.)
-├─2 (Nur wenn blockiert, speziell für die Verwendung markiert, innerhalb der Signaturgrenze, und nicht verbannt.)
-├─3 (Nur wenn innerhalb des Signaturgrenze, und nicht verbannt (unabhängig ob blockiert).)
+├─0 (Nie.)
+├─1 (Nur wenn blockiert, innerhalb der Signaturgrenze und nicht verbannt.)
+├─2 (Nur wenn blockiert, speziell für die Verwendung markiert, innerhalb der Signaturgrenze und nicht verbannt.)
+├─3 (Nur wenn innerhalb der Signaturgrenze und nicht verbannt (unabhängig davon, ob blockiert).)
 ├─4 (Nur wenn nicht blockiert.)
-├─5 (Nur wenn nicht blockiert, oder wenn speziell für die Verwendung markiert, innerhalb der Signaturgrenze, und nicht verbannt.)
+├─5 (Nur wenn nicht blockiert oder wenn speziell für die Verwendung markiert, innerhalb der Signaturgrenze und nicht verbannt.)
 └─6 (Nur wenn nicht blockiert, bei Anfragen für sensible Seiten.)
 ```
 
-Hinweis: Whitelist markierte oder verifizierte und nicht blockierte Anfragen müssen niemals ein CAPTCHA abschließen.
+Hinweis: Auf der Whitelist stehende oder verifizierte, nicht blockierte Anfragen müssen niemals ein CAPTCHA lösen.
 
-Auch: CAPTCHAs können eine nützliche zusätzliche Schutzebene gegen Bots und verschiedene Arten von böswilligen automatisierten Anfragen bieten, aber bieten keinen Schutz gegen böswilligen Menschen.
+Außerdem: CAPTCHAs können eine nützliche zusätzliche Schutzebene gegen Bots und verschiedene Arten böswilliger automatisierter Anfragen bieten, bieten aber keinen Schutz gegen böswillige Menschen.
 
 Anfragen können über Hilfsregeln „zur Verwendung markiert“ werden.
 
 Ob eine Anfrage als „sensibel“ eingestuft wird, hängt von <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_sensitive">`general➡sensitive`</a> ab.
 
-Die "Signaturgrenze" wird durch <a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit">`captcha➡signature_limit`</a> bestimmt.
+Die „Signaturgrenze“ wird durch <a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit">`captcha➡signature_limit`</a> bestimmt.
 
 ##### „nonblocked_status_code“ `[int]`
-- Welcher Statuscode sollte verwendet werden, wenn nicht-blockierte CAPTCHAs Anforderungen angezeigt werden?
+- Welcher Statuscode sollte verwendet werden, wenn CAPTCHAs bei nicht blockierten Anfragen angezeigt werden?
 
 ```
 nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─200 (200 OK): Wenigsten robust, aber benutzerfreundlichsten. Automatisierte Anfragen
+├─200 (200 OK): Am wenigsten robust, aber am benutzerfreundlichsten. Automatisierte Anfragen
 │ werden dies höchstwahrscheinlich als erfolgreich interpretieren. Empfohlen
-│ für non-blockierte Anfragen.
+│ für nicht blockierte Anfragen.
 ├─403 (403 Forbidden (Verboten)): Robuster, aber weniger benutzerfreundlich. Empfohlen für die meisten
 │ allgemeinen Umstände.
 ├─418 (418 I'm a teapot (Ich bin eine Teekanne)): Bezieht sich auf einen Aprilscherz (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
 │ rel="noopener noreferrer external" target="_blank">RFC 2324</a>). Es ist
-│ sehr unwahrscheinlich, dass es von einem Client, Bot, Browser, oder anderem
-│ verstanden wird. Zur Unterhaltung und Bequemlichkeit bereitgestellt, aber
-│ nicht allgemein empfohlen.
-├─429 (429 Too Many Requests (Zu viele Anfragen)): Empfohlen zur Ratenbegrenzung, beim Umgang mit DDoS-Angriffen, und zur
-│ Verhinderung von Netzüberschwemmungen. Nicht in anderen Kontexten
-│ empfohlen.
+│ sehr unwahrscheinlich, dass es von einem Client, Bot, Browser oder
+│ Ähnlichem verstanden wird. Zur Unterhaltung und Bequemlichkeit
+│ bereitgestellt, aber nicht allgemein empfohlen.
+├─429 (429 Too Many Requests (Zu viele Anfragen)): Empfohlen für die Ratenbegrenzung, im Umgang mit DDoS-Angriffen und zur
+│ Verhinderung von Flooding. Nicht in anderen Kontexten empfohlen.
 └─451 (451 Unavailable For Legal Reasons (Aus rechtlichen Gründen nicht verfügbar)): Empfohlen beim Blockieren vor allem aus rechtlichen Gründen. Nicht in
   anderen Kontexten empfohlen.
 ```
@@ -1110,13 +1107,13 @@ api───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 ```
 
 ##### „messages“ `[string]`
-- Nachrichten die neben CAPTCHAs angezeigt werden sollen.
+- Nachrichten, die neben CAPTCHAs angezeigt werden sollen.
 
 ```
 messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─cookie_warning ("Cookie-Warnung anzeigen?): Abhängig von den Datenschutzgesetzen Ihres Landes oder Staates (z.B.,
-│ GDPR/DSGVO in der EU, LGPD in Brasilien, u.s.w.), kann dies gesetzlich
-│ vorgeschrieben sein."
+├─cookie_warning ("Cookie-Warnung anzeigen?): Abhängig von den Datenschutzgesetzen Ihres Landes oder Staates (z. B. DSGVO
+│ in der EU, LGPD in Brasilien usw.) kann dies gesetzlich vorgeschrieben
+│ sein."
 └─api_message ("API-Nachricht anzeigen?): Anweisungen an den Benutzer, passend zur verwendeten API, zum Ausfüllen des
   CAPTCHA."
 ```
@@ -1126,16 +1123,17 @@ messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 ```
 lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─ip ("Binden CAPTCHAs an die IP-Adresse des Benutzers der das CAPTCHA ausfüllt, aber nicht an den tatsächlichen Benutzer.): Cookies werden NICHT zur Identifizierung von Benutzern verwendet. Wenn der
-│ Zugriff durch die erfolgreiche Erfüllung eines CAPTCHA wiederhergestellt
-│ wird, gilt dies für jeden der sich von derselben IP-Adresse aus verbindet."
-├─user ("Binden CAPTCHAs an den Benutzer der das CAPTCHA ausfüllt, aber nicht an seine IP-Adresse.): Cookies werden zur Identifizierung von Benutzern verwendet. Wenn der Zugriff
-│ durch die erfolgreiche Erfüllung eines CAPTCHA wiederhergestellt wird, gilt
-│ dies nur für den Benutzer der das CAPTCHA erfüllt hat, und bleibt bestehen
-│ solange sein Cookie gültig ist, auch wenn sich seine IP-Adresse ändert."
-└─both ("Binden CAPTCHAs an den Benutzer der das CAPTCHA ausfüllt, sowie an seine IP-Adresse.): Cookies werden zur Identifizierung von Benutzern verwendet. Wenn der Zugriff
-  durch die erfolgreiche Erfüllung eines CAPTCHA wiederhergestellt wird, gilt
-  dies nur für den Benutzer der das CAPTCHA erfüllt hat, und bleibt nicht
+├─ip ("CAPTCHAs an die IP-Adresse des Benutzers binden, der das CAPTCHA ausfüllt, aber nicht an den tatsächlichen Benutzer.): Cookies werden NICHT zur Identifizierung von Benutzern verwendet. Wenn der
+│ Zugriff durch das erfolgreiche Lösen eines CAPTCHA wiederhergestellt wird,
+│ gilt dies für jeden, der sich von derselben IP-Adresse aus verbindet."
+├─user ("CAPTCHAs an den Benutzer binden, der das CAPTCHA ausfüllt, aber nicht an seine IP-Adresse.): Cookies werden zur Identifizierung von Benutzern verwendet. Wenn der Zugriff
+│ durch das erfolgreiche Lösen eines CAPTCHA wiederhergestellt wird, gilt
+│ dies nur für den Benutzer, der das CAPTCHA gelöst hat, und bleibt
+│ bestehen, solange sein Cookie gültig ist, auch wenn sich seine IP-Adresse
+│ ändert."
+└─both ("CAPTCHAs an den Benutzer binden, der das CAPTCHA ausfüllt, sowie an seine IP-Adresse.): Cookies werden zur Identifizierung von Benutzern verwendet. Wenn der Zugriff
+  durch das erfolgreiche Lösen eines CAPTCHA wiederhergestellt wird, gilt
+  dies nur für den Benutzer, der das CAPTCHA gelöst hat, und bleibt nicht
   bestehen, wenn sich seine IP-Adresse ändert."
 ```
 
@@ -1188,33 +1186,33 @@ Siehe auch:
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
 ##### „expiry“ `[float]`
-- Anzahl der Stunden an die sich CAPTCHA-Instanzen erinnern sollten. Standardeinstellung = 720 (1 Monat).
+- Anzahl der Stunden, für die sich CAPTCHA-Instanzen erinnern sollen. Standardeinstellung = 720 (1 Monat).
 
 ##### „signature_limit“ `[int]`
 - Maximal zulässige Anzahl von Signaturen, bevor das CAPTCHA-Angebot zurückgezogen wird. Standardeinstellung = 1.
 
 ##### „log“ `[string]`
-- Protokollieren Sie alle CAPTCHA versucht? Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
+- Alle CAPTCHA-Versuche protokollieren? Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
 
-Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
+Nützlicher Tipp: Sie können dem Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a> angezeigt.
 
 #### „legal“ (Kategorie)
 Konfiguration für gesetzliche Anforderungen.
 
 ##### „pseudonymise_ip_addresses“ `[bool]`
-- Pseudonymisieren IP-Adressen beim Schreiben der Protokolldateien? True = Ja [Standardeinstellung]; False = Nein.
+- IP-Adressen beim Schreiben der Protokolldateien pseudonymisieren? True = Ja [Standardeinstellung]; False = Nein.
 
 Siehe auch:
 - [9.3.5 IP ADDRESS PSEUDONYMISATION](https://github.com/CIDRAM/Docs/blob/master/readme.en.md#935-ip-address-pseudonymisation)
 
 ##### „privacy_policy“ `[string]`
-- Die Adresse einer relevanten Datenschutz-Bestimmungen, die in der Fußzeile aller generierten Seiten angezeigt werden soll. Geben Sie eine URL ein, oder lassen Sie sie leer, um sie zu deaktivieren.
+- Die Adresse der relevanten Datenschutzbestimmungen, die in der Fußzeile aller generierten Seiten angezeigt werden soll. Geben Sie eine URL ein, oder lassen Sie sie leer, um sie zu deaktivieren.
 
 #### „template_data“ (Kategorie)
 Konfiguration für Vorlagen und Themen.
 
 ##### „theme“ `[string]`
-- Thema für Blockereignisse und CAPTCHA-Anfragen zu verwenden.
+- Für Blockereignisse und CAPTCHA-Anfragen zu verwendendes Thema.
 
 ```
 theme
@@ -1230,7 +1228,7 @@ theme
 ```
 
 ##### „theme_mode“ `[string]`
-- Der Modus für das Thema für Blockereignisse und CAPTCHA-Anfragen zu verwenden.
+- Für das Thema von Blockereignissen und CAPTCHA-Anfragen zu verwendender Modus.
 
 ```
 theme_mode
@@ -1242,7 +1240,7 @@ theme_mode
 - Schriftvergrößerung. Standardeinstellung = 1.
 
 ##### „css_url“ `[string]`
-- CSS-Datei URL für benutzerdefinierte Themen.
+- URL der CSS-Datei für benutzerdefinierte Themen.
 
 ##### „block_event_title“ `[string]`
 - Der Seitentitel, der für Blockereignisse angezeigt werden soll.
@@ -1255,7 +1253,7 @@ block_event_title
 ```
 
 ##### „captcha_title“ `[string]`
-- Der Seitentitel, der für CAPTCHA-Anforderungen angezeigt werden soll.
+- Der Seitentitel, der für CAPTCHA-Anfragen angezeigt werden soll.
 
 ```
 captcha_title
@@ -1264,49 +1262,49 @@ captcha_title
 ```
 
 ##### „custom_header“ `[string]`
-- Als HTML ganz am Anfang aller "Zugriff verweigert"-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
+- Wird als HTML ganz am Anfang aller „Zugriff verweigert“-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte oder Ähnliches einfügen möchten.
 
 ##### „custom_footer“ `[string]`
-- Als HTML ganz am Unten aller "Zugriff verweigert"-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten einen rechtlichen Hinweis, einen Kontaktlink, Geschäftsinformationen, oder ähnliches einfügen möchten.
+- Wird als HTML ganz unten in alle „Zugriff verweigert“-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten einen rechtlichen Hinweis, einen Kontaktlink, Geschäftsinformationen oder Ähnliches einfügen möchten.
 
 #### „rate_limiting“ (Kategorie)
 Konfiguration für Ratenbegrenzung (nicht für den allgemeinen Gebrauch empfohlen).
 
-Beachten Sie dass die Ratenbegrenzungsfunktionalität von CIDRAM, genau wie alle anderen CIDRAM-Funktionalität, kann nur auf Seiten und Ressourcen angewendet werden bei denen CIDRAM verbunden ist. Dies würde normalerweise bedeuten dass Nicht-PHP-Ressourcen nicht abgedeckt wären, außer wenn sie ausdrücklich von verbundenen PHP-Ressourcen bereitgestellt würden. Wenn Sie ein Servermodul, cPanel, oder ein anderes Netzwerktool verwenden können um eine Ratenbegrenzung durchzusetzen, wäre es besser dies anstelle der Ratenbegrenzungsfunktionalität von CIDRAM zu verwenden. Beachten Sie auch dass ein aufmerksamer und entschlossener Benutzer die Ratenbegrenzung leicht umgehen könnte indem er seine IP-Adresse rotiert oder zu einem Proxy oder VPN-Anbieter wechselt den CIDRAM noch nicht kennt, und beachten Sie dass die Ratenbegrenzung für tatsächliche Endbenutzer sehr ärgerlich sein kann. Dies kann manchmal notwendig sein, aber es ist selten wünschenswert.
+Beachten Sie, dass die Ratenbegrenzungsfunktionalität von CIDRAM, genau wie alle anderen Funktionen von CIDRAM, nur auf Seiten und Ressourcen angewendet werden kann, in die CIDRAM eingebunden ist. Dies würde normalerweise bedeuten, dass Nicht-PHP-Ressourcen nicht abgedeckt wären, außer wenn sie ausdrücklich von eingebundenen PHP-Ressourcen bereitgestellt würden. Wenn Sie ein Servermodul, cPanel oder ein anderes Netzwerkwerkzeug verwenden können, um eine Ratenbegrenzung durchzusetzen, wäre es besser, dies anstelle der Ratenbegrenzungsfunktionalität von CIDRAM zu tun. Beachten Sie außerdem, dass ein aufmerksamer und entschlossener Benutzer die Ratenbegrenzung leicht umgehen könnte, indem er seine IP-Adresse rotieren lässt oder zu einem Proxy- oder VPN-Anbieter wechselt, den CIDRAM noch nicht kennt, und dass die Ratenbegrenzung für tatsächliche Endbenutzer sehr ärgerlich sein kann. Dies kann manchmal notwendig sein, ist aber selten wünschenswert.
 
 ##### „max_bandwidth“ `[string]`
-- Die maximal zulässige Bandbreite innerhalb der Zulassungsperiode, bevor die Ratenbegrenzung für zukünftige Anforderungen aktiviert wird. Ein Wert von 0 deaktiviert diese Art der Ratenbegrenzung. Standardeinstellung = 0KB.
+- Die maximal zulässige Bandbreite innerhalb der Zulassungsperiode, bevor die Ratenbegrenzung für zukünftige Anfragen aktiviert wird. Ein Wert von 0 deaktiviert diese Art der Ratenbegrenzung. Standardeinstellung = 0KB.
 
 ##### „max_requests“ `[int]`
-- Die maximale Anzahl von Anforderungen, die innerhalb der Zulassungsperiode zulässig sind, bevor die Ratenbegrenzung für zukünftige Anforderungen aktiviert wird. Ein Wert von 0 deaktiviert diese Art der Ratenbegrenzung. Standardeinstellung = 0.
+- Die maximale Anzahl von Anfragen, die innerhalb der Zulassungsperiode zulässig sind, bevor die Ratenbegrenzung für zukünftige Anfragen aktiviert wird. Ein Wert von 0 deaktiviert diese Art der Ratenbegrenzung. Standardeinstellung = 0.
 
 ##### „precision_ipv4“ `[int]`
-- Die Präzision für das Monitoring der IPv4-Nutzung. Der Wert spiegelt die CIDR-Blockgröße. Für beste Präzision auf 32 einstellen. Standardeinstellung = 32.
+- Die Präzision für das Monitoring der IPv4-Nutzung. Der Wert entspricht der CIDR-Blockgröße. Für beste Präzision auf 32 einstellen. Standardeinstellung = 32.
 
 ##### „precision_ipv6“ `[int]`
-- Die Präzision für das Monitoring der IPv6-Nutzung. Der Wert spiegelt die CIDR-Blockgröße. Für beste Präzision auf 128 einstellen. Standardeinstellung = 128.
+- Die Präzision für das Monitoring der IPv6-Nutzung. Der Wert entspricht der CIDR-Blockgröße. Für beste Präzision auf 128 einstellen. Standardeinstellung = 128.
 
 ##### „allowance_period“ `[string]`
-- Die Dauer um die Nutzung zu überwachen. Standardeinstellung = 0°0′0″.
+- Die Dauer, über die die Nutzung überwacht wird. Standardeinstellung = 0°0′0″.
 
 ##### „exceptions“ `[string]`
-- Ausnahmen (d.h., Anfragen die nicht ratenbegrenzt sein sollten). Nur relevant wenn die Ratenbegrenzung aktiviert ist.
+- Ausnahmen (d. h. Anfragen, die nicht ratenbegrenzt werden sollen). Nur relevant, wenn die Ratenbegrenzung aktiviert ist.
 
 ```
 exceptions
-├─Whitelisted ("Anfragen die als auf der Whitelist markiert sind")
-├─Verified ("Verifizierte Suchmaschinen und Social Media Anfragen")
-└─FE ("Anfragen an das CIDRAM-Front-End")
+├─Whitelisted ("Anfragen, die auf der Whitelist stehen")
+├─Verified ("Anfragen verifizierter Suchmaschinen und Social-Media-Plattformen")
+└─FE ("Anfragen an das CIDRAM-Frontend")
 ```
 
 ##### „segregate“ `[bool]`
-- Sollten Kontingente für verschiedene Domains und Hosts getrennt oder geteilt werden? True = Quoten werden getrennt. False = Quoten werden geteilt [Standardeinstellung].
+- Sollen Kontingente für verschiedene Domains und Hosts getrennt oder gemeinsam genutzt werden? True = Kontingente werden getrennt. False = Kontingente werden gemeinsam genutzt [Standardeinstellung].
 
 #### „supplementary_cache_options“ (Kategorie)
-Zusätzliche Cache-Optionen. Hinweis: Das Ändern dieser Werte kann Sie möglicherweise ausloggen.
+Zusätzliche Cache-Optionen. Hinweis: Das Ändern dieser Werte kann dazu führen, dass Sie ausgeloggt werden.
 
 ##### „prefix“ `[string]`
-- Dieser Wert hier wird zu allen Cache-Eintragsschlüsseln vorangestellt. Standardeinstellung = „CIDRAM_“. Wenn mehrere Installationen auf demselben Server vorhanden sind, kann dies nützlich sein, um ihre Caches getrennt zu halten.
+- Dieser Wert wird allen Cache-Eintragsschlüsseln vorangestellt. Standardeinstellung = „CIDRAM_“. Wenn mehrere Installationen auf demselben Server vorhanden sind, kann dies nützlich sein, um ihre Caches getrennt zu halten.
 
 ##### „enable_apcu“ `[bool]`
 - Dies gibt an, ob APCu für das Caching verwendet werden soll. Standardeinstellung = True.
@@ -1321,39 +1319,39 @@ Zusätzliche Cache-Optionen. Hinweis: Das Ändern dieser Werte kann Sie möglich
 - Dies gibt an, ob PDO für das Caching verwendet werden soll. Standardeinstellung = False.
 
 ##### „memcached_host“ `[string]`
-- Memcached Hostwert. Standardeinstellung = localhost.
+- Memcached-Hostwert. Standardeinstellung = localhost.
 
 ##### „memcached_port“ `[int]`
-- Memcached Portwert. Standardeinstellung = „11211“.
+- Memcached-Portwert. Standardeinstellung = „11211“.
 
 ##### „redis_host“ `[string]`
-- Redis Hostwert. Standardeinstellung = localhost.
+- Redis-Hostwert. Standardeinstellung = localhost.
 
 ##### „redis_port“ `[int]`
-- Redis Portwert. Standardeinstellung = „6379“.
+- Redis-Portwert. Standardeinstellung = „6379“.
 
 ##### „redis_timeout“ `[float]`
-- Redis Timeout-Wert. Standardeinstellung = „2.5“.
+- Redis-Timeout-Wert. Standardeinstellung = „2.5“.
 
 ##### „redis_database_number“ `[int]`
-- Redis Datenbanknummer. Standardeinstellung = 0. Hinweis: Mit Redis Cluster können keine anderen Werte als 0 verwendet werden.
+- Redis-Datenbanknummer. Standardeinstellung = 0. Hinweis: Mit Redis Cluster können keine anderen Werte als 0 verwendet werden.
 
 ##### „pdo_dsn“ `[string]`
-- PDO DSN-Wert. Standardeinstellung = „mysql:dbname=cidram;host=localhost;port=3306“.
+- PDO-DSN-Wert. Standardeinstellung = „mysql:dbname=cidram;host=localhost;port=3306“.
 
 __FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.de.md#user-content-HOW_TO_USE_PDO" hreflang="de-DE">Was ist ein „PDO DSN“? Wie kann ich PDO mit CIDRAM verwenden?</a>*
 
 ##### „pdo_username“ `[string]`
-- PDO Nutzername.
+- PDO-Benutzername.
 
 ##### „pdo_password“ `[string]`
-- PDO Passwort.
+- PDO-Passwort.
 
 #### „bypasses“ (Kategorie)
 Die Konfiguration für die Standard-Signatur-Bypässe.
 
 ##### „used“ `[string]`
-- Welche Bypässe sollten verwendet werden?
+- Welche Bypässe sollen verwendet werden?
 
 ```
 used
