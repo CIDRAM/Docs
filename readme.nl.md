@@ -5,7 +5,7 @@
 - 2. [HOE TE INSTALLEREN](#user-content-SECTION2)
 - 3. [HOE TE GEBRUIKEN](#user-content-SECTION3)
 - 4. [FRONT-ENDBEHEER](#user-content-SECTION4)
-- 5. [CONFIGURATIE-OPTIES](#user-content-SECTION5)
+- 5. [CONFIGURATIEOPTIES](#user-content-SECTION5)
 - 6. [SIGNATUREFORMAAT](#user-content-SECTION6)
 - 7. [BEKENDE COMPATIBILITEITSPROBLEMEN](#user-content-SECTION7)
 - 8. [VEELGESTELDE VRAGEN (FAQ)](#user-content-SECTION8)
@@ -167,9 +167,9 @@ Notitie: Het beschermen van uw vault tegen ongeautoriseerde toegang (b.v., door 
 ---
 
 
-### 5. <a name="SECTION5"></a>CONFIGURATIE-OPTIES
+### 5. <a name="SECTION5"></a>CONFIGURATIEOPTIES
 
-Het volgende is een lijst van variabelen die in de `config.yml` configuratiebestand van CIDRAM, samen met een beschrijving van hun doel en functie.
+Hieronder volgt een lijst van de richtlijnen die voor CIDRAM beschikbaar zijn in het configuratiebestand `config.yml`, samen met een beschrijving van het doel van deze richtlijnen.
 
 ```
 Configuratie (v4)
@@ -301,37 +301,37 @@ Configuratie (v4)
 Algemene configuratie (elke kernconfiguratie die niet tot andere categorieën behoort).
 
 ##### "stages" `[string]`
-- Controles voor de fasen van de uitvoeringsketen (of ingeschakeld, of fouten worden geregistreerd, enz).
+- Controles voor de fasen van de uitvoeringsketen (of ze zijn ingeschakeld, of fouten worden geregistreerd, enz.).
 
 ```
-stages───[Inschakelen deze fase?]─[Moeten fouten die gegenereerd door deze fase worden geregistreerd?]─[Moeten overtredingen die gegenereerd door deze fase meetellen voor IP-tracking?]
+stages───[Deze fase inschakelen?]─[Moeten fouten die tijdens deze fase worden gegenereerd, worden gelogd?]─[Moeten overtredingen die tijdens deze fase worden gegenereerd, meetellen voor IP-tracking?]
 ├─BanCheck ("Controleer of verbannen")
-├─Tests ("Voer de signatuurbestandentests")
-├─Modules ("Voer de modules")
-├─SearchEngineVerification ("Voer zoekmachine verificatie")
-├─SocialMediaVerification ("Voer sociale media verificatie")
-├─OtherVerification ("Voer andere verificatie")
-├─Aux ("Voer aanvullende regels")
-├─Tracking ("Voer IP-tracking")
-├─RL ("Voer tarieflimiet")
-├─CAPTCHA ("Voeg CAPTCHA's (geblokkeerde verzoeken)")
-├─Reporting ("Voer rapportage")
-├─Statistics ("Bijwerk statistieken")
-├─Webhooks ("Voer webhooks")
+├─Tests ("Signatuurbestandtests uitvoeren")
+├─Modules ("Modules uitvoeren")
+├─SearchEngineVerification ("Zoekmachineverificatie uitvoeren")
+├─SocialMediaVerification ("Verificatie van sociale media uitvoeren")
+├─OtherVerification ("Andere verificatie uitvoeren")
+├─Aux ("Aanvullende regels uitvoeren")
+├─Tracking ("IP-tracking uitvoeren")
+├─RL ("Rate limiting uitvoeren")
+├─CAPTCHA ("CAPTCHA's inzetten (geblokkeerde verzoeken)")
+├─Reporting ("Rapportage uitvoeren")
+├─Statistics ("Statistieken bijwerken")
+├─Webhooks ("Webhooks uitvoeren")
 ├─TriggerNotifications ("Verwerk de wachtrij van triggermelding e-mails")
-├─PrepareFields ("Voorbereiden velden voor uitvoer en logs")
-├─Output ("Genereren uitvoer (geblokkeerde verzoeken)")
+├─PrepareFields ("Velden voorbereiden voor uitvoer en logs")
+├─Output ("Uitvoer genereren (geblokkeerde verzoeken)")
 ├─WriteLogs ("Schrijf naar logs (geblokkeerde verzoeken)")
 ├─Terminate ("Beëindig het verzoek (geblokkeerde verzoeken)")
 ├─AuxRedirect ("Omleiden volgens aanvullende regels")
-└─NonBlockedCAPTCHA ("Voeg CAPTCHA's (niet-geblokkeerde verzoeken)")
+└─NonBlockedCAPTCHA ("CAPTCHA's inzetten (niet-geblokkeerde verzoeken)")
 ```
 
 ##### "fields" `[string]`
 - Controles voor de velden tijdens blokgebeurtenissen (wanneer een verzoek wordt geblokkeerd).
 
 ```
-fields───[Moet dit veld in logs verschijnen?]─[Moet dit veld verschijnen op de "toegang geweigerd" pagina?]─[Weglaten dit veld als het leeg is?]
+fields───[Moet dit veld in logs verschijnen?]─[Moet dit veld verschijnen op de pagina "Toegang Geweigerd"?]─[Dit veld weglaten als het leeg is?]
 ├─ID ("ID")
 ├─ScriptIdent ("Script versie")
 ├─DateTime ("Datum/Tijd")
@@ -367,23 +367,23 @@ fields───[Moet dit veld in logs verschijnen?]─[Moet dit veld verschijnen
 
 ** Vereist ASN-opzoekfunctionaliteit (b.v., via de IP-API-module of BGPView-module).
 
-!! Dit is een clienthint met een lage entropie. Clienthints zijn een nieuwe, experimentele webtechnologie die nog niet breed wordt ondersteund door alle browsers en grote clients. *Zien: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Clienthints kunnen nuttig zijn voor het nemen van vingerafdrukken, maar omdat ze niet breed worden ondersteund, er mag niet van worden uitgegaan of op vertrouwd dat ze aanwezig zullen zijn in verzoeken (d.w.z., blokkeren op basis van hun afwezigheid is een slecht idee).
+!! Dit is een clienthint met een lage entropie. Clienthints zijn een nieuwe, experimentele webtechnologie die nog niet breed wordt ondersteund door alle browsers en grote clients. *Zie: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Clienthints kunnen nuttig zijn voor het nemen van vingerafdrukken, maar omdat ze niet breed worden ondersteund, mag er niet van worden uitgegaan of op worden vertrouwd dat ze in verzoeken aanwezig zullen zijn (d.w.z., blokkeren op basis van hun afwezigheid is een slecht idee).
 
 ##### "timezone" `[string]`
 - Dit wordt gebruikt om de te gebruiken tijdzone op te geven (b.v., Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, enz). Geef "SYSTEM" op om PHP dit automatisch voor u te laten afhandelen.
 
 ```
 timezone
-├─SYSTEM ("Gebruik de systeem standaard tijdzone.")
+├─SYSTEM ("De standaardtijdzone van het systeem gebruiken.")
 ├─UTC ("UTC")
 └─…Anders
 ```
 
 ##### "time_offset" `[int]`
-- Tijdzone offset in minuten.
+- Tijdzone-offset in minuten.
 
 ##### "time_format" `[string]`
-- De datum notatie gebruikt door CIDRAM. Extra opties kunnen worden toegevoegd op aanvraag.
+- De datumnotatie die door CIDRAM wordt gebruikt. Extra opties kunnen op aanvraag worden toegevoegd.
 
 ```
 time_format
@@ -480,7 +480,7 @@ __*Tijdelijke aanduiding – Uitleg – Voorbeeld gebaseerd op 2024-04-30T18:27:
 `{t:z}` – De tijdzone (met dubbele punt) – B.v., +08:00.
 
 ##### "ipaddr" `[string]`
-- Waar het IP-adres van het aansluiten verzoek te vinden? (Handig voor diensten zoals Cloudflare). Standaard = REMOTE_ADDR. WAARSCHUWING: Verander dit niet tenzij u weet wat u doet!
+- Waar is het IP-adres van inkomende verzoeken te vinden? (Handig voor diensten zoals Cloudflare en dergelijke). Standaard = REMOTE_ADDR. WAARSCHUWING: Verander dit niet tenzij u weet wat u doet!
 
 ```
 ipaddr
@@ -506,13 +506,14 @@ Zie ook:
 http_response_header_code───[Standaard]─[Wettelijke]─[Verbannen]
 ├─200 (200 OK): Minst robuust, maar meest gebruiksvriendelijk. Geautomatiseerde verzoeken
 │ zullen dit antwoord hoogstwaarschijnlijk interpreteren als een indicatie dat
-│ het verzoek was succesvol. Aanbevolen voor niet-geblokkeerde verzoeken.
+│ het verzoek succesvol was. Aanbevolen voor niet-geblokkeerde verzoeken.
 ├─403 (403 Forbidden (Verboden)): Robuuster, maar minder gebruiksvriendelijk. Aanbevolen voor de meeste
 │ algemene omstandigheden.
-├─410 (410 Gone (Weg)): Kan problemen veroorzaken bij het oplossen van valspositieven, omdat sommige
-│ browsers dit statusbericht in de cache opslaan en geen volgende verzoeken
-│ verzenden, zelfs niet nadat de blokkering is opgeheven. Kan in sommige
-│ contexten, voor bepaalde soorten verkeer, de meeste voorkeur hebben.
+├─410 (410 Gone (Weg)): Kan problemen veroorzaken bij het oplossen van valse positieven, omdat
+│ sommige browsers dit statusbericht in de cache opslaan en geen volgende
+│ verzoeken verzenden, zelfs niet nadat de blokkering is opgeheven. Kan in
+│ sommige contexten, voor bepaalde soorten verkeer, de meeste voorkeur
+│ verdienen.
 ├─418 (418 I'm a teapot (Ik ben een theepot)): Verwijst naar een 1-aprilgrap (<a href="https://tools.ietf.org/html/rfc2324"
 │ dir="ltr" hreflang="en-US" rel="noopener noreferrer external"
 │ target="_blank">RFC 2324</a>). Het is zeer onwaarschijnlijk dat deze door
@@ -520,16 +521,16 @@ http_response_header_code───[Standaard]─[Wettelijke]─[Verbannen]
 │ amusement en gemak, maar over het algemeen niet aanbevolen.
 ├─451 (451 Unavailable For Legal Reasons (Om juridische redenen onbeschikbaar)): Aanbevolen bij blokkering voornamelijk om juridische redenen. Niet
 │ aanbevolen in andere contexten.
-└─503 (503 Service Unavailable (Dienst onbeschikbaar)): Meest robuust, maar minst gebruiksvriendelijk. Aanbevolen voor wanneer u
-  wordt aangevallen, of wanneer u te maken hebt met extreem hardnekkig
-  ongewenst verkeer.
+└─503 (503 Service Unavailable (Dienst onbeschikbaar)): Meest robuust, maar minst gebruiksvriendelijk. Aanbevolen wanneer u wordt
+  aangevallen, of wanneer u te maken hebt met extreem hardnekkig ongewenst
+  verkeer.
 ```
 
 __1.__ Wanneer de "stille modus" actief is, wordt het door `general➡silent_mode_response_header_code` gedefinieerde HTTP-statusbericht gebruikt (dit heeft de hoogste prioriteit).
 
 __2.__ Wanneer de aanvragende entiteit is verbannen vanwege overschrijding van de overtredingslimiet, wordt het HTTP-statusbericht voor "verbannen" gebruikt.
 
-__3.__ Wanneer geblokkeerd vanwege tarieflimiet, wordt 429 gebruikt, of wanneer geblokkeerd vanwege resourceconflicten, wordt het HTTP-statusbericht gedefinieerd door `signatures➡conflict_response` gebruikt (tarieflimiet en hulpbronnenconflicten hebben in deze context gelijke prioriteit).
+__3.__ Wanneer geblokkeerd vanwege rate limiting, wordt 429 gebruikt, of wanneer geblokkeerd vanwege resourceconflicten, wordt het HTTP-statusbericht gedefinieerd door `signatures➡conflict_response` gebruikt (rate limiting en resourceconflicten hebben in deze context gelijke prioriteit).
 
 __4.__ Wanneer geblokkeerd vanwege een aanvullende regel die een "HTTP-statuscode overschrijven" instelt, wordt die HTTP-statuscode overschrijven gebruikt.
 
@@ -538,7 +539,7 @@ __5.__ Wanneer geblokkeerd vanwege juridische redenen (d.w.z., wanneer geblokkee
 __6.__ Voor alle andere geblokkeerde verzoeken wordt het HTTP-statusbericht voor "standaard" gebruikt (dit heeft de laagste prioriteit).
 
 ##### "silent_mode" `[string]`
-- Moet CIDRAM stilletjes omleiden geblokkeerd toegang pogingen in plaats van het weergeven van de "toegang geweigerd" pagina? Als ja, geef de locatie te omleiden geblokkeerd toegang pogingen. Als nee, verlaat deze variabele leeg.
+- Moet CIDRAM geblokkeerde toegangspogingen stilzwijgend omleiden in plaats van de pagina "Toegang Geweigerd" weer te geven? Zo ja, geef de locatie op waarnaar geblokkeerde toegangspogingen moeten worden omgeleid. Zo nee, laat deze variabele leeg.
 
 ##### "silent_mode_response_header_code" `[int]`
 - Welk HTTP-statusbericht moet CIDRAM verzenden bij het stilzwijgend omleiden van geblokkeerde toegangspogingen?
@@ -559,10 +560,10 @@ silent_mode_response_header_code
   verzoekmethode die wordt gebruikt voor het oorspronkelijke verzoek.
 ```
 
-Het maakt niet uit hoe we de klant instrueren, het is belangrijk om te onthouden dat we uiteindelijk geen controle hebben over wat de klant kiest om te doen, en er is geen enkele garantie dat de klant onze instructies zal opvolgen.
+Ongeacht hoe we de client instrueren, is het belangrijk om te onthouden dat we uiteindelijk geen controle hebben over wat de client verkiest te doen, en dat er geen enkele garantie is dat de client onze instructies zal opvolgen.
 
 ##### "lang" `[string]`
-- Geef de standaardtaal voor CIDRAM.
+- Geef de standaardtaal voor CIDRAM op.
 
 ```
 lang
@@ -618,7 +619,7 @@ lang
 - Waar mogelijk lokaliseren volgens HTTP_ACCEPT_LANGUAGE? True = Ja [Standaard]; False = Nee.
 
 ##### "numbers" `[string]`
-- Hoe verkiest u nummers die worden weergegeven? Selecteer het voorbeeld dat het meest correct voor u lijkt.
+- Hoe wilt u dat getallen worden weergegeven? Selecteer het voorbeeld dat u het meest correct lijkt.
 
 ```
 numbers
@@ -669,7 +670,7 @@ numbers
 ```
 
 ##### "emailaddr" `[string]`
-- Indien u wenst, u kunt een e-mailadres op hier te geven te geven aan de gebruikers als ze geblokkeerd, voor hen te gebruiken als aanspreekpunt voor steun en/of assistentie in het geval dat ze worden onrechte geblokkeerd. WAARSCHUWING: Elke e-mailadres u leveren hier zal zeker worden overgenomen met spambots en schrapers in de loop van zijn wezen die hier gebruikt, en dus, het wordt ten zeerste aanbevolen als u ervoor kiest om een e-mailadres hier te leveren, dat u ervoor zorgen dat het e-mailadres dat u hier leveren is een wegwerp-adres en/of een adres dat u niet de zorg over wordt gespamd (met andere woorden, u waarschijnlijk niet wilt om uw primaire persoonlijk of primaire zakelijke e-mailadressen te gebruik).
+- Als u wilt, kunt u hier een e-mailadres opgeven dat aan gebruikers wordt getoond wanneer ze worden geblokkeerd, zodat ze contact kunnen opnemen voor ondersteuning en/of hulp wanneer ze ten onrechte worden geblokkeerd. WAARSCHUWING: Elk e-mailadres dat u hier opgeeft, zal vrijwel zeker door spambots en scrapers worden verzameld in de tijd dat het hier wordt gebruikt. Daarom wordt het, als u ervoor kiest om hier een e-mailadres op te geven, ten zeerste aanbevolen om ervoor te zorgen dat het een wegwerpadres is en/of een adres waarvan u het niet erg vindt dat het spam ontvangt (met andere woorden, u wilt hiervoor waarschijnlijk niet uw primaire persoonlijke of zakelijke e-mailadres gebruiken).
 
 ##### "emailaddr_display_style" `[string]`
 - Hoe zou u het e-mailadres voor gebruikers willen aanbieden?
@@ -681,7 +682,7 @@ emailaddr_display_style
 ```
 
 ##### "default_dns" `[string]`
-- Een lijst met DNS-servers te gebruiken voor de hostnaam lookups. WAARSCHUWING: Verander dit niet tenzij u weet wat u doet!
+- Een lijst met DNS-servers die worden gebruikt voor hostnaamlookups. WAARSCHUWING: Verander dit niet tenzij u weet wat u doet!
 
 __FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.nl.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="nl-NL">Wat kan ik gebruiken voor "default_dns"?</a>*
 
@@ -723,12 +724,12 @@ statistics_captchas───[Mislukt]─[Geslaagd]─[Geserveerd]
 Opmerking: Het bijhouden van statistieken voor aanvullende regels kan worden beheerd vanaf de pagina met aanvullende regels.
 
 ##### "force_hostname_lookup" `[bool]`
-- Hostname-opzoekingen afdwingen? True = Ja; False = Nee [Standaard]. Hostname-opzoekingen worden normaal uitgevoerd op basis van noodzaak, maar kan voor alle verzoeken worden gedwongen. Dit kan nuttig zijn als een middel om meer gedetailleerde informatie in de logbestanden te verstrekken, maar kan ook een licht negatief effect hebben op de prestaties.
+- Hostnaamlookups afdwingen? True = Ja; False = Nee [Standaard]. Hostnaamlookups worden normaal gesproken alleen uitgevoerd wanneer dat nodig is, maar kunnen voor alle verzoeken worden afgedwongen. Dit kan nuttig zijn om meer gedetailleerde informatie in de logbestanden te verstrekken, maar kan ook een licht negatief effect hebben op de prestaties.
 
 ##### "allow_gethostbyaddr_lookup" `[bool]`
-- Zoeken op gethostbyaddr toestaan als UDP niet beschikbaar is? True = Ja [Standaard]; False = Nee.
+- Lookups met gethostbyaddr toestaan als UDP niet beschikbaar is? True = Ja [Standaard]; False = Nee.
 
-Opmerking: IPv6-opzoeken mogelijk werken niet correct op sommige 32-bits systemen.
+Opmerking: IPv6-lookups werken mogelijk niet correct op sommige 32-bits systemen.
 
 ##### "disabled_channels" `[string]`
 - Dit kan worden gebruikt om te voorkomen dat CIDRAM bepaalde kanalen gebruikt bij het verzenden van verzoeken (b.v., bij het bijwerken, bij het ophalen van metagegevens van componenten, enzovoort).
@@ -754,19 +755,19 @@ disabled_channels
 - Een lijst met paden die als gevoelige pagina's moeten worden beschouwd. Elk vermeld pad wordt indien nodig gecontroleerd aan de hand van de gereconstrueerde URI. Een pad dat begint met een schuine streep naar voren wordt behandeld als een letterlijke waarde en wordt gematcht vanaf de padcomponent van het verzoek. Anders wordt een pad dat begint met een niet-alfanumeriek teken en eindigt met datzelfde teken (of datzelfde teken plus een optionele "i"-vlag) behandeld als een reguliere expressie. Elk ander pad wordt behandeld als een letterlijk pad en kan overeenkomen met elk deel van de URI. Of een pad als een gevoelige pagina wordt beschouwd, kan van invloed zijn op het gedrag van sommige modules, maar heeft verder geen effect.
 
 ##### "email_notification_address" `[string]`
-- Als u ervoor heeft gekozen om meldingen van CIDRAM via e-mail te ontvangen, b.v., wanneer specifieke aanvullende regels worden geactiveerd, u kunt hier het adres van de ontvanger voor deze meldingen opgeven.
+- Als u ervoor heeft gekozen om meldingen van CIDRAM via e-mail te ontvangen, b.v., wanneer specifieke aanvullende regels worden geactiveerd, kunt u hier het adres van de ontvanger voor deze meldingen opgeven.
 
 ##### "email_notification_name" `[string]`
-- Als u ervoor heeft gekozen om meldingen van CIDRAM via e-mail te ontvangen, b.v., wanneer specifieke aanvullende regels worden geactiveerd, u kunt hier de naam van de ontvanger voor die meldingen opgeven.
+- Als u ervoor heeft gekozen om meldingen van CIDRAM via e-mail te ontvangen, b.v., wanneer specifieke aanvullende regels worden geactiveerd, kunt u hier de naam van de ontvanger voor die meldingen opgeven.
 
 ##### "email_notification_when" `[string]`
-- Wanneer meldingen moeten worden verzonden nadat ze zijn gegenereerd.
+- Wanneer meldingen na het genereren ervan moeten worden verzonden.
 
 ```
 email_notification_when
 ├─Immediately ("Onmiddellijk.")
-├─After24Hours ("Na 24 uur, gebundeld (of wanneer handmatig getriggerde, b.v., via cron).")
-└─ManuallyOnly ("Alleen wanneer handmatig getriggerde (b.v., via cron).")
+├─After24Hours ("Na 24 uur, gebundeld (of wanneer handmatig getriggerd, b.v., via cron).")
+└─ManuallyOnly ("Alleen wanneer handmatig getriggerd (b.v., via cron).")
 ```
 
 #### "components" (Categorie)
@@ -785,43 +786,43 @@ Configuratie voor het activeren en het deactiveren van de door CIDRAM gebruikte 
 - Import. Meestal gebruikt om de configuratie-informatie van een component aan CIDRAM te leveren.
 
 ##### "events" `[string]`
-- Evenement-Behandelaars. Meestal gebruikt om de manier waarop CIDRAM zich intern gedraagt te wijzigen of om extra functionaliteit te bieden.
+- Gebeurtenisafhandelaars. Meestal gebruikt om de manier waarop CIDRAM zich intern gedraagt te wijzigen of om extra functionaliteit te bieden.
 
 #### "logging" (Categorie)
-Configuratie gerelateerd aan logging (dat wat gerelateerd aan andere categorieën is uitgesloten).
+Configuratie gerelateerd aan logging (met uitzondering van wat onder andere categorieën valt).
 
 ##### "standard_log" `[string]`
-- Mensen leesbare bestand om alle geblokkeerde toegang pogingen te loggen. Geef een bestandsnaam, of laat leeg om uit te schakelen.
+- Een voor mensen leesbaar bestand om alle geblokkeerde toegangspogingen te loggen. Geef een bestandsnaam op, of laat leeg om uit te schakelen.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "apache_style_log" `[string]`
-- Apache-stijl bestand om alle geblokkeerde toegang pogingen te loggen. Geef een bestandsnaam, of laat leeg om uit te schakelen.
+- Een bestand in Apache-stijl om alle geblokkeerde toegangspogingen te loggen. Geef een bestandsnaam op, of laat leeg om uit te schakelen.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "serialised_log" `[string]`
-- Geserialiseerd bestand om alle geblokkeerde toegang pogingen te loggen. Geef een bestandsnaam, of laat leeg om uit te schakelen.
+- Een geserialiseerd bestand om alle geblokkeerde toegangspogingen te loggen. Geef een bestandsnaam op, of laat leeg om uit te schakelen.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "error_log" `[string]`
-- Een bestand voor het vastleggen van gedetecteerde niet-fatale fouten. Geef een bestandsnaam, of laat leeg om uit te schakelen.
+- Een bestand voor het vastleggen van gedetecteerde niet-fatale fouten. Geef een bestandsnaam op, of laat leeg om uit te schakelen.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "outbound_request_log" `[string]`
-- Een bestand voor het loggen van de resultaten van eventuele uitgaande verzoeken. Geef een bestandsnaam, of laat leeg om uit te schakelen.
+- Een bestand voor het loggen van de resultaten van eventuele uitgaande verzoeken. Geef een bestandsnaam op, of laat leeg om uit te schakelen.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "report_log" `[string]`
-- Een bestand voor het loggen van rapporten die naar externe API's zijn verzonden. Geef een bestandsnaam, of laat leeg om uit te schakelen.
+- Een bestand voor het loggen van rapporten die naar externe API's zijn verzonden. Geef een bestandsnaam op, of laat leeg om uit te schakelen.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "truncate" `[string]`
-- Trunceren logbestanden wanneer ze een bepaalde grootte bereiken? Waarde is de maximale grootte in B/KB/MB/GB/TB dat een logbestand kan groeien tot voordat het wordt getrunceerd. De standaardwaarde van 0KB schakelt truncatie uit (logbestanden kunnen onbepaald groeien). Notitie: Van toepassing op individuele logbestanden! De grootte van de logbestanden wordt niet collectief beschouwd.
+- Logbestanden afkappen wanneer ze een bepaalde grootte bereiken? Waarde is de maximale grootte in B/KB/MB/GB/TB waartoe een logbestand kan groeien voordat het wordt afgekapt. De standaardwaarde van 0KB schakelt het afkappen uit (logbestanden kunnen onbeperkt groeien). Notitie: Van toepassing op individuele logbestanden! De groottes van logbestanden worden niet bij elkaar opgeteld.
 
 ##### "log_rotation_limit" `[int]`
 - Logrotatie beperkt het aantal logbestanden dat op elk moment zou moeten bestaan. Wanneer nieuwe logbestanden worden gemaakt en het totale aantal logbestanden de opgegeven limiet overschrijdt, wordt de opgegeven actie uitgevoerd. U kunt hier de gewenste limiet opgeven. Een waarde van 0 zal logrotatie uitschakelen.
@@ -831,34 +832,34 @@ Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoege
 
 ```
 log_rotation_action
-├─Delete ("Verwijder de oudste logbestanden, totdat de limiet niet langer wordt overschreden.")
-└─Archive ("Eerst archiveer en verwijder vervolgens de oudste logbestanden, totdat de limiet niet langer wordt overschreden.")
+├─Delete ("De oudste logbestanden verwijderen, totdat de limiet niet langer wordt overschreden.")
+└─Archive ("Eerst de oudste logbestanden archiveren en vervolgens verwijderen, totdat de limiet niet langer wordt overschreden.")
 ```
 
 ##### "log_banned_ips" `[bool]`
-- Omvatten geblokkeerde verzoeken van verbannen IP-adressen in de logbestanden? True = Ja [Standaard]; False = Nee.
+- Geblokkeerde verzoeken van verbannen IP-adressen opnemen in de logbestanden? True = Ja [Standaard]; False = Nee.
 
 ##### "log_sanitisation" `[bool]`
-- Bij gebruik van de frontend logbestanden pagina om loggegevens te bekijken, CIDRAM sanitiseert de loggegevens voordat deze worden weergegeven, om gebruikers te beschermen tegen XSS-aanvallen en andere potentiële bedreigingen die logboekgegevens kunnen bevatten. Standaard echter, gegevens worden niet gesanitiseerd wanneer ze worden opgenomen. Dit is om ervoor te zorgen dat loggegevens nauwkeurig worden bewaard, om eventuele heuristische of forensische analyses te ondersteunen die in de toekomst nodig kunnen zijn. Echter, in het geval dat een gebruiker probeert om loggegevens te lezen met behulp van externe hulpmiddelen, en of die externe tools hun eigen sanitatieproces niet uitvoeren, de gebruiker kan worden blootgesteld aan XSS-aanvallen. Indien nodig kunt u het standaardgedrag wijzigen met behulp van deze configuratierichtlijn. True = Sanitiseren gegevens tijdens het opnemen (gegevens worden minder nauwkeurig bewaard, maar het XSS-risico is lager). False = Sanitiseren gegevens niet tijdens het opnemen (gegevens worden nauwkeuriger bewaard, maar het XSS-risico is hoger) [Standaard].
+- Bij gebruik van de logs-pagina van de front-end om loggegevens te bekijken, sanitiseert CIDRAM de loggegevens voordat deze worden weergegeven, om gebruikers te beschermen tegen XSS-aanvallen en andere potentiële bedreigingen die logboekgegevens kunnen bevatten. Standaard worden gegevens echter niet gesanitiseerd wanneer ze worden opgenomen. Dit is om ervoor te zorgen dat loggegevens nauwkeurig worden bewaard, om eventuele heuristische of forensische analyses te ondersteunen die in de toekomst nodig kunnen zijn. In het geval echter dat een gebruiker probeert om loggegevens te lezen met behulp van externe hulpmiddelen, en als die externe hulpmiddelen hun eigen sanitatieproces niet uitvoeren, kan de gebruiker worden blootgesteld aan XSS-aanvallen. Indien nodig kunt u het standaardgedrag wijzigen met behulp van deze configuratierichtlijn. True = Gegevens sanitiseren bij het opnemen (gegevens worden minder nauwkeurig bewaard, maar het XSS-risico is lager). False = Gegevens niet sanitiseren bij het opnemen (gegevens worden nauwkeuriger bewaard, maar het XSS-risico is hoger) [Standaard].
 
 #### "frontend" (Categorie)
-Configuratie voor de frontend.
+Configuratie voor de front-end.
 
 ##### "frontend_log" `[string]`
-- Bestand om de frontend login pogingen te loggen. Geef een bestandsnaam, of laat leeg om uit te schakelen.
+- Bestand om de inlogpogingen bij de front-end te loggen. Geef een bestandsnaam op, of laat leeg om uit te schakelen.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "signatures_update_event_log" `[string]`
-- Een bestand om te loggen wanneer signatures worden bijgewerkt via de frontend. Geef een bestandsnaam, of laat leeg om uit te schakelen.
+- Een bestand om te loggen wanneer signatures worden bijgewerkt via de front-end. Geef een bestandsnaam op, of laat leeg om uit te schakelen.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "max_login_attempts" `[int]`
-- Maximum aantal frontend-inlogpogingen. Standaard = 5.
+- Maximaal aantal inlogpogingen bij de front-end. Standaard = 5.
 
 ##### "theme" `[string]`
-- Het thema dat voor de frontend gebruikt moet worden.
+- Het thema dat voor de front-end gebruikt moet worden.
 
 ```
 theme
@@ -874,7 +875,7 @@ theme
 ```
 
 ##### "theme_mode" `[string]`
-- De modus voor het thema dat voor de frontend gebruikt moet worden.
+- De modus voor het thema dat voor de front-end gebruikt moet worden.
 
 ```
 theme_mode
@@ -883,19 +884,19 @@ theme_mode
 ```
 
 ##### "magnification" `[float]`
-- Lettergrootte vergroting. Standaard = 1.
+- Vergroting van de lettergrootte. Standaard = 1.
 
 ##### "custom_header" `[string]`
-- Ingevoegd als HTML aan het begin van alle frontend pagina's. Dit kan handig zijn als u op al dergelijke pagina's een websitelogo, gepersonaliseerde koptekst, scripts, of iets dergelijks wilt opnemen.
+- Ingevoegd als HTML aan het begin van alle pagina's van de front-end. Dit kan handig zijn als u op al dergelijke pagina's een websitelogo, gepersonaliseerde koptekst, scripts, of iets dergelijks wilt opnemen.
 
 ##### "custom_footer" `[string]`
-- Ingevoegd als HTML onderaan alle frontend pagina's. Dit kan handig zijn als u op al dergelijke pagina's een juridische kennisgeving, een contactlink, bedrijfsinformatie, of iets dergelijks wilt opnemen.
+- Ingevoegd als HTML onderaan alle pagina's van de front-end. Dit kan handig zijn als u op al dergelijke pagina's een juridische kennisgeving, een contactlink, bedrijfsinformatie, of iets dergelijks wilt opnemen.
 
 ##### "remotes" `[string]`
 - Een lijst met de adressen die door de updater worden gebruikt om metagegevens van componenten op te halen. Dit moet mogelijk worden aangepast bij het upgraden naar een nieuwe hoofdversie, of bij het verkrijgen van een nieuwe bron voor updates, maar onder normale omstandigheden moet dit met rust worden gelaten.
 
 ##### "enable_two_factor" `[bool]`
-- Deze richtlijn bepaalt of 2FA wordt gebruikt voor frontend-accounts.
+- Deze richtlijn bepaalt of 2FA wordt gebruikt voor accounts van de front-end.
 
 #### "signatures" (Categorie)
 Configuratie voor signatures, signatuurbestanden, modules, enz.
@@ -904,7 +905,7 @@ Configuratie voor signatures, signatuurbestanden, modules, enz.
 - Controles voor wat te doen met een verzoek wanneer er een positieve overeenkomst is met een signature die de gegeven stenowoorden gebruikt.
 
 ```
-shorthand───[Blokkeer het.]─[Profileer het.]─[Wanneer geblokkeerd, onderdrukken de uitvoersjabloon.]
+shorthand───[Blokkeer het.]─[Profileer het.]─[Wanneer geblokkeerd, het uitvoersjabloon onderdrukken.]
 ├─Attacks ("Aanvallen")
 ├─Bogon ("⁰ Bogon IP")
 ├─Cloud ("Cloud Service")
@@ -915,35 +916,35 @@ shorthand───[Blokkeer het.]─[Profileer het.]─[Wanneer geblokkeerd, ond
 ├─Spam ("Spam")
 ├─Banned ("³ Verbannen")
 ├─BadIP ("³ Ongeldig IP")
-├─RL ("³ Tarief beperkt")
+├─RL ("³ Verzoeklimiet")
 ├─Conflict ("³ Conflict")
 └─Other ("⁴ Anders")
 ```
 
-__0.__ Als uw website nodig toegang via LAN of localhost, blokkeer dit dan niet. Anders u kunt dit blokkeren.
+__0.__ Als uw website toegang via LAN of localhost nodig heeft, blokkeer dit dan niet. Anders kunt u dit blokkeren.
 
 __1.__ Geen van de standaard signatuurbestanden gebruikt dit, maar het wordt niettemin ondersteund voor het geval het voor sommige gebruikers nuttig kan zijn.
 
-__2.__ Als uw gebruikers nodig toegang tot uw website via proxy's, blokkeer dit dan niet. Anders u kunt dit blokkeren.
+__2.__ Als uw gebruikers via proxy's toegang tot uw website nodig hebben, blokkeer dit dan niet. Anders kunt u dit blokkeren.
 
 __3.__ Direct gebruik in signatures wordt niet ondersteund, maar kan in bepaalde omstandigheden op andere manieren worden aangeroepen.
 
 __4.__ Verwijst naar gevallen waarin stenowoorden helemaal niet worden gebruikt, of niet worden herkend door CIDRAM.
 
-__Eén per signature.__ Een signature kan meerdere profielen oproepen, maar kan slechts één stenowoord gebruiken. Het is mogelijk dat meerdere stenowoorden geschikt zijn, maar aangezien er maar één kan worden gebruikt, we streven ernaar altijd alleen de meest geschikte te gebruiken.
+__Eén per signature.__ Een signature kan meerdere profielen oproepen, maar kan slechts één stenowoord gebruiken. Het is mogelijk dat meerdere stenowoorden geschikt zijn, maar aangezien er maar één kan worden gebruikt, streven we ernaar altijd alleen de meest geschikte te gebruiken.
 
 __Prioriteit.__ Een geselecteerde optie heeft altijd voorrang op een niet geselecteerde optie. B.v., als er meerdere stenowoorden in het spel zijn, maar slechts één ervan als geblokkeerd is ingesteld, wordt het verzoek nog steeds geblokkeerd.
 
-__Menselijke eindpunten en cloud services.__ Cloud service kan verwijzen naar webhosting providers, server farms, data centers of een aantal andere dingen. Menselijk eindpunt verwijst naar de manier waarop een mens toegang krijgt tot internet, b.v., via een internetprovider. Een netwerk biedt meestal slechts een of het ander, maar kan soms beide bieden. We streven ernaar om potentiële menselijke eindpunten nooit als cloudservices te identificeren. Daarom een cloud service kan worden geïdentificeerd als iets anders als het bereik wordt gedeeld door bekende menselijke eindpunten. Evenzo, we streven ernaar om cloud services, waarvan het bereik niet wordt gedeeld door bekende menselijke eindpunten, altijd als cloud services te identificeren. Daarom een verzoek dat expliciet als een cloud service wordt geïdentificeerd waarschijnlijk niet deelt het bereik met bekende menselijke eindpunten. Evenzo, een verzoek dat expliciet wordt geïdentificeerd door aanvallen of spam risico waarschijnlijk deelt het bereik. Het internet is echter altijd in beweging, de doeleinden van netwerken veranderen in de loop van de tijd, en bereik worden altijd gekocht of verkocht, dus blijf bewust en waakzaam met betrekking tot valspositieven.
+__Menselijke eindpunten en cloud services.__ Cloudservice kan verwijzen naar webhosting providers, serverfarms, datacenters of een aantal andere dingen. Menselijk eindpunt verwijst naar de manier waarop een mens toegang krijgt tot internet, b.v., via een internetprovider. Een netwerk biedt meestal slechts een of het ander, maar kan soms beide bieden. We streven ernaar om potentiële menselijke eindpunten nooit als cloudservices te identificeren. Daarom kan een cloudservice als iets anders worden geïdentificeerd als het bereik ervan wordt gedeeld door bekende menselijke eindpunten. Omgekeerd streven we ernaar om cloudservices waarvan het bereik niet wordt gedeeld door bekende menselijke eindpunten, altijd als cloudservices te identificeren. Daarom deelt een verzoek dat expliciet als cloudservice wordt geïdentificeerd, zijn bereik waarschijnlijk niet met bekende menselijke eindpunten. Evenzo doet een verzoek dat expliciet als aanvallen of spam wordt geïdentificeerd, dit waarschijnlijk wel. Het internet is echter altijd in beweging, de doeleinden van netwerken veranderen in de loop van de tijd, en bereiken worden voortdurend gekocht en verkocht, dus blijf bewust en waakzaam met betrekking tot valse positieven.
 
 ##### "default_tracktime" `[string]`
-- De duur dat IP-adressen moeten worden gevolgd. Standaard = 7d0°0′0″ (1 week).
+- Hoe lang IP-adressen moeten worden gevolgd. Standaard = 7d0°0′0″ (1 week).
 
 ##### "infraction_limit" `[int]`
-- Maximum aantal overtredingen een IP mag worden gesteld voordat hij wordt verbannen door IP-tracking. Standaard = 10.
+- Maximaal aantal overtredingen dat een IP-adres mag begaan voordat het door IP-tracking wordt verbannen. Standaard = 10.
 
 ##### "tracking_override" `[bool]`
-- Moeten modules worden toegestaan om opties voor tracking te overschrijven? True = Ja [Standaard]; False = Nee.
+- Mogen modules opties voor tracking overschrijven? True = Ja [Standaard]; False = Nee.
 
 ##### "conflict_response" `[int]`
 - Wanneer er te veel gelijktijdige pogingen worden gedaan om toegang te krijgen tot dezelfde bronnen (b.v., gelijktijdige verzoeken aan meerdere PHP-processen op dezelfde machine voor dezelfde bronnen), kunnen sommige van die pogingen mislukken. In het zeldzame en onwaarschijnlijke geval dat dit gevolgen heeft voor signatuurbestanden of modules, kan CIDRAM mogelijk geen effectieve beslissing nemen over het verzoek. Als dit gebeurt, moet het verzoek dan worden geblokkeerd, en welk HTTP-statusbericht moet CIDRAM verzenden?
@@ -952,14 +953,14 @@ __Menselijke eindpunten en cloud services.__ Cloud service kan verwijzen naar we
 conflict_response
 ├─0 (Blokkeer het verzoek niet.): Als u liever wilt dat verzoeken alleen worden geblokkeerd als u zeker weet
 │ dat ze kwaadaardig zijn, of als u voorzichtig wilt zijn met betrekking tot
-│ valspositieven (ten koste van ongewenste verkeer dat af en toe doorkomt),
-│ kies dit. Als u liever wilt dat verzoeken worden geblokkeerd als u niet
+│ valse positieven (ten koste van ongewenst verkeer dat af en toe doorkomt),
+│ kiest u dit. Als u liever wilt dat verzoeken worden geblokkeerd als u niet
 │ zeker weet of ze goedaardig zijn, of als u liever waakzaam wilt blijven (ten
-│ koste van de incidentele valspositieven), kiest u een van de andere
+│ koste van incidentele valse positieven), kiest u een van de andere
 │ beschikbare opties.
 ├─409 (409 Conflict): Aanbevolen bij resourceconflicten (b.v., conflicten bij samenvoegingen,
 │ conflicten bij bestandstoegang, enz). Niet aanbevolen in andere contexten.
-└─429 (429 Too Many Requests (Te veel verzoeken)): Aanbevolen voor de tarieflimiet, bij het omgaan met DDoS-aanvallen, en voor
+└─429 (429 Too Many Requests (Te veel verzoeken)): Aanbevolen voor rate limiting, bij het omgaan met DDoS-aanvallen, en voor
   het voorkomen van overstromingen. Niet aanbevolen in andere contexten.
 ```
 
@@ -970,7 +971,7 @@ Configuratie om te verifiëren waar verzoeken vandaan komen.
 - Controles voor het verifiëren van verzoeken van zoekmachines.
 
 ```
-search_engines───[Proberen te verifiëren?]─[Negatieven blokkeren?]─[Niet-geverifieerde verzoeken blokkeren?]─[Enkele-treffer bypasses toestaan?]─[Tracking annuleren voor positieven?]
+search_engines───[Proberen te verifiëren?]─[Negatieven blokkeren?]─[Niet-geverifieerde verzoeken blokkeren?]─[Enkele-treffer bypasses toestaan?]─[Tracking van positieven opheffen?]
 ├─Amazonbot ("Amazonbot")
 ├─Applebot ("Applebot")
 ├─Baidu ("* Baiduspider/百度")
@@ -987,17 +988,17 @@ search_engines───[Proberen te verifiëren?]─[Negatieven blokkeren?]─[N
 └─YoudaoBot ("YoudaoBot")
 ```
 
-__Wat zijn "positieven" en "negatieven"?__ Bij het verifiëren van de identiteit die door een verzoek wordt gepresenteerd, een succesvol resultaat kan worden omschreven als "positief" of "negatief". In het geval dat wordt bevestigd dat de gepresenteerde identiteit de ware identiteit is, deze als "positief" beschreven wordt. In het geval dat wordt bevestigd dat de gepresenteerde identiteit vervalst is, deze als "negatief" beschreven wordt. Een onsuccesvolle uitkomst (b.v., verificatie mislukt, of de juistheid van de gepresenteerde identiteit kan niet worden vastgesteld) wordt echter niet als "positief" of "negatief" beschreven. In plaats daarvan zou een mislukte uitkomst eenvoudigweg als niet-geverifieerd worden beschreven. Als er geen poging wordt gedaan om de identiteit van het verzoek te verifiëren, het verzoek wordt eveneens als niet-geverifieerd beschreven. De termen hebben alleen zin in de context waarin de identiteit van het verzoek wordt herkend, en dus waar verificatie mogelijk is. In gevallen waarin de gepresenteerde identiteit niet overeenkomt met de bovenstaande opties, of waar geen identiteit wordt gepresenteerd, worden de bovenstaande opties irrelevant.
+__Wat zijn "positieven" en "negatieven"?__ Bij het verifiëren van de identiteit die door een verzoek wordt gepresenteerd, kan een succesvol resultaat worden omschreven als "positief" of "negatief". In het geval dat wordt bevestigd dat de gepresenteerde identiteit de ware identiteit is, wordt deze als "positief" beschreven. In het geval dat wordt bevestigd dat de gepresenteerde identiteit vervalst is, wordt deze als "negatief" beschreven. Een niet-geslaagde uitkomst (b.v., verificatie mislukt, of de juistheid van de gepresenteerde identiteit kan niet worden vastgesteld) wordt echter niet als "positief" of "negatief" beschreven. In plaats daarvan zou een mislukte uitkomst eenvoudigweg als niet-geverifieerd worden beschreven. Als er geen poging wordt gedaan om de identiteit van het verzoek te verifiëren, wordt het verzoek eveneens als niet-geverifieerd beschreven. De termen hebben alleen zin in de context waarin de identiteit van het verzoek wordt herkend, en dus waar verificatie mogelijk is. In gevallen waarin de gepresenteerde identiteit niet overeenkomt met de bovenstaande opties, of waar geen identiteit wordt gepresenteerd, worden de bovenstaande opties irrelevant.
 
-__Wat zijn "enkele-treffer bypasses"?__ In sommige gevallen kan een positief-geverifieerd verzoek nog steeds worden geblokkeerd als gevolg van de signatuurbestanden, modules, of andere voorwaarden van het verzoek, en bypasses kunnen nodig zijn Om valspositieven te voorkomen. In het geval dat een bypass bedoeld is om precies één overtreding af te handelen, niet meer en niet minder, dergelijke een bypass zou kunnen worden omschreven als een "enkele-treffer bypass".
+__Wat zijn "enkele-treffer bypasses"?__ In sommige gevallen kan een positief-geverifieerd verzoek nog steeds worden geblokkeerd als gevolg van de signatuurbestanden, modules, of andere voorwaarden van het verzoek, en bypasses kunnen nodig zijn om valse positieven te voorkomen. In het geval dat een bypass bedoeld is om precies één overtreding af te handelen, niet meer en niet minder, zou een dergelijke bypass kunnen worden omschreven als een "enkele-treffer bypass".
 
 * Deze optie heeft een bijbehorende bypass onder `bypasses➡used`. Ongeacht of het selectievakje om te proberen deze optie te verifiëren is ingeschakeld, het wordt aanbevolen om ervoor te zorgen dat het selectievakje voor de corresponderende bypass hetzelfde is.
 
 ##### "social_media" `[string]`
-- Controles voor het verifiëren van verzoeken van sociale media platforms.
+- Controles voor het verifiëren van verzoeken van sociale mediaplatforms.
 
 ```
-social_media───[Proberen te verifiëren?]─[Negatieven blokkeren?]─[Niet-geverifieerde verzoeken blokkeren?]─[Enkele-treffer bypasses toestaan?]─[Tracking annuleren voor positieven?]
+social_media───[Proberen te verifiëren?]─[Negatieven blokkeren?]─[Niet-geverifieerde verzoeken blokkeren?]─[Enkele-treffer bypasses toestaan?]─[Tracking van positieven opheffen?]
 ├─Embedly ("* Embedly")
 ├─Facebook ("** Facebook")
 ├─Pinterest ("* Pinterest")
@@ -1005,21 +1006,21 @@ social_media───[Proberen te verifiëren?]─[Negatieven blokkeren?]─[Nie
 └─Twitterbot ("*!! Twitterbot")
 ```
 
-__Wat zijn "positieven" en "negatieven"?__ Bij het verifiëren van de identiteit die door een verzoek wordt gepresenteerd, een succesvol resultaat kan worden omschreven als "positief" of "negatief". In het geval dat wordt bevestigd dat de gepresenteerde identiteit de ware identiteit is, deze als "positief" beschreven wordt. In het geval dat wordt bevestigd dat de gepresenteerde identiteit vervalst is, deze als "negatief" beschreven wordt. Een onsuccesvolle uitkomst (b.v., verificatie mislukt, of de juistheid van de gepresenteerde identiteit kan niet worden vastgesteld) wordt echter niet als "positief" of "negatief" beschreven. In plaats daarvan zou een mislukte uitkomst eenvoudigweg als niet-geverifieerd worden beschreven. Als er geen poging wordt gedaan om de identiteit van het verzoek te verifiëren, het verzoek wordt eveneens als niet-geverifieerd beschreven. De termen hebben alleen zin in de context waarin de identiteit van het verzoek wordt herkend, en dus waar verificatie mogelijk is. In gevallen waarin de gepresenteerde identiteit niet overeenkomt met de bovenstaande opties, of waar geen identiteit wordt gepresenteerd, worden de bovenstaande opties irrelevant.
+__Wat zijn "positieven" en "negatieven"?__ Bij het verifiëren van de identiteit die door een verzoek wordt gepresenteerd, kan een succesvol resultaat worden omschreven als "positief" of "negatief". In het geval dat wordt bevestigd dat de gepresenteerde identiteit de ware identiteit is, wordt deze als "positief" beschreven. In het geval dat wordt bevestigd dat de gepresenteerde identiteit vervalst is, wordt deze als "negatief" beschreven. Een niet-geslaagde uitkomst (b.v., verificatie mislukt, of de juistheid van de gepresenteerde identiteit kan niet worden vastgesteld) wordt echter niet als "positief" of "negatief" beschreven. In plaats daarvan zou een mislukte uitkomst eenvoudigweg als niet-geverifieerd worden beschreven. Als er geen poging wordt gedaan om de identiteit van het verzoek te verifiëren, wordt het verzoek eveneens als niet-geverifieerd beschreven. De termen hebben alleen zin in de context waarin de identiteit van het verzoek wordt herkend, en dus waar verificatie mogelijk is. In gevallen waarin de gepresenteerde identiteit niet overeenkomt met de bovenstaande opties, of waar geen identiteit wordt gepresenteerd, worden de bovenstaande opties irrelevant.
 
-__Wat zijn "enkele-treffer bypasses"?__ In sommige gevallen kan een positief-geverifieerd verzoek nog steeds worden geblokkeerd als gevolg van de signatuurbestanden, modules, of andere voorwaarden van het verzoek, en bypasses kunnen nodig zijn Om valspositieven te voorkomen. In het geval dat een bypass bedoeld is om precies één overtreding af te handelen, niet meer en niet minder, dergelijke een bypass zou kunnen worden omschreven als een "enkele-treffer bypass".
+__Wat zijn "enkele-treffer bypasses"?__ In sommige gevallen kan een positief-geverifieerd verzoek nog steeds worden geblokkeerd als gevolg van de signatuurbestanden, modules, of andere voorwaarden van het verzoek, en bypasses kunnen nodig zijn om valse positieven te voorkomen. In het geval dat een bypass bedoeld is om precies één overtreding af te handelen, niet meer en niet minder, zou een dergelijke bypass kunnen worden omschreven als een "enkele-treffer bypass".
 
 * Deze optie heeft een bijbehorende bypass onder `bypasses➡used`. Ongeacht of het selectievakje om te proberen deze optie te verifiëren is ingeschakeld, het wordt aanbevolen om ervoor te zorgen dat het selectievakje voor de corresponderende bypass hetzelfde is.
 
 ** Vereist ASN-opzoekfunctionaliteit (b.v., via de IP-API-module of BGPView-module).
 
-*!! Grote kans op het veroorzaken van valspositieven vanwege iMessage.
+*!! Grote kans op het veroorzaken van valse positieven vanwege iMessage.
 
 ##### "other" `[string]`
 - Controles voor het verifiëren van andere soorten verzoeken waar mogelijk.
 
 ```
-other───[Proberen te verifiëren?]─[Negatieven blokkeren?]─[Niet-geverifieerde verzoeken blokkeren?]─[Enkele-treffer bypasses toestaan?]─[Tracking annuleren voor positieven?]
+other───[Proberen te verifiëren?]─[Negatieven blokkeren?]─[Niet-geverifieerde verzoeken blokkeren?]─[Enkele-treffer bypasses toestaan?]─[Tracking van positieven opheffen?]
 ├─AdSense ("AdSense")
 ├─AmazonAdBot ("* AmazonAdBot")
 ├─ChatGPT-User ("!! ChatGPT-User")
@@ -1028,9 +1029,9 @@ other───[Proberen te verifiëren?]─[Negatieven blokkeren?]─[Niet-gever
 └─UptimeRobot ("UptimeRobot")
 ```
 
-__Wat zijn "positieven" en "negatieven"?__ Bij het verifiëren van de identiteit die door een verzoek wordt gepresenteerd, een succesvol resultaat kan worden omschreven als "positief" of "negatief". In het geval dat wordt bevestigd dat de gepresenteerde identiteit de ware identiteit is, deze als "positief" beschreven wordt. In het geval dat wordt bevestigd dat de gepresenteerde identiteit vervalst is, deze als "negatief" beschreven wordt. Een onsuccesvolle uitkomst (b.v., verificatie mislukt, of de juistheid van de gepresenteerde identiteit kan niet worden vastgesteld) wordt echter niet als "positief" of "negatief" beschreven. In plaats daarvan zou een mislukte uitkomst eenvoudigweg als niet-geverifieerd worden beschreven. Als er geen poging wordt gedaan om de identiteit van het verzoek te verifiëren, het verzoek wordt eveneens als niet-geverifieerd beschreven. De termen hebben alleen zin in de context waarin de identiteit van het verzoek wordt herkend, en dus waar verificatie mogelijk is. In gevallen waarin de gepresenteerde identiteit niet overeenkomt met de bovenstaande opties, of waar geen identiteit wordt gepresenteerd, worden de bovenstaande opties irrelevant.
+__Wat zijn "positieven" en "negatieven"?__ Bij het verifiëren van de identiteit die door een verzoek wordt gepresenteerd, kan een succesvol resultaat worden omschreven als "positief" of "negatief". In het geval dat wordt bevestigd dat de gepresenteerde identiteit de ware identiteit is, wordt deze als "positief" beschreven. In het geval dat wordt bevestigd dat de gepresenteerde identiteit vervalst is, wordt deze als "negatief" beschreven. Een niet-geslaagde uitkomst (b.v., verificatie mislukt, of de juistheid van de gepresenteerde identiteit kan niet worden vastgesteld) wordt echter niet als "positief" of "negatief" beschreven. In plaats daarvan zou een mislukte uitkomst eenvoudigweg als niet-geverifieerd worden beschreven. Als er geen poging wordt gedaan om de identiteit van het verzoek te verifiëren, wordt het verzoek eveneens als niet-geverifieerd beschreven. De termen hebben alleen zin in de context waarin de identiteit van het verzoek wordt herkend, en dus waar verificatie mogelijk is. In gevallen waarin de gepresenteerde identiteit niet overeenkomt met de bovenstaande opties, of waar geen identiteit wordt gepresenteerd, worden de bovenstaande opties irrelevant.
 
-__Wat zijn "enkele-treffer bypasses"?__ In sommige gevallen kan een positief-geverifieerd verzoek nog steeds worden geblokkeerd als gevolg van de signatuurbestanden, modules, of andere voorwaarden van het verzoek, en bypasses kunnen nodig zijn Om valspositieven te voorkomen. In het geval dat een bypass bedoeld is om precies één overtreding af te handelen, niet meer en niet minder, dergelijke een bypass zou kunnen worden omschreven als een "enkele-treffer bypass".
+__Wat zijn "enkele-treffer bypasses"?__ In sommige gevallen kan een positief-geverifieerd verzoek nog steeds worden geblokkeerd als gevolg van de signatuurbestanden, modules, of andere voorwaarden van het verzoek, en bypasses kunnen nodig zijn om valse positieven te voorkomen. In het geval dat een bypass bedoeld is om precies één overtreding af te handelen, niet meer en niet minder, zou een dergelijke bypass kunnen worden omschreven als een "enkele-treffer bypass".
 
 * Deze optie heeft een bijbehorende bypass onder `bypasses➡used`. Ongeacht of het selectievakje om te proberen deze optie te verifiëren is ingeschakeld, het wordt aanbevolen om ervoor te zorgen dat het selectievakje voor de corresponderende bypass hetzelfde is.
 
@@ -1040,7 +1041,7 @@ __Wat zijn "enkele-treffer bypasses"?__ In sommige gevallen kan een positief-gev
 - Controles om andere functionaliteit aan te passen in de context van verificatie.
 
 ```
-adjust───[HCaptcha onderdrukken]─[Friendly Captcha onderdrukken]─[Cloudflare Turnstile onderdrukken]
+adjust───[hCaptcha onderdrukken]─[Friendly Captcha onderdrukken]─[Cloudflare Turnstile onderdrukken]
 ├─Negatives ("Geblokkeerde negatieven")
 └─NonVerified ("Geblokkeerde niet-geverifieerde")
 ```
@@ -1054,12 +1055,12 @@ Configuratie voor CAPTCHA (biedt een manier voor mensen om toegang te krijgen wa
 ```
 usemode───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 ├─0 (Nooit.)
-├─1 (Alleen wanneer geblokkeerd, binnen de signatures limiet, en niet verbannen.)
-├─2 (Alleen wanneer geblokkeerd, speciaal gemarkeerd voor gebruik, binnen de signatures limiet, en niet verbannen.)
-├─3 (Alleen binnen de signatures limiet en niet verbannen (ongeacht of deze is geblokkeerd).)
+├─1 (Alleen wanneer geblokkeerd, binnen de signaturelimiet, en niet verbannen.)
+├─2 (Alleen wanneer geblokkeerd, speciaal gemarkeerd voor gebruik, binnen de signaturelimiet, en niet verbannen.)
+├─3 (Alleen binnen de signaturelimiet en niet verbannen (ongeacht of deze is geblokkeerd).)
 ├─4 (Alleen wanneer niet geblokkeerd.)
-├─5 (Alleen wanneer niet geblokkeerd, of wanneer speciaal gemarkeerd voor gebruik, binnen de signatures limiet, en niet verbannen.)
-└─6 (Alleen wanneer niet geblokkeerd, bij verzoek van gevoelige pagina's.)
+├─5 (Alleen wanneer niet geblokkeerd, of wanneer speciaal gemarkeerd voor gebruik, binnen de signaturelimiet, en niet verbannen.)
+└─6 (Alleen wanneer niet geblokkeerd, bij verzoeken om gevoelige pagina's.)
 ```
 
 Opmerking: Op de witte lijst geplaatste of geverifieerde en niet-geblokkeerde verzoeken hoeven nooit een CAPTCHA in te vullen.
@@ -1070,7 +1071,7 @@ Verzoeken kunnen via aanvullende regels worden "gemarkeerd voor gebruik".
 
 Of een verzoek als "gevoelig" wordt beschouwd, wordt bepaald door <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_sensitive">`general➡sensitive`</a>.
 
-De "signatures limiet" wordt bepaald door <a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit">`captcha➡signature_limit`</a>.
+De "signaturelimiet" wordt bepaald door <a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit">`captcha➡signature_limit`</a>.
 
 ##### "nonblocked_status_code" `[int]`
 - Welke statuscode moet worden gebruikt bij het weergeven van CAPTCHA's voor niet-geblokkeerde verzoeken?
@@ -1079,7 +1080,7 @@ De "signatures limiet" wordt bepaald door <a onclick="javascript:toggleconfigNav
 nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 ├─200 (200 OK): Minst robuust, maar meest gebruiksvriendelijk. Geautomatiseerde verzoeken
 │ zullen dit antwoord hoogstwaarschijnlijk interpreteren als een indicatie dat
-│ het verzoek was succesvol. Aanbevolen voor niet-geblokkeerde verzoeken.
+│ het verzoek succesvol was. Aanbevolen voor niet-geblokkeerde verzoeken.
 ├─403 (403 Forbidden (Verboden)): Robuuster, maar minder gebruiksvriendelijk. Aanbevolen voor de meeste
 │ algemene omstandigheden.
 ├─418 (418 I'm a teapot (Ik ben een theepot)): Verwijst naar een 1-aprilgrap (<a href="https://tools.ietf.org/html/rfc2324"
@@ -1087,7 +1088,7 @@ nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Tur
 │ target="_blank">RFC 2324</a>). Het is zeer onwaarschijnlijk dat deze door
 │ een client, bot, browser, of anderszins wordt begrepen. Geleverd voor
 │ amusement en gemak, maar over het algemeen niet aanbevolen.
-├─429 (429 Too Many Requests (Te veel verzoeken)): Aanbevolen voor de tarieflimiet, bij het omgaan met DDoS-aanvallen, en voor
+├─429 (429 Too Many Requests (Te veel verzoeken)): Aanbevolen voor rate limiting, bij het omgaan met DDoS-aanvallen, en voor
 │ het voorkomen van overstromingen. Niet aanbevolen in andere contexten.
 └─451 (451 Unavailable For Legal Reasons (Om juridische redenen onbeschikbaar)): Aanbevolen bij blokkering voornamelijk om juridische redenen. Niet
   aanbevolen in andere contexten.
@@ -1122,14 +1123,14 @@ messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 ```
 lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 ├─ip ("Koppel CAPTCHA's aan het IP-adres van de gebruiker die de CAPTCHA invult, maar niet aan de gebruiker zelf.): Cookies worden NIET gebruikt om gebruikers te identificeren. Wanneer de
-│ toegang wordt hersteld doordat een CAPTCHA succesvol is voltooid, dit geldt
+│ toegang wordt hersteld doordat een CAPTCHA succesvol is voltooid, geldt dit
 │ voor iedereen die verbinding maakt vanaf hetzelfde IP-adres."
 ├─user ("Koppel CAPTCHA's aan de gebruiker die de CAPTCHA invult, maar niet aan zijn/haar IP-adres.): Cookies worden gebruikt om gebruikers te identificeren. Wanneer de toegang
-│ wordt hersteld doordat een CAPTCHA succesvol is voltooid, dit geldt alleen
-│ voor de gebruiker die de CAPTCHA heeft voltooid, en zolang de cookie geldig
-│ blijft, blijft deze bestaan, zelfs als het IP-adres verandert."
+│ wordt hersteld doordat een CAPTCHA succesvol is voltooid, geldt dit alleen
+│ voor de gebruiker die de CAPTCHA heeft voltooid, en blijft dit behouden
+│ zolang de cookie geldig is, zelfs als het IP-adres verandert."
 └─both ("Koppel CAPTCHA's aan de gebruiker die de CAPTCHA invult en aan zijn/haar IP-adres.): Cookies worden gebruikt om gebruikers te identificeren. Wanneer de toegang
-  wordt hersteld doordat een CAPTCHA succesvol is voltooid, dit geldt alleen
+  wordt hersteld doordat een CAPTCHA succesvol is voltooid, geldt dit alleen
   voor de gebruiker die de CAPTCHA heeft voltooid, en blijft niet behouden als
   zijn/haar IP-adres verandert."
 ```
@@ -1183,13 +1184,13 @@ Zie ook:
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
 ##### "expiry" `[float]`
-- Aantal uren om CAPTCHA instanties herinneren. Standaard = 720 (1 maand).
+- Aantal uren dat CAPTCHA-instanties moeten worden onthouden. Standaard = 720 (1 maand).
 
 ##### "signature_limit" `[int]`
 - Maximaal aantal toegestane signatures voordat een CAPTCHA-aanbieding wordt ingetrokken. Standaard = 1.
 
 ##### "log" `[string]`
-- Log alle CAPTCHA pogingen? Zo ja, geef de naam te gebruiken voor het logbestand. Zo nee, laat u deze variabele leeg.
+- Alle CAPTCHA-pogingen loggen? Zo ja, geef de naam op die voor het logbestand moet worden gebruikt. Zo nee, laat u deze variabele leeg.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
@@ -1197,7 +1198,7 @@ Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoege
 Configuratie voor wettelijke vereisten.
 
 ##### "pseudonymise_ip_addresses" `[bool]`
-- Pseudonimiseren de IP-adressen bij het schrijven van logbestanden? True = Ja [Standaard]; False = Nee.
+- IP-adressen pseudonimiseren bij het schrijven van logbestanden? True = Ja [Standaard]; False = Nee.
 
 Zie ook:
 - [9.3.5 IP ADDRESS PSEUDONYMISATION](https://github.com/CIDRAM/Docs/blob/master/readme.en.md#935-ip-address-pseudonymisation)
@@ -1234,10 +1235,10 @@ theme_mode
 ```
 
 ##### "magnification" `[float]`
-- Lettergrootte vergroting. Standaard = 1.
+- Vergroting van de lettergrootte. Standaard = 1.
 
 ##### "css_url" `[string]`
-- CSS-bestand URL voor aangepaste thema's.
+- URL van het CSS-bestand voor aangepaste thema's.
 
 ##### "block_event_title" `[string]`
 - De paginatitel die moet worden weergegeven voor blokgebeurtenissen.
@@ -1265,27 +1266,27 @@ captcha_title
 - Ingevoegd als HTML onderaan alle "toegang geweigerd" pagina's. Dit kan handig zijn als u op al dergelijke pagina's een juridische kennisgeving, een contactlink, bedrijfsinformatie, of iets dergelijks wilt opnemen.
 
 #### "rate_limiting" (Categorie)
-Configuratie voor tarieflimiet (niet aanbevolen voor algemeen gebruik).
+Configuratie voor rate limiting (niet aanbevolen voor algemeen gebruik).
 
-Houd er rekening mee dat de tarieflimietfunctionaliteit van CIDRAM, net als alle andere CIDRAM-functies, alleen kan worden toegepast op de pagina's en bronnen waarmee CIDRAM is verbonden. Dat betekent over het algemeen dat niet-PHP-bronnen niet worden gedekt, tenzij ze expliciet worden bediend door aangesloten PHP-bronnen. Als u een servermodule, cPanel, of een ander netwerkhulpmiddel kunt gebruiken om tarieflimieten af te dwingen, het zou beter zijn om dat te gebruiken in plaats van de tarieflimietfunctionaliteit van CIDRAM. Houd er ook rekening mee dat een gemotiveerde en vastberaden gebruiker de tarieflimietfunctionaliteit gemakkelijk kan omzeilen door zijn IP-adres te roteren of door over te schakelen naar een proxy of VPN-provider waarvan CIDRAM nog niet op de hoogte is, en houd er rekening mee dat tarieflimieten erg vervelend kunnen zijn voor echte eindgebruikers. Soms kan het nodig zijn, maar zelden is het wenselijk.
+Houd er rekening mee dat de rate-limitingfunctionaliteit van CIDRAM, net als alle andere CIDRAM-functies, alleen kan worden toegepast op de pagina's en bronnen waarmee CIDRAM is verbonden. Dat betekent over het algemeen dat niet-PHP-bronnen niet worden gedekt, tenzij ze expliciet worden bediend door aangesloten PHP-bronnen. Als u een servermodule, cPanel, of een ander netwerkhulpmiddel kunt gebruiken om rate limiting af te dwingen, zou het beter zijn om dat te gebruiken in plaats van de rate-limitingfunctionaliteit van CIDRAM. Houd er ook rekening mee dat een gemotiveerde en vastberaden gebruiker de rate-limitingfunctionaliteit gemakkelijk kan omzeilen door zijn IP-adres te roteren of door over te schakelen naar een proxy of VPN-provider waarvan CIDRAM nog niet op de hoogte is, en houd er rekening mee dat rate limiting erg vervelend kan zijn voor echte eindgebruikers. Soms kan het nodig zijn, maar zelden is het wenselijk.
 
 ##### "max_bandwidth" `[string]`
-- De maximale hoeveelheid toegestane bandbreedte binnen de toeslagperiode voordat tarieflimiet voor toekomstige verzoeken wordt ingeschakeld. Een waarde van 0 schakelt dit type tarieflimiet uit. Standaard = 0KB.
+- De maximale hoeveelheid toegestane bandbreedte binnen de toegestane periode voordat rate limiting op toekomstige verzoeken wordt toegepast. Een waarde van 0 schakelt dit type rate limiting uit. Standaard = 0KB.
 
 ##### "max_requests" `[int]`
-- Het maximale aantal toegestane verzoeken binnen de toeslagperiode voordat de tarieflimiet voor toekomstige verzoeken wordt ingeschakeld. Een waarde van 0 schakelt dit type tarieflimiet uit. Standaard = 0.
+- Het maximale aantal toegestane verzoeken binnen de toegestane periode voordat rate limiting op toekomstige verzoeken wordt toegepast. Een waarde van 0 schakelt dit type rate limiting uit. Standaard = 0.
 
 ##### "precision_ipv4" `[int]`
-- De precisie om te gebruiken bij het monitoren op het gebruik van IPv4. Waarde weerspiegelt de CIDR-blokgrootte. Stel in op 32 voor de beste precisie. Standaard = 32.
+- De precisie om te gebruiken bij het monitoren van het gebruik van IPv4. Waarde weerspiegelt de CIDR-blokgrootte. Stel in op 32 voor de beste precisie. Standaard = 32.
 
 ##### "precision_ipv6" `[int]`
-- De precisie om te gebruiken bij het monitoren op het gebruik van IPv6. Waarde weerspiegelt de CIDR-blokgrootte. Stel in op 128 voor de beste precisie. Standaard = 128.
+- De precisie om te gebruiken bij het monitoren van het gebruik van IPv6. Waarde weerspiegelt de CIDR-blokgrootte. Stel in op 128 voor de beste precisie. Standaard = 128.
 
 ##### "allowance_period" `[string]`
-- De duur om het gebruik bij te controleren. Standaard = 0°0′0″.
+- De periode waarover het gebruik wordt gemonitord. Standaard = 0°0′0″.
 
 ##### "exceptions" `[string]`
-- Excepties (d.w.z., verzoeken die moet niet worden beperkt). Alleen relevant wanneer tarieflimiet is ingeschakeld.
+- Uitzonderingen (d.w.z., verzoeken die niet moeten worden beperkt). Alleen relevant wanneer rate limiting is ingeschakeld.
 
 ```
 exceptions
@@ -1298,10 +1299,10 @@ exceptions
 - Moeten quota voor verschillende domeinen en hosts worden gescheiden of gedeeld? True = Quota zullen worden gescheiden. False = Quota zullen worden gedeeld [Standaard].
 
 #### "supplementary_cache_options" (Categorie)
-Aanvullende cache-opties. Opmerking: Als u deze waarden wijzigt, mogelijk bent u uitgelogd.
+Aanvullende cache-opties. Opmerking: Als u deze waarden wijzigt, wordt u mogelijk uitgelogd.
 
 ##### "prefix" `[string]`
-- De hier opgegeven waarde wordt toegevoegd aan alle cache-invoersleutels. Standaard = "CIDRAM_". Als er meerdere installaties op dezelfde server staan, dit kan handig zijn om hun caches gescheiden van elkaar te houden.
+- De hier opgegeven waarde wordt toegevoegd aan alle cache-invoersleutels. Standaard = "CIDRAM_". Als er meerdere installaties op dezelfde server staan, kan dit handig zijn om hun caches gescheiden van elkaar te houden.
 
 ##### "enable_apcu" `[bool]`
 - Dit geeft aan of APCu moet worden gebruikt voor caching. Standaard = True.
