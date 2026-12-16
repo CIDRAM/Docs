@@ -12,7 +12,7 @@
 - 9. [RECHTSINFORMATION](#user-content-SECTION9)
 - 10. [UPGRADE VON FRÜHEREN HAUPTVERSIONEN](#user-content-SECTION10)
 
-*Regarding translations: My native language is English. Because this is a free and open-source hobby project which generates zero income, and translatable content is likely to change as the features and functionality supported by the project change, it doesn't make sense for me to spend money for translations. Because I'm the sole author/developer/maintainer for the project and I'm not a polyglot, any translations I produce are very likely to contain errors. Sorry, but realistically, that won't ever change. If you find any such errors/typos/mistakes/etc, your assistance to correct them would be very much appreciated. Pull requests are invited and encouraged. Otherwise, if you find these errors too much to handle, just stick with the original English source. If a translation is irredeemably incomprehensible, let me know which, and I can delete it. If you're not sure how to perform pull requests, ask. I can help.*
+*Regarding translations: My native language is English. Because this is a free and open-source hobby project which generates zero income, and translatable content is likely to change as the features and functionality supported by the project change, it doesn't make sense for me to spend money on translations. Because I'm the sole author/developer/maintainer for the project and I'm not a polyglot, any translations I produce are very likely to contain errors. Unfortunately, that isn't likely to change. If you find any such errors, your help in correcting them would be very much appreciated. Pull requests are invited and encouraged. Otherwise, if you find these errors too difficult to work with, please refer to the original English source. If a translation is incomprehensible beyond repair, let me know which, and I can delete it. If you're not sure how to create a pull request, please ask; I can help.*
 
 ---
 
@@ -46,7 +46,7 @@ Dieses Dokument und verschiedene Übersetzungen davon finden Sie hier:
 
 Zunächst benötigen Sie eine neue Kopie von CIDRAM, um damit arbeiten zu können. Sie können ein Archiv der neuesten Version von CIDRAM aus dem [CIDRAM/CIDRAM](https://github.com/CIDRAM/CIDRAM)-Repository herunterladen. Insbesondere benötigen Sie eine neue Kopie des „vault“-Verzeichnisses (alles aus dem Archiv außer dem „vault“-Verzeichnis und seinem Inhalt kann sicher gelöscht oder ignoriert werden).
 
-Vor v3 war es notwendig, CIDRAM irgendwo in Ihrem öffentlichen Root-Verzeichnis zu installieren, um auf das CIDRAM-Frontend zugreifen zu können. Ab v3 ist das jedoch nicht mehr nötig, und um die Sicherheit zu maximieren und unbefugten Zugriff auf CIDRAM und seine Dateien zu verhindern, wird stattdessen empfohlen, CIDRAM *außerhalb* Ihres öffentlichen Root-Verzeichnisses zu installieren. Es spielt keine besondere Rolle, wo Sie CIDRAM installieren, solange es ein Ort ist, auf den PHP zugreifen kann, ein einigermaßen sicherer Ort und ein Ort, mit dem Sie zufrieden sind. Es ist auch nicht mehr erforderlich, den Namen des „vault“-Verzeichnisses beizubehalten, sodass Sie „vault“ beliebig umbenennen können (aber der Einfachheit halber wird es in der Dokumentation weiterhin als „vault“-Verzeichnis bezeichnet).
+Vor v3 war es notwendig, CIDRAM irgendwo in Ihrem öffentlichen Root-Verzeichnis zu installieren, um auf das CIDRAM-Frontend zugreifen zu können. Ab v3 ist das jedoch nicht mehr nötig, und um die Sicherheit zu maximieren und unbefugten Zugriff auf CIDRAM und seine Dateien zu verhindern, wird stattdessen empfohlen, CIDRAM *außerhalb* Ihres öffentlichen Root-Verzeichnisses zu installieren. Sie können CIDRAM installieren, wo Sie möchten, solange der Ort für PHP zugänglich und einigermaßen sicher ist. Es ist auch nicht mehr erforderlich, den Namen des „vault“-Verzeichnisses beizubehalten, sodass Sie „vault“ beliebig umbenennen können (aber der Einfachheit halber wird es in der Dokumentation weiterhin als „vault“-Verzeichnis bezeichnet).
 
 Wenn Sie bereit sind, laden Sie das „vault“-Verzeichnis an den von Ihnen gewählten Ort hoch und stellen Sie sicher, dass es über die erforderlichen Berechtigungen verfügt, damit PHP in das Verzeichnis schreiben kann (je nach System müssen Sie manchmal nichts tun, oder Sie müssen CHMOD 755 auf das Verzeichnis setzen, oder, wenn es Probleme mit 755 gibt, können Sie 777 versuchen, aber 777 wird nicht empfohlen, da es weniger sicher ist).
 
@@ -110,11 +110,11 @@ CIDRAM kann manuell oder über das Frontend aktualisiert werden. CIDRAM kann auc
 
 #### 4.0 WAS DAS FRONTEND IST
 
-Das Frontend bietet eine bequeme und einfache Möglichkeit, Ihre CIDRAM-Installation zu pflegen, zu verwalten und zu aktualisieren. Sie können Protokolldateien über die Protokollseite anzeigen, teilen und herunterladen, die Konfiguration über die Konfigurationsseite ändern, Komponenten über die Aktualisierungsseite installieren und deinstallieren und Dateien in Ihrem Vault über den Dateimanager hochladen, herunterladen und ändern.
+Das Frontend bietet eine bequeme Möglichkeit, Ihre CIDRAM-Installation zu pflegen, zu verwalten und zu aktualisieren. Sie können Protokolldateien über die Protokollseite anzeigen, teilen und herunterladen, die Konfiguration über die Konfigurationsseite ändern, Komponenten über die Aktualisierungsseite installieren und deinstallieren und Dateien in Ihrem Vault über den Dateimanager hochladen, herunterladen und ändern.
 
 #### 4.1 WIE SIE AUF DAS FRONTEND ZUGREIFEN
 
-Ähnlich wie Sie einen Einstiegspunkt erstellen mussten, damit CIDRAM Ihre Website schützen kann, müssen Sie auch einen Einstiegspunkt erstellen, um auf das Frontend zugreifen zu können. Ein solcher Einstiegspunkt besteht aus drei Dingen:
+Wie beim Schutz Ihrer Website müssen Sie auch für den Zugriff auf das Frontend einen Einstiegspunkt erstellen. Ein solcher Einstiegspunkt besteht aus drei Dingen:
 
 1. Einbindung der Datei „loader.php“ an geeigneter Stelle in Ihrer Codebase oder Ihrem CMS.
 2. Instanziierung des CIDRAM-Frontends.
@@ -150,11 +150,11 @@ Für eine optimale Sicherheit wird außerdem empfohlen, die „Zwei-Faktor-Authe
 
 #### 4.2 WIE MAN DAS FRONTEND BENUTZT
 
-Auf jeder Seite des Frontends gibt es Anweisungen, die die richtige Verwendung und den vorgesehenen Zweck erläutern. Wenn Sie weitere Erklärungen oder spezielle Hilfe benötigen, wenden Sie sich bitte an den Support. Alternativ gibt es einige Videos auf YouTube, die durch Demonstration helfen könnten.
+Auf jeder Seite des Frontends gibt es Anweisungen, die die richtige Verwendung und den vorgesehenen Zweck erläutern. Wenn Sie weitere Erklärungen oder spezielle Hilfe benötigen, wenden Sie sich bitte an den Support. Alternativ sind einige Demonstrationsvideos auf YouTube verfügbar.
 
 #### 4.3 ZWEI-FAKTOR-AUTHENTIFIZIERUNG
 
-Es ist möglich, das Frontend sicherer zu machen, indem Sie die Zwei-Faktor-Authentifizierung („2FA“) aktivieren. Wenn Sie sich bei einem Konto mit aktivierter 2FA anmelden, wird eine E-Mail an die zugehörige E-Mail-Adresse gesendet. Diese E-Mail enthält einen „2FA-Code“, den der Benutzer zusätzlich zum Benutzernamen und Passwort eingeben muss, um sich mit diesem Konto anzumelden. Das bedeutet, dass das Erlangen eines Kontopassworts nicht ausreicht, um ein Konto zu übernehmen, da man auch bereits Zugriff auf die mit diesem Konto verknüpfte E-Mail-Adresse haben muss, um den mit der Sitzung verbundenen 2FA-Code empfangen und verwenden zu können. Dadurch wird das Frontend sicherer.
+Es ist möglich, das Frontend sicherer zu machen, indem Sie die Zwei-Faktor-Authentifizierung („2FA“) aktivieren. Wenn Sie sich bei einem Konto mit aktivierter 2FA anmelden, wird eine E-Mail an die zugehörige E-Mail-Adresse gesendet. Diese E-Mail enthält einen „2FA-Code“, den der Benutzer zusätzlich zum Benutzernamen und Passwort eingeben muss, um sich mit diesem Konto anzumelden. Das bedeutet, dass das Erlangen eines Kontopassworts für einen Angreifer nicht ausreicht, um sich bei diesem Konto anzumelden, da er auch Zugriff auf die mit diesem Konto verknüpfte E-Mail-Adresse benötigt, um den mit der Sitzung verbundenen 2FA-Code zu empfangen. Dadurch wird das Frontend sicherer.
 
 Um die Zwei-Faktor-Authentifizierung zu aktivieren, installieren Sie zunächst über die Aktualisierungsseite des Frontends die PHPMailer-Komponente. CIDRAM verwendet PHPMailer zum Senden von E-Mails.
 
@@ -480,7 +480,7 @@ __*Platzhalter – Erläuterung – Beispiel auf Grundlage von 2024-04-30T18:27:
 `{t:z}` – Die Zeitzone (mit Doppelpunkt) – Z. B. +08:00.
 
 ##### „ipaddr“ `[string]`
-- Ort der IP-Adresse der verbindenden Anfragen (nützlich für Dienste wie Cloudflare). Standardeinstellung = REMOTE_ADDR. ACHTUNG: Ändern Sie diesen Wert nur, wenn Sie wissen, was Sie tun!
+- Ort der IP-Adresse der verbindenden Anfragen (nützlich für Dienste wie Cloudflare). Standardeinstellung = REMOTE_ADDR. ACHTUNG: Ändern Sie diesen Wert nur, wenn Sie die Folgen verstehen.
 
 ```
 ipaddr
@@ -670,7 +670,7 @@ numbers
 ```
 
 ##### „emailaddr“ `[string]`
-- Wenn Sie möchten, können Sie hier eine E-Mail-Adresse angeben, die Benutzern genannt wird, wenn sie blockiert sind, damit sie Unterstützung erhalten, falls sie versehentlich oder irrtümlich blockiert wurden. WARNUNG: Jede E-Mail-Adresse, die Sie hier angeben, wird mit Sicherheit von Spambots erfasst werden, weil sie hier verwendet wird. Daher wird dringend empfohlen, dass es sich bei der hier angegebenen Adresse um eine Einwegadresse handelt und/oder um eine Adresse, bei der Spam Sie nicht stört (mit anderen Worten: Sie sollten wahrscheinlich nicht Ihre primäre private oder geschäftliche E-Mail-Adresse verwenden).
+- Wenn Sie möchten, können Sie hier eine E-Mail-Adresse angeben, die Benutzern genannt wird, wenn sie blockiert sind, damit sie Unterstützung erhalten, falls sie irrtümlich blockiert wurden. WARNUNG: Jede E-Mail-Adresse, die Sie hier angeben, wird mit hoher Wahrscheinlichkeit von Spambots und Scrapern erfasst werden. Wenn Sie eine Adresse angeben, wird dringend empfohlen, eine Einwegadresse zu verwenden oder eine Adresse, bei der der Erhalt von Spam keine Rolle spielt (d. h. nicht Ihre primäre private oder geschäftliche Adresse).
 
 ##### „emailaddr_display_style“ `[string]`
 - Wie möchten Sie die E-Mail-Adresse für die Benutzer anzeigen?
@@ -682,7 +682,7 @@ emailaddr_display_style
 ```
 
 ##### „default_dns“ `[string]`
-- Eine Liste von DNS-Servern, die für Hostnamen-Abfragen verwendet werden sollen. ACHTUNG: Ändern Sie diesen Wert nur, wenn Sie wissen, was Sie tun!
+- Eine Liste von DNS-Servern, die für Hostnamen-Abfragen verwendet werden sollen. ACHTUNG: Ändern Sie diesen Wert nur, wenn Sie die Folgen verstehen.
 
 __FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.de.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="de-DE">Was kann ich für „default_dns“ verwenden?</a>*
 
@@ -840,7 +840,7 @@ log_rotation_action
 - Sollen auch blockierte Anfragen von verbannten IPs protokolliert werden? True = Ja [Standardeinstellung]; False = Nein.
 
 ##### „log_sanitisation“ `[bool]`
-- Wenn Sie die Frontend-Protokolldateien-Seite verwenden, um Protokolldaten anzuzeigen, saniert CIDRAM die Protokolldaten vor der Anzeige, um Benutzer vor XSS-Angriffen und anderen potenziellen Bedrohungen zu schützen, die Protokolldaten enthalten könnten. Standardmäßig werden Daten während der Protokollierung jedoch nicht saniert. Dadurch wird sichergestellt, dass die Protokolldaten genau aufbewahrt werden, um eine eventuell erforderliche heuristische oder forensische Analyse zu unterstützen. Falls jedoch ein Benutzer versucht, Protokolldaten mit externen Werkzeugen zu lesen, und diese Werkzeuge keinen eigenen Sanierungsprozess durchführen, könnte der Benutzer XSS-Angriffen ausgesetzt sein. Bei Bedarf können Sie das Standardverhalten mithilfe dieser Konfigurationsanweisung ändern. True = Daten werden bei der Protokollierung saniert (Daten werden weniger genau aufbewahrt, aber das XSS-Risiko ist geringer). False = Daten werden bei der Protokollierung nicht saniert (Daten werden genauer aufbewahrt, aber das XSS-Risiko ist höher) [Standardeinstellung].
+- Wenn Sie die Frontend-Protokolldateien-Seite verwenden, um Protokolldaten anzuzeigen, saniert CIDRAM die Protokolldaten vor der Anzeige, um Benutzer vor XSS-Angriffen und anderen potenziellen Bedrohungen zu schützen, die Protokolldaten enthalten könnten. Standardmäßig werden Daten während der Protokollierung jedoch nicht saniert. Dadurch wird sichergestellt, dass die Protokolldaten genau aufbewahrt werden, um eine eventuell erforderliche heuristische oder forensische Analyse zu unterstützen. Falls jedoch ein Benutzer Protokolldaten mit externen Werkzeugen liest, die keinen eigenen Sanierungsprozess durchführen, könnte der Benutzer XSS-Angriffen ausgesetzt sein. Bei Bedarf können Sie das Standardverhalten mithilfe dieser Konfigurationsanweisung ändern. True = Daten werden bei der Protokollierung saniert (Daten werden weniger genau aufbewahrt, aber das XSS-Risiko ist geringer). False = Daten werden bei der Protokollierung nicht saniert (Daten werden genauer aufbewahrt, aber das XSS-Risiko ist höher) [Standardeinstellung].
 
 #### „frontend“ (Kategorie)
 Konfiguration für das Frontend.
@@ -935,7 +935,7 @@ __Eine pro Signature.__ Eine Signatur kann mehrere Profile aufrufen, aber nur ei
 
 __Priorität.__ Eine ausgewählte Option hat immer Vorrang vor einer nicht ausgewählten Option. Wenn beispielsweise mehrere Kurzwörter im Spiel sind, aber nur eines davon als blockiert festgelegt ist, wird die Anfrage trotzdem blockiert.
 
-__Menschliche Endpunkte und Cloud-Service.__ Cloud-Services können sich auf Webhosting-Anbieter, Serverfarmen, Rechenzentren oder eine Reihe anderer Dinge beziehen. Menschliche Endpunkte beziehen sich auf die Mittel, mit denen ein Mensch auf das Internet zugreift, beispielsweise über einen Internetdienstanbieter. Ein Netzwerk bietet normalerweise nur das eine oder das andere, manchmal aber auch beides. Wir bemühen uns, potenzielle menschliche Endpunkte niemals als Cloud-Service zu identifizieren. Daher kann ein Cloud-Service als etwas anderes identifiziert werden, wenn seine Bereiche mit bekannten menschlichen Endpunkten geteilt werden. Ebenso bemühen wir uns, Cloud-Services, deren Bereiche mit keinen bekannten menschlichen Endpunkten geteilt werden, immer als Cloud-Service zu identifizieren. Wurde eine Anfrage daher ausdrücklich als Cloud-Service identifiziert, teilt sie ihren Bereich wahrscheinlich mit keinen bekannten menschlichen Endpunkten. Ebenso teilt eine Anfrage, die ausdrücklich als Angriff oder Spam identifiziert wurde, ihren Bereich wahrscheinlich doch. Das Internet ist jedoch ständig in Bewegung, die Zwecke von Netzwerken ändern sich im Laufe der Zeit, und Bereiche werden ständig gekauft oder verkauft. Bleiben Sie daher aufmerksam und wachsam in Bezug auf Falsch-Positive.
+__Menschliche Endpunkte und Cloud-Service.__ Cloud-Services können sich auf Webhosting-Anbieter, Serverfarmen, Rechenzentren oder ähnliche Anbieter beziehen. Menschliche Endpunkte beziehen sich auf die Mittel, mit denen ein Mensch auf das Internet zugreift, beispielsweise über einen Internetdienstanbieter. Ein Netzwerk bietet normalerweise nur das eine oder das andere, manchmal aber auch beides. Wir bemühen uns, potenzielle menschliche Endpunkte niemals als Cloud-Service zu identifizieren. Daher kann ein Cloud-Service als etwas anderes identifiziert werden, wenn seine Bereiche mit bekannten menschlichen Endpunkten geteilt werden. Ebenso bemühen wir uns, Cloud-Services, deren Bereiche mit keinen bekannten menschlichen Endpunkten geteilt werden, immer als Cloud-Service zu identifizieren. Wurde eine Anfrage daher ausdrücklich als Cloud-Service identifiziert, teilt sie ihren Bereich wahrscheinlich mit keinen bekannten menschlichen Endpunkten. Ebenso teilt eine Anfrage, die ausdrücklich als Angriff oder Spam identifiziert wurde, ihren Bereich wahrscheinlich doch. Das Internet ist jedoch ständig in Bewegung, die Zwecke von Netzwerken ändern sich im Laufe der Zeit, und Bereiche werden regelmäßig gekauft und verkauft. Bleiben Sie daher wachsam in Bezug auf Falsch-Positive.
 
 ##### „default_tracktime“ `[string]`
 - Die Dauer, für die IP-Adressen getrackt werden sollen. Standardeinstellung = 7d0°0′0″ (1 Woche).
@@ -952,11 +952,11 @@ __Menschliche Endpunkte und Cloud-Service.__ Cloud-Services können sich auf Web
 ```
 conflict_response
 ├─0 (Die Anfrage nicht blockieren.): Wenn Sie bevorzugen, dass Anfragen nur dann blockiert werden, wenn sicher
-│ ist, dass sie bösartig sind, oder wenn Sie bei Falsch-Positiven auf Nummer
-│ sicher gehen möchten (auf Kosten gelegentlich durchkommenden unerwünschten
+│ ist, dass sie bösartig sind, oder wenn Sie Falsch-Positive möglichst
+│ vermeiden möchten (auf Kosten gelegentlich durchkommenden unerwünschten
 │ Datenverkehrs), wählen Sie diese Option. Wenn Sie bevorzugen, dass Anfragen
 │ blockiert werden, wenn nicht sicher ist, dass sie harmlos sind, oder wenn
-│ Sie lieber wachsam bleiben möchten (auf Kosten gelegentlicher
+│ Sie eine strengere Blockierung bevorzugen (auf Kosten gelegentlicher
 │ Falsch-Positive), wählen Sie eine der anderen verfügbaren Optionen.
 ├─409 (409 Conflict (Konflikt)): Empfohlen für Ressourcenkonflikte (z. B. Zusammenführungskonflikte,
 │ Dateizugriffskonflikte usw.). Nicht in anderen Kontexten empfohlen.
@@ -990,7 +990,7 @@ search_engines───[Verifizierung versuchen?]─[Negative blockieren?]─[Ni
 
 __Was sind „Positive“ und „Negative“?__ Das erfolgreiche Ergebnis der Verifizierung der durch eine Anfrage präsentierten Identität könnte als „positiv“ oder „negativ“ beschrieben werden. Wird die präsentierte Identität als die wahre Identität bestätigt, wird sie als „positiv“ bezeichnet. Wird die präsentierte Identität als gefälscht bestätigt, wird sie als „negativ“ bezeichnet. Ein erfolgloses Ergebnis (z. B. die Verifizierung schlägt fehl oder die Echtheit der präsentierten Identität kann nicht festgestellt werden) würde jedoch weder als „positiv“ noch als „negativ“ beschrieben, sondern einfach als nicht verifiziert. Wenn kein Versuch unternommen wird, die durch eine Anfrage präsentierte Identität zu verifizieren, würde die Anfrage ebenfalls als nicht verifiziert beschrieben. Die Begriffe sind nur in dem Kontext sinnvoll, in dem die durch eine Anfrage präsentierte Identität anerkannt wird und daher verifiziert werden kann. Entspricht die präsentierte Identität nicht den oben bereitgestellten Optionen oder wird keine Identität präsentiert, sind die oben bereitgestellten Optionen irrelevant.
 
-__Was sind „Single-Hit-Bypässe“?__ In einigen Fällen kann eine positiv verifizierte Anfrage aufgrund der Signaturdateien, Module oder anderer Bedingungen immer noch blockiert werden, und Bypässe können erforderlich sein, um Falsch-Positive zu vermeiden. Ist ein Bypass dazu gedacht, genau einen Verstoß zu behandeln, nicht mehr und nicht weniger, könnte er als „Single-Hit-Bypass“ beschrieben werden.
+__Was sind „Single-Hit-Bypässe“?__ In einigen Fällen kann eine positiv verifizierte Anfrage aufgrund der Signaturdateien, Module oder anderer Bedingungen immer noch blockiert werden, und Bypässe können erforderlich sein, um Falsch-Positive zu vermeiden. Ist ein Bypass dazu gedacht, genau einen Verstoß zu behandeln, könnte er als „Single-Hit-Bypass“ beschrieben werden.
 
 * Diese Option hat einen entsprechenden Bypass unter `bypasses➡used`. Es wird empfohlen sicherzustellen, dass das Kontrollkästchen für den entsprechenden Bypass genauso markiert ist wie das Kontrollkästchen für den Versuch, diese Option zu überprüfen.
 
@@ -1008,7 +1008,7 @@ social_media───[Verifizierung versuchen?]─[Negative blockieren?]─[Nich
 
 __Was sind „Positive“ und „Negative“?__ Das erfolgreiche Ergebnis der Verifizierung der durch eine Anfrage präsentierten Identität könnte als „positiv“ oder „negativ“ beschrieben werden. Wird die präsentierte Identität als die wahre Identität bestätigt, wird sie als „positiv“ bezeichnet. Wird die präsentierte Identität als gefälscht bestätigt, wird sie als „negativ“ bezeichnet. Ein erfolgloses Ergebnis (z. B. die Verifizierung schlägt fehl oder die Echtheit der präsentierten Identität kann nicht festgestellt werden) würde jedoch weder als „positiv“ noch als „negativ“ beschrieben, sondern einfach als nicht verifiziert. Wenn kein Versuch unternommen wird, die durch eine Anfrage präsentierte Identität zu verifizieren, würde die Anfrage ebenfalls als nicht verifiziert beschrieben. Die Begriffe sind nur in dem Kontext sinnvoll, in dem die durch eine Anfrage präsentierte Identität anerkannt wird und daher verifiziert werden kann. Entspricht die präsentierte Identität nicht den oben bereitgestellten Optionen oder wird keine Identität präsentiert, sind die oben bereitgestellten Optionen irrelevant.
 
-__Was sind „Single-Hit-Bypässe“?__ In einigen Fällen kann eine positiv verifizierte Anfrage aufgrund der Signaturdateien, Module oder anderer Bedingungen immer noch blockiert werden, und Bypässe können erforderlich sein, um Falsch-Positive zu vermeiden. Ist ein Bypass dazu gedacht, genau einen Verstoß zu behandeln, nicht mehr und nicht weniger, könnte er als „Single-Hit-Bypass“ beschrieben werden.
+__Was sind „Single-Hit-Bypässe“?__ In einigen Fällen kann eine positiv verifizierte Anfrage aufgrund der Signaturdateien, Module oder anderer Bedingungen immer noch blockiert werden, und Bypässe können erforderlich sein, um Falsch-Positive zu vermeiden. Ist ein Bypass dazu gedacht, genau einen Verstoß zu behandeln, könnte er als „Single-Hit-Bypass“ beschrieben werden.
 
 * Diese Option hat einen entsprechenden Bypass unter `bypasses➡used`. Es wird empfohlen sicherzustellen, dass das Kontrollkästchen für den entsprechenden Bypass genauso markiert ist wie das Kontrollkästchen für den Versuch, diese Option zu überprüfen.
 
@@ -1031,11 +1031,11 @@ other───[Verifizierung versuchen?]─[Negative blockieren?]─[Nicht verif
 
 __Was sind „Positive“ und „Negative“?__ Das erfolgreiche Ergebnis der Verifizierung der durch eine Anfrage präsentierten Identität könnte als „positiv“ oder „negativ“ beschrieben werden. Wird die präsentierte Identität als die wahre Identität bestätigt, wird sie als „positiv“ bezeichnet. Wird die präsentierte Identität als gefälscht bestätigt, wird sie als „negativ“ bezeichnet. Ein erfolgloses Ergebnis (z. B. die Verifizierung schlägt fehl oder die Echtheit der präsentierten Identität kann nicht festgestellt werden) würde jedoch weder als „positiv“ noch als „negativ“ beschrieben, sondern einfach als nicht verifiziert. Wenn kein Versuch unternommen wird, die durch eine Anfrage präsentierte Identität zu verifizieren, würde die Anfrage ebenfalls als nicht verifiziert beschrieben. Die Begriffe sind nur in dem Kontext sinnvoll, in dem die durch eine Anfrage präsentierte Identität anerkannt wird und daher verifiziert werden kann. Entspricht die präsentierte Identität nicht den oben bereitgestellten Optionen oder wird keine Identität präsentiert, sind die oben bereitgestellten Optionen irrelevant.
 
-__Was sind „Single-Hit-Bypässe“?__ In einigen Fällen kann eine positiv verifizierte Anfrage aufgrund der Signaturdateien, Module oder anderer Bedingungen immer noch blockiert werden, und Bypässe können erforderlich sein, um Falsch-Positive zu vermeiden. Ist ein Bypass dazu gedacht, genau einen Verstoß zu behandeln, nicht mehr und nicht weniger, könnte er als „Single-Hit-Bypass“ beschrieben werden.
+__Was sind „Single-Hit-Bypässe“?__ In einigen Fällen kann eine positiv verifizierte Anfrage aufgrund der Signaturdateien, Module oder anderer Bedingungen immer noch blockiert werden, und Bypässe können erforderlich sein, um Falsch-Positive zu vermeiden. Ist ein Bypass dazu gedacht, genau einen Verstoß zu behandeln, könnte er als „Single-Hit-Bypass“ beschrieben werden.
 
 * Diese Option hat einen entsprechenden Bypass unter `bypasses➡used`. Es wird empfohlen sicherzustellen, dass das Kontrollkästchen für den entsprechenden Bypass genauso markiert ist wie das Kontrollkästchen für den Versuch, diese Option zu überprüfen.
 
-!! Die meisten Benutzer möchten wahrscheinlich, dass dies blockiert wird, unabhängig davon, ob es echt oder gefälscht ist. Dies kann erreicht werden, indem „Verifizierung versuchen?“ nicht ausgewählt und „Nicht verifizierte Anfragen blockieren?“ ausgewählt wird. Da einige Benutzer jedoch möglicherweise solche Anfragen verifizieren können möchten (um Negative zu blockieren und gleichzeitig Positive zuzulassen), werden hier Optionen für die Bearbeitung solcher Anfragen bereitgestellt, anstatt solche Anfragen über Module zu blockieren.
+!! Die meisten Benutzer möchten wahrscheinlich, dass dies blockiert wird, unabhängig davon, ob es echt oder gefälscht ist. Lassen Sie dazu „Verifizierung versuchen?“ nicht ausgewählt und wählen Sie „Nicht verifizierte Anfragen blockieren?“ aus. Da einige Benutzer jedoch möglicherweise solche Anfragen verifizieren können möchten (um Negative zu blockieren und gleichzeitig Positive zuzulassen), werden hier Optionen für die Bearbeitung solcher Anfragen bereitgestellt, anstatt solche Anfragen über Module zu blockieren.
 
 ##### „adjust“ `[string]`
 - Einstellungen zum Anpassen anderer Funktionen im Zusammenhang mit der Verifizierung.
@@ -1270,7 +1270,7 @@ captcha_title
 #### „rate_limiting“ (Kategorie)
 Konfiguration für Ratenbegrenzung (nicht für den allgemeinen Gebrauch empfohlen).
 
-Beachten Sie, dass die Ratenbegrenzungsfunktionalität von CIDRAM, genau wie alle anderen Funktionen von CIDRAM, nur auf Seiten und Ressourcen angewendet werden kann, in die CIDRAM eingebunden ist. Dies würde normalerweise bedeuten, dass Nicht-PHP-Ressourcen nicht abgedeckt wären, außer wenn sie ausdrücklich von eingebundenen PHP-Ressourcen bereitgestellt würden. Wenn Sie ein Servermodul, cPanel oder ein anderes Netzwerkwerkzeug verwenden können, um eine Ratenbegrenzung durchzusetzen, wäre es besser, dies anstelle der Ratenbegrenzungsfunktionalität von CIDRAM zu tun. Beachten Sie außerdem, dass ein aufmerksamer und entschlossener Benutzer die Ratenbegrenzung leicht umgehen könnte, indem er seine IP-Adresse rotieren lässt oder zu einem Proxy- oder VPN-Anbieter wechselt, den CIDRAM noch nicht kennt, und dass die Ratenbegrenzung für tatsächliche Endbenutzer sehr ärgerlich sein kann. Dies kann manchmal notwendig sein, ist aber selten wünschenswert.
+Beachten Sie, dass die Ratenbegrenzungsfunktionalität von CIDRAM, genau wie alle anderen Funktionen von CIDRAM, nur auf Seiten und Ressourcen angewendet werden kann, in die CIDRAM eingebunden ist. Dies würde normalerweise bedeuten, dass Nicht-PHP-Ressourcen nicht abgedeckt wären, außer wenn sie ausdrücklich von eingebundenen PHP-Ressourcen bereitgestellt würden. Wenn Sie ein Servermodul, cPanel oder ein anderes Netzwerkwerkzeug verwenden können, um eine Ratenbegrenzung durchzusetzen, wäre es besser, dies anstelle der Ratenbegrenzungsfunktionalität von CIDRAM zu tun. Beachten Sie außerdem, dass ein entschlossener Benutzer die Ratenbegrenzung leicht umgehen könnte, indem er seine IP-Adresse rotieren lässt oder zu einem Proxy- oder VPN-Anbieter wechselt, den CIDRAM noch nicht kennt, und dass die Ratenbegrenzung für legitime Endbenutzer sehr frustrierend sein kann. Dies kann manchmal notwendig sein, ist aber selten wünschenswert.
 
 ##### „max_bandwidth“ `[string]`
 - Die maximal zulässige Bandbreite innerhalb der Zulassungsperiode, bevor die Ratenbegrenzung für zukünftige Anfragen aktiviert wird. Ein Wert von 0 deaktiviert diese Art der Ratenbegrenzung. Standardeinstellung = 0KB.
@@ -1422,7 +1422,7 @@ Beispiel: `127.0.0.1/32 Greylist`
 
 Wenn „Deny“ verwendet wird und die Signatur ausgelöst wird, wird der Zugriff auf die geschützte Seite verweigert, vorausgesetzt, es wurde keine Whitelist-Signatur für die angegebene IP-Adresse und/oder CIDR ausgelöst. „Deny“ verwenden Sie, um tatsächlich eine IP-Adresse und/oder CIDR zu blockieren. Wenn eine Signatur ausgelöst wird, die „Deny“ verwendet, wird die Seite „Zugriff verweigert“ generiert und die Anfrage an die geschützte Seite abgebrochen.
 
-Der `[Param]`-Wert, der von „Deny“ akzeptiert und verarbeitet wird, wird auf der Seite „Zugriff verweigert“ verwendet und dem Client/Benutzer als Blockierungsgrund angezeigt. Es kann ein kurzer, einfacher Satz sein, der erklärt, warum Sie sich entschieden haben, diese Blockierregel zu erstellen (alles sollte genügen, sogar ein einfaches „Ich will Sie nicht auf meiner Website“), oder eines von einer Handvoll Kurzwörtern, die vom Skript bereitgestellt werden.
+Der `[Param]`-Wert, der von „Deny“ akzeptiert und verarbeitet wird, wird auf der Seite „Zugriff verweigert“ verwendet und dem Client/Benutzer als Blockierungsgrund angezeigt. Es kann ein kurzer, einfacher Satz sein, der erklärt, warum Sie sich entschieden haben, diese Blockierregel zu erstellen (alles sollte genügen, sogar ein einfaches „Der Zugriff auf diese Website ist nicht gestattet“), oder eines von einer Reihe von Kurzwörtern, die vom Skript bereitgestellt werden.
 
 Die vorbereiteten Erklärungen haben L10N-Unterstützung und können vom Skript übersetzt werden. Dies geschieht anhand der Sprache, die Sie in der Direktive `lang` der Skript-Konfiguration angeben. Zusätzlich können Sie das Skript anweisen, dies für „Deny“-Signaturen anhand ihres `[Param]`-Werts (wenn Sie diese Kurzwörter verwenden) zu ignorieren, über die in der Skript-Konfiguration angegebenen Direktiven (jedes Kurzwort hat eine entsprechende Direktive, mit der die betreffenden Signaturen entweder verarbeitet oder ignoriert werden). `[Param]`-Werte, die diese Kurzwörter nicht verwenden, haben jedoch keine L10N-Unterstützung und werden daher NICHT vom Skript übersetzt und sind des Weiteren nicht direkt über die Skript-Konfiguration steuerbar.
 
@@ -1482,7 +1482,7 @@ Wenn Sie möchten, dass Signaturen nach einiger Zeit ablaufen, können Sie, ähn
 Expires: 2016.12.31
 ```
 
-Abgelaufene Signaturen werden niemals als Reaktion auf eine Anfrage ausgelöst, egal was passiert.
+Abgelaufene Signaturen werden nie ausgelöst.
 
 ##### 6.1.2 URSPRUNGS-TAGS
 
@@ -1626,7 +1626,7 @@ general:
 
 ##### 6.3.0 IGNORIEREN VON SIGNATUR-SEKTIONEN
 
-Wenn Sie möchten, dass CIDRAM bestimmte Sektionen innerhalb beliebiger Signaturdateien vollständig ignoriert, können Sie dies zusätzlich mit der Datei `ignore.dat` festlegen. Schreiben Sie `Ignore` in eine neue Zeile, gefolgt von einem Leerzeichen, gefolgt vom Namen der Sektion, die CIDRAM ignorieren soll (siehe Beispiel unten).
+Wenn Sie möchten, dass CIDRAM bestimmte Sektionen innerhalb beliebiger Signaturdateien vollständig ignoriert, können Sie dies mit der Datei `ignore.dat` festlegen. Schreiben Sie `Ignore` in eine neue Zeile, gefolgt von einem Leerzeichen, gefolgt vom Namen der Sektion, die CIDRAM ignorieren soll (siehe Beispiel unten).
 
 ```
 Ignore Sektion 1
@@ -1816,7 +1816,7 @@ Bei CIDRAM v3 und höher befinden sich „ipv4“ und „ipv6“ unter der Konfi
 
 Module können verwendet werden, um die Funktionalität von CIDRAM zu erweitern, zusätzliche Aufgaben auszuführen oder zusätzliche Logik zu verarbeiten.
 
-Da Module als PHP-Dateien geschrieben werden, können Sie Ihre Module beliebig strukturieren und Ihre Modul-Signaturen nach Belieben schreiben (im Rahmen des Zumutbaren dessen, was mit PHP möglich ist), wenn Sie mit der CIDRAM-Codebasis ausreichend vertraut sind.
+Da Module als PHP-Dateien geschrieben werden, können Sie Ihre Module beliebig strukturieren und Ihre Modul-Signaturen nach Belieben schreiben (im Rahmen dessen, was PHP zulässt), wenn Sie mit der CIDRAM-Codebasis ausreichend vertraut sind.
 
 *Hinweis: Wenn Sie mit PHP nicht vertraut sind, wird vom Schreiben eigener Module abgeraten.*
 
@@ -1981,7 +1981,7 @@ Es wurden Module bereitgestellt, um sicherzustellen, dass die folgenden Pakete u
 - [CIDRAM hat mich von einer Website blockiert, die ich besuchen möchte! Bitte helfen Sie!](#user-content-BLOCKED_WHAT_TO_DO)
 - [Ich möchte CIDRAM v2~v4 mit einer PHP-Version älter als 7.2 verwenden; Können Sie helfen?](#user-content-MINIMUM_PHP_VERSION_V3)
 - [Kann ich eine einzige CIDRAM-Installation verwenden, um mehrere Domains zu schützen?](#user-content-PROTECT_MULTIPLE_DOMAINS)
-- [Ich möchte keine Zeit damit verbringen, es zu installieren und einzurichten; Kann ich Sie bezahlen, damit Sie alles für mich erledigen?](#user-content-PAY_YOU_TO_DO_IT)
+- [Ich möchte dies nicht selbst installieren und einrichten; Kann ich Sie bezahlen, damit Sie alles für mich erledigen?](#user-content-PAY_YOU_TO_DO_IT)
 - [Kann ich Sie oder einen der Entwickler dieses Projektes für private Arbeit einstellen?](#user-content-HIRE_FOR_PRIVATE_WORK)
 - [Ich brauche spezielle Modifikationen, Anpassungen usw.; Können Sie helfen?](#user-content-SPECIALIST_MODIFICATIONS)
 - [Ich bin ein Entwickler, Website-Designer oder Programmierer. Kann ich die Arbeit an diesem Projekt annehmen oder anbieten?](#user-content-ACCEPT_OR_OFFER_WORK)
@@ -2027,7 +2027,7 @@ Nein. PHP≥7.2 ist eine Mindestanforderung für CIDRAM v2~v4.
 
 Ja. CIDRAM-Installationen sind nicht von Natur aus an bestimmte Domains gebunden und können daher zum Schutz mehrerer Domains verwendet werden. Allgemein bezeichnen wir CIDRAM-Installationen, die nur eine Domain schützen, als „Single-Domain-Installationen“ und CIDRAM-Installationen, die mehrere Domains und/oder Subdomains schützen, als „Multi-Domain-Installationen“. Wenn Sie eine Multi-Domain-Installation betreiben und für verschiedene Domains unterschiedliche Signaturdateien verwenden müssen oder CIDRAM für verschiedene Domains unterschiedlich konfiguriert sein muss, ist dies möglich. Nach dem Laden der Konfigurationsdatei (`config.yml`) prüft CIDRAM, ob eine „Konfigurations-Überschreibungsdatei“ existiert, die speziell für die angeforderte Domain (oder Subdomain) gilt (`die-angeforderte-domain.tld.config.yml`), und wenn eine gefunden wird, werden die dort definierten Konfigurationswerte für die Ausführungsinstanz anstelle der in der Konfigurationsdatei definierten Werte verwendet. Konfigurations-Überschreibungsdateien sind genauso aufgebaut wie die Konfigurationsdatei und können nach eigenem Ermessen entweder alle für CIDRAM verfügbaren Konfigurationsdirektiven enthalten oder nur den kleinen Teil, der sich von den normalerweise in der Konfigurationsdatei definierten Werten unterscheidet. Konfigurations-Überschreibungsdateien werden nach der Domain benannt, für die sie bestimmt sind (wenn Sie also zum Beispiel eine Konfigurations-Überschreibungsdatei für die Domain `https://www.some-domain.tld/` benötigen, sollte sie `some-domain.tld.config.yml` heißen und im Vault neben der Konfigurationsdatei `config.yml` abgelegt werden). Der Domainname für die Ausführungsinstanz wird aus dem `HTTP_HOST`-Header der Anfrage abgeleitet; „www“ wird ignoriert.
 
-#### <a name="PAY_YOU_TO_DO_IT"></a>Ich möchte keine Zeit damit verbringen, es zu installieren und einzurichten; Kann ich Sie bezahlen, damit Sie alles für mich erledigen?
+#### <a name="PAY_YOU_TO_DO_IT"></a>Ich möchte dies nicht selbst installieren und einrichten; Kann ich Sie bezahlen, damit Sie alles für mich erledigen?
 
 Vielleicht. Dies wird von Fall zu Fall geprüft. Sagen Sie uns, was Sie brauchen und was Sie anbieten, und wir sagen Ihnen, ob wir helfen können.
 
@@ -2399,16 +2399,16 @@ Ein Blockereignis, das in einer menschenlesbaren Protokolldatei protokolliert wi
 
 ```
 ID: 1234
-Script-Version: CIDRAM v1.6.0
+Skriptversion: CIDRAM v1.6.0
 Datum/Uhrzeit: Day, dd Mon 20xx hh:ii:ss +0000
 IP-Adresse: x.x.x.x
 Hostname: dns.hostname.tld
-Zählung den Signaturen: 1
-Referenz für den Signaturen: x.x.x.x/xx
+Anzahl der Signaturen: 1
+Signaturreferenz: x.x.x.x/xx
 Warum blockiert: Cloud-Service ("Netzwerkname", Lxx:Fx, [XX])!
 Benutzeragent: Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.181 Safari/537.36
 Rekonstruierte URI: https://your-site.tld/index.php
-Status der CAPTCHA: Aktiviert.
+CAPTCHA-Status: Aktiviert.
 ```
 
 Das gleiche Blockereignis, das in einer Protokolldatei im Apache-Stil protokolliert wird, würde ungefähr so aussehen:
@@ -2444,7 +2444,7 @@ Diese Art der Protokollierung bezieht sich speziell auf CAPTCHA-Instanzen und tr
 Ein CAPTCHA-Protokolleintrag enthält die IP-Adresse des Benutzers, der versucht, eine CAPTCHA-Instanz abzuschließen, das Datum und die Uhrzeit des Versuchs und den Status des CAPTCHAs. Ein CAPTCHA-Protokolleintrag sieht in etwa so aus (als Beispiel):
 
 ```
-IP-Adresse: x.x.x.x - Date/Time: Day, dd Mon 20xx hh:ii:ss +0000 - Status der CAPTCHA: Gelungen!
+IP-Adresse: x.x.x.x - Datum/Uhrzeit: Day, dd Mon 20xx hh:ii:ss +0000 - CAPTCHA-Status: Gelungen!
 ```
 
 *Die Konfigurationsdirektive, die für die CAPTCHA-Protokollierung verantwortlich ist, lautet:*

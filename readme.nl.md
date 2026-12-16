@@ -12,7 +12,7 @@
 - 9. [JURIDISCHE INFORMATIE](#user-content-SECTION9)
 - 10. [UPGRADEN VAN EERDERE HOOFDVERSIES](#user-content-SECTION10)
 
-*Over de vertalingen: Mijn moedertaal is Engels. Omdat dit een gratis en open-source hobbyproject is dat geen inkomsten genereert, en de te vertalen inhoud waarschijnlijk verandert naarmate de functies en mogelijkheden van het project veranderen, heeft het voor mij geen zin om geld aan vertalingen uit te geven. Omdat ik de enige auteur/ontwikkelaar/beheerder van het project ben en geen polyglot ben, is de kans groot dat vertalingen die ik maak fouten bevatten. Helaas zal dat waarschijnlijk niet veranderen. Als u zulke fouten vindt, wordt uw hulp bij het corrigeren ervan zeer op prijs gesteld. Pull-requests zijn welkom en worden aangemoedigd. Als u anders moeilijk met deze fouten overweg kunt, raadpleeg dan de oorspronkelijke Engelse tekst. Als een vertaling onherstelbaar onbegrijpelijk is, laat me dan weten welke, en ik kan deze verwijderen. Als u niet weet hoe u een pull-request maakt, vraag het dan gerust; ik kan u helpen.*
+*Over de vertalingen: Mijn moedertaal is Engels. Omdat dit een gratis en open-source hobbyproject is dat geen inkomsten genereert, en de te vertalen inhoud waarschijnlijk verandert naarmate de functies en mogelijkheden van het project veranderen, heeft het voor mij geen zin om geld aan vertalingen uit te geven. Omdat ik de enige auteur/ontwikkelaar/beheerder van het project ben en geen polyglot ben, is de kans groot dat vertalingen die ik maak fouten bevatten. Helaas zal dat waarschijnlijk niet veranderen. Als u zulke fouten vindt, wordt uw hulp bij het corrigeren ervan zeer op prijs gesteld. Pull-requests zijn welkom en worden aangemoedigd. Als u deze fouten te lastig vindt, raadpleeg dan de oorspronkelijke Engelse tekst. Als een vertaling onherstelbaar onbegrijpelijk is, laat me dan weten welke, en ik kan deze verwijderen. Als u niet weet hoe u een pull-request maakt, vraag het dan gerust; ik kan u helpen.*
 
 ---
 
@@ -114,7 +114,7 @@ De front-end biedt een gemakkelijke manier om uw CIDRAM-installatie te onderhoud
 
 #### 4.1 HOE TOEGANG TE KRIJGEN TOT DE FRONT-END.
 
-Net zoals u een ingangspunt moest maken om CIDRAM uw website te laten beschermen, moet u ook een ingangspunt maken om toegang te krijgen tot de front-end. Zo'n ingangspunt bestaat uit drie dingen:
+Net als bij het beschermen van uw website moet u ook een ingangspunt maken om toegang te krijgen tot de front-end. Zo'n ingangspunt bestaat uit drie dingen:
 
 1. Opname van het "loader.php"-bestand op een geschikt punt in uw codebase of CMS.
 2. Instantiatie van de CIDRAM-front-end.
@@ -160,9 +160,9 @@ Om tweefactorauthenticatie in te schakelen, installeert u eerst de PHPMailer-com
 
 Nadat u PHPMailer hebt geïnstalleerd, moet u de configuratierichtlijnen voor PHPMailer invullen via de configuratiepagina of het configuratiebestand van CIDRAM. Meer informatie over deze configuratierichtlijnen is opgenomen in de configuratiesectie van dit document. Nadat u de configuratierichtlijnen voor PHPMailer hebt ingevuld, stelt u `enable_two_factor` in op `true`. Tweefactorauthenticatie zou nu moeten zijn ingeschakeld.
 
-Vervolgens moet u een e-mailadres koppelen aan een account, zodat CIDRAM weet waar 2FA-codes naartoe moeten worden verzonden bij het inloggen met dat account. Gebruik hiervoor het e-mailadres als gebruikersnaam voor het account (b.v., `foo@bar.tld`), of neem het e-mailadres op als onderdeel van de gebruikersnaam, op dezelfde manier als bij het normaal verzenden van een e-mail (b.v., `Foo Bar <foo@bar.tld>`).
+Vervolgens moet u een e-mailadres koppelen aan een account, zodat CIDRAM weet waar 2FA-codes naartoe moeten worden verzonden bij het inloggen met dat account. Gebruik hiervoor het e-mailadres als gebruikersnaam voor het account (bijv. `foo@bar.tld`), of neem het e-mailadres op als onderdeel van de gebruikersnaam, op dezelfde manier als bij het normaal verzenden van een e-mail (bijv. `Foo Bar <foo@bar.tld>`).
 
-Notitie: Het beschermen van uw vault tegen ongeautoriseerde toegang (b.v., door de beveiliging van uw server en de openbare toegangsrechten te versterken) is hier bijzonder belangrijk, omdat ongeautoriseerde toegang tot uw configuratiebestand (dat in uw vault is opgeslagen) uw uitgaande SMTP-instellingen (inclusief SMTP-gebruikersnaam en -wachtwoord) zou kunnen blootstellen. U moet ervoor zorgen dat uw vault goed is beveiligd voordat u tweefactorauthenticatie inschakelt. Als u dit niet kunt doen, moet u op zijn minst een nieuw e-mailaccount speciaal voor dit doel aanmaken, om de risico's van blootgestelde SMTP-instellingen te verminderen.
+Notitie: Het beschermen van uw vault tegen ongeautoriseerde toegang (bijv. door de beveiliging van uw server en de openbare toegangsrechten te versterken) is hier bijzonder belangrijk, omdat ongeautoriseerde toegang tot uw configuratiebestand (dat in uw vault is opgeslagen) uw uitgaande SMTP-instellingen (inclusief SMTP-gebruikersnaam en -wachtwoord) zou kunnen blootstellen. U moet ervoor zorgen dat uw vault goed is beveiligd voordat u tweefactorauthenticatie inschakelt. Als u dit niet kunt doen, moet u op zijn minst een nieuw e-mailaccount speciaal voor dit doel aanmaken, om de risico's van blootgestelde SMTP-instellingen te verminderen.
 
 ---
 
@@ -333,7 +333,7 @@ stages───[Deze fase inschakelen?]─[Moeten fouten die tijdens deze fase w
 ```
 fields───[Moet dit veld in logs verschijnen?]─[Moet dit veld verschijnen op de pagina "Toegang Geweigerd"?]─[Dit veld weglaten als het leeg is?]
 ├─ID ("ID")
-├─ScriptIdent ("Script versie")
+├─ScriptIdent ("Scriptversie")
 ├─DateTime ("Datum/Tijd")
 ├─IPAddr ("IP-adres")
 ├─IPAddrResolved ("IP-adres (opgelost)")
@@ -341,8 +341,8 @@ fields───[Moet dit veld in logs verschijnen?]─[Moet dit veld verschijnen
 ├─Referrer ("Verwijzer")
 ├─UA ("Gebruikersagent")
 ├─UALC ("Gebruikersagent (kleine letters)")
-├─SignatureCount ("Het aantal signatures")
-├─Signatures ("Signatures verwijzing")
+├─SignatureCount ("Aantal signatures")
+├─Signatures ("Verwijzing naar signatures")
 ├─WhyReason ("Waarom geblokkeerd")
 ├─ReasonMessage ("Waarom geblokkeerd (gedetailleerd)")
 ├─rURI ("Gereconstrueerde URI")
@@ -352,25 +352,25 @@ fields───[Moet dit veld in logs verschijnen?]─[Moet dit veld verschijnen
 ├─Verified ("Geverifieerde identiteit")
 ├─Expired ("Verlopen")
 ├─Ignored ("Genegeerd")
-├─Request_Method ("Verzoek methode")
+├─Request_Method ("Verzoekmethode")
 ├─Protocol ("Protocol")
 ├─SEC_CH_UA_PLATFORM ("!! SEC_CH_UA_PLATFORM")
 ├─SEC_CH_UA_MOBILE ("!! SEC_CH_UA_MOBILE")
 ├─SEC_CH_UA ("!! SEC_CH_UA")
 ├─Hostname ("Hostname")
-├─CAPTCHA ("CAPTCHA state")
+├─CAPTCHA ("CAPTCHA-status")
 ├─Inspection ("* Inspectie van de voorwaarden")
 └─ClientL10NAccepted ("Taalresolutie")
 ```
 
 * Alleen bedoeld voor het debuggen van aanvullende regels. Niet weergegeven voor geblokkeerde gebruikers.
 
-** Vereist ASN-opzoekfunctionaliteit (b.v., via de IP-API-module of BGPView-module).
+** Vereist ASN-opzoekfunctionaliteit (bijv. via de IP-API-module of BGPView-module).
 
-!! Dit is een clienthint met een lage entropie. Clienthints zijn een nieuwe, experimentele webtechnologie die nog niet breed wordt ondersteund door alle browsers en grote clients. *Zie: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Clienthints kunnen nuttig zijn voor het nemen van vingerafdrukken, maar omdat ze niet breed worden ondersteund, mag er niet van worden uitgegaan of op worden vertrouwd dat ze in verzoeken aanwezig zullen zijn (d.w.z., blokkeren op basis van hun afwezigheid is een slecht idee).
+!! Dit is een clienthint met een lage entropie. Clienthints zijn een nieuwe, experimentele webtechnologie die nog niet breed wordt ondersteund door alle browsers en grote clients. *Zie: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Clienthints kunnen nuttig zijn voor het nemen van vingerafdrukken, maar omdat ze niet breed worden ondersteund, mag er niet van worden uitgegaan of op worden vertrouwd dat ze in verzoeken aanwezig zullen zijn (d.w.z. blokkeren op basis van hun afwezigheid is een slecht idee).
 
 ##### "timezone" `[string]`
-- Dit wordt gebruikt om de te gebruiken tijdzone op te geven (b.v., Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, enz). Geef "SYSTEM" op om PHP dit automatisch voor u te laten afhandelen.
+- Dit wordt gebruikt om de te gebruiken tijdzone op te geven (bijv. Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, enz.). Geef "SYSTEM" op om PHP dit automatisch voor u te laten afhandelen.
 
 ```
 timezone
@@ -480,7 +480,7 @@ __*Tijdelijke aanduiding – Uitleg – Voorbeeld gebaseerd op 2024-04-30T18:27:
 `{t:z}` – De tijdzone (met dubbele punt) – B.v., +08:00.
 
 ##### "ipaddr" `[string]`
-- Waar is het IP-adres van inkomende verzoeken te vinden? (Handig voor diensten zoals Cloudflare en dergelijke). Standaard = REMOTE_ADDR. WAARSCHUWING: Verander dit niet tenzij u weet wat u doet!
+- Waar is het IP-adres van inkomende verzoeken te vinden? (Handig voor diensten zoals Cloudflare.). Standaard = REMOTE_ADDR. WAARSCHUWING: Verander dit niet, tenzij u de gevolgen begrijpt.
 
 ```
 ipaddr
@@ -534,7 +534,7 @@ __3.__ Wanneer geblokkeerd vanwege rate limiting, wordt 429 gebruikt, of wanneer
 
 __4.__ Wanneer geblokkeerd vanwege een aanvullende regel die een "HTTP-statuscode overschrijven" instelt, wordt die HTTP-statuscode overschrijven gebruikt.
 
-__5.__ Wanneer geblokkeerd vanwege juridische redenen (d.w.z., wanneer geblokkeerd vanwege een aangepaste signature die het stenowoord "wettelijke" gebruikt), wordt het HTTP-statusbericht voor "wettelijke" gebruikt.
+__5.__ Wanneer geblokkeerd vanwege juridische redenen (d.w.z. wanneer geblokkeerd vanwege een aangepaste signature die het stenowoord "wettelijke" gebruikt), wordt het HTTP-statusbericht voor "wettelijke" gebruikt.
 
 __6.__ Voor alle andere geblokkeerde verzoeken wordt het HTTP-statusbericht voor "standaard" gebruikt (dit heeft de laagste prioriteit).
 
@@ -670,7 +670,7 @@ numbers
 ```
 
 ##### "emailaddr" `[string]`
-- Als u wilt, kunt u hier een e-mailadres opgeven dat aan gebruikers wordt getoond wanneer ze worden geblokkeerd, zodat ze contact kunnen opnemen voor ondersteuning en/of hulp wanneer ze ten onrechte worden geblokkeerd. WAARSCHUWING: Elk e-mailadres dat u hier opgeeft, zal vrijwel zeker door spambots en scrapers worden verzameld in de tijd dat het hier wordt gebruikt. Daarom wordt het, als u ervoor kiest om hier een e-mailadres op te geven, ten zeerste aanbevolen om ervoor te zorgen dat het een wegwerpadres is en/of een adres waarvan u het niet erg vindt dat het spam ontvangt (met andere woorden, u wilt hiervoor waarschijnlijk niet uw primaire persoonlijke of zakelijke e-mailadres gebruiken).
+- Als u wilt, kunt u hier een e-mailadres opgeven dat aan gebruikers wordt getoond wanneer ze worden geblokkeerd, zodat ze contact kunnen opnemen voor ondersteuning wanneer ze ten onrechte worden geblokkeerd. WAARSCHUWING: Elk e-mailadres dat u hier opgeeft, zal vrijwel zeker door spambots en scrapers worden verzameld. Als u een adres opgeeft, wordt ten zeerste aanbevolen een wegwerpadres te gebruiken, of een adres waarbij het ontvangen van spam geen probleem is (d.w.z. niet uw primaire persoonlijke of zakelijke adres).
 
 ##### "emailaddr_display_style" `[string]`
 - Hoe zou u het e-mailadres voor gebruikers willen aanbieden?
@@ -682,7 +682,7 @@ emailaddr_display_style
 ```
 
 ##### "default_dns" `[string]`
-- Een lijst met DNS-servers die worden gebruikt voor hostnaamlookups. WAARSCHUWING: Verander dit niet tenzij u weet wat u doet!
+- Een lijst met DNS-servers die worden gebruikt voor hostnaamlookups. WAARSCHUWING: Verander dit niet, tenzij u de gevolgen begrijpt.
 
 __FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.nl.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="nl-NL">Wat kan ik gebruiken voor "default_dns"?</a>*
 
@@ -732,7 +732,7 @@ Opmerking: Het bijhouden van statistieken voor aanvullende regels kan worden beh
 Opmerking: IPv6-lookups werken mogelijk niet correct op sommige 32-bits systemen.
 
 ##### "disabled_channels" `[string]`
-- Dit kan worden gebruikt om te voorkomen dat CIDRAM bepaalde kanalen gebruikt bij het verzenden van verzoeken (b.v., bij het bijwerken, bij het ophalen van metagegevens van componenten, enzovoort).
+- Dit kan worden gebruikt om te voorkomen dat CIDRAM bepaalde kanalen gebruikt bij het verzenden van verzoeken (bijv. bij het bijwerken, bij het ophalen van metagegevens van componenten, enzovoort).
 
 ```
 disabled_channels
@@ -746,7 +746,7 @@ disabled_channels
 - Als u wilt dat uitgaande verzoeken via een proxy worden verzonden, geeft u hier die proxy op. Indien dit niet het geval is, laat u dit veld leeg.
 
 ##### "request_proxyauth" `[string]`
-- Als u uitgaande verzoeken via een proxy verzendt en als die proxy een gebruikersnaam en wachtwoord vereist, geeft u die gebruikersnaam en dat wachtwoord hier op (b.v., `user:pass`). Indien dit niet het geval is, laat u dit veld leeg.
+- Als u uitgaande verzoeken via een proxy verzendt en als die proxy een gebruikersnaam en wachtwoord vereist, geeft u die gebruikersnaam en dat wachtwoord hier op (bijv. `user:pass`). Indien dit niet het geval is, laat u dit veld leeg.
 
 ##### "default_timeout" `[int]`
 - Standaard time-out om te gebruiken voor externe verzoeken? Standaard = 12 seconden.
@@ -755,10 +755,10 @@ disabled_channels
 - Een lijst met paden die als gevoelige pagina's moeten worden beschouwd. Elk vermeld pad wordt indien nodig gecontroleerd aan de hand van de gereconstrueerde URI. Een pad dat begint met een schuine streep naar voren wordt behandeld als een letterlijke waarde en wordt gematcht vanaf de padcomponent van het verzoek. Anders wordt een pad dat begint met een niet-alfanumeriek teken en eindigt met datzelfde teken (of datzelfde teken plus een optionele "i"-vlag) behandeld als een reguliere expressie. Elk ander pad wordt behandeld als een letterlijk pad en kan overeenkomen met elk deel van de URI. Of een pad als een gevoelige pagina wordt beschouwd, kan van invloed zijn op het gedrag van sommige modules, maar heeft verder geen effect.
 
 ##### "email_notification_address" `[string]`
-- Als u ervoor heeft gekozen om meldingen van CIDRAM via e-mail te ontvangen, b.v., wanneer specifieke aanvullende regels worden geactiveerd, kunt u hier het adres van de ontvanger voor deze meldingen opgeven.
+- Als u ervoor heeft gekozen om meldingen van CIDRAM via e-mail te ontvangen, bijv. wanneer specifieke aanvullende regels worden geactiveerd, kunt u hier het adres van de ontvanger voor deze meldingen opgeven.
 
 ##### "email_notification_name" `[string]`
-- Als u ervoor heeft gekozen om meldingen van CIDRAM via e-mail te ontvangen, b.v., wanneer specifieke aanvullende regels worden geactiveerd, kunt u hier de naam van de ontvanger voor die meldingen opgeven.
+- Als u ervoor heeft gekozen om meldingen van CIDRAM via e-mail te ontvangen, bijv. wanneer specifieke aanvullende regels worden geactiveerd, kunt u hier de naam van de ontvanger voor die meldingen opgeven.
 
 ##### "email_notification_when" `[string]`
 - Wanneer meldingen na het genereren ervan moeten worden verzonden.
@@ -766,8 +766,8 @@ disabled_channels
 ```
 email_notification_when
 ├─Immediately ("Onmiddellijk.")
-├─After24Hours ("Na 24 uur, gebundeld (of wanneer handmatig getriggerd, b.v., via cron).")
-└─ManuallyOnly ("Alleen wanneer handmatig getriggerd (b.v., via cron).")
+├─After24Hours ("Na 24 uur, gebundeld (of wanneer handmatig getriggerd, bijv. via cron).")
+└─ManuallyOnly ("Alleen wanneer handmatig getriggerd (bijv. via cron).")
 ```
 
 #### "components" (Categorie)
@@ -840,7 +840,7 @@ log_rotation_action
 - Geblokkeerde verzoeken van verbannen IP-adressen opnemen in de logbestanden? True = Ja [Standaard]; False = Nee.
 
 ##### "log_sanitisation" `[bool]`
-- Bij gebruik van de logs-pagina van de front-end om loggegevens te bekijken, sanitiseert CIDRAM de loggegevens voordat deze worden weergegeven, om gebruikers te beschermen tegen XSS-aanvallen en andere potentiële bedreigingen die logboekgegevens kunnen bevatten. Standaard worden gegevens echter niet gesanitiseerd wanneer ze worden opgenomen. Dit is om ervoor te zorgen dat loggegevens nauwkeurig worden bewaard, om eventuele heuristische of forensische analyses te ondersteunen die in de toekomst nodig kunnen zijn. In het geval echter dat een gebruiker probeert om loggegevens te lezen met behulp van externe hulpmiddelen, en als die externe hulpmiddelen hun eigen sanitatieproces niet uitvoeren, kan de gebruiker worden blootgesteld aan XSS-aanvallen. Indien nodig kunt u het standaardgedrag wijzigen met behulp van deze configuratierichtlijn. True = Gegevens sanitiseren bij het opnemen (gegevens worden minder nauwkeurig bewaard, maar het XSS-risico is lager). False = Gegevens niet sanitiseren bij het opnemen (gegevens worden nauwkeuriger bewaard, maar het XSS-risico is hoger) [Standaard].
+- Bij gebruik van de logs-pagina van de front-end om loggegevens te bekijken, sanitiseert CIDRAM de loggegevens voordat deze worden weergegeven, om gebruikers te beschermen tegen XSS-aanvallen en andere potentiële bedreigingen die logboekgegevens kunnen bevatten. Standaard worden gegevens echter niet gesanitiseerd wanneer ze worden opgenomen. Dit is om ervoor te zorgen dat loggegevens nauwkeurig worden bewaard, om eventuele heuristische of forensische analyses te ondersteunen die in de toekomst nodig kunnen zijn. Als een gebruiker echter loggegevens leest met externe hulpmiddelen die hun eigen sanitatieproces niet uitvoeren, kan de gebruiker worden blootgesteld aan XSS-aanvallen. Indien nodig kunt u het standaardgedrag wijzigen met behulp van deze configuratierichtlijn. True = Gegevens sanitiseren bij het opnemen (gegevens worden minder nauwkeurig bewaard, maar het XSS-risico is lager). False = Gegevens niet sanitiseren bij het opnemen (gegevens worden nauwkeuriger bewaard, maar het XSS-risico is hoger) [Standaard].
 
 #### "frontend" (Categorie)
 Configuratie voor de front-end.
@@ -923,7 +923,7 @@ shorthand───[Blokkeer het.]─[Profileer het.]─[Wanneer geblokkeerd, het
 
 __0.__ Als uw website toegang via LAN of localhost nodig heeft, blokkeer dit dan niet. Anders kunt u dit blokkeren.
 
-__1.__ Geen van de standaard signatuurbestanden gebruikt dit, maar het wordt niettemin ondersteund voor het geval het voor sommige gebruikers nuttig kan zijn.
+__1.__ Geen van de standaard signatuurbestanden gebruikt dit, maar het wordt ondersteund voor het geval sommige gebruikers het nuttig vinden.
 
 __2.__ Als uw gebruikers via proxy's toegang tot uw website nodig hebben, blokkeer dit dan niet. Anders kunt u dit blokkeren.
 
@@ -935,7 +935,7 @@ __Eén per signature.__ Een signature kan meerdere profielen oproepen, maar kan 
 
 __Prioriteit.__ Een geselecteerde optie heeft altijd voorrang op een niet geselecteerde optie. B.v., als er meerdere stenowoorden in het spel zijn, maar slechts één ervan als geblokkeerd is ingesteld, wordt het verzoek nog steeds geblokkeerd.
 
-__Menselijke eindpunten en cloud services.__ Cloudservice kan verwijzen naar webhosting providers, serverfarms, datacenters of een aantal andere dingen. Menselijk eindpunt verwijst naar de manier waarop een mens toegang krijgt tot internet, b.v., via een internetprovider. Een netwerk biedt meestal slechts een of het ander, maar kan soms beide bieden. We streven ernaar om potentiële menselijke eindpunten nooit als cloudservices te identificeren. Daarom kan een cloudservice als iets anders worden geïdentificeerd als het bereik ervan wordt gedeeld door bekende menselijke eindpunten. Omgekeerd streven we ernaar om cloudservices waarvan het bereik niet wordt gedeeld door bekende menselijke eindpunten, altijd als cloudservices te identificeren. Daarom deelt een verzoek dat expliciet als cloudservice wordt geïdentificeerd, zijn bereik waarschijnlijk niet met bekende menselijke eindpunten. Evenzo doet een verzoek dat expliciet als aanvallen of spam wordt geïdentificeerd, dit waarschijnlijk wel. Het internet is echter altijd in beweging, de doeleinden van netwerken veranderen in de loop van de tijd, en bereiken worden voortdurend gekocht en verkocht, dus blijf bewust en waakzaam met betrekking tot valse positieven.
+__Menselijke eindpunten en cloud services.__ Cloudservice kan verwijzen naar webhosting providers, serverfarms, datacenters of vergelijkbare aanbieders. Menselijk eindpunt verwijst naar de manier waarop een mens toegang krijgt tot internet, bijvoorbeeld via een internetprovider. Een netwerk biedt meestal slechts een of het ander, maar kan soms beide bieden. We streven ernaar om potentiële menselijke eindpunten nooit als cloudservices te identificeren. Daarom kan een cloudservice als iets anders worden geïdentificeerd als het bereik ervan wordt gedeeld door bekende menselijke eindpunten. Omgekeerd streven we ernaar om cloudservices waarvan het bereik niet wordt gedeeld door bekende menselijke eindpunten, altijd als cloudservices te identificeren. Daarom deelt een verzoek dat expliciet als cloudservice wordt geïdentificeerd, zijn bereik waarschijnlijk niet met bekende menselijke eindpunten. Evenzo doet een verzoek dat expliciet als aanvallen of spam wordt geïdentificeerd, dit waarschijnlijk wel. Het internet verandert echter voortdurend, de doeleinden van netwerken veranderen in de loop van de tijd, en bereiken worden regelmatig gekocht en verkocht, dus blijf waakzaam met betrekking tot valse positieven.
 
 ##### "default_tracktime" `[string]`
 - Hoe lang IP-adressen moeten worden gevolgd. Standaard = 7d0°0′0″ (1 week).
@@ -947,19 +947,19 @@ __Menselijke eindpunten en cloud services.__ Cloudservice kan verwijzen naar web
 - Mogen modules opties voor tracking overschrijven? True = Ja [Standaard]; False = Nee.
 
 ##### "conflict_response" `[int]`
-- Wanneer er te veel gelijktijdige pogingen worden gedaan om toegang te krijgen tot dezelfde bronnen (b.v., gelijktijdige verzoeken aan meerdere PHP-processen op dezelfde machine voor dezelfde bronnen), kunnen sommige van die pogingen mislukken. In het zeldzame en onwaarschijnlijke geval dat dit gevolgen heeft voor signatuurbestanden of modules, kan CIDRAM mogelijk geen effectieve beslissing nemen over het verzoek. Als dit gebeurt, moet het verzoek dan worden geblokkeerd, en welk HTTP-statusbericht moet CIDRAM verzenden?
+- Wanneer er te veel gelijktijdige pogingen worden gedaan om toegang te krijgen tot dezelfde bronnen (bijv. gelijktijdige verzoeken aan meerdere PHP-processen op dezelfde machine voor dezelfde bronnen), kunnen sommige van die pogingen mislukken. In het zeldzame en onwaarschijnlijke geval dat dit gevolgen heeft voor signatuurbestanden of modules, kan CIDRAM mogelijk geen effectieve beslissing nemen over het verzoek. Als dit gebeurt, moet het verzoek dan worden geblokkeerd, en welk HTTP-statusbericht moet CIDRAM verzenden?
 
 ```
 conflict_response
 ├─0 (Blokkeer het verzoek niet.): Als u liever wilt dat verzoeken alleen worden geblokkeerd als u zeker weet
-│ dat ze kwaadaardig zijn, of als u voorzichtig wilt zijn met betrekking tot
-│ valse positieven (ten koste van ongewenst verkeer dat af en toe doorkomt),
-│ kiest u dit. Als u liever wilt dat verzoeken worden geblokkeerd als u niet
-│ zeker weet of ze goedaardig zijn, of als u liever waakzaam wilt blijven (ten
+│ dat ze kwaadaardig zijn, of als u valse positieven zoveel mogelijk wilt
+│ vermijden (ten koste van ongewenst verkeer dat af en toe doorkomt), kiest u
+│ dit. Als u liever wilt dat verzoeken worden geblokkeerd als u niet zeker
+│ weet of ze goedaardig zijn, of als u strengere blokkering verkiest (ten
 │ koste van incidentele valse positieven), kiest u een van de andere
 │ beschikbare opties.
-├─409 (409 Conflict): Aanbevolen bij resourceconflicten (b.v., conflicten bij samenvoegingen,
-│ conflicten bij bestandstoegang, enz). Niet aanbevolen in andere contexten.
+├─409 (409 Conflict): Aanbevolen bij resourceconflicten (bijv. conflicten bij samenvoegingen,
+│ conflicten bij bestandstoegang, enz.). Niet aanbevolen in andere contexten.
 └─429 (429 Too Many Requests (Te veel verzoeken)): Aanbevolen voor rate limiting, bij het omgaan met DDoS-aanvallen, en voor
   het voorkomen van overstromingen. Niet aanbevolen in andere contexten.
 ```
@@ -988,9 +988,9 @@ search_engines───[Proberen te verifiëren?]─[Negatieven blokkeren?]─[N
 └─YoudaoBot ("YoudaoBot")
 ```
 
-__Wat zijn "positieven" en "negatieven"?__ Bij het verifiëren van de identiteit die door een verzoek wordt gepresenteerd, kan een succesvol resultaat worden omschreven als "positief" of "negatief". In het geval dat wordt bevestigd dat de gepresenteerde identiteit de ware identiteit is, wordt deze als "positief" beschreven. In het geval dat wordt bevestigd dat de gepresenteerde identiteit vervalst is, wordt deze als "negatief" beschreven. Een niet-geslaagde uitkomst (b.v., verificatie mislukt, of de juistheid van de gepresenteerde identiteit kan niet worden vastgesteld) wordt echter niet als "positief" of "negatief" beschreven. In plaats daarvan zou een mislukte uitkomst eenvoudigweg als niet-geverifieerd worden beschreven. Als er geen poging wordt gedaan om de identiteit van het verzoek te verifiëren, wordt het verzoek eveneens als niet-geverifieerd beschreven. De termen hebben alleen zin in de context waarin de identiteit van het verzoek wordt herkend, en dus waar verificatie mogelijk is. In gevallen waarin de gepresenteerde identiteit niet overeenkomt met de bovenstaande opties, of waar geen identiteit wordt gepresenteerd, worden de bovenstaande opties irrelevant.
+__Wat zijn "positieven" en "negatieven"?__ Bij het verifiëren van de identiteit die door een verzoek wordt gepresenteerd, kan een succesvol resultaat worden omschreven als "positief" of "negatief". Als wordt bevestigd dat de gepresenteerde identiteit de ware identiteit is, wordt deze als "positief" beschreven. Als wordt bevestigd dat de gepresenteerde identiteit vervalst is, wordt deze als "negatief" beschreven. Een niet-geslaagde uitkomst (bijv. verificatie mislukt, of de juistheid van de gepresenteerde identiteit kan niet worden vastgesteld) wordt echter niet als "positief" of "negatief" beschreven. In plaats daarvan zou een mislukte uitkomst eenvoudigweg als niet-geverifieerd worden beschreven. Als er geen poging wordt gedaan om de identiteit van het verzoek te verifiëren, wordt het verzoek eveneens als niet-geverifieerd beschreven. De termen hebben alleen zin in de context waarin de identiteit van het verzoek wordt herkend, en dus waar verificatie mogelijk is. In gevallen waarin de gepresenteerde identiteit niet overeenkomt met de bovenstaande opties, of waar geen identiteit wordt gepresenteerd, worden de bovenstaande opties irrelevant.
 
-__Wat zijn "enkele-treffer bypasses"?__ In sommige gevallen kan een positief-geverifieerd verzoek nog steeds worden geblokkeerd als gevolg van de signatuurbestanden, modules, of andere voorwaarden van het verzoek, en bypasses kunnen nodig zijn om valse positieven te voorkomen. In het geval dat een bypass bedoeld is om precies één overtreding af te handelen, niet meer en niet minder, zou een dergelijke bypass kunnen worden omschreven als een "enkele-treffer bypass".
+__Wat zijn "enkele-treffer bypasses"?__ In sommige gevallen kan een positief-geverifieerd verzoek nog steeds worden geblokkeerd als gevolg van de signatuurbestanden, modules, of andere voorwaarden van het verzoek, en bypasses kunnen nodig zijn om valse positieven te voorkomen. Als een bypass bedoeld is om precies één overtreding af te handelen, zou een dergelijke bypass kunnen worden omschreven als een "enkele-treffer bypass".
 
 * Deze optie heeft een bijbehorende bypass onder `bypasses➡used`. Ongeacht of het selectievakje om te proberen deze optie te verifiëren is ingeschakeld, het wordt aanbevolen om ervoor te zorgen dat het selectievakje voor de corresponderende bypass hetzelfde is.
 
@@ -1006,13 +1006,13 @@ social_media───[Proberen te verifiëren?]─[Negatieven blokkeren?]─[Nie
 └─Twitterbot ("*!! Twitterbot")
 ```
 
-__Wat zijn "positieven" en "negatieven"?__ Bij het verifiëren van de identiteit die door een verzoek wordt gepresenteerd, kan een succesvol resultaat worden omschreven als "positief" of "negatief". In het geval dat wordt bevestigd dat de gepresenteerde identiteit de ware identiteit is, wordt deze als "positief" beschreven. In het geval dat wordt bevestigd dat de gepresenteerde identiteit vervalst is, wordt deze als "negatief" beschreven. Een niet-geslaagde uitkomst (b.v., verificatie mislukt, of de juistheid van de gepresenteerde identiteit kan niet worden vastgesteld) wordt echter niet als "positief" of "negatief" beschreven. In plaats daarvan zou een mislukte uitkomst eenvoudigweg als niet-geverifieerd worden beschreven. Als er geen poging wordt gedaan om de identiteit van het verzoek te verifiëren, wordt het verzoek eveneens als niet-geverifieerd beschreven. De termen hebben alleen zin in de context waarin de identiteit van het verzoek wordt herkend, en dus waar verificatie mogelijk is. In gevallen waarin de gepresenteerde identiteit niet overeenkomt met de bovenstaande opties, of waar geen identiteit wordt gepresenteerd, worden de bovenstaande opties irrelevant.
+__Wat zijn "positieven" en "negatieven"?__ Bij het verifiëren van de identiteit die door een verzoek wordt gepresenteerd, kan een succesvol resultaat worden omschreven als "positief" of "negatief". Als wordt bevestigd dat de gepresenteerde identiteit de ware identiteit is, wordt deze als "positief" beschreven. Als wordt bevestigd dat de gepresenteerde identiteit vervalst is, wordt deze als "negatief" beschreven. Een niet-geslaagde uitkomst (bijv. verificatie mislukt, of de juistheid van de gepresenteerde identiteit kan niet worden vastgesteld) wordt echter niet als "positief" of "negatief" beschreven. In plaats daarvan zou een mislukte uitkomst eenvoudigweg als niet-geverifieerd worden beschreven. Als er geen poging wordt gedaan om de identiteit van het verzoek te verifiëren, wordt het verzoek eveneens als niet-geverifieerd beschreven. De termen hebben alleen zin in de context waarin de identiteit van het verzoek wordt herkend, en dus waar verificatie mogelijk is. In gevallen waarin de gepresenteerde identiteit niet overeenkomt met de bovenstaande opties, of waar geen identiteit wordt gepresenteerd, worden de bovenstaande opties irrelevant.
 
-__Wat zijn "enkele-treffer bypasses"?__ In sommige gevallen kan een positief-geverifieerd verzoek nog steeds worden geblokkeerd als gevolg van de signatuurbestanden, modules, of andere voorwaarden van het verzoek, en bypasses kunnen nodig zijn om valse positieven te voorkomen. In het geval dat een bypass bedoeld is om precies één overtreding af te handelen, niet meer en niet minder, zou een dergelijke bypass kunnen worden omschreven als een "enkele-treffer bypass".
+__Wat zijn "enkele-treffer bypasses"?__ In sommige gevallen kan een positief-geverifieerd verzoek nog steeds worden geblokkeerd als gevolg van de signatuurbestanden, modules, of andere voorwaarden van het verzoek, en bypasses kunnen nodig zijn om valse positieven te voorkomen. Als een bypass bedoeld is om precies één overtreding af te handelen, zou een dergelijke bypass kunnen worden omschreven als een "enkele-treffer bypass".
 
 * Deze optie heeft een bijbehorende bypass onder `bypasses➡used`. Ongeacht of het selectievakje om te proberen deze optie te verifiëren is ingeschakeld, het wordt aanbevolen om ervoor te zorgen dat het selectievakje voor de corresponderende bypass hetzelfde is.
 
-** Vereist ASN-opzoekfunctionaliteit (b.v., via de IP-API-module of BGPView-module).
+** Vereist ASN-opzoekfunctionaliteit (bijv. via de IP-API-module of BGPView-module).
 
 *!! Grote kans op het veroorzaken van valse positieven vanwege iMessage.
 
@@ -1029,13 +1029,13 @@ other───[Proberen te verifiëren?]─[Negatieven blokkeren?]─[Niet-gever
 └─UptimeRobot ("UptimeRobot")
 ```
 
-__Wat zijn "positieven" en "negatieven"?__ Bij het verifiëren van de identiteit die door een verzoek wordt gepresenteerd, kan een succesvol resultaat worden omschreven als "positief" of "negatief". In het geval dat wordt bevestigd dat de gepresenteerde identiteit de ware identiteit is, wordt deze als "positief" beschreven. In het geval dat wordt bevestigd dat de gepresenteerde identiteit vervalst is, wordt deze als "negatief" beschreven. Een niet-geslaagde uitkomst (b.v., verificatie mislukt, of de juistheid van de gepresenteerde identiteit kan niet worden vastgesteld) wordt echter niet als "positief" of "negatief" beschreven. In plaats daarvan zou een mislukte uitkomst eenvoudigweg als niet-geverifieerd worden beschreven. Als er geen poging wordt gedaan om de identiteit van het verzoek te verifiëren, wordt het verzoek eveneens als niet-geverifieerd beschreven. De termen hebben alleen zin in de context waarin de identiteit van het verzoek wordt herkend, en dus waar verificatie mogelijk is. In gevallen waarin de gepresenteerde identiteit niet overeenkomt met de bovenstaande opties, of waar geen identiteit wordt gepresenteerd, worden de bovenstaande opties irrelevant.
+__Wat zijn "positieven" en "negatieven"?__ Bij het verifiëren van de identiteit die door een verzoek wordt gepresenteerd, kan een succesvol resultaat worden omschreven als "positief" of "negatief". Als wordt bevestigd dat de gepresenteerde identiteit de ware identiteit is, wordt deze als "positief" beschreven. Als wordt bevestigd dat de gepresenteerde identiteit vervalst is, wordt deze als "negatief" beschreven. Een niet-geslaagde uitkomst (bijv. verificatie mislukt, of de juistheid van de gepresenteerde identiteit kan niet worden vastgesteld) wordt echter niet als "positief" of "negatief" beschreven. In plaats daarvan zou een mislukte uitkomst eenvoudigweg als niet-geverifieerd worden beschreven. Als er geen poging wordt gedaan om de identiteit van het verzoek te verifiëren, wordt het verzoek eveneens als niet-geverifieerd beschreven. De termen hebben alleen zin in de context waarin de identiteit van het verzoek wordt herkend, en dus waar verificatie mogelijk is. In gevallen waarin de gepresenteerde identiteit niet overeenkomt met de bovenstaande opties, of waar geen identiteit wordt gepresenteerd, worden de bovenstaande opties irrelevant.
 
-__Wat zijn "enkele-treffer bypasses"?__ In sommige gevallen kan een positief-geverifieerd verzoek nog steeds worden geblokkeerd als gevolg van de signatuurbestanden, modules, of andere voorwaarden van het verzoek, en bypasses kunnen nodig zijn om valse positieven te voorkomen. In het geval dat een bypass bedoeld is om precies één overtreding af te handelen, niet meer en niet minder, zou een dergelijke bypass kunnen worden omschreven als een "enkele-treffer bypass".
+__Wat zijn "enkele-treffer bypasses"?__ In sommige gevallen kan een positief-geverifieerd verzoek nog steeds worden geblokkeerd als gevolg van de signatuurbestanden, modules, of andere voorwaarden van het verzoek, en bypasses kunnen nodig zijn om valse positieven te voorkomen. Als een bypass bedoeld is om precies één overtreding af te handelen, zou een dergelijke bypass kunnen worden omschreven als een "enkele-treffer bypass".
 
 * Deze optie heeft een bijbehorende bypass onder `bypasses➡used`. Ongeacht of het selectievakje om te proberen deze optie te verifiëren is ingeschakeld, het wordt aanbevolen om ervoor te zorgen dat het selectievakje voor de corresponderende bypass hetzelfde is.
 
-!! De meeste gebruikers zullen waarschijnlijk willen dat dit wordt geblokkeerd, ongeacht of het echt of vervalst is. Dat kan worden bereikt door "proberen te verifiëren" niet te selecteren en "niet-geverifieerde verzoeken blokkeren" te selecteren. Omdat sommige gebruikers dergelijke verzoeken echter willen kunnen verifiëren (om negatieven te blokkeren en positieven toe te staan), in plaats van dergelijke verzoeken via modules te blokkeren, worden hier opties geboden voor het afhandelen van dergelijke verzoeken.
+!! De meeste gebruikers zullen waarschijnlijk willen dat dit wordt geblokkeerd, ongeacht of het echt of vervalst is. Laat daarvoor "proberen te verifiëren" niet geselecteerd en selecteer "niet-geverifieerde verzoeken blokkeren". Omdat sommige gebruikers dergelijke verzoeken echter willen kunnen verifiëren (om negatieven te blokkeren en positieven toe te staan), in plaats van dergelijke verzoeken via modules te blokkeren, worden hier opties geboden voor het afhandelen van dergelijke verzoeken.
 
 ##### "adjust" `[string]`
 - Controles om andere functionaliteit aan te passen in de context van verificatie.
@@ -1110,9 +1110,9 @@ api───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 ```
 messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─cookie_warning ("Cookiewaarschuwing weergeven?): Afhankelijk van de privacywetgeving van uw land of staat (b.v.,
-│ GDPR/DSGVO/AVG in de EU, LGPD in Brazilië, enz) kan dit wettelijk verplicht
-│ zijn."
+├─cookie_warning ("Cookiewaarschuwing weergeven?): Afhankelijk van de privacywetgeving van uw land of staat (bijv.
+│ GDPR/DSGVO/AVG in de EU, LGPD in Brazilië, enz.) kan dit wettelijk
+│ verplicht zijn."
 └─api_message ("API-bericht weergeven?): Instructies voor de gebruiker, passend bij de gebruikte API, met betrekking
   tot het invullen van de CAPTCHA."
 ```
@@ -1268,7 +1268,7 @@ captcha_title
 #### "rate_limiting" (Categorie)
 Configuratie voor rate limiting (niet aanbevolen voor algemeen gebruik).
 
-Houd er rekening mee dat de rate-limitingfunctionaliteit van CIDRAM, net als alle andere CIDRAM-functies, alleen kan worden toegepast op de pagina's en bronnen waarmee CIDRAM is verbonden. Dat betekent over het algemeen dat niet-PHP-bronnen niet worden gedekt, tenzij ze expliciet worden bediend door aangesloten PHP-bronnen. Als u een servermodule, cPanel, of een ander netwerkhulpmiddel kunt gebruiken om rate limiting af te dwingen, zou het beter zijn om dat te gebruiken in plaats van de rate-limitingfunctionaliteit van CIDRAM. Houd er ook rekening mee dat een gemotiveerde en vastberaden gebruiker de rate-limitingfunctionaliteit gemakkelijk kan omzeilen door zijn IP-adres te roteren of door over te schakelen naar een proxy of VPN-provider waarvan CIDRAM nog niet op de hoogte is, en houd er rekening mee dat rate limiting erg vervelend kan zijn voor echte eindgebruikers. Soms kan het nodig zijn, maar zelden is het wenselijk.
+Houd er rekening mee dat de rate-limitingfunctionaliteit van CIDRAM, net als alle andere CIDRAM-functies, alleen kan worden toegepast op de pagina's en bronnen waarmee CIDRAM is verbonden. Dat betekent over het algemeen dat niet-PHP-bronnen niet worden gedekt, tenzij ze expliciet worden bediend door aangesloten PHP-bronnen. Als u een servermodule, cPanel, of een ander netwerkhulpmiddel kunt gebruiken om rate limiting af te dwingen, zou het beter zijn om dat te gebruiken in plaats van de rate-limitingfunctionaliteit van CIDRAM. Houd er ook rekening mee dat een vastberaden gebruiker de rate-limitingfunctionaliteit gemakkelijk kan omzeilen door zijn IP-adres te roteren of door over te schakelen naar een proxy of VPN-provider waarvan CIDRAM nog niet op de hoogte is, en dat rate limiting erg frustrerend kan zijn voor legitieme eindgebruikers. Soms kan het nodig zijn, maar zelden is het wenselijk.
 
 ##### "max_bandwidth" `[string]`
 - De maximale hoeveelheid toegestane bandbreedte binnen de toegestane periode voordat rate limiting op toekomstige verzoeken wordt toegepast. Een waarde van 0 schakelt dit type rate limiting uit. Standaard = 0KB.
@@ -1286,7 +1286,7 @@ Houd er rekening mee dat de rate-limitingfunctionaliteit van CIDRAM, net als all
 - De periode waarover het gebruik wordt gemonitord. Standaard = 0°0′0″.
 
 ##### "exceptions" `[string]`
-- Uitzonderingen (d.w.z., verzoeken die niet moeten worden beperkt). Alleen relevant wanneer rate limiting is ingeschakeld.
+- Uitzonderingen (d.w.z. verzoeken die niet moeten worden beperkt). Alleen relevant wanneer rate limiting is ingeschakeld.
 
 ```
 exceptions
@@ -1392,9 +1392,9 @@ Alle IPv6-signatures volgen het formaat: `xxxx:xxxx:xxxx:xxxx::xxxx/yy [Function
 - `[Function]` instrueert het script wat te doen met de signature (hoe de signature moet worden beschouwd).
 - `[Param]` vertegenwoordigt alle aanvullende informatie die door `[Function]` kan worden vereist.
 
-De signatuurbestanden voor CIDRAM MOETEN Unix-stijl regeleinden gebruiken (`%0A`, of `\n`)! Andere soorten/stijlen regeleinden (b.v., Windows-regeleinden `%0D%0A` of `\r\n`, Mac-regeleinden `%0D` of `\r`, enz.) KUNNEN worden gebruikt, maar hebben NIET de voorkeur. Regeleinden die niet in Unix-stijl zijn, worden door het script genormaliseerd naar Unix-stijl regeleinden.
+De signatuurbestanden voor CIDRAM MOETEN Unix-stijl regeleinden gebruiken (`%0A`, of `\n`)! Andere soorten/stijlen regeleinden (bijv. Windows-regeleinden `%0D%0A` of `\r\n`, Mac-regeleinden `%0D` of `\r`, enz.) KUNNEN worden gebruikt, maar hebben NIET de voorkeur. Regeleinden die niet in Unix-stijl zijn, worden door het script genormaliseerd naar Unix-stijl regeleinden.
 
-Een nauwkeurige en correcte CIDR-notatie is vereist, anders zal het script de signatures NIET herkennen. Bovendien MOETEN alle CIDR-signatures van dit script beginnen met een IP-adres waarvan het IP-nummer gelijkmatig kan worden verdeeld in de blokindeling die door de CIDR-blokgrootte wordt vertegenwoordigd (b.v., als u alle IP-adressen van `10.128.0.0` tot en met `11.127.255.255` wilt blokkeren, zou `10.128.0.0/8` NIET door het script worden herkend, maar `10.128.0.0/9` en `11.0.0.0/9` in combinatie ZOUDEN door het script worden herkend).
+Een nauwkeurige en correcte CIDR-notatie is vereist, anders zal het script de signatures NIET herkennen. Bovendien MOETEN alle CIDR-signatures van dit script beginnen met een IP-adres waarvan het IP-nummer gelijkmatig kan worden verdeeld in de blokindeling die door de CIDR-blokgrootte wordt vertegenwoordigd (bijv. als u alle IP-adressen van `10.128.0.0` tot en met `11.127.255.255` wilt blokkeren, zou `10.128.0.0/8` NIET door het script worden herkend, maar `10.128.0.0/9` en `11.0.0.0/9` in combinatie ZOUDEN door het script worden herkend).
 
 Alles in de signatuurbestanden dat door het script niet als signature of als signature-gerelateerde syntaxis wordt herkend, wordt GENEGEERD, wat betekent dat u veilig alle gewenste niet-signaturegegevens in de signatuurbestanden kunt plaatsen zonder de signatuurbestanden of het script te breken. Commentaar is toegestaan in de signatuurbestanden, en hiervoor is geen speciale opmaak of indeling vereist. Commentaar in Shell-stijl (met een hekje) heeft de voorkeur, maar wordt niet afgedwongen; functioneel maakt het voor het script geen verschil, maar het gebruik van Shell-stijl helpt IDE's en teksteditors om de verschillende delen van de signatuurbestanden correct te markeren (en dus kan het dienen als visueel hulpmiddel tijdens het bewerken).
 
@@ -1561,7 +1561,7 @@ Vervaltijdtags gelden voor een hele signatuursectie. Om een afzonderlijke signat
 - Datums moeten het formaat `YYYY.MM.DD` of `YYYY-MM-DD` gebruiken.
 - Een signature wordt actief om 00:00 uur op de `from`-datum, en is niet meer actief vanaf 00:00 uur op de `until`-datum (de `until`-datum zelf valt er niet onder). De tijdzone wordt bepaald door de configuratierichtlijn `general➡timezone`.
 - Als u beide gebruikt, moet `from` vóór `until` staan. In de omgekeerde volgorde wordt `until` niet herkend als datumbeperking, en blijft het onderdeel van de `[Param]`-waarde.
-- Vanaf CIDRAM v4.2.4 werken datumbeperkingen met of zonder `[Param]`-waarde (b.v., `1.2.3.4/32 Whitelist until 2027.02.01`). In eerdere versies worden ze genegeerd bij signatures zonder `[Param]`-waarde, waardoor een `Whitelist`- of `Greylist`-signature met een datum altijd actief is. Voeg voor die versies een willekeurig woord toe als `[Param]`-waarde (b.v., `1.2.3.4/32 Whitelist Temporary until 2027.02.01`).
+- Vanaf CIDRAM v4.2.4 werken datumbeperkingen met of zonder `[Param]`-waarde (bijv. `1.2.3.4/32 Whitelist until 2027.02.01`). In eerdere versies worden ze genegeerd bij signatures zonder `[Param]`-waarde, waardoor een `Whitelist`- of `Greylist`-signature met een datum altijd actief is. Voeg voor die versies een willekeurig woord toe als `[Param]`-waarde (bijv. `1.2.3.4/32 Whitelist Temporary until 2027.02.01`).
 
 Aanvullende regels ondersteunen ook datumbeperkingen (zie [start- en vervaldatums van aanvullende regels](#user-content-AUX_DATES)).
 
@@ -1571,7 +1571,7 @@ Aanvullende regels ondersteunen ook datumbeperkingen (zie [start- en vervaldatum
 
 Een vereenvoudigde vorm van YAML-markup kan in signatuurbestanden worden gebruikt om gedrag en instellingen te bepalen die specifiek zijn voor afzonderlijke signatuursecties. Dit kan handig zijn als u de waarde van uw configuratierichtlijnen wilt laten afwijken op basis van afzonderlijke signatures en signatuursecties (bijvoorbeeld; als u een e-mailadres voor supporttickets wilt aanbieden aan gebruikers die door een bepaalde signature zijn geblokkeerd, maar niet aan gebruikers die door andere signatures zijn geblokkeerd; als u wilt dat bepaalde signatures een doorverwijzing naar een pagina activeren; als u een signatuursectie wilt markeren voor gebruik met hCaptcha; als u geblokkeerde toegangspogingen in afzonderlijke bestanden wilt loggen op basis van afzonderlijke signatures en/of signatuursecties).
 
-Het gebruik van YAML-markup in de signatuurbestanden is volledig optioneel (d.w.z., u kunt het gebruiken als u dat wenst, maar u bent daartoe niet verplicht), en het kan gebruikmaken van de meeste (maar niet alle) configuratierichtlijnen.
+Het gebruik van YAML-markup in de signatuurbestanden is volledig optioneel (d.w.z. u kunt het gebruiken als u dat wenst, maar u bent daartoe niet verplicht), en het kan gebruikmaken van de meeste (maar niet alle) configuratierichtlijnen.
 
 Notitie: De implementatie van YAML-markup in CIDRAM is zeer simplistisch en zeer beperkt; Deze is bedoeld om aan de specifieke eisen van CIDRAM te voldoen op een manier die vertrouwd aanvoelt voor wie YAML-markup kent, maar volgt noch voldoet aan de officiële specificaties (en zal zich daarom niet op dezelfde manier gedragen als grondigere implementaties elders, en is misschien niet geschikt voor andere projecten).
 
@@ -1622,7 +1622,7 @@ general:
 
 ##### 6.3.0 SIGNATUURSECTIES NEGEREN
 
-Als u wilt dat CIDRAM bepaalde secties in de signatuurbestanden volledig negeert, kunt u bovendien het bestand `ignore.dat` gebruiken om op te geven welke secties moeten worden genegeerd. Schrijf op een nieuwe regel `Ignore`, gevolgd door een spatie, gevolgd door de naam van de sectie die CIDRAM moet negeren (zie het onderstaande voorbeeld).
+Als u wilt dat CIDRAM bepaalde secties in de signatuurbestanden volledig negeert, kunt u het bestand `ignore.dat` gebruiken om op te geven welke secties moeten worden genegeerd. Schrijf op een nieuwe regel `Ignore`, gevolgd door een spatie, gevolgd door de naam van de sectie die CIDRAM moet negeren (zie het onderstaande voorbeeld).
 
 ```
 Ignore Sectie 1
@@ -1715,7 +1715,7 @@ Bij een verzoek met de gebruikersagent `Mozilla EvilBot/2.1` is de korte reden `
 Welke voorwaarde de opgevangen tekst levert, hangt af van de vergelijkingslogica:
 
 - **Any**: De eerste voorwaarde waaraan wordt voldaan, levert de opgevangen tekst.
-- **All**: Alleen de voorwaarde die als laatste wordt geëvalueerd, levert de opgevangen tekst. CIDRAM evalueert voorwaarden in een eigen, vaste volgorde, niet in de volgorde waarin ze in de regel staan (b.v., de query wordt vóór de referrer geëvalueerd, en de referrer vóór de gebruikersagent). Als de laatst geëvalueerde voorwaarde geen reguliere expressie met vanggroepen is, worden de terugverwijzingen niet vervangen.
+- **All**: Alleen de voorwaarde die als laatste wordt geëvalueerd, levert de opgevangen tekst. CIDRAM evalueert voorwaarden in een eigen, vaste volgorde, niet in de volgorde waarin ze in de regel staan (bijv. de query wordt vóór de referrer geëvalueerd, en de referrer vóór de gebruikersagent). Als de laatst geëvalueerde voorwaarde geen reguliere expressie met vanggroepen is, worden de terugverwijzingen niet vervangen.
 
 Opgevangen tekst is afkomstig uit het verzoek, en kan daarom vrij worden gekozen door wie het verzoek verstuurt. Vanaf CIDRAM v4.2.4 worden speciale HTML-tekens in opgevangen tekst ge-escaped (ze kunnen daarom in de logboeken als entiteiten verschijnen, zoals `&lt;`). Eerdere versies voegen opgevangen tekst ongewijzigd in, ook in de pagina die aan geblokkeerde gebruikers wordt getoond. In beide gevallen kunt u vanggroepen het beste beperken tot de tekens die u verwacht (zoals `[0-9.]+`), in plaats van alles op te vangen (zoals `.+`).
 
@@ -1752,7 +1752,7 @@ $CIDRAM->manuallyTrigger();
 
 Vóór CIDRAM v4.2.4 moet `initialiseCache` vóór `manuallyTrigger` worden aangeroepen (latere versies doen dit automatisch). Als uw configuratie- of cachebestand niet op de standaardlocatie staat (bijvoorbeeld wanneer u voor elk domein een apart configuratiebestand gebruikt), geef dan de paden door aan de constructor: `new \CIDRAM\CIDRAM\Core($ConfigurationPath, $CachePath)`.
 
-Bij `ManuallyOnly` wordt de wachtrij verwijderd als er zeven dagen lang geen nieuwe melding aan wordt toegevoegd. Plan het script daarom zo in dat het vaker wordt uitgevoerd (b.v., dagelijks):
+Bij `ManuallyOnly` wordt de wachtrij verwijderd als er zeven dagen lang geen nieuwe melding aan wordt toegevoegd. Plan het script daarom zo in dat het vaker wordt uitgevoerd (bijv. dagelijks):
 
 ```
 0 6 * * * php /path/to/your/send-notifications.php
@@ -1893,7 +1893,7 @@ Variabele | Beschrijving
 
 #### 6.7 <a name="REPORTING"></a>RAPPORTAGE
 
-Modules kunnen IP-adressen rapporteren, en kunnen "rapporthandlers" registreren om te bepalen wat er met die rapporten gebeurt (b.v., ze naar een externe dienst verzenden).
+Modules kunnen IP-adressen rapporteren, en kunnen "rapporthandlers" registreren om te bepalen wat er met die rapporten gebeurt (bijv. ze naar een externe dienst verzenden).
 
 ##### 6.7.0 EEN RAPPORT INDIENEN
 
@@ -1986,7 +1986,7 @@ Er zijn modules beschikbaar gesteld om ervoor te zorgen dat de volgende pakkette
 - [Wat zijn "overtredingen"?](#user-content-WHAT_ARE_INFRACTIONS)
 - [Kan CIDRAM hostnamen blokkeren?](#user-content-BLOCK_HOSTNAMES)
 - [Wat kan ik gebruiken voor "default_dns"?](#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS)
-- [Kan ik CIDRAM gebruiken om andere dingen dan websites te beschermen (b.v., e-mailservers, FTP, SSH, IRC, enz)?](#user-content-PROTECT_OTHER_THINGS)
+- [Kan ik CIDRAM gebruiken om andere dingen dan websites te beschermen (bijv. e-mailservers, FTP, SSH, IRC, enz.)?](#user-content-PROTECT_OTHER_THINGS)
 - [Zullen er problemen optreden als ik CIDRAM tegelijk gebruik met CDN's of cachingservices?](#user-content-CDN_CACHING_PROBLEMS)
 - [Zal CIDRAM mijn website beschermen tegen DDoS-aanvallen?](#user-content-DDOS_ATTACKS)
 - [Wanneer ik modules of signatuurbestanden activeer of deactiveer via de updates-pagina, sorteert deze ze alfanumeriek in de configuratie. Kan ik de manier wijzigen waarop ze worden gesorteerd?](#user-content-CHANGE_COMPONENT_SORT_ORDER)
@@ -2049,7 +2049,7 @@ Ja. Er is een API in de front-end ingebouwd voor interactie met de updates-pagin
 
 #### <a name="WHAT_ARE_INFRACTIONS"></a>Wat zijn "overtredingen"?
 
-"Het aantal signatures" en "overtredingen" hebben beide betrekking op de ernst en het aantal signatures dat tijdens een bepaald verzoek is getriggerd, ongeacht of dit door signatuurbestanden, modules, aanvullende regels of iets anders komt, maar terwijl "het aantal signatures" alleen voor dat specifieke verzoek blijft bestaan, kunnen "overtredingen" over een willekeurig aantal verzoeken blijven bestaan, zolang als wordt bepaald door `default_tracktime`.
+"Aantal signatures" en "overtredingen" hebben beide betrekking op de ernst en het aantal signatures dat tijdens een bepaald verzoek is getriggerd, ongeacht of dit door signatuurbestanden, modules, aanvullende regels of iets anders komt, maar terwijl het "aantal signatures" alleen voor dat specifieke verzoek blijft bestaan, kunnen "overtredingen" over een willekeurig aantal verzoeken blijven bestaan, zolang als wordt bepaald door `default_tracktime`.
 
 Dit biedt een mechanisme om ervoor te zorgen dat verzoeken van potentieel gevaarlijke bronnen kunnen worden geblokkeerd bij volgende verzoeken van zo'n bron, wanneer die bron al tijdens een eerder verzoek is geblokkeerd met een voldoende aantal overtredingen.
 
@@ -2084,7 +2084,7 @@ IP | Operator
 
 *Notitie: Ik doe geen beweringen en geef geen garanties met betrekking tot de privacypraktijken, beveiliging, werkzaamheid of betrouwbaarheid van enige DNS-service, vermeld of niet. Doe uw eigen onderzoek wanneer u hierover beslissingen neemt.*
 
-#### <a name="PROTECT_OTHER_THINGS"></a>Kan ik CIDRAM gebruiken om andere dingen dan websites te beschermen (b.v., e-mailservers, FTP, SSH, IRC, enz)?
+#### <a name="PROTECT_OTHER_THINGS"></a>Kan ik CIDRAM gebruiken om andere dingen dan websites te beschermen (bijv. e-mailservers, FTP, SSH, IRC, enz.)?
 
 In juridische zin kan dat, maar om technische en praktische redenen wordt het niet aanbevolen. Onze licentie beperkt niet welke technologieën CIDRAM implementeren, maar CIDRAM is een WAF (Web Application Firewall) en is altijd bedoeld geweest om websites te beschermen. Omdat het niet met andere technologieën in het achterhoofd is ontworpen, is het onwaarschijnlijk dat het effectief is of betrouwbare bescherming biedt voor andere technologieën, zal implementatie waarschijnlijk moeilijk zijn, en is het risico op valse positieven en gemiste detecties zeer hoog.
 
@@ -2096,7 +2096,7 @@ Mogelijk. Dit hangt af van de aard van de service in kwestie en hoe u deze gebru
 
 Kort antwoord: Nee.
 
-Iets langer antwoord: CIDRAM helpt de impact van ongewenst verkeer op uw website te verminderen (waardoor de bandbreedtekosten van uw website dalen), helpt de impact van ongewenst verkeer op uw hardware te verminderen (b.v., het vermogen van uw server om verzoeken te verwerken en te bedienen), en kan helpen om verschillende andere mogelijke negatieve effecten van ongewenst verkeer te verminderen. Er zijn echter twee belangrijke dingen die u moet onthouden om deze vraag te begrijpen.
+Iets langer antwoord: CIDRAM helpt de impact van ongewenst verkeer op uw website te verminderen (waardoor de bandbreedtekosten van uw website dalen), helpt de impact van ongewenst verkeer op uw hardware te verminderen (bijv. het vermogen van uw server om verzoeken te verwerken en te bedienen), en kan helpen om verschillende andere mogelijke negatieve effecten van ongewenst verkeer te verminderen. Er zijn echter twee belangrijke dingen die u moet onthouden om deze vraag te begrijpen.
 
 Ten eerste is CIDRAM een PHP-pakket, en werkt het daarom op de machine waarop PHP is geïnstalleerd. Dit betekent dat CIDRAM een verzoek pas kan zien en blokkeren *nadat* de server het al heeft ontvangen. Ten tweede moet effectieve DDoS-mitigatie verzoeken filteren *voordat* ze de server bereiken waarop de DDoS-aanval is gericht. Idealiter worden DDoS-aanvallen gedetecteerd en beperkt door oplossingen die verkeer dat met aanvallen is verbonden, kunnen weggooien of omleiden, nog voordat het de aangevallen server bereikt.
 
@@ -2300,7 +2300,7 @@ Merk op dat `pdo_username` en `pdo_password` hetzelfde moeten zijn als de gebrui
 
 #### <a name="BLOCK_CRON"></a>CIDRAM blokkeert cronjobs; Hoe is dit op te lossen?
 
-Als u een speciaal bestand gebruikt voor cronjobs, en als dat bestand niet tijdens normale gebruikersverzoeken hoeft te worden aangeroepen (d.w.z., buiten de context van cronjobs), is de eenvoudigste oplossing ervoor te zorgen dat CIDRAM helemaal niet wordt uitgevoerd tijdens uw cronjobs (d.w.z., koppel CIDRAM niet aan het bestand dat uw cronjobs afhandelt).
+Als u een speciaal bestand gebruikt voor cronjobs, en als dat bestand niet tijdens normale gebruikersverzoeken hoeft te worden aangeroepen (d.w.z. buiten de context van cronjobs), is de eenvoudigste oplossing ervoor te zorgen dat CIDRAM helemaal niet wordt uitgevoerd tijdens uw cronjobs (d.w.z. koppel CIDRAM niet aan het bestand dat uw cronjobs afhandelt).
 
 Als dat niet mogelijk is, maar het IP-adres van uw cronserver relatief consistent en voorspelbaar is, kunt u ook proberen het IP-adres van uw cronserver op de witte lijst te zetten, door er in een aangepast signatuurbestand een whitelist-signature voor te maken, of door een aanvullende regel te maken die het op de witte lijst zet. Als het IP-adres van uw cronserver regelmatig wisselt en niet bijzonder voorspelbaar is, maar wel binnen hetzelfde netwerk blijft, kunt u proberen in uw bestand `ignore.dat` de naam te vermelden van de signatuursectie die verantwoordelijk is voor de blokkering.
 
@@ -2323,7 +2323,7 @@ Een verzoek is __gemarkeerd voor gebruik__ met een CAPTCHA wanneer iets het spec
 
 Deze sectie van de documentatie is bedoeld om mogelijke juridische overwegingen met betrekking tot het gebruik en de implementatie van het pakket te beschrijven, en om wat daarmee verband houdende basisinformatie te verstrekken. Dit kan voor sommige gebruikers belangrijk zijn om te voldoen aan eventuele wettelijke vereisten in de landen waarin zij actief zijn, en sommige gebruikers moeten mogelijk hun websitebeleid aanpassen in overeenstemming met deze informatie.
 
-Realiseer u alstublieft dat ik (de auteur van het pakket) geen advocaat ben, en geen gekwalificeerde juridische professional van welke aard dan ook. Daarom ben ik niet juridisch bevoegd om juridisch advies te geven. Ook kunnen in sommige gevallen de exacte wettelijke vereisten per land en rechtsgebied verschillen, en deze uiteenlopende vereisten kunnen soms met elkaar in strijd zijn (zoals bijvoorbeeld in het geval van landen die voorrang geven aan [privacyrechten](https://nl.wikipedia.org/wiki/Privacy) en het [recht om te worden vergeten](https://nl.wikipedia.org/wiki/Recht_om_vergeten_te_worden), tegenover landen die voorrang geven aan uitgebreide [dataretentie](https://nl.wikipedia.org/wiki/Dataretentie)). Houd er ook rekening mee dat de toegang tot het pakket niet beperkt is tot specifieke landen of rechtsgebieden, en dat de gebruikers van het pakket daarom waarschijnlijk geografisch verspreid zijn. Gezien deze punten ben ik niet in de positie om te zeggen wat het voor alle gebruikers in alle opzichten betekent om "aan de wet te voldoen". Ik hoop echter dat de informatie hierin u zal helpen om zelf te beslissen wat u moet doen om in de context van het pakket aan de wet te blijven voldoen. Als u twijfels of zorgen hebt over de informatie hierin, of als u aanvullende juridische hulp en advies nodig hebt, raad ik u aan een gekwalificeerde juridische professional te raadplegen.
+Houd er rekening mee dat ik (de auteur van het pakket) geen advocaat ben, en geen gekwalificeerde juridische professional van welke aard dan ook. Daarom ben ik niet juridisch bevoegd om juridisch advies te geven. Ook kunnen in sommige gevallen de exacte wettelijke vereisten per land en rechtsgebied verschillen, en deze uiteenlopende vereisten kunnen soms met elkaar in strijd zijn (zoals bijvoorbeeld in het geval van landen die voorrang geven aan [privacyrechten](https://nl.wikipedia.org/wiki/Privacy) en het [recht om te worden vergeten](https://nl.wikipedia.org/wiki/Recht_om_vergeten_te_worden), tegenover landen die voorrang geven aan uitgebreide [dataretentie](https://nl.wikipedia.org/wiki/Dataretentie)). Houd er ook rekening mee dat de toegang tot het pakket niet beperkt is tot specifieke landen of rechtsgebieden, en dat de gebruikers van het pakket daarom waarschijnlijk geografisch verspreid zijn. Gezien deze punten ben ik niet in de positie om te zeggen wat het voor alle gebruikers in alle opzichten betekent om "aan de wet te voldoen". Ik hoop echter dat de informatie hierin u zal helpen om zelf te beslissen wat u moet doen om in de context van het pakket aan de wet te blijven voldoen. Als u twijfels of zorgen hebt over de informatie hierin, of als u aanvullende juridische hulp en advies nodig hebt, raad ik u aan een gekwalificeerde juridische professional te raadplegen.
 
 #### 9.1 AANSPRAKELIJKHEID EN VERANTWOORDELIJKHEID
 
@@ -2384,7 +2384,7 @@ CIDRAM biedt een optionele module om misbruikende IP-adressen te blokkeren met b
 
 Logging is om een aantal redenen een belangrijk onderdeel van CIDRAM. Het kan moeilijk zijn om valse positieven te diagnosticeren en op te lossen wanneer de blokgebeurtenissen die ze veroorzaken niet worden gelogd. Zonder blokgebeurtenissen te loggen, kan het moeilijk zijn om precies vast te stellen hoe goed CIDRAM in een bepaalde context presteert, en om te bepalen waar de tekortkomingen kunnen liggen, en welke wijzigingen in de configuratie of signatures nodig kunnen zijn, zodat het blijft functioneren zoals bedoeld. Desondanks is logging misschien niet voor alle gebruikers wenselijk, en blijft het volledig optioneel. In CIDRAM is logging standaard uitgeschakeld. Om dit in te schakelen, moet CIDRAM dienovereenkomstig worden geconfigureerd.
 
-Daarnaast kan het, afhankelijk van het rechtsgebied en de context waarin CIDRAM wordt geïmplementeerd (bijvoorbeeld of u als individu of als rechtspersoon opereert, en al dan niet op commerciële basis), verschillen of logging wettelijk is toegestaan, en in welke mate (b.v., welke soorten informatie mogen worden gelogd, hoe lang, en onder welke omstandigheden). Het kan daarom nuttig zijn om dit gedeelte zorgvuldig door te lezen.
+Daarnaast kan het, afhankelijk van het rechtsgebied en de context waarin CIDRAM wordt geïmplementeerd (bijvoorbeeld of u als individu of als rechtspersoon opereert, en al dan niet op commerciële basis), verschillen of logging wettelijk is toegestaan, en in welke mate (bijv. welke soorten informatie mogen worden gelogd, hoe lang, en onder welke omstandigheden). Het kan daarom nuttig zijn om dit gedeelte zorgvuldig door te lezen.
 
 CIDRAM kan op meerdere manieren loggen. Verschillende soorten logging betreffen verschillende soorten informatie, om verschillende redenen.
 
@@ -2399,16 +2399,16 @@ Een blokgebeurtenis die in een voor mensen leesbaar logbestand is vastgelegd, zi
 
 ```
 ID: 1234
-Script versie: CIDRAM v1.6.0
+Scriptversie: CIDRAM v1.6.0
 Datum/Tijd: Day, dd Mon 20xx hh:ii:ss +0000
 IP-adres: x.x.x.x
 Hostname: dns.hostname.tld
-Het aantal signatures: 1
-Signatures Verwijzing: x.x.x.x/xx
+Aantal signatures: 1
+Verwijzing naar signatures: x.x.x.x/xx
 Waarom geblokkeerd: Cloud Service ("Netwerknaam", Lxx:Fx, [XX])!
-User Agent: Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.181 Safari/537.36
+Gebruikersagent: Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.181 Safari/537.36
 Gereconstrueerde URI: https://your-site.tld/index.php
-CAPTCHA State: Enabled.
+CAPTCHA-status: Geactiveerd.
 ```
 
 Dezelfde blokgebeurtenis, vastgelegd in een logbestand in Apache-stijl, zou er ongeveer zo uitzien:
@@ -2426,7 +2426,7 @@ Een gelogde blokgebeurtenis bevat meestal de volgende informatie:
 - Het aantal signatures dat door het verzoek is geactiveerd.
 - Verwijzingen naar de getriggerde signatures.
 - Verwijzingen naar de redenen voor de blokgebeurtenis, en enige bijbehorende basisinformatie voor foutopsporing.
-- De user-agent van het geblokkeerde verzoek (d.w.z., hoe de verzoekende entiteit zichzelf in het verzoek identificeerde).
+- De user-agent van het geblokkeerde verzoek (d.w.z. hoe de verzoekende entiteit zichzelf in het verzoek identificeerde).
 - Een reconstructie van de identifier van de oorspronkelijk aangevraagde bron.
 - De CAPTCHA-status van het huidige verzoek (indien relevant).
 
@@ -2444,7 +2444,7 @@ Dit type logging heeft specifiek betrekking op CAPTCHA-instanties, en vindt alle
 Een CAPTCHA-logvermelding bevat het IP-adres van de gebruiker die een CAPTCHA-instantie probeert te voltooien, de datum en tijd van de poging, en de CAPTCHA-status. Een CAPTCHA-logvermelding ziet er bijvoorbeeld meestal zo uit:
 
 ```
-IP-adres: x.x.x.x - Datum/Tijd: Day, dd Mon 20xx hh:ii:ss +0000 - CAPTCHA State: Succes!
+IP-adres: x.x.x.x - Datum/Tijd: Day, dd Mon 20xx hh:ii:ss +0000 - CAPTCHA-status: Succes!
 ```
 
 *De configuratierichtlijn die verantwoordelijk is voor CAPTCHA-logging is:*
@@ -2465,7 +2465,7 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Ingelogd.
 
 ##### 9.3.3 LOGROTATIE
 
-Mogelijk wilt u logbestanden na een bepaalde periode opschonen, of bent u daartoe wettelijk verplicht (d.w.z., de tijd dat u logbestanden wettelijk mag bewaren, kan bij wet beperkt zijn). U kunt dit bereiken door datum/tijd-markeringen op te nemen in de namen van uw logbestanden, zoals gespecificeerd in uw pakketconfiguratie (b.v., `{yyyy}-{mm}-{dd}.log`), en vervolgens logrotatie in te schakelen (met logrotatie kunt u een actie op logbestanden uitvoeren wanneer opgegeven limieten worden overschreden).
+Mogelijk wilt u logbestanden na een bepaalde periode opschonen, of bent u daartoe wettelijk verplicht (d.w.z. de tijd dat u logbestanden wettelijk mag bewaren, kan bij wet beperkt zijn). U kunt dit bereiken door datum/tijd-markeringen op te nemen in de namen van uw logbestanden, zoals gespecificeerd in uw pakketconfiguratie (bijv. `{yyyy}-{mm}-{dd}.log`), en vervolgens logrotatie in te schakelen (met logrotatie kunt u een actie op logbestanden uitvoeren wanneer opgegeven limieten worden overschreden).
 
 Bijvoorbeeld: Als ik wettelijk verplicht was om logbestanden na 30 dagen te verwijderen, zou ik `{dd}.log` in de namen van mijn logbestanden kunnen opgeven (`{dd}` staat voor dagen), de waarde van `log_rotation_limit` op 30 kunnen zetten, en de waarde van `log_rotation_action` op `Delete` kunnen zetten.
 
@@ -2521,11 +2521,11 @@ CIDRAM kan optioneel statistieken bijhouden, zoals het totale aantal blokgebeurt
 
 ##### 9.3.8 ENCRYPTIE
 
-CIDRAM versleutelt de cache of logboekinformatie niet. [Encryptie](https://nl.wikipedia.org/wiki/Encryptie) van de cache en logbestanden wordt mogelijk in de toekomst ingevoerd, maar er zijn momenteel geen specifieke plannen voor. Als u zich zorgen maakt over onbevoegde derden die toegang krijgen tot delen van CIDRAM die PII of gevoelige informatie kunnen bevatten, zoals de cache of logbestanden, raad ik u aan CIDRAM niet op een openbaar toegankelijke locatie te installeren (installeer CIDRAM b.v. buiten de standaard map `public_html`, of het equivalent daarvan bij de meeste standaard webservers), en op de map waarin het zich bevindt (in het bijzonder de vault-map) passende, beperkende machtigingen af te dwingen. Als dat niet voldoende is om uw zorgen weg te nemen, configureer CIDRAM dan zo dat de soorten informatie die uw zorgen veroorzaken, überhaupt niet worden verzameld of gelogd (zoals door logging uit te schakelen).
+CIDRAM versleutelt de cache of logboekinformatie niet. [Encryptie](https://nl.wikipedia.org/wiki/Encryptie) van de cache en logbestanden wordt mogelijk in de toekomst ingevoerd, maar er zijn momenteel geen specifieke plannen voor. Als u zich zorgen maakt over onbevoegde derden die toegang krijgen tot delen van CIDRAM die PII of gevoelige informatie kunnen bevatten, zoals de cache of logbestanden, raad ik u aan CIDRAM niet op een openbaar toegankelijke locatie te installeren (installeer CIDRAM bijv. buiten de standaard map `public_html`, of het equivalent daarvan bij de meeste standaard webservers), en op de map waarin het zich bevindt (in het bijzonder de vault-map) passende, beperkende machtigingen af te dwingen. Als dat niet voldoende is om uw zorgen weg te nemen, configureer CIDRAM dan zo dat de soorten informatie die uw zorgen veroorzaken, überhaupt niet worden verzameld of gelogd (zoals door logging uit te schakelen).
 
 #### 9.4 COOKIES
 
-CIDRAM plaatst op twee punten in zijn codebase [cookies](https://nl.wikipedia.org/wiki/Cookie_(internet)). Ten eerste kan CIDRAM, afhankelijk van hoe `lockto` is geconfigureerd, een cookie plaatsen om te onthouden wanneer een gebruiker een CAPTCHA heeft voltooid. Ten tweede plaatst CIDRAM, wanneer een gebruiker met succes inlogt bij de front-end, een cookie om de gebruiker bij volgende verzoeken te kunnen onthouden (d.w.z., cookies worden gebruikt om de gebruiker voor een inlogsessie te authenticeren).
+CIDRAM plaatst op twee punten in zijn codebase [cookies](https://nl.wikipedia.org/wiki/Cookie_(internet)). Ten eerste kan CIDRAM, afhankelijk van hoe `lockto` is geconfigureerd, een cookie plaatsen om te onthouden wanneer een gebruiker een CAPTCHA heeft voltooid. Ten tweede plaatst CIDRAM, wanneer een gebruiker met succes inlogt bij de front-end, een cookie om de gebruiker bij volgende verzoeken te kunnen onthouden (d.w.z. cookies worden gebruikt om de gebruiker voor een inlogsessie te authenticeren).
 
 In beide gevallen worden cookiewaarschuwingen duidelijk weergegeven (indien van toepassing), die de gebruiker waarschuwen dat er cookies worden geplaatst als deze de betreffende handelingen verricht. Op andere punten in de codebase worden geen cookies geplaatst.
 
@@ -2588,7 +2588,7 @@ Sommige signatuurbestanden, modules en blokkeerlijsten die openbaar beschikbaar 
 
 Er zijn enkele subtiele wijzigingen in de manier waarop aanvullende regels zijn gestructureerd, en er zijn wijzigingen in de configuratie, maar als u de import/export-functie op de back-up-pagina van de front-end gebruikt, hoeft u niets handmatig te herschrijven, aan te passen of opnieuw te maken. Bij het importeren weet CIDRAM wat er nodig is, en regelt het dit automatisch voor u.
 
-Raadpleeg de [v3-changelog](https://github.com/CIDRAM/CIDRAM/blob/v3/Changelog.md#v300) voor een lijst met de wijzigingen die door v3 zijn geïntroduceerd (b.v., toegevoegde functies, verwijderde functies, enz.).
+Raadpleeg de [v3-changelog](https://github.com/CIDRAM/CIDRAM/blob/v3/Changelog.md#v300) voor een lijst met de wijzigingen die door v3 zijn geïntroduceerd (bijv. toegevoegde functies, verwijderde functies, enz.).
 
 #### 10.1 Upgraden naar CIDRAM v4 vanaf een versie ouder dan CIDRAM v3
 
@@ -2602,7 +2602,7 @@ Zie hierboven: Een nieuwe installatie wordt aanbevolen.
 
 3. Ga naar de back-up-pagina van de front-end. Selecteer "Exporteer", vink de selectievakjes voor configuratie, statistieken en aanvullende regels aan, en druk vervolgens op OK om een back-up te downloaden. Er zijn enkele wijzigingen. B.v., de actie "log niet het verzoek" is uit de aanvullende regels verwijderd (de optie "Onderdrukken logboekregistratie" kan in plaats daarvan worden gebruikt om hetzelfde te bereiken). U moet deze back-up na het upgraden weer in CIDRAM importeren.
 
-4. Ga terug naar de updates-pagina van de front-end. Nu zouden de updates voor de nieuwe hoofdversie moeten verschijnen. Om time-outs te voorkomen, probeert u eerst alleen de CIDRAM Core of de CIDRAM Front-End bij te werken voordat u alles bijwerkt (omdat beide van elkaar afhankelijk zijn, zou het bijwerken van één ervan hoe dan ook automatisch beide moeten bijwerken). Omdat de paginastructuur en CSS-opmaak van de front-end tussen de hoofdversies aanzienlijk zijn veranderd, kan deze na het bijwerken in eerste instantie kapot lijken; dit is te verwachten. Ga naar een andere pagina van de front-end en druk op Ctrl+F5 om te proberen een harde vernieuwing uit te voeren (d.w.z., een vernieuwing waarbij de browser een nieuwe kopie van de CSS-opmaak en andere bestanden ophaalt, in plaats van op de cache te vertrouwen). De paginastructuur en CSS-opmaak zouden dan correct moeten worden weergegeven. Als dat niet het geval is, probeer dan de cache van uw browser te wissen.
+4. Ga terug naar de updates-pagina van de front-end. Nu zouden de updates voor de nieuwe hoofdversie moeten verschijnen. Om time-outs te voorkomen, probeert u eerst alleen de CIDRAM Core of de CIDRAM Front-End bij te werken voordat u alles bijwerkt (omdat beide van elkaar afhankelijk zijn, zou het bijwerken van één ervan hoe dan ook automatisch beide moeten bijwerken). Omdat de paginastructuur en CSS-opmaak van de front-end tussen de hoofdversies aanzienlijk zijn veranderd, kan deze na het bijwerken in eerste instantie kapot lijken; dit is te verwachten. Ga naar een andere pagina van de front-end en druk op Ctrl+F5 om te proberen een harde vernieuwing uit te voeren (d.w.z. een vernieuwing waarbij de browser een nieuwe kopie van de CSS-opmaak en andere bestanden ophaalt, in plaats van op de cache te vertrouwen). De paginastructuur en CSS-opmaak zouden dan correct moeten worden weergegeven. Als dat niet het geval is, probeer dan de cache van uw browser te wissen.
 
 5. Nu de core en de front-end zijn bijgewerkt, en de paginastructuur en CSS-opmaak correct worden weergegeven, kunt u al het overige bijwerken. Ga terug naar de updates-pagina van de front-end, en als u de knop bovenaan de pagina ziet, klik dan op "Bijwerken alles".
 
@@ -2610,11 +2610,11 @@ Zie hierboven: Een nieuwe installatie wordt aanbevolen.
 
 7. Ga terug naar de back-up-pagina van de front-end. Selecteer "Importeer", vink de selectievakjes voor configuratie, statistieken en aanvullende regels aan, klik op de knop om een bestand te selecteren, zoek en selecteer de back-up die u eerder hebt gedownload, en druk op OK om die back-up te importeren. CIDRAM voert automatisch de nodige aanpassingen uit om de wijzigingen te verwerken.
 
-8. Nu u met succes van hoofdversie bent geüpgraded, wilt u wellicht kort de configuratiepagina van de front-end bekijken vanwege de wijzigingen die de nieuwe hoofdversie met zich meebrengt (b.v., voor nieuw geïntroduceerde functies). Dat terzijde, u hebt de upgrade voltooid. De nieuwe hoofdversie brengt geen wijzigingen aan in signatuurbestanden, modules of gebeurtenissen, dus daar hoeft u zich bij het upgraden geen zorgen over te maken.
+8. Nu u met succes van hoofdversie bent geüpgraded, wilt u wellicht kort de configuratiepagina van de front-end bekijken vanwege de wijzigingen die de nieuwe hoofdversie met zich meebrengt (bijv. voor nieuw geïntroduceerde functies). Dat terzijde, u hebt de upgrade voltooid. De nieuwe hoofdversie brengt geen wijzigingen aan in signatuurbestanden, modules of gebeurtenissen, dus daar hoeft u zich bij het upgraden geen zorgen over te maken.
 
-Raadpleeg de [v4-changelog](https://github.com/CIDRAM/CIDRAM/blob/v4/Changelog.md#v400) voor een lijst met de wijzigingen die door v4 zijn geïntroduceerd (b.v., toegevoegde functies, verwijderde functies, enz.).
+Raadpleeg de [v4-changelog](https://github.com/CIDRAM/CIDRAM/blob/v4/Changelog.md#v400) voor een lijst met de wijzigingen die door v4 zijn geïntroduceerd (bijv. toegevoegde functies, verwijderde functies, enz.).
 
 ---
 
 
-Laatst Bijgewerkt: 15 December 2026 (2026.12.15).
+Laatst Bijgewerkt: 16 December 2026 (2026.12.16).
