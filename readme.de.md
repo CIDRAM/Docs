@@ -333,7 +333,7 @@ stages───[Diese Phase aktivieren?]─[Alle in dieser Phase erzeugten Fehle
 ```
 fields───[Soll dieses Feld in Protokolleinträgen erscheinen?]─[Soll dieses Feld auf der „Zugriff verweigert“-Seite erscheinen?]─[Soll dieses Feld weggelassen werden, wenn es leer ist?]
 ├─ID ("ID")
-├─ScriptIdent ("Script-Version")
+├─ScriptIdent ("Skriptversion")
 ├─DateTime ("Datum/Uhrzeit")
 ├─IPAddr ("IP-Adresse")
 ├─IPAddrResolved ("IP-Adresse (aufgelöst)")
@@ -761,7 +761,7 @@ disabled_channels
 - Wenn Sie Benachrichtigungen von CIDRAM per E-Mail wünschen, z. B. wenn bestimmte Hilfsregeln ausgelöst werden, können Sie hier den Empfängernamen für diese Benachrichtigungen angeben.
 
 ##### „email_notification_when“ `[string]`
-- Wann sollen Benachrichtigungen nach ihrer Erzeugung gesendet werden?
+- Wann sollen Benachrichtigungen nach ihrer Erzeugung gesendet werden.
 
 ```
 email_notification_when
@@ -905,7 +905,7 @@ Konfiguration für Signaturen, Signaturdateien, Module, usw.
 - Einstellungen dafür, was mit einer Anfrage geschehen soll, wenn sie mit einer Signatur übereinstimmt, die die angegebenen Kurzwörter verwendet.
 
 ```
-shorthand───[Blockieren?]─[Profilieren?]─[Wenn blockiert, Ausgabevorlage unterdrücken.]
+shorthand───[Blockieren.]─[Profilieren.]─[Wenn blockiert, Ausgabevorlage unterdrücken.]
 ├─Attacks ("Angriffe")
 ├─Bogon ("⁰ Bogon-IP")
 ├─Cloud ("Cloud-Service")
@@ -2616,4 +2616,4 @@ Eine Liste der mit v4 eingeführten Änderungen (z.B. hinzugefügte oder entfern
 ---
 
 
-Zuletzt aktualisiert: 15. Dezember 2026 (2026.12.15).
+Zuletzt aktualisiert: 16. Dezember 2026 (2026.12.16).
