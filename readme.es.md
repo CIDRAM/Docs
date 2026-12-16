@@ -7,7 +7,7 @@
 - 4. [GESTIÓN DEL FRONT-END](#user-content-SECTION4)
 - 5. [OPCIONES DE CONFIGURACIÓN](#user-content-SECTION5)
 - 6. [FORMATO DE FIRMAS](#user-content-SECTION6)
-- 7. [CONOCIDOS PROBLEMAS DE COMPATIBILIDAD](#user-content-SECTION7)
+- 7. [PROBLEMAS DE COMPATIBILIDAD CONOCIDOS](#user-content-SECTION7)
 - 8. [PREGUNTAS MÁS FRECUENTES (FAQ)](#user-content-SECTION8)
 - 9. [INFORMACIÓN LEGAL](#user-content-SECTION9)
 - 10. [ACTUALIZACIÓN DE VERSIONES PRINCIPALES ANTERIORES](#user-content-SECTION10)
@@ -19,11 +19,11 @@
 
 ### 1. <a name="SECTION1"></a>PREÁMBULO
 
-CIDRAM (Classless Inter-Domain Routing Access Manager) es un script PHP diseñado para proteger sitios web bloqueando solicitudes desde direcciones IP consideradas como fuentes de tráfico no deseado, incluyendo (pero no limitado a) tráfico desde puntos de acceso inhumanos, servicios en la nube, spambots, scrapers, etc. Esto se hace calculando las posibles CIDRs de las direcciones IP suministradas desde solicitudes entrantes e intentando hacer coincidir estos posibles CIDRs en contra de sus archivos de firmas (estos archivos de firmas contienen listas de CIDRs de direcciones IP consideradas como fuentes de tráfico no deseado); Si se encuentran coincidencias, las solicitudes son bloqueadas.
+CIDRAM (Classless Inter-Domain Routing Access Manager) es un script PHP diseñado para proteger sitios web bloqueando las solicitudes procedentes de direcciones IP consideradas fuentes de tráfico no deseado, incluido (pero no limitado a) el tráfico procedente de puntos de acceso no humanos, servicios en la nube, spambots, scrapers, etc. Esto se hace calculando los posibles CIDR de las direcciones IP suministradas en las solicitudes entrantes e intentando hacer coincidir esos posibles CIDR con sus archivos de firmas (estos archivos de firmas contienen listas de CIDR de direcciones IP consideradas fuentes de tráfico no deseado); si se encuentran coincidencias, las solicitudes se bloquean.
 
-[CIDRAM](https://cidram.github.io/) COPYRIGHT 2016 y más allá GNU/GPLv2 por [Caleb M (Maikuolan)](https://github.com/Maikuolan).
+[CIDRAM](https://cidram.github.io/) COPYRIGHT 2016 y años posteriores GNU/GPLv2 por [Caleb M (Maikuolan)](https://github.com/Maikuolan).
 
-Este script es un software gratuito; puede redistribuirlo y/o modificarlo según los términos de la GNU General Public License, publicada por la Free Software Foundation; tanto la versión 2 de la licencia como cualquier versión posterior. Este script es distribuido con la esperanza de que será útil, pero SIN NINGUNA GARANTÍA; también, sin ninguna implícita garantía de COMERCIALIZACIÓN o IDONEIDAD PARA UN PARTICULAR PROPÓSITO. Vea la GNU General Public License para más detalles, ubicada en el `LICENSE.txt` archivo también disponible en:
+Este script es software libre; puede redistribuirlo y/o modificarlo según los términos de la GNU General Public License, publicada por la Free Software Foundation, ya sea la versión 2 de la licencia o cualquier versión posterior. Este script se distribuye con la esperanza de que sea útil, pero SIN NINGUNA GARANTÍA; ni siquiera la garantía implícita de COMERCIALIZACIÓN o IDONEIDAD PARA UN PROPÓSITO PARTICULAR. Consulte la GNU General Public License para más detalles; se encuentra en el archivo `LICENSE.txt` y también está disponible en:
 - <https://www.gnu.org/licenses/>.
 - <https://opensource.org/licenses/>.
 
@@ -46,15 +46,15 @@ Este documento y varias traducciones del mismo se pueden encontrar aquí:
 
 En primer lugar, necesitará una copia nueva de CIDRAM para trabajar. Puede descargar la última versión de CIDRAM desde el repositorio [CIDRAM/CIDRAM](https://github.com/CIDRAM/CIDRAM). Específicamente, necesitará una copia nueva del directorio "vault" (todo lo que esté fuera del directorio "vault" y su contenido se puede eliminar o descartar sin preocupaciones).
 
-Antes de v3, era necesario instalar CIDRAM en algún lugar dentro de su raíz pública para poder acceder al front-end de CIDRAM. Pero, desde v3 en adelante, eso no es necesario, y para maximizar la seguridad y evitar el acceso no autorizado a CIDRAM y sus archivos, se recomienda instalar CIDRAM *fuera* de su raíz pública. No importa exactamente dónde elija instalar CIDRAM, siempre que sea un lugar accesible para PHP, un lugar razonablemente seguro, y un lugar con el que esté satisfecho. Tampoco es necesario mantener el nombre del directorio "vault", por lo que puede cambiar el nombre de "vault" por el nombre que prefiera (pero por el bien de conveniencia, la documentación continuará refiriéndose a él como el directorio "vault").
+Antes de v3, era necesario instalar CIDRAM en algún lugar dentro de su raíz pública para poder acceder al front-end de CIDRAM. Sin embargo, a partir de v3 eso ya no es necesario y, para maximizar la seguridad y evitar el acceso no autorizado a CIDRAM y sus archivos, se recomienda instalar CIDRAM *fuera* de su raíz pública. No importa exactamente dónde instale CIDRAM, siempre que sea un lugar accesible para PHP, razonablemente seguro y con el que esté satisfecho. Tampoco es necesario mantener el nombre del directorio "vault", por lo que puede renombrarlo como prefiera (pero, por comodidad, la documentación continuará refiriéndose a él como el directorio "vault").
 
-Cuando esté listo, cargue el directorio "vault" en la ubicación elegida, y asegúrese de que tenga los permisos necesarios para que PHP pueda escribir en el directorio (dependiendo del sistema en cuestión, a veces no necesitará hacer nada, o a veces deberá configurar CHMOD 755 en el directorio, o si hay problemas con 755, puede probar con 777, pero no se recomienda 777 debido a que es menos seguro).
+Cuando esté listo, cargue el directorio "vault" en la ubicación elegida y asegúrese de que tenga los permisos necesarios para que PHP pueda escribir en él (dependiendo del sistema, a veces no necesitará hacer nada; otras veces deberá establecer CHMOD 755 en el directorio y, si hay problemas con 755, puede probar con 777, aunque 777 no se recomienda porque es menos seguro).
 
 A continuación, para que CIDRAM pueda proteger su base de código o CMS, deberá crear un "punto de entrada". Tal punto de entrada consta de tres cosas:
 
 1. Inclusión del archivo "loader.php" en un punto apropiado en su base de código o CMS.
 2. Instanciación del CIDRAM core.
-3. Llamando al método "protect".
+3. Llamada al método "protect".
 
 Un ejemplo sencillo:
 
@@ -64,7 +64,7 @@ require_once '/path/to/the/vault/directory/loader.php';
 (new \CIDRAM\CIDRAM\Core())->protect();
 ```
 
-Si está utilizando un servidor web Apache y tiene acceso a `php.ini`, puede usar la directiva `auto_prepend_file` para anteponer CIDRAM siempre que se realice una solicitud de PHP. En tal caso, el lugar más apropiado para crear su punto de entrada sería en su propio archivo, que luego citaría en la directiva `auto_prepend_file`.
+Si está utilizando un servidor web Apache y tiene acceso a `php.ini`, puede usar la directiva `auto_prepend_file` para anteponer CIDRAM cada vez que se realice una solicitud PHP. En tal caso, el lugar más apropiado para crear su punto de entrada sería en su propio archivo, que luego indicaría en la directiva `auto_prepend_file`.
 
 Ejemplo:
 
@@ -78,28 +78,28 @@ En otros casos, el lugar más apropiado para crear su punto de entrada sería lo
 
 #### 2.1 INSTALACIÓN CON COMPOSER
 
-[CIDRAM está registrado con Packagist](https://packagist.org/packages/cidram/cidram), y por lo tanto, si está familiarizado con Composer, puede utilizar Composer para instalar CIDRAM.
+[CIDRAM está registrado en Packagist](https://packagist.org/packages/cidram/cidram), y por lo tanto, si está familiarizado con Composer, puede utilizar Composer para instalar CIDRAM.
 
 `composer require cidram/cidram`
 
 #### 2.2 INSTALACIÓN PARA WORDPRESS
 
-[CIDRAM está registrado como un plugin con la base de datos de plugins de WordPress](https://wordpress.org/plugins/cidram/), y puede instalar CIDRAM directamente desde el panel de plugins. Puede instalarlo de la misma manera que cualquier otro plugin, y no se requieren pasos adicionales.
+[CIDRAM está registrado como un plugin en el directorio de plugins de WordPress](https://wordpress.org/plugins/cidram/), y puede instalarlo directamente desde el panel de plugins. Puede instalarlo de la misma manera que cualquier otro plugin, y no se requieren pasos adicionales.
 
-*¡Advertencia: Actualizar CIDRAM a través del panel de plugins da como resultado una instalación limpia! Si ha personalizado su instalación (cambiado su configuración, módulos instalados, etc), estas personalizaciones se perderán al actualizar a través del panel de plugins! Los archivos de registro también se perderán al actualizar a través del panel de plugins! Para conservar los archivos de registro y las personalizaciones, actualice a través de la página de actualizaciones del front-end de CIDRAM.*
+*¡Advertencia: Actualizar CIDRAM a través del panel de plugins da como resultado una instalación limpia! Si ha personalizado su instalación (configuración modificada, módulos instalados, etc.), ¡estas personalizaciones se perderán al actualizar a través del panel de plugins! ¡Los archivos de registro también se perderán al actualizar a través del panel de plugins! Para conservar los archivos de registro y las personalizaciones, actualice a través de la página de actualizaciones del front-end de CIDRAM.*
 
 #### 2.3 CONFIGURACIÓN Y PERSONALIZACIÓN
 
-Se recomienda encarecidamente que revise la configuración de su nueva instalación para que pueda ajustarla según sus necesidades. También es posible que desee instalar módulos adicionales, archivos de firma, crear reglas auxiliares, o implementar otras personalizaciones para que su instalación pueda adaptarse mejor a sus necesidades. Recomiendo usar el front-end para hacer estas cosas.
+Se recomienda encarecidamente que revise la configuración de su nueva instalación para que pueda ajustarla según sus necesidades. También es posible que desee instalar módulos adicionales o archivos de firmas, crear reglas auxiliares o implementar otras personalizaciones para que su instalación se adapte mejor a sus necesidades. Recomiendo usar el front-end para hacer estas cosas.
 
 ---
 
 
 ### 3. <a name="SECTION3"></a>CÓMO USAR
 
-CIDRAM debe bloquear automáticamente las solicitudes indeseables a su website sin requiriendo intervención manual, aparte de sus instalación inicial.
+CIDRAM debe bloquear automáticamente las solicitudes indeseables a su sitio web sin requerir intervención manual, aparte de la instalación inicial.
 
-Puede personalizar su configuración y personalizar cuál de los CIDRs son bloqueados por modificando su archivo de configuración y/o su archivos de firmas.
+Puede personalizar su configuración, y también qué CIDR se bloquean, modificando su archivo de configuración y/o sus archivos de firmas.
 
 CIDRAM se puede actualizar manualmente o a través del front-end. CIDRAM también se puede actualizar a través de Composer o WordPress, si se instaló originalmente por esos medios.
 
@@ -110,15 +110,15 @@ CIDRAM se puede actualizar manualmente o a través del front-end. CIDRAM tambié
 
 #### 4.0 CUÁL ES EL FRONT-END.
 
-El front-end proporciona una manera cómoda y fácil de mantener, administrar y actualizar la instalación de CIDRAM. Puede ver, compartir y descargar archivos de registro a través de la página de registros, puede modificar la configuración a través de la página de configuración, puede instalar y desinstalar componentes a través de la página de actualizaciones, y puede cargar, descargar y modificar archivos en su vault a través del administración de archivos.
+El front-end proporciona una manera cómoda y fácil de mantener, administrar y actualizar la instalación de CIDRAM. Puede ver, compartir y descargar archivos de registro a través de la página de registros, puede modificar la configuración a través de la página de configuración, puede instalar y desinstalar componentes a través de la página de actualizaciones, y puede cargar, descargar y modificar archivos en su vault a través del administrador de archivos.
 
-#### 4.1 CÓMO ACCEDER EL FRONT-END.
+#### 4.1 CÓMO ACCEDER AL FRONT-END.
 
-Similar a cómo necesitaba crear un punto de entrada para que CIDRAM protegiera su sitio web, también deberá crear un punto de entrada para acceder al front-end. Tal punto de entrada consta de tres cosas:
+Del mismo modo que necesitó crear un punto de entrada para que CIDRAM protegiera su sitio web, también deberá crear uno para acceder al front-end. Tal punto de entrada consta de tres cosas:
 
 1. Inclusión del archivo "loader.php" en un punto apropiado en su base de código o CMS.
-2. Instanciación del CIDRAM front-end.
-3. Llamando al método "view".
+2. Instanciación del front-end de CIDRAM.
+3. Llamada al método "view".
 
 Un ejemplo sencillo:
 
@@ -140,29 +140,29 @@ $CIDRAM->protect();
 $CIDRAM->view();
 ```
 
-El lugar más apropiado para crear un punto de entrada para el front-end es su propio archivo dedicado. Diferente de su punto de entrada creado anteriormente, desea que su punto de entrada para el front-end sea accesible solo por medio de solicitando directamente el archivo específico donde existe el punto de entrada, de este modo no querrá usar `auto_prepend_file` o `.htaccess`.
+El lugar más apropiado para crear un punto de entrada para el front-end es su propio archivo dedicado. A diferencia del punto de entrada creado anteriormente, desea que el punto de entrada del front-end sea accesible solo solicitando directamente el archivo donde se encuentra, por lo que en este caso no querrá usar `auto_prepend_file` ni `.htaccess`.
 
-Después de haber creado su punto de entrada para el front-end, use su navegador para acceder a él. Se debe presentar una página de login. En la página de login, ingrese el nombre de usuario y la contraseña predeterminados (admin/password) y presione el botón para iniciar sesión.
+Después de crear el punto de entrada del front-end, use su navegador para acceder a él. Debería aparecer una página de inicio de sesión. En ella, ingrese el nombre de usuario y la contraseña predeterminados (admin/password) y pulse el botón de inicio de sesión.
 
-Nota: Después de iniciar la sesión por primera vez, con el fin de impedir el acceso no autorizado al front-end, usted debe cambiar inmediatamente su nombre de usuario y su contraseña! Esto es muy importante, ya que es posible subir código arbitrario de PHP a su sitio web a través del front-end.
+Nota: Después de iniciar sesión por primera vez, para impedir el acceso no autorizado al front-end, ¡debe cambiar inmediatamente su nombre de usuario y su contraseña! Esto es muy importante, ya que es posible cargar código PHP arbitrario en su sitio web a través del front-end.
 
 Además, para una seguridad óptima, se recomienda encarecidamente habilitar la "autenticación de dos factores" para todas las cuentas del front-end (se proporcionan instrucciones a continuación).
 
 #### 4.2 CÓMO UTILIZAR EL FRONT-END.
 
-Las instrucciones se proporcionan en cada página del front-end, para explicar la manera correcta de usarlo y su propósito. Si necesita más explicaciones o cualquier ayuda especial, póngase en contacto con el soporte. Alternativamente, hay algunos videos disponibles en YouTube que podrían ayudar a modo de demostración.
+Las instrucciones se proporcionan en cada página del front-end, para explicar la manera correcta de usarlo y su propósito. Si necesita más explicaciones o cualquier ayuda especial, póngase en contacto con el soporte. Alternativamente, hay algunos videos disponibles en YouTube que podrían servir como demostración.
 
 #### 4.3 AUTENTICACIÓN DE DOS FACTORES
 
-Es posible hacer que el front-end sea más seguro habilitando la autenticación de dos factores ("2FA"). Cuando se inicia una sesión usando una cuenta habilitada para 2FA, se envía un correo electrónico a la dirección de correo electrónico asociada con esa cuenta. Este correo electrónico contiene un "código 2FA", que el usuario debe ingresar, además del nombre de usuario y la contraseña, para poder iniciar sesión con esa cuenta. Esto significa que la obtención de una contraseña de cuenta no sería suficiente para que cualquier hacker o posible atacante pueda iniciar sesión en esa cuenta, ya que también necesitarían tener acceso a la dirección de correo electrónico asociada con esa cuenta para poder recibir y utilizar el código 2FA asociado a la sesión, por lo tanto haciendo el front-end más seguro.
+Es posible hacer que el front-end sea más seguro habilitando la autenticación de dos factores ("2FA"). Al iniciar sesión con una cuenta con 2FA habilitada, se envía un correo electrónico a la dirección de correo electrónico asociada con esa cuenta. Este correo electrónico contiene un "código 2FA", que el usuario debe ingresar, además del nombre de usuario y la contraseña, para poder iniciar sesión con esa cuenta. Esto significa que la obtención de la contraseña de una cuenta no sería suficiente para que un atacante pueda iniciar sesión en ella, ya que también necesitaría tener acceso a la dirección de correo electrónico asociada con esa cuenta para poder recibir y utilizar el código 2FA asociado a la sesión, lo que hace que el front-end sea más seguro.
 
-En primer lugar, para habilitar la autenticación de dos factores, utilizando la página de actualizaciones del front-end, instale el componente PHPMailer. CIDRAM utiliza PHPMailer para enviar correos electrónicos.
+En primer lugar, para habilitar la autenticación de dos factores, instale el componente PHPMailer mediante la página de actualizaciones del front-end. CIDRAM utiliza PHPMailer para enviar correos electrónicos.
 
-Después de instalar PHPMailer, deberá llenar las directivas de configuración de PHPMailer a través de la página de configuración de CIDRAM o el archivo de configuración. Se incluye más información sobre estas directivas de configuración en la sección de configuración de este documento. Después de haber llenado las directivas de configuración de PHPMailer, configure `enable_two_factor` a `true`. La autenticación de dos factores ahora debería estar habilitada.
+Después de instalar PHPMailer, deberá completar las directivas de configuración de PHPMailer a través de la página de configuración de CIDRAM o del archivo de configuración. Se incluye más información sobre estas directivas de configuración en la sección de configuración de este documento. Después de completarlas, establezca `enable_two_factor` en `true`. La autenticación de dos factores ahora debería estar habilitada.
 
-A continuación, deberá asociar una dirección de correo electrónico con una cuenta, para que CIDRAM sepa a dónde enviar códigos 2FA cuando inicie sesión con esa cuenta. Para hacer esto, use la dirección de correo electrónico como el nombre de usuario de la cuenta (como `foo@bar.tld`), o incluya la dirección de correo electrónico como parte del nombre de usuario de la misma manera que lo haría al enviar un correo electrónico normalmente (como `Foo Bar <foo@bar.tld>`).
+A continuación, deberá asociar una dirección de correo electrónico con una cuenta, para que CIDRAM sepa a dónde enviar los códigos 2FA cuando inicie sesión con esa cuenta. Para hacer esto, use la dirección de correo electrónico como nombre de usuario de la cuenta (como `foo@bar.tld`), o incluya la dirección de correo electrónico como parte del nombre de usuario de la misma manera que lo haría al enviar un correo electrónico normalmente (como `Foo Bar <foo@bar.tld>`).
 
-Nota: Proteger su vault contra el acceso no autorizado (p.ej., a modo de endureciendo la seguridad de su servidor y los permisos de acceso público), es particularmente importante aquí, debido a ese acceso no autorizado a su archivo de configuración (que se almacena en su vault), podría exponer la configuración de SMTP saliente (incluido el nombre de usuario y la contraseña de SMTP). Debe asegurarse de que su vault esté correctamente asegurada antes de habilitar la autenticación de dos factores. Si no puede hacer esto, al menos, debe crear una nueva cuenta de correo electrónico, dedicada a tal fin, para reducir los riesgos asociados con la configuración SMTP expuesta.
+Nota: Proteger su vault contra el acceso no autorizado (p. ej., reforzando la seguridad de su servidor y los permisos de acceso público) es particularmente importante aquí, porque el acceso no autorizado a su archivo de configuración (que se almacena en su vault) podría exponer la configuración de SMTP saliente (incluidos el nombre de usuario y la contraseña de SMTP). Debe asegurarse de que su vault esté correctamente protegida antes de habilitar la autenticación de dos factores. Si no puede hacer esto, al menos debe crear una nueva cuenta de correo electrónico dedicada a tal fin, para reducir los riesgos asociados con la configuración SMTP expuesta.
 
 ---
 
@@ -1379,48 +1379,48 @@ used
 #### 6.0 LOS FUNDAMENTOS (PARA ARCHIVOS DE FIRMA)
 
 Todas las firmas IPv4 siguen el formato: `xxx.xxx.xxx.xxx/yy [Function] [Param]`.
-- `xxx.xxx.xxx.xxx` representa el comienzo del bloque de CIDRs (los octetos de la dirección IP inicial en el bloque).
-- `yy` representa el tamaño del bloque de CIDRs [1-32].
-- `[Function]` se instruir a la script de qué hacer con la firma (cómo la firma debe considerado).
-- `[Param]` representa cualquier información adicional que puede ser necesario por `[Function]`.
+- `xxx.xxx.xxx.xxx` representa el comienzo del bloque CIDR (los octetos de la dirección IP inicial del bloque).
+- `yy` representa el tamaño del bloque CIDR [1-32].
+- `[Function]` indica al script qué hacer con la firma (cómo debe tratarse la firma).
+- `[Param]` representa cualquier información adicional que pueda necesitar `[Function]`.
 
 Todas las firmas IPv6 siguen el formato: `xxxx:xxxx:xxxx:xxxx::xxxx/yy [Function] [Param]`.
-- `xxxx:xxxx:xxxx:xxxx::xxxx` representa el comienzo del bloque de CIDRs (los octetos de la dirección IP inicial en el bloque). Notación completa y notación abreviada son ambos aceptables (y cada uno DEBE seguir las normas apropiadas y pertinentes of IPv6 notation, pero con una excepción: una dirección IPv6 no puede comenzar con una abreviatura cuando utilizada en una firma para este script, debido a la manera en que la CIDRs se reconstruyen por la script; Por ejemplo, `::1/128` deben expresarse, cuando utilizada en una firma, como `0::1/128`, y `::0/128` expresado como `0::/128`).
-- `yy` representa el tamaño del bloque de CIDRs [1-128].
-- `[Function]` se instruir a la script de qué hacer con la firma (cómo la firma debe considerado).
-- `[Param]` representa cualquier información adicional que puede ser necesario por `[Function]`.
+- `xxxx:xxxx:xxxx:xxxx::xxxx` representa el comienzo del bloque CIDR (los octetos de la dirección IP inicial del bloque). Se aceptan tanto la notación completa como la abreviada (y cada una DEBE seguir las normas apropiadas y pertinentes de la notación IPv6, pero con una excepción: una dirección IPv6 no puede comenzar con una abreviatura cuando se utiliza en una firma para este script, debido a la forma en que el script reconstruye los CIDR; por ejemplo, `::1/128` debe expresarse, cuando se utiliza en una firma, como `0::1/128`, y `::0/128` como `0::/128`).
+- `yy` representa el tamaño del bloque CIDR [1-128].
+- `[Function]` indica al script qué hacer con la firma (cómo debe tratarse la firma).
+- `[Param]` representa cualquier información adicional que pueda necesitar `[Function]`.
 
-Los archivos de firmas para CIDRAM DEBERÍAN utilizar saltos de línea en el estilo de Unix (`%0A`, o `\n`)! Otros tipos/estilos de saltos de línea (por ejemplo, Windows `%0D%0A` o `\r\n` saltos de línea, Mac `%0D` o `\r` saltos de línea, etc) PUEDE ser usado, pero NO son preferidas. Saltos de línea que no en el estilo de Unix será normalizado a saltos de línea en el estilo de Unix por la script.
+Los archivos de firmas para CIDRAM DEBERÍAN utilizar saltos de línea de estilo Unix (`%0A`, o `\n`). Se PUEDEN usar otros tipos o estilos de saltos de línea (por ejemplo, los saltos de línea de Windows `%0D%0A` o `\r\n`, o los de Mac `%0D` o `\r`, etc.), pero NO se prefieren. El script normalizará los saltos de línea que no sean de estilo Unix a saltos de línea de estilo Unix.
 
-Notación CIDR precisa y correcta se requiere, de lo contrario la script no reconocerá las firmas. Adicionalmente, todas las firmas de este script DEBE comenzar con una dirección IP cuyo número IP puede dividir de una manera uniforme dentro la división del bloque representada por el tamaño de sus bloque CIDR (por ejemplo, si desea bloquear todas las IPs de `10.128.0.0` a `11.127.255.255`, `10.128.0.0/8` NO sería reconocido por la script, pero `10.128.0.0/9` y `11.0.0.0/9` utilizado junto, SERÍA reconocido por la script).
+Se requiere una notación CIDR precisa y correcta; de lo contrario, el script no reconocerá las firmas. Además, todas las firmas de este script DEBEN comenzar con una dirección IP cuyo número IP se pueda dividir de manera uniforme por la división del bloque representada por el tamaño de su bloque CIDR (por ejemplo, si desea bloquear todas las IP de `10.128.0.0` a `11.127.255.255`, el script NO reconocería `10.128.0.0/8`, pero SÍ reconocería `10.128.0.0/9` y `11.0.0.0/9` utilizados juntos).
 
-Cualquier cosa en los archivos de firmas no reconocido como una firma ni como sintaxis relacionados con la firmas por la script se ignorará, y por lo tanto significa que usted puede poner con seguridad cualquier datos que desea en los archivos de firmas sin romperlos y sin romper la script. Los comentarios son aceptables en los archivos de firmas, y no formato especial se requiere para ellos. Hash en el estilo de Shell para comentarios se prefiere, pero no forzada; Funcionalmente, no hace ninguna diferencia a la script independientemente de si usted elige utilizar hash en el estilo de Shell para comentarios, pero utilizar hash en el estilo de Shell ayuda IDEs y editores de texto sin formato resaltar correctamente las diversas partes de los archivos de firmas (y entonces, hash en el estilo de Shell puede ayudar como ayuda visual durante la edición).
+Todo lo que figure en los archivos de firmas y que el script no reconozca como firma ni como sintaxis relacionada con firmas se IGNORARÁ; por lo tanto, puede poner sin riesgo cualquier dato que desee en los archivos de firmas sin romperlos ni romper el script. Los comentarios son aceptables en los archivos de firmas y no requieren un formato especial. Se prefieren los comentarios con almohadilla al estilo de Shell, pero no es obligatorio; funcionalmente, no supone ninguna diferencia para el script que elija o no utilizar almohadillas al estilo de Shell para los comentarios, pero hacerlo ayuda a los IDE y a los editores de texto sin formato a resaltar correctamente las diversas partes de los archivos de firmas (y, por tanto, puede servir como ayuda visual durante la edición).
 
-Los valores posibles de `[Function]` son las siguientes:
+Los valores posibles de `[Function]` son los siguientes:
 - Run
 - Whitelist
 - Greylist
 - Deny
 
-Si "Run" es utilizada, cuando la firma es activada, la script intentará ejecutar (usando una instrucción `require_once`) un script PHP externa, especificado por el valor de `[Param]` (el directorio de trabajo debe ser el directorio "/vault/" de la script).
+Si se utiliza "Run", cuando se activa la firma, el script intentará ejecutar (mediante una instrucción `require_once`) un script PHP externo, especificado por el valor de `[Param]` (el directorio de trabajo debe ser el directorio "/vault/" del script).
 
 Ejemplo: `127.0.0.0/8 Run example.php`
 
-Esto puede ser útil si se desea ejecutar alguna código PHP específica para algunas direcciones IP específicas y/o CIDRs.
+Esto puede ser útil si desea ejecutar código PHP específico para determinadas direcciones IP y/o CIDR.
 
-Si "Whitelist" es utilizada, cuando la firma es activada, la script se reinicializará todas las detecciones (si ha habido alguna detecciones) y romper la función para prueba. `[Param]` se ignora. Esta función es el equivalente de poner en una lista blanca un IP o CIDR particular, evitando que sea detectado.
+Si se utiliza "Whitelist", cuando se activa la firma, el script restablecerá todas las detecciones (si ha habido alguna) y detendrá la función de prueba. `[Param]` se ignora. Esta función equivale a incluir en una lista blanca una IP o un CIDR concretos, evitando que se detecten.
 
 Ejemplo: `127.0.0.1/32 Whitelist`
 
-Si "Greylist" es utilizada, cuando la firma es activada, la script se reinicializará todas las detecciones (si ha habido alguna detecciones) y saltar al siguiente archivo de firmas para continuar su procesamiento. `[Param]` se ignora.
+Si se utiliza "Greylist", cuando se activa la firma, el script restablecerá todas las detecciones (si ha habido alguna) y pasará al siguiente archivo de firmas para continuar su procesamiento. `[Param]` se ignora.
 
 Ejemplo: `127.0.0.1/32 Greylist`
 
-Si "Deny" es utilizada, cuando la firma es activada, suponiendo que no firma lista blanca se ha activada para la dirección IP dada y/o CIDR dada, el acceso a la página protegida será denegada. "Deny" es lo que usted desea utilizar para bloquear efectivamente una dirección IP y/o CIDR. Cuando cualquier firmas son activadas que hacen uso de "Deny", el "Acceso Denegado" página de la script se generará y la solicitud a la página protegida será matado.
+Si se utiliza "Deny", cuando se activa la firma, suponiendo que no se haya activado ninguna firma de lista blanca para la dirección IP y/o el CIDR dados, se denegará el acceso a la página protegida. "Deny" es lo que debe utilizar para bloquear efectivamente una dirección IP y/o un CIDR. Cuando se activan firmas que utilizan "Deny", el script genera su página de "Acceso Denegado" y se cancela la solicitud a la página protegida.
 
-El valor de `[Param]` aceptado por "Deny" será dado a la salida del "Acceso Denegado" página, suministrado al cliente/usuario como la razón citada para su acceso a la página solicitada siendo denegado. Puede ser una frase corta y simple, explicar por qué ha elegido para bloquearlos (cualquier cosa debería ser suficiente, incluso un simple "yo no te quiero en mi sitio"), o uno de un pequeño puñado de palabras abreviadas suministrado por la script, que si utilizada, será reemplazado por la script con una explicación pre-preparada de por qué el cliente/usuario ha sido bloqueado.
+El valor de `[Param]` aceptado por "Deny" se mostrará en la página de "Acceso Denegado" y se presentará al cliente/usuario como la razón indicada por la que se le deniega el acceso a la página solicitada. Puede ser una frase corta y sencilla que explique por qué ha decidido bloquearlo (cualquier cosa debería bastar, incluso un simple "no quiero que estés en mi sitio"), o una de un pequeño conjunto de palabras abreviadas que proporciona el script y que, si se utiliza, el script sustituirá por una explicación preparada de antemano de por qué se ha bloqueado al cliente/usuario.
 
-Las explicaciones pre-preparadas tienen soporte para L10N y puede ser traducido por la script basado en el idioma que especifique a la directiva `lang` de la configuración de la script. Adicionalmente, puede instruir a la script ignorar las firmas "Deny" basado en el valor de su `[Param]` (si están usando estas palabras abreviadas) a través de las directrivas especificadas por la configuración de la script (cada palabra abreviada tiene una directiva correspondiente ya sea para procesar las firmas correspondientes o para ignorarlos). Los valores de `[Param]` que no utilizan estas palabras abreviadas, sin embargo, no tienen soporte para L10N y por lo tanto NO será traducido por la script, y además, no son controlable directamente por la configuración de la script.
+Las explicaciones preparadas de antemano admiten L10N y el script puede traducirlas según el idioma que se especifique en la directiva `lang` de la configuración del script. Además, puede indicar al script que ignore las firmas "Deny" según el valor de su `[Param]` (si se utilizan estas palabras abreviadas) mediante las directivas especificadas por la configuración del script (cada palabra abreviada tiene una directiva correspondiente, ya sea para procesar las firmas correspondientes o para ignorarlas). Sin embargo, los valores de `[Param]` que no utilicen estas palabras abreviadas no admiten L10N y, por lo tanto, el script NO los traducirá; además, no se pueden controlar directamente mediante la configuración del script.
 
 Las palabras abreviadas disponibles son:
 - Attacks
@@ -1436,7 +1436,7 @@ Las palabras abreviadas disponibles son:
 
 ##### 6.1.0 ETIQUETAS DE SECCIÓN
 
-Si desea dividir sus firmas personalizadas en secciones individuales, se puede identificar estas secciones individuales a la script mediante la adición de una "etiqueta de sección" inmediatamente después de las firmas de cada sección, junto con el nombre de su sección de firmas (vea el ejemplo siguiente).
+Si desea dividir sus firmas personalizadas en secciones individuales, puede identificar estas secciones individuales ante el script añadiendo una "etiqueta de sección" inmediatamente después de las firmas de cada sección, junto con el nombre de su sección de firmas (vea el ejemplo siguiente).
 
 ```
 # Sección 1.
@@ -1448,7 +1448,7 @@ Si desea dividir sus firmas personalizadas en secciones individuales, se puede i
 Tag: Sección 1
 ```
 
-Para romper las etiquetas de secciones y para asegurar que las etiquetas no son identificado incorrectamente a las secciones de firmas más temprano en los archivos de firmas, Simplemente asegúrese de que hay al menos dos saltos de línea consecutivos entre su etiqueta y su sección de firmas de más temprano. Cualquier firmas que no son etiquetados será predefinida a ya sea "IPv4" o "IPv6" (dependiendo de qué tipos de firmas se activan).
+Para interrumpir las etiquetas de sección y asegurarse de que las etiquetas no se asignen incorrectamente a secciones de firmas anteriores en los archivos de firmas, simplemente asegúrese de que haya al menos dos saltos de línea consecutivos entre su etiqueta y la sección de firmas anterior. Las firmas sin etiquetar adoptarán por defecto "IPv4" o "IPv6" (según los tipos de firmas que se activen).
 
 ```
 1.2.3.4/32 Deny Bogon
@@ -1459,15 +1459,15 @@ Para romper las etiquetas de secciones y para asegurar que las etiquetas no son 
 Tag: Sección 1
 ```
 
-En el ejemplo anterior `1.2.3.4/32` y `2.3.4.5/32` será etiquetado como "IPv4", mientras `4.5.6.7/32` y `5.6.7.8/32` será etiquetado como "Sección 1".
+En el ejemplo anterior, `1.2.3.4/32` y `2.3.4.5/32` se etiquetarán como "IPv4", mientras que `4.5.6.7/32` y `5.6.7.8/32` se etiquetarán como "Sección 1".
 
-La misma lógica se puede aplicar para separar otros tipos de etiquetas, también.
+La misma lógica se puede aplicar también para separar otros tipos de etiquetas.
 
-En particular, las etiquetas de sección pueden ser muy útiles para la depuración cuando se producen falsos positivos, al proporcionar un medio fácil de determinar la fuente exacta del problema, y pueden ser muy útiles para filtrar entradas de archivos de registro cuando se visualizan archivos de registro a través de la página de registros del front-end (nombres de sección se puede hacer clic a través de la página de registros del front-end y pueden usarse como un criterio de filtrado). Si las etiquetas de sección se omiten para algunas firmas particulares, cuando estas firmas se desencadenan, CIDRAM utiliza el nombre del archivo de firma junto con el tipo de dirección IP bloqueada (IPv4 o IPv6) como alternativa, y por lo tanto, las etiquetas de sección son completamente opcionales. Sin embargo, pueden recomendarse en algunos casos, como cuando los archivos de firma tienen un nombre vago o cuando puede ser difícil identificar claramente la fuente de las firmas que causa el bloqueo de una solicitud.
+En particular, las etiquetas de sección pueden ser muy útiles para la depuración cuando se producen falsos positivos, al proporcionar un medio fácil de determinar la fuente exacta del problema, y pueden ser muy útiles para filtrar entradas de archivos de registro cuando se visualizan archivos de registro a través de la página de registros del front-end (en la página de registros del front-end se puede hacer clic en los nombres de sección, y estos pueden usarse como criterio de filtrado). Si las etiquetas de sección se omiten para algunas firmas particulares, cuando estas firmas se desencadenan, CIDRAM utiliza el nombre del archivo de firma junto con el tipo de dirección IP bloqueada (IPv4 o IPv6) como alternativa, y por lo tanto, las etiquetas de sección son completamente opcionales. Sin embargo, pueden recomendarse en algunos casos, como cuando los archivos de firma tienen un nombre vago o cuando puede ser difícil identificar claramente la fuente de las firmas que causan el bloqueo de una solicitud.
 
 ##### 6.1.1 ETIQUETAS DE EXPIRACIÓN
 
-Si desea firmas para expiran después de un tiempo, de una manera similar a las etiquetas de sección, se puede utilizar una "etiqueta de expiración" para especificar cuándo deben firmas dejarán de ser válidas. Etiquetas de expiración utilizan el formato "AAAA.MM.DD" (vea el ejemplo siguiente).
+Si desea que las firmas expiren después de cierto tiempo, de manera similar a las etiquetas de sección, puede utilizar una "etiqueta de expiración" para especificar cuándo dejarán de ser válidas las firmas. Las etiquetas de expiración utilizan el formato "AAAA.MM.DD" (vea el ejemplo siguiente).
 
 ```
 # Sección 1.
@@ -1476,15 +1476,15 @@ Si desea firmas para expiran después de un tiempo, de una manera similar a las 
 Expires: 2016.12.31
 ```
 
-Las firmas expiradas nunca se desencadenán en ninguna solicitud, sin importar qué.
+Las firmas expiradas nunca se desencadenan en ninguna solicitud, sin importar qué.
 
 ##### 6.1.2 ETIQUETAS DE ORIGEN
 
-Si desea especificar el país de origen para alguna firma particular, puede hacerlo usando una "etiqueta de origen". Una etiqueta de origen acepta un código "[ISO 3166-1 Alfa-2](https://es.wikipedia.org/wiki/ISO_3166-1)" correspondiente al país de origen para las firmas a las que se aplica. Estos códigos deben escribirse en mayúsculas (minúsculas no se mostrarán correctamente). Cuando se utiliza una etiqueta de origen, se agrega a la entrada del campo de registro "Razón Bloqueado" para todas las solicitudes bloqueadas como resultado de las firmas a las que se aplica la etiqueta.
+Si desea especificar el país de origen para alguna firma particular, puede hacerlo usando una "etiqueta de origen". Una etiqueta de origen acepta un código "[ISO 3166-1 Alfa-2](https://es.wikipedia.org/wiki/ISO_3166-1)" correspondiente al país de origen para las firmas a las que se aplica. Estos códigos deben escribirse en mayúsculas (las minúsculas no se mostrarán correctamente). Cuando se utiliza una etiqueta de origen, se agrega a la entrada del campo de registro "Razón Bloqueado" para todas las solicitudes bloqueadas como resultado de las firmas a las que se aplica la etiqueta.
 
-Si el componente opcional "flags CSS" está instalado, cuando se visualizan los archivos de registro a través de la página de registros del front-end, la información adjunta por las etiquetas de origen se reemplaza por el indicador del país correspondiente a esa información. Esta información, ya sea en su forma original o como bandera de país, se puede hacer clic, y cuando se hace clic en ella, filtrará las entradas de registro a través de otras entradas de registro de identificación similar (permitiendo de manera efectiva que aquellos que acceden a la página de registros se filtren por país de origen).
+Si el componente opcional "flags CSS" está instalado, cuando se visualizan los archivos de registro a través de la página de registros del front-end, la información adjunta por las etiquetas de origen se reemplaza por la bandera del país correspondiente a esa información. Esta información, ya sea en su forma original o como bandera de país, se puede hacer clic, y cuando se hace clic en ella, filtrará las entradas de registro para mostrar otras de identificación similar (lo que permite, en la práctica, que quienes acceden a la página de registros filtren por país de origen).
 
-Nota: Técnicamente, esta no es ninguna forma de geolocalización, debido a que no involucra buscar ninguna información específica relacionada con las IP entrantes, sino simplemente, nos permite indicar explícitamente un país de origen para cualquier solicitud bloqueada por firmas específicas. Se permiten múltiples etiquetas de origen dentro de la misma sección de firma.
+Nota: Técnicamente, esto no es una forma de geolocalización, ya que no implica buscar ninguna información específica relacionada con las IP entrantes, sino que simplemente permite indicar explícitamente un país de origen para cualquier solicitud bloqueada por firmas específicas. Se permiten varias etiquetas de origen dentro de la misma sección de firmas.
 
 Ejemplo hipotético:
 
@@ -1500,7 +1500,7 @@ Origin: US
 Tag: Foobar
 ```
 
-Cualquier etiqueta se puede usar en conjunto, y todas las etiquetas son opcionales (vea el ejemplo siguiente).
+Todas las etiquetas se pueden usar en conjunto, y todas son opcionales (vea el ejemplo siguiente).
 
 ```
 # Sección Ejemplo.
@@ -1512,9 +1512,9 @@ Expires: 2016.12.31
 
 ##### 6.1.3 ETIQUETAS DE DEFERENCIA
 
-Cuando se instalan y usan activamente grandes cantidades de archivos de firmas, las instalaciones pueden volverse bastante complejas y es posible que haya algunas firmas que se superpongan. En estos casos, para evitar que se desencadenen varias firmas superpuestas durante los eventos de bloque, las etiquetas de deferencia se pueden usar para diferir secciones de firmas específicas en los casos en que se instala y utiliza activamente algún otro archivo de firmas específico. Esto puede ser útil en casos en que algunas firmas se actualicen con mayor frecuencia que otras, con el fin de diferir las firmas actualizadas menos frecuentemente a favor de las firmas actualizadas con mayor frecuencia.
+Cuando se instalan y usan activamente grandes cantidades de archivos de firmas, las instalaciones pueden volverse bastante complejas y es posible que haya algunas firmas que se superpongan. En estos casos, para evitar que se desencadenen varias firmas superpuestas durante los eventos de bloqueo, las etiquetas de deferencia se pueden usar para diferir secciones de firmas específicas en los casos en que se instale y utilice activamente algún otro archivo de firmas específico. Esto puede ser útil en casos en que algunas firmas se actualicen con mayor frecuencia que otras, con el fin de diferir las firmas actualizadas menos frecuentemente a favor de las firmas actualizadas con mayor frecuencia.
 
-Las etiquetas de deferencia se usan de manera similar a otros tipos de etiquetas. El valor de la etiqueta debe coincidir con un archivo de firma instalado y utilizado activamente para ser diferido.
+Las etiquetas de deferencia se usan de manera similar a otros tipos de etiquetas. El valor de la etiqueta debe coincidir con el nombre de un archivo de firmas instalado y utilizado activamente, al que se diferirá.
 
 Ejemplo:
 
@@ -1530,7 +1530,7 @@ Defers to: preferred_signatures.dat
 
 Las etiquetas de perfil proporcionan un medio para mostrar información adicional en la página de prueba de IP y pueden ser aprovechadas por módulos y reglas auxiliares para un comportamiento más complejo y una toma de decisiones más precisa.
 
-Las etiquetas de perfil se utilizan de manera similar a otros tipos de etiquetas. Los valores de las etiquetas de perfil se pueden utilizar como condición para módulos y reglas auxiliares. Las etiquetas de perfil pueden proporcionar varios valores separando esos valores con un punto y coma. El usuario final nunca ve los valores de las etiquetas de perfil.
+Las etiquetas de perfil se utilizan de manera similar a otros tipos de etiquetas. Los valores de las etiquetas de perfil se pueden utilizar como condición para módulos y reglas auxiliares. Las etiquetas de perfil pueden proporcionar varios valores separándolos con un punto y coma. El usuario final nunca ve los valores de las etiquetas de perfil.
 
 Ejemplo:
 
@@ -1545,13 +1545,13 @@ Origin: BB
 
 ##### 6.2.0 LOS FUNDAMENTOS DE YAML
 
-Una forma simplificada de YAML markup se puede utilizar en los archivos de firmas con el propósito de definir los comportamientos y configuraciones específicas para las secciones de firmas individuales. Esto puede ser útil si desea que el valor de sus directivas de configuración diferir sobre la base de las firmas individuales y las secciones de firmas (por ejemplo; si desea proporcionar una dirección de correo electrónico para los tickets de soporte para cualquier usuario bloqueadas por una firma particular, pero no desea proporcionar una dirección de correo electrónico para tickets de soporte para usuarios bloqueados por cualquier otro firmas; si desea por algunas firmas específicas para desencadenar una redirección de página; si desea marcar una sección de firmas para usar con hCaptcha; si desea registrar los intentos de acceso bloqueados para archivos separados sobre la base de firmas individuales y/o secciones de firmas).
+Se puede utilizar una forma simplificada de marcado YAML en los archivos de firmas con el fin de definir comportamientos y configuraciones específicos para secciones de firmas individuales. Esto puede ser útil si desea que el valor de sus directivas de configuración difiera según las firmas y secciones de firmas individuales (por ejemplo, si desea proporcionar una dirección de correo electrónico para los tickets de soporte a cualquier usuario bloqueado por una firma concreta, pero no para los usuarios bloqueados por cualquier otra firma; si desea que algunas firmas específicas desencadenen una redirección de página; si desea marcar una sección de firmas para su uso con hCaptcha; si desea registrar los intentos de acceso bloqueados en archivos separados según las firmas y/o secciones de firmas individuales).
 
-El uso de YAML markup en los archivos de firma es totalmente opcional (es decir, usted puede utilizarlo si desea hacerlo, pero no está obligado a hacerlo), y es capaz de aprovechar la mayoría (pero no todos) de las directivas de configuración.
+El uso del marcado YAML en los archivos de firmas es totalmente opcional (es decir, puede utilizarlo si lo desea, pero no está obligado a hacerlo), y puede aprovechar la mayoría (pero no todas) de las directivas de configuración.
 
-Nota: La implementación de YAML markup en CIDRAM es muy simplista y muy limitado; Se tiene la intención de cumplir con los requisitos específicos para CIDRAM de una manera que tiene la familiaridad de YAML markup, pero no se sigue o cumple con las especificaciones oficiales (y por lo tanto no se comportará de la misma manera que las implementaciones más a fondo en otros lugares, y puede no ser apropiado para otros proyectos en otros lugares).
+Nota: La implementación del marcado YAML en CIDRAM es muy simple y limitada; está pensada para cumplir los requisitos específicos de CIDRAM de una manera que resulte familiar a quien conozca el marcado YAML, pero no sigue ni cumple las especificaciones oficiales (y por lo tanto no se comportará igual que implementaciones más completas de otros lugares, y puede no ser apropiada para otros proyectos).
 
-En CIDRAM, segmentos de YAML markup se identifican a la script a modo de tres guiones ("---"), y terminar junto a las secciones de firmas que acompañas vía doble saltos de línea. Un segmento típico de YAML markup dentro de una sección de firmas consiste en tres guiones en una línea inmediatamente después de la lista de CIDRs y cualquier etiquetas, seguido de una lista bidimensional de pares valores-clave (primera dimensión, categorías de directivas de configuración; segunda dimensión, directivas de configuración) de las directivas de configuración que deben modificarse (y para cual los valores) siempre que una firma dentro de esa sección de firmas se desencadena (ver los ejemplos siguientes).
+En CIDRAM, los segmentos de marcado YAML se identifican ante el script mediante tres guiones ("---") y terminan junto con las secciones de firmas que acompañan, mediante dobles saltos de línea. Un segmento típico de marcado YAML dentro de una sección de firmas consta de tres guiones en una línea inmediatamente después de la lista de CIDR y de las etiquetas, seguidos de una lista bidimensional de pares clave-valor (primera dimensión, categorías de directivas de configuración; segunda dimensión, directivas de configuración) con las directivas de configuración que deben modificarse (y sus valores) siempre que se desencadene una firma dentro de esa sección de firmas (vea los ejemplos siguientes).
 
 ```
 # Foobar 1.
@@ -1598,7 +1598,7 @@ general:
 
 ##### 6.3.0 IGNORANDO LAS SECCIONES DE FIRMA
 
-En adición, si quieres CIDRAM ignorar completamente algunas secciones específicas dentro de cualquiera de los archivos de firmas, puede utilizar el archivo `ignore.dat` para especificar qué secciones por ignorar. En una línea nueva, escribir `Ignore`, seguido de un espacio, seguido del nombre de la sección que desea CIDRAM ignorar (vea el ejemplo siguiente).
+Además, si desea que CIDRAM ignore por completo algunas secciones específicas dentro de cualquiera de los archivos de firmas, puede utilizar el archivo `ignore.dat` para especificar qué secciones ignorar. En una línea nueva, escriba `Ignore`, seguido de un espacio, seguido del nombre de la sección que desea que CIDRAM ignore (vea el ejemplo siguiente).
 
 ```
 Ignore Sección 1
@@ -1608,15 +1608,15 @@ Esto también se puede lograr utilizando la interfaz proporcionada por la págin
 
 ##### 6.3.1 REGLAS AUXILIARES
 
-Si cree que escribir sus propios archivos de firmas personalizadas o módulos personalizados es demasiado complicado para usted, una alternativa más simple puede ser utilizar la interfaz proporcionada por la página de "reglas auxiliares" del front-end de CIDRAM. Al seleccionar las opciones apropiadas y especificar detalles sobre tipos específicos de solicitudes, puede indicar a CIDRAM cómo responder a esas solicitudes. Las "reglas auxiliares" se ejecutan después de que todos los archivos y módulos de firmas ya hayan terminado de ejecutarse.
+Si le parece demasiado complicado escribir sus propios archivos de firmas o módulos personalizados, una alternativa más sencilla puede ser utilizar la interfaz proporcionada por la página de "reglas auxiliares" del front-end de CIDRAM. Al seleccionar las opciones apropiadas y especificar detalles sobre tipos específicos de solicitudes, puede indicar a CIDRAM cómo responder a esas solicitudes. Las "reglas auxiliares" se ejecutan después de que todos los archivos de firmas y módulos ya hayan terminado de ejecutarse.
 
 ##### 6.3.2 GUARDAR Y ACTIVAR ARCHIVOS DE FIRMA PERSONALIZADOS
 
-Para CIDRAM v2 y anteriores, en la vault, encontrará dos archivos: `ipv4_custom.dat.RenameMe` y `ipv6_custom.dat.RenameMe`. Puede guardar firmas personalizadas en esos archivos o, si lo prefiere, puede crear archivos nuevos para sus firmas personalizadas y nombrarlas como desee. Para CIDRAM v2 y anteriores, los archivos de firma personalizados deben guardarse en la base del directorio de la vault.
+Para CIDRAM v2 y anteriores, en la vault encontrará dos archivos: `ipv4_custom.dat.RenameMe` y `ipv6_custom.dat.RenameMe`. Puede guardar firmas personalizadas en esos archivos o, si lo prefiere, puede crear archivos nuevos para sus firmas personalizadas y nombrarlos como desee. Para CIDRAM v2 y anteriores, los archivos de firmas personalizados deben guardarse en la raíz del directorio de la vault.
 
-Para CIDRAM v3 y posteriores, no hay archivos proporcionados previamente para firmas personalizadas, pero también puedes crear archivos nuevos para sus firmas personalizadas y nombrarlas como desees. Para CIDRAM v3 y posteriores, los archivos de firma personalizados deben guardarse en el directorio "signatures" preparado de su instalación de CIDRAM.
+Para CIDRAM v3 y posteriores, no hay archivos proporcionados previamente para firmas personalizadas, pero puede crear archivos nuevos para sus firmas personalizadas y nombrarlos como desee. Para CIDRAM v3 y posteriores, los archivos de firmas personalizados deben guardarse en el directorio "signatures" preparado de su instalación de CIDRAM.
 
-Para "activar" los archivos de firma personalizados, estos deben estar citados por las directivas de configuración "ipv4" o "ipv6" de su archivo de configuración (dependiendo de si los archivos de firma personalizados están destinados a firmas IPv4 o IPv6).
+Para "activar" los archivos de firmas personalizados, estos deben estar indicados en las directivas de configuración "ipv4" o "ipv6" de su archivo de configuración (dependiendo de si los archivos de firmas personalizados están destinados a firmas IPv4 o IPv6).
 
 Para CIDRAM v2 y anteriores, "ipv4" e "ipv6" se encuentran en la categoría de configuración "signatures".
 
@@ -1626,7 +1626,7 @@ Para CIDRAM v3 y posteriores, "ipv4" e "ipv6" se encuentran en la categoría de 
 
 Los módulos se pueden usar para ampliar la funcionalidad de CIDRAM, realizar tareas adicionales o procesar lógica adicional.
 
-Debido a que los módulos se escriben como archivos PHP, si está familiarizado adecuadamente con la base de código de CIDRAM, puede estructurar los módulos de la forma que desee, y escribe las firmas de tu módulo como quieras (dentro de lo que es posible con PHP).
+Debido a que los módulos se escriben como archivos PHP, si está suficientemente familiarizado con la base de código de CIDRAM, puede estructurar los módulos como desee y escribir las firmas de sus módulos como quiera (dentro de lo que PHP permite).
 
 *Nota: Si no se siente cómodo trabajando con código PHP, no se recomienda escribir sus propios módulos.*
 
@@ -1636,37 +1636,37 @@ CIDRAM brinda cierta funcionalidad que los módulos pueden usar, lo que simplifi
 
 ##### 6.5.0 "$this->trigger"
 
-Las firmas de los módulos generalmente se escriben con `$this->trigger`. En la mayoría de los casos, este method será más importante que cualquier otra cosa con el fin de escribir módulos.
+Las firmas de los módulos generalmente se escriben con `$this->trigger`. En la mayoría de los casos, este método será más importante que cualquier otra cosa para escribir módulos.
 
 `$this->trigger` acepta 4 parámetros: `$Condition`, `$ReasonShort`, `$ReasonLong` (opcional), y `$DefineOptions` (opcional).
 
-La veracidad de `$Condition` se evalúa, y si es true/verdadera, la firma se "desencadena". Si es false/falso, la firma *no* se "desencadena". `$Condition` generalmente contiene código PHP para evaluar una condición que debe causar el bloqueo de una solicitud.
+La veracidad de `$Condition` se evalúa y, si es true (verdadero), la firma se "desencadena". Si es false (falso), la firma *no* se "desencadena". `$Condition` generalmente contiene código PHP para evaluar una condición que debe causar el bloqueo de una solicitud.
 
 `$ReasonShort` se cita en el campo "Razón Bloqueado" cuando la firma se "desencadena".
 
-`$ReasonLong` es un mensaje opcional que se mostrará al usuario/cliente para cuando estén bloqueados, para explicar por qué se han bloqueado. Se predetermina al mensaje estándar "¡Acceso Denegado!" cuando se omite.
+`$ReasonLong` es un mensaje opcional que se mostrará al usuario/cliente cuando esté bloqueado, para explicar por qué se le ha bloqueado. Si se omite, se utiliza de forma predeterminada el mensaje estándar "¡Acceso Denegado!".
 
-`$DefineOptions` es una array opcional que contiene pares clave/valor, que se utiliza para definir opciones de configuración específicas para la instancia de solicitud. Las opciones de configuración se aplicarán cuando la firma se "desencadena".
+`$DefineOptions` es un array opcional que contiene pares clave/valor y se utiliza para definir opciones de configuración específicas para la instancia de la solicitud. Las opciones de configuración se aplicarán cuando la firma se "desencadena".
 
-`$this->trigger` devuelve true/verdadero cuando la firma se "desencadena" y false/falso cuando no es así.
+`$this->trigger` devuelve true (verdadero) cuando la firma se "desencadena" y false (falso) cuando no.
 
 ##### 6.5.1 "$this->bypass"
 
-Los bypass de la firma generalmente se escriben con `$this->bypass`.
+Los bypass de firmas generalmente se escriben con `$this->bypass`.
 
 `$this->bypass` acepta 3 parámetros: `$Condition`, `$ReasonShort`, y `$DefineOptions` (opcional).
 
-La veracidad de `$Condition` se evalúa, y si es true/verdadera, el bypass se "desencadena". Si es false/falso, el bypass *no* se "desencadena". `$Condition` generalmente contiene código PHP para evaluar una condición que *no* debe causar el bloqueo de una solicitud.
+La veracidad de `$Condition` se evalúa y, si es true (verdadero), el bypass se "desencadena". Si es false (falso), el bypass *no* se "desencadena". `$Condition` generalmente contiene código PHP para evaluar una condición que *no* debe causar el bloqueo de una solicitud.
 
 `$ReasonShort` se cita en el campo "Razón Bloqueado" cuando el bypass se "desencadena".
 
-`$DefineOptions` es una array opcional que contiene pares clave/valor, que se utiliza para definir opciones de configuración específicas para la instancia de solicitud. Las opciones de configuración se aplicarán cuando el bypass se "desencadena".
+`$DefineOptions` es un array opcional que contiene pares clave/valor y se utiliza para definir opciones de configuración específicas para la instancia de la solicitud. Las opciones de configuración se aplicarán cuando el bypass se "desencadena".
 
-`$this->bypass` devuelve true/verdadero cuando el bypass se "desencadena" y false/falso cuando no es así.
+`$this->bypass` devuelve true (verdadero) cuando el bypass se "desencadena" y false (falso) cuando no.
 
 ##### 6.5.2 "$this->dnsReverse"
 
-Esto se puede usar para buscar el nombre del host de una dirección IP. Si desea crear un módulo para bloquear nombres de host, este method podría ser útil.
+Esto se puede usar para obtener el nombre de host de una dirección IP. Si desea crear un módulo para bloquear nombres de host, este método podría ser útil.
 
 Ejemplo:
 ```PHP
@@ -1684,7 +1684,7 @@ if (strlen($this->CIDRAM['Hostname']) && $this->CIDRAM['Hostname'] !== $this->Bl
 
 #### 6.6 VARIABLES DE MÓDULO
 
-Los módulos se ejecutan dentro de su propio alcance, y cualquier variable definida por un módulo, no será accesible para otros módulos, o para el script principal, a menos que estén almacenados en la array `$CIDRAM` (todo lo demás se vacía después de que finaliza la ejecución del módulo).
+Los módulos se ejecutan dentro de su propio alcance y cualquier variable definida por un módulo no será accesible para otros módulos ni para el script principal, a menos que se almacene en el array `$CIDRAM` (todo lo demás se descarta cuando finaliza la ejecución del módulo).
 
 A continuación se enumeran algunas variables comunes que pueden ser útiles para su módulo:
 
@@ -1698,7 +1698,7 @@ Variable | Descripción
 `$this->BlockInfo['Referrer']` | El referente para la solicitud actual (si existe).
 `$this->BlockInfo['UA']` | El agente de usuario (user agent) para la solicitud actual.
 `$this->BlockInfo['UALC']` | El agente de usuario (user agent) para la solicitud actual (en minúsculas).
-`$this->BlockInfo['ReasonMessage']` | El mensaje que se mostrará al usuario/cliente para la solicitud actual si están bloqueados.
+`$this->BlockInfo['ReasonMessage']` | El mensaje que se mostrará al usuario/cliente para la solicitud actual si está bloqueado.
 `$this->BlockInfo['SignatureCount']` | El número de firmas desencadenadas para la solicitud actual.
 `$this->BlockInfo['Signatures']` | Información de referencia para cualquier firma desencadenada para la solicitud actual.
 `$this->BlockInfo['WhyReason']` | Información de referencia para cualquier firma desencadenada para la solicitud actual.
@@ -1708,7 +1708,7 @@ Variable | Descripción
 ---
 
 
-### 7. <a name="SECTION7"></a>CONOCIDOS PROBLEMAS DE COMPATIBILIDAD
+### 7. <a name="SECTION7"></a>PROBLEMAS DE COMPATIBILIDAD CONOCIDOS
 
 Se ha encontrado que los siguientes paquetes y productos son incompatibles con CIDRAM:
 - __[Endurance Page Cache](https://github.com/CIDRAM/CIDRAM/issues/52)__
@@ -1727,24 +1727,24 @@ Los módulos se han puesto a disposición para garantizar que los siguientes paq
 
 - [¿Puede CIDRAM bloquear países enteros?](#user-content-BLOCK_ENTIRE_COUNTRIES)
 - [¿Con qué frecuencia se actualizan las firmas?](#user-content-SIGNATURE_UPDATE_FREQUENCY)
-- [¡He encontrado un problema mientras uso CIDRAM y no sé qué hacer al respecto! ¡Por favor ayuda!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
-- [¡He sido bloqueado por CIDRAM desde un sitio web que quiero visitar! ¡Por favor ayuda!](#user-content-BLOCKED_WHAT_TO_DO)
-- [Quiero usar CIDRAM v2~v4 con una versión de PHP más vieja que 7.2; ¿Puede usted ayudar?](#user-content-MINIMUM_PHP_VERSION_V3)
+- [¡He encontrado un problema mientras uso CIDRAM y no sé qué hacer al respecto! ¡Por favor, ayúdenme!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
+- [¡CIDRAM me ha bloqueado el acceso a un sitio web que quiero visitar! ¡Por favor, ayúdenme!](#user-content-BLOCKED_WHAT_TO_DO)
+- [Quiero usar CIDRAM v2~v4 con una versión de PHP anterior a la 7.2; ¿puede ayudarme?](#user-content-MINIMUM_PHP_VERSION_V3)
 - [¿Puedo usar una sola instalación de CIDRAM para proteger múltiples dominios?](#user-content-PROTECT_MULTIPLE_DOMAINS)
-- [No quiero molestarme con la instalación de este y conseguir que funcione con mi sitio web; ¿Puedo pagarte por hacer todo por mí?](#user-content-PAY_YOU_TO_DO_IT)
-- [¿Puedo contratar a usted oa cualquiera de los desarrolladores de este proyecto para el trabajo privado?](#user-content-HIRE_FOR_PRIVATE_WORK)
-- [Necesito modificaciones especiales, personalizaciones, etc; ¿Puede usted ayudar?](#user-content-SPECIALIST_MODIFICATIONS)
+- [No quiero molestarme en instalarlo ni en conseguir que funcione con mi sitio web; ¿puedo pagarle para que lo haga todo por mí?](#user-content-PAY_YOU_TO_DO_IT)
+- [¿Puedo contratarlo a usted o a cualquiera de los desarrolladores de este proyecto para trabajos privados?](#user-content-HIRE_FOR_PRIVATE_WORK)
+- [Necesito modificaciones especializadas, personalizaciones, etc. ¿Puede ayudarme?](#user-content-SPECIALIST_MODIFICATIONS)
 - [Soy desarrollador, diseñador de sitios web o programador. ¿Puedo aceptar u ofrecer trabajos relacionados con este proyecto?](#user-content-ACCEPT_OR_OFFER_WORK)
-- [Quiero contribuir al proyecto; ¿Puedo hacer esto?](#user-content-WANT_TO_CONTRIBUTE)
+- [Quiero contribuir al proyecto. ¿Puedo hacerlo?](#user-content-WANT_TO_CONTRIBUTE)
 - [¿Puedo usar cron para actualizar automáticamente?](#user-content-CRON_TO_UPDATE_AUTOMATICALLY)
 - [¿Qué son "infracciones"?](#user-content-WHAT_ARE_INFRACTIONS)
 - [¿Puede CIDRAM bloquear nombres de host?](#user-content-BLOCK_HOSTNAMES)
 - [¿Qué puedo usar para "default_dns"?](#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS)
-- [¿Puedo usar CIDRAM para proteger cosas que no sean sitios web (por ejemplo, servidores de correo electrónico, FTP, SSH, IRC, etc)?](#user-content-PROTECT_OTHER_THINGS)
+- [¿Puedo usar CIDRAM para proteger cosas que no sean sitios web (por ejemplo, servidores de correo electrónico, FTP, SSH, IRC, etc.)?](#user-content-PROTECT_OTHER_THINGS)
 - [¿Se producirán problemas si uso CIDRAM al mismo tiempo que uso CDN o servicios de caché?](#user-content-CDN_CACHING_PROBLEMS)
 - [¿CIDRAM protegerá mi sitio web de los ataques DDoS?](#user-content-DDOS_ATTACKS)
-- [Cuando activar o desactivar módulos o archivos de firmas a través de la página de actualizaciones, los ordena de forma alfanumérica en la configuración. ¿Puedo cambiar la forma en que se ordenan?](#user-content-CHANGE_COMPONENT_SORT_ORDER)
-- [¿Qué es un "PDO DSN"? Cómo puedo usar PDO con CIDRAM?](#user-content-HOW_TO_USE_PDO)
+- [Cuando se activan o desactivan módulos o archivos de firmas a través de la página de actualizaciones, estos se ordenan alfanuméricamente en la configuración. ¿Puedo cambiar la forma en que se ordenan?](#user-content-CHANGE_COMPONENT_SORT_ORDER)
+- [¿Qué es un "PDO DSN"? ¿Cómo puedo usar PDO con CIDRAM?](#user-content-HOW_TO_USE_PDO)
 - [CIDRAM está bloqueando cronjobs; ¿Cómo arreglar esto?](#user-content-BLOCK_CRON)
 
 #### <a name="BLOCK_ENTIRE_COUNTRIES"></a>¿Puede CIDRAM bloquear países enteros?
@@ -1753,20 +1753,20 @@ Sí. La forma más fácil de hacerlo sería instalar el módulo BGPView o el mó
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>¿Con qué frecuencia se actualizan las firmas?
 
-La frecuencia de actualización varía dependiendo de los archivos de firma en cuestión. Todos los mantenedores de los archivos de firma para CIDRAM generalmente tratan de mantener sus firmas tan actualizadas como sea posible, pero como todos nosotros tenemos varios otros compromisos, nuestras vidas fuera del proyecto, y como ninguno de nosotros es financieramente compensado (o pagado) por nuestros esfuerzos en el proyecto, no se puede garantizar un calendario de actualización preciso. Generalmente, las firmas se actualizan siempre que haya suficiente tiempo para actualizarlas, y generalmente, los mantenedores tratan de priorizar basándose en la necesidad y en la frecuencia con la que ocurren cambios entre rangos. La ayuda siempre es apreciada si usted está dispuesto a ofrecer cualquiera.
+La frecuencia de actualización varía según los archivos de firmas en cuestión. Todos los mantenedores de archivos de firmas para CIDRAM suelen intentar mantener sus firmas lo más actualizadas posible, pero como todos tenemos otros compromisos y una vida fuera del proyecto, y como ninguno de nosotros recibe compensación económica (ni pago) por su trabajo en el proyecto, no se puede garantizar un calendario de actualización preciso. Por lo general, las firmas se actualizan cuando hay tiempo suficiente para hacerlo, y los mantenedores suelen priorizar según la necesidad y la frecuencia con la que se producen cambios entre rangos. Siempre se agradece la ayuda, si está dispuesto a ofrecerla.
 
-#### <a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>¡He encontrado un problema mientras uso CIDRAM y no sé qué hacer al respecto! ¡Por favor ayuda!
+#### <a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>¡He encontrado un problema mientras uso CIDRAM y no sé qué hacer al respecto! ¡Por favor, ayúdenme!
 
-- ¿Está utilizando la última versión del software? ¿Está utilizando las últimas versiones de sus archivos de firma? Si la respuesta a cualquiera de estas dos preguntas es no, intente actualizar todo primero, y compruebe si el problema persiste. Si persiste, continúe leyendo.
+- ¿Está utilizando la última versión del software? ¿Está utilizando las últimas versiones de sus archivos de firmas? Si la respuesta a cualquiera de estas dos preguntas es no, intente actualizar todo primero, y compruebe si el problema persiste. Si persiste, continúe leyendo.
 - ¿Ha revisado toda la documentación? Si no, por favor, hágalo. Si el problema no puede resolverse utilizando la documentación, continúe leyendo.
 - ¿Ha revisado la **[página de issues](https://github.com/CIDRAM/CIDRAM/issues)**, para ver si el problema ha sido mencionado antes? Si se ha mencionado antes, compruebe si se han proporcionado sugerencias, ideas y/o soluciones, y siga según sea necesario para tratar de resolver el problema.
-- Si el problema persiste, solicite ayuda al crear un nuevo issue en la página de issues.
+- Si el problema persiste, solicite ayuda creando un nuevo issue en la página de issues.
 
-#### <a name="BLOCKED_WHAT_TO_DO"></a>¡He sido bloqueado por CIDRAM desde un sitio web que quiero visitar! ¡Por favor ayuda!
+#### <a name="BLOCKED_WHAT_TO_DO"></a>¡CIDRAM me ha bloqueado el acceso a un sitio web que quiero visitar! ¡Por favor, ayúdenme!
 
-CIDRAM proporciona un medio para que los propietarios de sitios web bloqueen tráfico indeseable, pero es responsabilidad de los propietarios de sitios web decidir por sí mismos cómo quieren usar CIDRAM. En el caso de los falsos positivos relativos a los archivos de firma normalmente incluidos en CIDRAM, correcciones pueden hacerse, Pero en lo que respecta a ser desbloqueado de sitios web específicos, usted tendrá que tomar eso con los propietarios de los sitios web en cuestión. En los casos en que se realizan correcciones, por lo menos, tendrán que actualizar sus archivos de firma y/o instalación, y en otros casos (tales como, por ejemplo, donde han modificado su instalación, crearon sus propias firmas personalizadas, etc), la responsabilidad de resolver su problema es enteramente suya, y está totalmente fuera de nuestro control.
+CIDRAM proporciona un medio para que los propietarios de sitios web bloqueen el tráfico indeseable, pero corresponde a los propietarios decidir por sí mismos cómo quieren usar CIDRAM. En el caso de falsos positivos relacionados con los archivos de firmas que normalmente se incluyen en CIDRAM, pueden hacerse correcciones; pero, para que se le desbloquee en sitios web concretos, deberá plantearlo a los propietarios de esos sitios. Cuando se hacen correcciones, estos tendrán, como mínimo, que actualizar sus archivos de firmas y/o su instalación; y en otros casos (por ejemplo, cuando han modificado su instalación, han creado sus propias firmas personalizadas, etc.), la responsabilidad de resolver su problema es enteramente suya y queda totalmente fuera de nuestro control.
 
-#### <a name="MINIMUM_PHP_VERSION_V3"></a>Quiero usar CIDRAM v2~v4 con una versión de PHP más vieja que 7.2; ¿Puede usted ayudar?
+#### <a name="MINIMUM_PHP_VERSION_V3"></a>Quiero usar CIDRAM v2~v4 con una versión de PHP anterior a la 7.2; ¿puede ayudarme?
 
 No. PHP≥7.2 es un requisito mínimo para CIDRAM v2~v4.
 
@@ -1774,17 +1774,17 @@ No. PHP≥7.2 es un requisito mínimo para CIDRAM v2~v4.
 
 #### <a name="PROTECT_MULTIPLE_DOMAINS"></a>¿Puedo usar una sola instalación de CIDRAM para proteger múltiples dominios?
 
-Sí. Las instalaciones de CIDRAM no están ligados naturalmente en dominios específicos, y por lo tanto puede ser utilizado para proteger múltiples dominios. En general, nos referimos a las instalaciones de CIDRAM que protegen solo un dominio como "instalaciones solo-dominio" ("single-domain installations"), y nos referimos a las instalaciones de CIDRAM que protegen múltiples dominios y/o subdominios como "instalaciones multi-dominio" ("multi-domain installations"). Si utiliza una instalación multi-dominio y es necesario utilizar diferentes conjuntos de archivos de firmas para diferentes dominios, o si CIDRAM debe configurarse de manera diferente para diferentes dominios, es posible hacer esto. Después de cargar el archivo de configuración (`config.yml`), CIDRAM comprobará la existencia de un "archivo de sustitución para configuración" específico del dominio (o subdominio) que se solicita (`el-dominio-que-se-solicita.tld.config.yml`), y si se encuentra, cualquier valor de configuración definido por el archivo de sustitución para configuración se utilizará para la instancia de ejecución en lugar de los valores de configuración definidos por el archivo de configuración. Los archivos de sustitución para configuración son idénticos al archivo de configuración, ya su discreción, puede contener la totalidad de todas las directivas de configuración disponibles para CIDRAM, o lo que sea subsección necesaria que difiera de los valores normalmente definidos por el archivo de configuración. Los archivos de sustitución para configuración se nombran de acuerdo con el dominio al que están destinados (así por ejemplo, si se requiere un archivo de sustitución para configuración para el dominio, `https://www.some-domain.tld/`, su archivo de sustitución para configuración debe ser nombrado como `some-domain.tld.config.yml`, y debe colocarse dentro de la vault junto con el archivo de configuración, `config.yml`). El nombre del dominio para la instancia de ejecución se deriva del encabezado `HTTP_HOST` de la solicitud; "www" se ignora.
+Sí. Las instalaciones de CIDRAM no están ligadas de forma natural a dominios específicos y, por lo tanto, pueden utilizarse para proteger varios dominios. En general, llamamos "instalaciones de un solo dominio" ("single-domain installations") a las instalaciones de CIDRAM que protegen un solo dominio, e "instalaciones multidominio" ("multi-domain installations") a las que protegen varios dominios y/o subdominios. Si utiliza una instalación multidominio y necesita usar distintos conjuntos de archivos de firmas para distintos dominios, o si CIDRAM debe configurarse de manera diferente según el dominio, es posible hacerlo. Después de cargar el archivo de configuración (`config.yml`), CIDRAM comprobará si existe un "archivo de sustitución de configuración" específico del dominio (o subdominio) solicitado (`el-dominio-que-se-solicita.tld.config.yml`) y, si lo encuentra, cualquier valor de configuración definido en ese archivo se utilizará para la instancia de ejecución en lugar de los definidos en el archivo de configuración. Los archivos de sustitución de configuración son idénticos al archivo de configuración y, a su discreción, pueden contener todas las directivas de configuración disponibles para CIDRAM o solo la parte que difiera de los valores definidos normalmente por el archivo de configuración. Los archivos de sustitución de configuración se nombran según el dominio al que están destinados (así, por ejemplo, si se necesita un archivo de sustitución de configuración para el dominio `https://www.some-domain.tld/`, debe llamarse `some-domain.tld.config.yml` y colocarse dentro de la vault, junto al archivo de configuración `config.yml`). El nombre del dominio de la instancia de ejecución se deriva del encabezado `HTTP_HOST` de la solicitud; "www" se ignora.
 
-#### <a name="PAY_YOU_TO_DO_IT"></a>No quiero molestarme con la instalación de este y conseguir que funcione con mi sitio web; ¿Puedo pagarte por hacer todo por mí?
+#### <a name="PAY_YOU_TO_DO_IT"></a>No quiero molestarme en instalarlo ni en conseguir que funcione con mi sitio web; ¿puedo pagarle para que lo haga todo por mí?
 
-Quizás. Esto se considera caso por caso. Háganos saber lo que necesita, lo que está ofreciendo y le diremos si podemos ayudar.
+Quizá. Se valora caso por caso. Háganos saber lo que necesita y lo que ofrece, y le diremos si podemos ayudar.
 
-#### <a name="HIRE_FOR_PRIVATE_WORK"></a>¿Puedo contratar a usted oa cualquiera de los desarrolladores de este proyecto para el trabajo privado?
+#### <a name="HIRE_FOR_PRIVATE_WORK"></a>¿Puedo contratarlo a usted o a cualquiera de los desarrolladores de este proyecto para trabajos privados?
 
 *Ver la respuesta anterior.*
 
-#### <a name="SPECIALIST_MODIFICATIONS"></a>Necesito modificaciones especiales, personalizaciones, etc; ¿Puede usted ayudar?
+#### <a name="SPECIALIST_MODIFICATIONS"></a>Necesito modificaciones especializadas, personalizaciones, etc. ¿Puede ayudarme?
 
 *Ver la respuesta anterior.*
 
@@ -1792,19 +1792,19 @@ Quizás. Esto se considera caso por caso. Háganos saber lo que necesita, lo que
 
 Sí. Nuestra licencia no lo prohíbe.
 
-#### <a name="WANT_TO_CONTRIBUTE"></a>Quiero contribuir al proyecto; ¿Puedo hacer esto?
+#### <a name="WANT_TO_CONTRIBUTE"></a>Quiero contribuir al proyecto. ¿Puedo hacerlo?
 
 Sí. Las contribuciones al proyecto son muy bienvenidas. Consulte "CONTRIBUTING.md" para obtener más información.
 
 #### <a name="CRON_TO_UPDATE_AUTOMATICALLY"></a>¿Puedo usar cron para actualizar automáticamente?
 
-Sí. Una API está integrada en el front-end para interactuar con la página de actualizaciones a través de scripts externos. Un script separado, "[Cronable](https://github.com/Maikuolan/Cronable)", está disponible, y puede ser utilizado por su cron manager o cron scheduler para actualizar este y otros paquetes soportados automáticamente (este script proporciona su propia documentación).
+Sí. Hay una API integrada en el front-end para interactuar con la página de actualizaciones mediante scripts externos. También hay disponible un script independiente, "[Cronable](https://github.com/Maikuolan/Cronable)", que su gestor o programador de cron puede usar para actualizar automáticamente este y otros paquetes compatibles (este script incluye su propia documentación).
 
 #### <a name="WHAT_ARE_INFRACTIONS"></a>¿Qué son "infracciones"?
 
-El "recuento de firmas" y las "infracciones" se relacionan con la gravedad y la cantidad de firmas desencadenadas durante una solicitud particular, ya sea debido a archivos de firmas, módulos, reglas auxiliares, u otros, pero mientras que el "recuento de firmas" persiste solo para esa solicitud en particular, las "infracciones" pueden persistir en cualquier número de solicitudes, siempre que lo determine el `default_tracktime`.
+El "recuento de firmas" y las "infracciones" se relacionan con la gravedad y la cantidad de firmas desencadenadas durante una solicitud particular, ya sea debido a archivos de firmas, módulos, reglas auxiliares o de otro tipo; pero mientras que el "recuento de firmas" persiste solo para esa solicitud en particular, las "infracciones" pueden persistir en cualquier número de solicitudes, según lo determine la directiva `default_tracktime`.
 
-Esto proporciona un mecanismo para garantizar que las solicitudes de fuentes potencialmente peligrosas puedan bloquearse en solicitudes secundarias de cualquier fuente particular en la que esa fuente ya haya sido bloqueada durante una solicitud anterior con un número suficiente de infracciones.
+Esto proporciona un mecanismo para garantizar que las solicitudes de fuentes potencialmente peligrosas puedan bloquearse en solicitudes posteriores, cuando esa fuente ya haya sido bloqueada durante una solicitud anterior por acumular un número suficiente de infracciones.
 
 #### <a name="BLOCK_HOSTNAMES"></a>¿Puede CIDRAM bloquear nombres de host?
 
@@ -1814,7 +1814,7 @@ Sí. Esto se puede lograr creando una regla auxiliar o un módulo personalizado.
 
 #### <a name="WHAT_CAN_I_USE_FOR_DEFAULT_DNS"></a>¿Qué puedo usar para "default_dns"?
 
-En general, la IP de cualquier servidor DNS confiable debería ser suficiente. Si está buscando sugerencias, [public-dns.info](https://public-dns.info/) y [OpenNIC](https://servers.opennic.org/) brindan amplias listas de servidores DNS conocidos y públicos. Alternativamente, vea la tabla a continuación:
+En general, la IP de cualquier servidor DNS confiable debería ser suficiente. Si está buscando sugerencias, [public-dns.info](https://public-dns.info/) y [OpenNIC](https://servers.opennic.org/) ofrecen amplias listas de servidores DNS conocidos y públicos. Alternativamente, vea la tabla a continuación:
 
 IP | Operador
 ---|---
@@ -1835,29 +1835,29 @@ IP | Operador
 `89.233.43.71`<br />`91.239.100.100 `<br />`2001:67c:28a4::`<br />`2a01:3a0:53:53::` | [UncensoredDNS](https://blog.uncensoreddns.org/)
 `208.76.50.50`<br />`208.76.51.51` | [SmartViper](https://www.markosweb.com/free-dns/)
 
-*Nota: Yo no realizo ningún reclamo o garantía con respecto a las prácticas de privacidad, seguridad, eficacia ni confiabilidad de los servicios de DNS enumerados o de otro modo. Por favor, haga su propia investigación al tomar decisiones sobre ellos.*
+*Nota: No ofrezco ninguna garantía ni hago ninguna afirmación sobre las prácticas de privacidad, la seguridad, la eficacia ni la fiabilidad de los servicios DNS enumerados ni de ningún otro. Por favor, investigue por su cuenta antes de tomar decisiones sobre ellos.*
 
-#### <a name="PROTECT_OTHER_THINGS"></a>¿Puedo usar CIDRAM para proteger cosas que no sean sitios web (por ejemplo, servidores de correo electrónico, FTP, SSH, IRC, etc)?
+#### <a name="PROTECT_OTHER_THINGS"></a>¿Puedo usar CIDRAM para proteger cosas que no sean sitios web (por ejemplo, servidores de correo electrónico, FTP, SSH, IRC, etc.)?
 
-Puedes (legalmente), pero no deberías (técnicamente; prácticamente). Nuestra licencia no limita qué tecnologías implementan CIDRAM, pero CIDRAM es un WAF (firewall de aplicaciones web) y siempre ha sido diseñado para proteger sitios web. Debido a que no fue diseñado con otras tecnologías en mente, es improbable que sea efectivo o brinde protección confiable para otras tecnologías, la implementación es probable que sea difícil, y el riesgo de falsos positivos y detecciones perdidas es muy alto.
+Puede (legalmente), pero no debería (ni técnica ni prácticamente). Nuestra licencia no limita las tecnologías en las que se puede implementar CIDRAM, pero CIDRAM es un WAF (firewall de aplicaciones web) y siempre se ha diseñado para proteger sitios web. Como no se diseñó pensando en otras tecnologías, es improbable que sea eficaz o brinde protección fiable para ellas, es probable que la implementación sea difícil y el riesgo de falsos positivos y de detecciones omitidas es muy alto.
 
 #### <a name="CDN_CACHING_PROBLEMS"></a>¿Se producirán problemas si uso CIDRAM al mismo tiempo que uso CDN o servicios de caché?
 
-Posiblemente. Esto depende de la naturaleza del servicio en cuestión y de cómo lo está usando. En general, si solo está almacenando en caché activos estáticos (imágenes, CSS, etc; cualquier cosa que generalmente no cambia con el tiempo), no debería haber ningún problema. Pero, puede haber problemas si almacena datos en caché que, de lo contrario, se generarían dinámicamente cuando se soliciten, o si está almacenando en caché los resultados de las solicitudes POST (esto esencialmente haría que su sitio web y su entorno sean obligatoriamente estáticos, y es improbable que CIDRAM proporcione ningún beneficio significativo en un entorno obligatoriamente estático). También puede haber requisitos de configuración específicos para CIDRAM, dependiendo de qué CDN o servicio de caché está utilizando (deberá asegurarse de que CIDRAM esté configurado correctamente para el CDN o el servicio de caché específico que está utilizando). Si CIDRAM no se configura correctamente, pueden producirse falsos positivos y detecciones perdidas.
+Posiblemente. Esto depende de la naturaleza del servicio en cuestión y de cómo lo está usando. En general, si solo está almacenando en caché activos estáticos (imágenes, CSS, etc.; cualquier cosa que generalmente no cambie con el tiempo), no debería haber ningún problema. Sin embargo, puede haber problemas si almacena en caché datos que, de otro modo, se generarían dinámicamente cuando se soliciten, o si almacena en caché los resultados de las solicitudes POST (esto haría, en esencia, que su sitio web y su entorno fueran estáticos por obligación, y es improbable que CIDRAM aporte un beneficio significativo en un entorno estático por obligación). También puede haber requisitos de configuración específicos para CIDRAM, dependiendo de qué CDN o servicio de caché está utilizando (deberá asegurarse de que CIDRAM esté configurado correctamente para el CDN o el servicio de caché específico que está utilizando). Si CIDRAM no se configura correctamente, pueden producirse falsos positivos y detecciones omitidas.
 
 #### <a name="DDOS_ATTACKS"></a>¿CIDRAM protegerá mi sitio web de los ataques DDoS?
 
 Respuesta corta: No.
 
-Respuesta un poco más larga: CIDRAM ayudará a reducir el impacto que el tráfico no deseado puede tener en su sitio web (en efecto reduciendo los costos de ancho de banda de su sitio web), ayudará a reducir el impacto que el tráfico no deseado puede tener en su hardware (por ejemplo, la capacidad de su servidor para procesar y atender solicitudes), y puede ayudar a reducir otros posibles efectos negativos asociados con el tráfico no deseado. Sin embargo, hay dos cosas importantes que deben recordarse para comprender esta pregunta.
+Respuesta un poco más larga: CIDRAM ayudará a reducir el impacto que el tráfico no deseado puede tener en su sitio web (reduciendo así, en la práctica, los costos de ancho de banda de su sitio web), ayudará a reducir el impacto que el tráfico no deseado puede tener en su hardware (por ejemplo, la capacidad de su servidor para procesar y atender solicitudes), y puede ayudar a reducir otros posibles efectos negativos asociados con el tráfico no deseado. Sin embargo, hay dos cosas importantes que conviene recordar para entender esta pregunta.
 
 En primer lugar, CIDRAM es un paquete PHP y, por lo tanto, opera en la máquina donde está instalado PHP. Esto significa que CIDRAM solo puede ver y bloquear una solicitud *después* de que el servidor ya la haya recibido. En segundo lugar, la [mitigación de DDoS](https://es.wikipedia.org/wiki/Mitigaci%C3%B3n_de_DDoS) efectiva debe filtrar las solicitudes *antes* de que lleguen al servidor al que se dirige el ataque DDoS. Idealmente, los ataques DDoS deberían ser detectados y mitigados por soluciones capaces de eliminar o redirigir el tráfico asociado con ataques, antes de que llegue al servidor objetivo en primer lugar.
 
-Esto puede implementarse utilizando soluciones de hardware locales dedicadas y/o soluciones basadas en la nube, como servicios de mitigación DDoS dedicados, enrutamiento del DNS de un dominio a través de redes resistentes a DDoS, filtrado basado en la nube, o alguna combinación de los mismos. En cualquier caso, este tema es un poco demasiado complejo para explicarlo exhaustivamente con solo un párrafo o dos, por lo que recomendaría investigar más si este es un tema que desea seguir. Cuando la verdadera naturaleza de los ataques DDoS se entiende correctamente, esta respuesta tendrá más sentido.
+Esto puede implementarse utilizando soluciones de hardware locales dedicadas y/o soluciones basadas en la nube, como servicios de mitigación DDoS dedicados, enrutamiento del DNS de un dominio a través de redes resistentes a DDoS, filtrado basado en la nube, o alguna combinación de los mismos. En cualquier caso, este tema es demasiado complejo para explicarlo exhaustivamente en un párrafo o dos, por lo que recomiendo investigar más si le interesa. Cuando se comprende bien la verdadera naturaleza de los ataques DDoS, esta respuesta cobra más sentido.
 
-#### <a name="CHANGE_COMPONENT_SORT_ORDER"></a>Cuando activar o desactivar módulos o archivos de firmas a través de la página de actualizaciones, los ordena de forma alfanumérica en la configuración. ¿Puedo cambiar la forma en que se ordenan?
+#### <a name="CHANGE_COMPONENT_SORT_ORDER"></a>Cuando se activan o desactivan módulos o archivos de firmas a través de la página de actualizaciones, estos se ordenan alfanuméricamente en la configuración. ¿Puedo cambiar la forma en que se ordenan?
 
-Sí. Si necesita forzar algunos archivos se ejecuten en un orden específico, puede agregar algunos datos arbitrarios antes de sus nombres en la directiva de configuración donde están listados, separados por dos puntos. Cuando la página de actualizaciones clasifique los archivos nuevamente, esta información adicional arbitraria afectará el orden de clasificación, haciendo que, en consecuencia, se ejecuten en el orden que desee, sin necesidad de cambiar el nombre de ninguno de ellos.
+Sí. Si necesita forzar la ejecución de algunos archivos en un orden específico, puede agregar datos arbitrarios antes de sus nombres en la directiva de configuración donde figuran, separados por dos puntos. Cuando la página de actualizaciones vuelva a ordenar los archivos, esos datos arbitrarios adicionales afectarán al orden, de modo que se ejecuten en el orden que desee, sin necesidad de renombrar ninguno de ellos.
 
 Por ejemplo, suponiendo una directiva de configuración con los archivos enumerados de la siguiente manera:
 
@@ -1870,7 +1870,7 @@ modules: |
  file5.php
 ```
 
-Si quería ejecutar `file3.php` primero, puede agregar algo como `aaa:` antes del nombre del archivo:
+Si quiere ejecutar `file3.php` primero, puede agregar algo como `aaa:` antes del nombre del archivo:
 
 ```YAML
 modules: |
@@ -1881,7 +1881,7 @@ modules: |
  file5.php
 ```
 
-Entonces, si se activa un archivo nuevo, `file6.php`, cuando la página de actualizaciones los clasifique nuevamente, debería terminar así:
+Entonces, si se activa un archivo nuevo, `file6.php`, cuando la página de actualizaciones los vuelva a ordenar, el resultado debería ser este:
 
 ```YAML
 modules: |
@@ -1893,19 +1893,19 @@ modules: |
  file6.php
 ```
 
-La misma situación cuando un archivo está desactivado. Por el contrario, si quería que el archivo se ejecuta al final, podría agregar algo como `zzz:` antes del nombre del archivo. En cualquier caso, no necesitará cambiar el nombre del archivo en cuestión.
+Lo mismo ocurre cuando se desactiva un archivo. Por el contrario, si quiere que un archivo se ejecute al final, puede agregar algo como `zzz:` antes de su nombre. En cualquier caso, no necesitará renombrar el archivo en cuestión.
 
-#### <a name="HOW_TO_USE_PDO"></a>¿Qué es un "PDO DSN"? Cómo puedo usar PDO con CIDRAM?
+#### <a name="HOW_TO_USE_PDO"></a>¿Qué es un "PDO DSN"? ¿Cómo puedo usar PDO con CIDRAM?
 
-"PDO" es un acrónimo de "[PHP Data Objects](https://www.php.net/manual/es/intro.pdo.php)" (objetos de datos PHP). Proporciona una interfaz para PHP para poder conectarse a algunos sistemas de bases de datos comúnmente utilizados por varias aplicaciones PHP.
+"PDO" es un acrónimo de "[PHP Data Objects](https://www.php.net/manual/es/intro.pdo.php)" (objetos de datos PHP). Proporciona a PHP una interfaz para conectarse a algunos de los sistemas de bases de datos que utilizan habitualmente diversas aplicaciones PHP.
 
-"DSN" es un acrónimo de "[data source name](https://es.wikipedia.org/wiki/Data_Source_Name)" (nombre de fuente de datos). El "PDO DSN" describe a PDO cómo debe conectarse a una base de datos.
+"DSN" es un acrónimo de "[data source name](https://es.wikipedia.org/wiki/Data_Source_Name)" (nombre de fuente de datos). El "PDO DSN" indica a PDO cómo debe conectarse a una base de datos.
 
-CIDRAM ofrece la opción de utilizar PDO para fines de almacenamiento en caché. Para que esto funcione correctamente, deberá configurar CIDRAM en consecuencia, habilitando PDO, crear una nueva base de datos para que CIDRAM la use (si aún no tiene en mente una base de datos para que CIDRAM la use) y crear una nueva tabla en su base de datos de acuerdo con la estructura que se describe a continuación.
+CIDRAM ofrece la opción de utilizar PDO para fines de almacenamiento en caché. Para que esto funcione correctamente, deberá configurar CIDRAM en consecuencia habilitando PDO, crear una nueva base de datos para que CIDRAM la use (si aún no tiene una prevista para ello) y crear una nueva tabla en su base de datos según la estructura que se describe a continuación.
 
-Cuando una conexión de base de datos se realiza correctamente, pero la tabla necesaria no existe, intentará crearla automáticamente. Pero, este comportamiento no se ha probado exhaustivamente y no se puede garantizar el éxito.
+Cuando la conexión con la base de datos se realiza correctamente pero la tabla necesaria no existe, CIDRAM intentará crearla automáticamente. Sin embargo, este comportamiento no se ha probado exhaustivamente y no se puede garantizar que funcione.
 
-Esto, por supuesto, solo se aplica si realmente desea que CIDRAM use PDO. Si está lo suficientemente contento de que CIDRAM use el almacenamiento en caché de archivos planos (según su configuración predeterminada), o cualquiera de las otras opciones de almacenamiento en caché proporcionadas, no tendrá que preocuparse de configurar bases de datos, tablas, etc.
+Esto, por supuesto, solo se aplica si realmente desea que CIDRAM use PDO. Si le basta con que CIDRAM utilice el almacenamiento en caché en archivos planos (su configuración predeterminada) o cualquiera de las otras opciones de almacenamiento en caché proporcionadas, no tendrá que preocuparse de configurar bases de datos, tablas, etc.
 
 La estructura que se describe a continuación usa "cidram" como nombre de la base de datos, pero puede usar el nombre que desee para su base de datos, siempre que ese mismo nombre se replique en su configuración DSN.
 
@@ -1921,7 +1921,7 @@ La estructura que se describe a continuación usa "cidram" como nombre de la bas
    ╚═════════════════════════════════════════════════╝
 ```
 
-La directiva de configuración `pdo_dsn` de CIDRAM debe configurarse como se describe a continuación.
+La directiva de configuración `pdo_dsn` de CIDRAM debe establecerse como se describe a continuación.
 
 ```
 Dependiendo de qué controlador de base de datos se use...
@@ -2038,15 +2038,15 @@ Dependiendo de qué controlador de base de datos se use...
                    └El host con el que conectarse para encontrar la base de datos.
 ```
 
-Si no está seguro de qué usar para una parte particular de su DSN, intenta ver primero si funciona como está, sin cambiar nada.
+Si no está seguro de qué usar para una parte particular de su DSN, pruebe primero si funciona tal cual, sin cambiar nada.
 
-Tenga en cuenta que `pdo_username` y` pdo_password` deben coincidir con el nombre de usuario y la contraseña que eligió para su base de datos.
+Tenga en cuenta que `pdo_username` y `pdo_password` deben coincidir con el nombre de usuario y la contraseña que eligió para su base de datos.
 
 #### <a name="BLOCK_CRON"></a>CIDRAM está bloqueando cronjobs; ¿Cómo arreglar esto?
 
-Si está utilizando un archivo dedicado con el propósito de cronjobs, y si ese archivo no necesita ser llamado durante las solicitudes normales del usuario (es decir, fuera del contexto de cronjobs), la forma más directa de solucionar esto sería asegurarse de que CIDRAM no se ejecute en absoluto durante sus cronjobs (es decir, no conecte CIDRAM al archivo responsable de manejar sus cronjobs).
+Si está utilizando un archivo dedicado con el fin de ejecutar cronjobs, y si ese archivo no necesita ser llamado durante las solicitudes normales del usuario (es decir, fuera del contexto de cronjobs), la forma más directa de solucionar esto sería asegurarse de que CIDRAM no se ejecute en absoluto durante sus cronjobs (es decir, no conecte CIDRAM al archivo responsable de manejar sus cronjobs).
 
-Alternativamente, si eso no es posible, pero la dirección IP de su servidor cron es relativamente consistente y predecible, podría intentar incluir en la lista blanca la dirección IP de su servidor cron por medio de creando una firma en un archivo de firma personalizado o creando una regla auxiliar en consecuencia para incluirlo en la lista blanca. Si la dirección IP de su servidor cron cambia regularmente y no es particularmente predecible, pero no obstante permanece dentro de la misma red particular, puede intentar incluir en su archivo `ignore.dat` el nombre de la sección de la firma responsable de bloquearlo en primer lugar.
+Alternativamente, si eso no es posible, pero la dirección IP de su servidor cron es relativamente consistente y predecible, podría intentar incluir en la lista blanca la dirección IP de su servidor cron ya sea creando una firma en un archivo de firmas personalizado o creando una regla auxiliar para ello. Si la dirección IP de su servidor cron cambia regularmente y no es particularmente predecible, pero no obstante permanece dentro de la misma red particular, puede intentar añadir a su archivo `ignore.dat` el nombre de la sección de firmas que lo bloquea.
 
 Si ha probado todas esas ideas y ninguna funcionó para usted, o si necesita ayuda para descubrir cómo hacerlo, puede crear un nuevo issue en la página de issues de CIDRAM para pedir ayuda.
 
@@ -2057,25 +2057,25 @@ Si ha probado todas esas ideas y ninguna funcionó para usted, o si necesita ayu
 
 #### 9.0 PREÁMBULO DE SECCIÓN
 
-La intención de esta sección de la documentación es para describir posibles consideraciones legales con respecto al uso y la implementación del paquete, y para proporcionar cierta información básica relacionada. Esto puede ser importante para algunos usuarios como un medio para garantizar el cumplimiento de los requisitos legales que puedan existir en los países en los que operan, y algunos usuarios pueden necesitar ajustar las políticas de su sitio web de acuerdo con esta información.
+El propósito de esta sección de la documentación es describir posibles consideraciones legales relativas al uso y la implementación del paquete, y proporcionar cierta información básica relacionada. Esto puede ser importante para algunos usuarios como un medio para garantizar el cumplimiento de los requisitos legales que puedan existir en los países en los que operan, y algunos usuarios pueden necesitar ajustar las políticas de su sitio web de acuerdo con esta información.
 
-Primero y ante todo, tenga en cuenta que yo (el autor del paquete) no soy un abogado, ni un profesional legal calificado de ningún tipo. Por lo tanto, no estoy legalmente calificado para brindar asesoramiento legal. Además, en algunos casos, los requisitos legales exactos pueden variar entre diferentes países y jurisdicciones, y estos diferentes requisitos legales pueden a veces entrar en conflicto (como, por ejemplo, en el caso de países que favorecen los [derechos de privacidad](https://es.wikipedia.org/wiki/Derecho_a_la_intimidad) y el [derecho a ser olvidado](https://es.wikipedia.org/wiki/Derecho_al_olvido), frente a los países que favorecen la [retención de datos extendida](https://es.wikipedia.org/wiki/Retenci%C3%B3n_de_datos_de_telecomunicaci%C3%B3n)). Considere también que el acceso al paquete no está restringido a países o jurisdicciones específicos, y por lo tanto, es probable que la base de usuarios del paquete sea geográficamente diversa. Considerados estos puntos, no estoy en condiciones de decir lo que significa ser "legalmente compatible" para todos los usuarios, en todos los aspectos. Sin embargo, espero que la información en este documento lo ayude a tomar una decisión sobre lo que debe hacer para cumplir con la ley en el contexto del paquete. Si tiene alguna duda o inquietud con respecto a la información aquí incluida, o si necesita ayuda y asesoramiento adicional desde una perspectiva legal, le recomiendo consultar a un profesional legal calificado.
+En primer lugar, tenga en cuenta que yo (el autor del paquete) no soy abogado ni profesional jurídico cualificado de ningún tipo. Por lo tanto, no estoy legalmente cualificado para ofrecer asesoramiento jurídico. Además, en algunos casos, los requisitos legales exactos pueden variar entre diferentes países y jurisdicciones, y estos diferentes requisitos legales pueden a veces entrar en conflicto (como, por ejemplo, en el caso de países que favorecen los [derechos de privacidad](https://es.wikipedia.org/wiki/Derecho_a_la_intimidad) y el [derecho a ser olvidado](https://es.wikipedia.org/wiki/Derecho_al_olvido), frente a los países que favorecen la [retención de datos extendida](https://es.wikipedia.org/wiki/Retenci%C3%B3n_de_datos_de_telecomunicaci%C3%B3n)). Considere también que el acceso al paquete no está restringido a países o jurisdicciones específicos, y por lo tanto, es probable que la base de usuarios del paquete sea geográficamente diversa. Teniendo en cuenta estos puntos, no estoy en condiciones de decir qué significa "cumplir la ley" para todos los usuarios, en todos los aspectos. Sin embargo, espero que la información de este documento le ayude a decidir qué debe hacer para cumplir la ley en el contexto del paquete. Si tiene alguna duda o inquietud con respecto a la información aquí incluida, o si necesita ayuda y asesoramiento adicional desde una perspectiva legal, le recomiendo consultar a un profesional jurídico cualificado.
 
 #### 9.1 RESPONSABILIDAD
 
-Según lo establecido por la licencia del paquete, el paquete se proporciona sin ninguna garantía. Esto incluye (pero no se limita a) todo el alcance de la responsabilidad. El paquete se le proporciona para su conveniencia, con la esperanza de que sea útil y le proporcionará algún beneficio. Pero, si usa o implementa el paquete, es su propia decisión. No está obligado a usar o implementar el paquete, pero cuando lo hace, usted es responsable de esa decisión. Ni yo ni ningún otro contribuyente del paquete somos legalmente responsables de las consecuencias de las decisiones que usted tome, independientemente de si son directas, indirectas, implícitas o de otro tipo.
+Según lo establecido por la licencia del paquete, este se proporciona sin ninguna garantía. Esto incluye (pero no se limita a) toda responsabilidad. El paquete se le ofrece por comodidad, con la esperanza de que sea útil y le aporte algún beneficio. Sin embargo, usarlo o implementarlo es decisión suya. No está obligado a usarlo ni a implementarlo, pero cuando lo hace, usted es responsable de esa decisión. Ni yo ni ningún otro colaborador del paquete somos legalmente responsables de las consecuencias de las decisiones que usted tome, ya sean directas, indirectas, implícitas o de otro tipo.
 
 #### 9.2 TERCEROS
 
-Dependiendo de su configuración e implementación exactas, el paquete puede comunicarse y compartir información con terceros en algunos casos. Esta información puede definirse como "[información personal](https://es.wikipedia.org/wiki/Informaci%C3%B3n_personal)" (PII) en algunos contextos, en algunas jurisdicciones.
+Dependiendo de su configuración e implementación exactas, el paquete puede comunicarse y compartir información con terceros en algunos casos. Esta información puede considerarse "[información personal](https://es.wikipedia.org/wiki/Informaci%C3%B3n_personal)" (PII) en algunos contextos, en algunas jurisdicciones.
 
-La forma en que esta información puede ser utilizada por estos terceros está sujeta a las diversas políticas establecidas por estos terceros y está fuera del alcance de esta documentación. Pero, en todos estos casos, se puede deshabilitar el intercambio de información con estos terceros. En todos estos casos, si elige habilitarlo, es su responsabilidad investigar cualquier inquietud que pueda tener con respecto a la privacidad, seguridad y uso de PII por parte de estos terceros. Si tiene alguna duda, o si no está satisfecho con la conducta de estos terceros en lo que respecta a PII, puede ser mejor desactivar el intercambio de información con estos terceros.
+La forma en que esta información puede ser utilizada por estos terceros está sujeta a las diversas políticas establecidas por estos terceros y está fuera del alcance de esta documentación. Sin embargo, en todos estos casos se puede deshabilitar el intercambio de información con estos terceros. En todos estos casos, si decide habilitarlo, es su responsabilidad investigar cualquier inquietud que pueda tener con respecto a la privacidad, la seguridad y el uso de PII por parte de estos terceros. Si tiene alguna duda, o si no está satisfecho con la conducta de estos terceros en lo que respecta a PII, puede ser mejor desactivar el intercambio de información con estos terceros.
 
-A los efectos de la transparencia, el tipo de información compartida, y con quién, se describe a continuación.
+Por transparencia, el tipo de información compartida, y con quién, se describe a continuación.
 
 ##### 9.2.0 BÚSQUEDA DE NOMBRES DE HOST
 
-Si usa funciones o módulos destinados a trabajar con nombres de host (como el "módulo bloqueador de hosts malos", "tor project exit nodes block module", o la "verificación de los motores de búsqueda", por ejemplo), CIDRAM necesita poder obtener el nombre de host de las solicitudes entrantes de alguna manera. Normalmente, lo hace al solicitar el nombre de host de la dirección IP de las solicitudes entrantes desde un servidor DNS, o solicitando la información a través de la funcionalidad provista por el sistema donde está instalado CIDRAM (esto se conoce típicamente como una "búsqueda de nombre de host"). Los servidores DNS predefinidos pertenecen al servicio [Google DNS](https://dns.google.com/) (pero esto se puede cambiar fácilmente a través de la configuración). Los servicios exactos comunicados son configurables y dependen de cómo configure el paquete. En el caso de utilizar la funcionalidad proporcionada por el sistema donde está instalado CIDRAM, deberá ponerse en contacto con el administrador de su sistema para determinar qué rutas utilizan las búsquedas de nombres de host. Las búsquedas de nombre de host se pueden evitar en CIDRAM por evitando los módulos afectados o modificando la configuración del paquete de acuerdo con sus necesidades.
+Si usa funciones o módulos destinados a trabajar con nombres de host (como el "módulo bloqueador de hosts malos", "tor project exit nodes block module", o la "verificación de los motores de búsqueda", por ejemplo), CIDRAM necesita poder obtener el nombre de host de las solicitudes entrantes de alguna manera. Normalmente, lo hace solicitando a un servidor DNS el nombre de host de la dirección IP de las solicitudes entrantes, o pidiendo la información a través de la funcionalidad proporcionada por el sistema donde está instalado CIDRAM (esto se conoce habitualmente como "búsqueda de nombre de host"). Los servidores DNS predeterminados pertenecen al servicio [Google DNS](https://dns.google.com/) (pero esto se puede cambiar fácilmente a través de la configuración). Los servicios con los que se comunica exactamente son configurables y dependen de cómo configure el paquete. En el caso de utilizar la funcionalidad proporcionada por el sistema donde está instalado CIDRAM, deberá ponerse en contacto con el administrador de su sistema para determinar qué rutas utilizan las búsquedas de nombres de host. Las búsquedas de nombre de host se pueden evitar en CIDRAM evitando los módulos afectados o modificando la configuración del paquete de acuerdo con sus necesidades.
 
 *Directivas de configuración relevantes:*
 - `general` -> `allow_gethostbyaddr_lookup`
@@ -2087,7 +2087,7 @@ Si usa funciones o módulos destinados a trabajar con nombres de host (como el "
 
 ##### 9.2.1 VERIFICACIÓN DEL MOTOR DE BÚSQUEDA Y REDES SOCIALES
 
-Cuando la verificación del motor de búsqueda está habilitada, CIDRAM intenta realizar "búsquedas DNS hacia adelante" para verificar si las solicitudes que afirman tener su origen en los motores de búsqueda son auténticas. Del mismo modo, cuando la verificación de redes sociales está habilitada, CIDRAM hace lo mismo para solicitudes aparentes de redes sociales. Para hacer esto, utiliza el servicio [Google DNS](https://dns.google.com/) para intentar resolver las direcciones IP de los nombres de host de estas solicitudes entrantes (en este proceso, los nombres de host de estas solicitudes entrantes se comparten con el servicio).
+Cuando la verificación del motor de búsqueda está habilitada, CIDRAM intenta realizar "búsquedas DNS hacia adelante" para verificar si las solicitudes que afirman tener su origen en los motores de búsqueda son auténticas. Del mismo modo, cuando la verificación de redes sociales está habilitada, CIDRAM hace lo mismo para solicitudes que aparentan proceder de redes sociales. Para hacer esto, utiliza el servicio [Google DNS](https://dns.google.com/) para intentar resolver las direcciones IP de los nombres de host de estas solicitudes entrantes (en este proceso, los nombres de host de estas solicitudes entrantes se comparten con el servicio).
 
 *Directivas de configuración relevantes:*
 - `verification` -> `other`
@@ -2096,13 +2096,13 @@ Cuando la verificación del motor de búsqueda está habilitada, CIDRAM intenta 
 
 ##### 9.2.2 CAPTCHA
 
-CIDRAM suporte CAPTCHA. Requieren claves API para funcionar correctamente. Están deshabilitados de forma predeterminada, pero se pueden habilitar configurando las claves API requeridas. Cuando están habilitado, la comunicación puede ocurrir entre el servicio y CIDRAM o el navegador del usuario. Esto puede implicar la comunicación de información como la dirección IP del usuario, el agente de usuario, el sistema operativo, y otros detalles disponibles para la solicitud.
+CIDRAM admite CAPTCHA. Estos requieren claves API para funcionar correctamente. Están deshabilitados de forma predeterminada, pero se pueden habilitar configurando las claves API necesarias. Cuando están habilitados, puede haber comunicación entre el servicio y CIDRAM o el navegador del usuario. Esto puede implicar la comunicación de información como la dirección IP del usuario, el agente de usuario, el sistema operativo y otros detalles disponibles de la solicitud.
 
 ##### 9.2.3 STOP FORUM SPAM
 
-[Stop Forum Spam](https://www.stopforumspam.com/) es un fantástico servicio gratuito que puede ayudar a proteger los foros, blogs, y sitios web de los spammers. Lo hace al proporcionar una base de datos de spammers conocidos, y una API que se puede aprovechar para verificar si una dirección IP, nombre de usuario, o dirección de correo electrónico aparece en su base de datos.
+[Stop Forum Spam](https://www.stopforumspam.com/) es un fantástico servicio gratuito que puede ayudar a proteger foros, blogs y sitios web de los spammers. Lo hace proporcionando una base de datos de spammers conocidos y una API que se puede aprovechar para comprobar si una dirección IP, un nombre de usuario o una dirección de correo electrónico figura en su base de datos.
 
-CIDRAM proporciona un módulo opcional que aprovecha esta API para verificar si la dirección IP de las solicitudes entrantes pertenece a un sospechoso de spammer. Cuando el módulo está instalado y activado, las direcciones IP del usuario se pueden compartir con el servicio de acuerdo con la configuración y el propósito previsto del módulo.
+CIDRAM proporciona un módulo opcional que aprovecha esta API para verificar si la dirección IP de las solicitudes entrantes pertenece a un presunto spammer. Cuando el módulo está instalado y activado, las direcciones IP del usuario se pueden compartir con el servicio de acuerdo con la configuración y el propósito previsto del módulo.
 
 ##### 9.2.4 ABUSEIPDB
 
@@ -2118,20 +2118,20 @@ CIDRAM proporciona un módulo opcional para bloquear direcciones IP abusivas uti
 
 #### 9.3 REGISTRO DE DATOS
 
-El registro de datos es una parte importante de CIDRAM por varias razones. Puede ser difícil diagnosticar y resolver falsos positivos cuando los eventos de bloqueo que los causan no se registran. Sin registrar eventos de bloques, puede ser difícil determinar con exactitud qué tan eficiente es el CIDRAM en un contexto particular, y puede ser difícil determinar dónde se encuentran sus deficiencias, y qué cambios pueden requerirse en su configuración o firmas en consecuencia, para que continúe funcionando según lo previsto. En todo caso, el registro de datos puede no ser deseable para todos los usuarios, y sigue siendo totalmente opcional. En CIDRAM, el registro de datos está deshabilitado de forma predeterminada. Para habilitarlo, CIDRAM debe configurarse en consecuencia.
+El registro de datos es una parte importante de CIDRAM por varias razones. Puede ser difícil diagnosticar y resolver falsos positivos cuando los eventos de bloqueo que los causan no se registran. Sin registrar los eventos de bloqueo, puede ser difícil determinar con exactitud qué tan eficaz es CIDRAM en un contexto particular, dónde se encuentran sus deficiencias y qué cambios pueden requerirse en su configuración o sus firmas para que siga funcionando según lo previsto. Sin embargo, el registro de datos puede no ser deseable para todos los usuarios y sigue siendo totalmente opcional. En CIDRAM, el registro de datos está deshabilitado de forma predeterminada. Para habilitarlo, CIDRAM debe configurarse en consecuencia.
 
-Además, si el registro de datos es legalmente permisible, y en la medida en que sea legalmente permisible (por ejemplo, los tipos de información que pueden registrarse, por cuánto tiempo, y en qué circunstancias), puede variar, dependiendo de la jurisdicción y del contexto donde se implemente el CIDRAM (por ejemplo, ya sea que esté operando como individuo, como una entidad corporativa, y sea comercial o no comercial). Por lo tanto, puede serle útil leer atentamente esta sección.
+Además, la licitud del registro de datos y su alcance (por ejemplo, los tipos de información que pueden registrarse, por cuánto tiempo y en qué circunstancias) pueden variar según la jurisdicción y el contexto en que se implemente CIDRAM (por ejemplo, si opera como individuo o como entidad corporativa, y si lo hace con fines comerciales o no comerciales). Por lo tanto, puede serle útil leer atentamente esta sección.
 
 Existen varios tipos de registro que CIDRAM puede realizar. Los diferentes tipos de registro implican diferentes tipos de información, por diferentes razones.
 
-##### 9.3.0 EVENTOS DE BLOQUE
+##### 9.3.0 EVENTOS DE BLOQUEO
 
-El tipo principal de registro que CIDRAM puede realizar se relaciona con "eventos de bloque". Este tipo de registro se relaciona con cuándo CIDRAM bloquea una solicitud, y se puede proporcionar en tres formatos diferentes:
+El tipo principal de registro que CIDRAM puede realizar se relaciona con "eventos de bloqueo". Este tipo de registro se produce cuando CIDRAM bloquea una solicitud y puede presentarse en tres formatos diferentes:
 - Archivos de registro legibles por humanos.
 - Archivos de registro de estilo Apache.
 - Archivos de registro serializados.
 
-Un evento de bloque, conectado a un archivo de registro legible por humanos, normalmente se ve así (como un ejemplo):
+Un evento de bloqueo, registrado en un archivo de registro legible por humanos, normalmente se ve así (como un ejemplo):
 
 ```
 ID: 1234
@@ -2147,23 +2147,23 @@ Reconstruida URI: https://your-site.tld/index.php
 Estado CAPTCHA: Activado.
 ```
 
-Ese mismo evento de bloque, conectado a un archivo de registro de estilo Apache, se vería así:
+Ese mismo evento de bloqueo, registrado en un archivo de registro de estilo Apache, se vería así:
 
 ```
 x.x.x.x - - [Day, dd Mon 20xx hh:ii:ss +0000] "GET /index.php HTTP/1.1" 200 xxxx "-" "Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.181 Safari/537.36"
 ```
 
-Un evento de bloque registrado generalmente incluye la siguiente información:
-- Un número de ID que hace referencia al evento de bloque.
+Un evento de bloqueo registrado generalmente incluye la siguiente información:
+- Un número de ID que hace referencia al evento de bloqueo.
 - La versión de CIDRAM actualmente en uso.
 - La fecha y la hora en que ocurrió el evento de bloqueo.
 - La dirección IP de la solicitud bloqueada.
 - El nombre de host de la dirección IP de la solicitud bloqueada (cuando esté disponible).
 - El número de firmas activadas por la solicitud.
 - Referencias a las firmas activadas.
-- Las referencias a los motivos del evento de bloque y algunos básicos, relacionados con la información de depuración.
+- Referencias a los motivos del evento de bloqueo y cierta información básica de depuración relacionada.
 - El agente de usuario de la solicitud bloqueada (cómo se identificó la entidad solicitante a la solicitud).
-- Una reconstrucción del identificador para el recurso solicitado originalmente.
+- Una reconstrucción del identificador del recurso solicitado originalmente.
 - El estado CAPTCHA para la solicitud actual (cuando sea relevante).
 
 *Las directivas de configuración responsables de este tipo de registro y de cada uno de los tres formatos disponibles son:*
@@ -2175,37 +2175,37 @@ Cuando estas directivas se dejan vacías, este tipo de registro permanecerá des
 
 ##### 9.3.1 REGISTROS DE CAPTCHA
 
-Este tipo de registro se relaciona específicamente con instancias CAPTCHA, y ocurre solo cuando un usuario intenta completar una instancia de CAPTCHA.
+Este tipo de registro se relaciona específicamente con instancias de CAPTCHA y ocurre solo cuando un usuario intenta completar una instancia de CAPTCHA.
 
-Una entrada de registros de CAPTCHA contiene la dirección IP del usuario que intenta completar una instancia de CAPTCHA, la fecha y la hora en que se produjo el intento, y el estado CAPTCHA. Una entrada de registros de CAPTCHA generalmente se ve así (como un ejemplo):
+Una entrada del registro de CAPTCHA contiene la dirección IP del usuario que intenta completar una instancia de CAPTCHA, la fecha y la hora en que se produjo el intento, y el estado de CAPTCHA. Una entrada del registro de CAPTCHA suele verse así (como un ejemplo):
 
 ```
 Dirección IP: x.x.x.x - Fecha/Hora: Day, dd Mon 20xx hh:ii:ss +0000 - Estado CAPTCHA: ¡Éxito!
 ```
 
-*La directiva de configuración responsable del registros de CAPTCHA es:*
+*La directiva de configuración responsable del registro de CAPTCHA es:*
 - `captcha` -> `log`
 
 ##### 9.3.2 REGISTROS DE FRONT-END
 
-Este tipo de registro relaciona los intentos de inicio de sesión del front-end, y ocurre solo cuando un usuario intenta iniciar sesión en el front-end (suponiendo que el acceso al front-end esté habilitado).
+Este tipo de registro se relaciona con los intentos de inicio de sesión del front-end y ocurre solo cuando un usuario intenta iniciar sesión en el front-end (suponiendo que el acceso al front-end esté habilitado).
 
-Una entrada de registro en el front-end contiene la dirección IP del usuario que intenta iniciar sesión, la fecha y la hora en que se produjo el intento, y los resultados del intento (inicio de sesión exitoso o fallido). Una entrada de registro del front-end generalmente se ve así (como un ejemplo):
+Una entrada del registro del front-end contiene la dirección IP del usuario que intenta iniciar sesión, la fecha y la hora en que se produjo el intento, y los resultados del intento (inicio de sesión exitoso o fallido). Una entrada de registro del front-end generalmente se ve así (como un ejemplo):
 
 ```
 x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Conectado.
 ```
 
-*La directiva de configuración responsable del inicio de sesión es:*
+*La directiva de configuración responsable del registro de inicio de sesión del front-end es:*
 - `frontend` -> `frontend_log`
 
 ##### 9.3.3 ROTACIÓN DE REGISTROS
 
-Es posible que desee purgar los registros después de un período de tiempo, o posible la ley lo requiera (es decir, la cantidad de tiempo que está legalmente permitido para conservar los registros puede estar limitada por la ley). Puede lograr esto incluyendo marcadores de fecha/hora en los nombres de sus archivos de registro según lo especificado por la configuración de su paquete (por ejemplo, `{yyyy}-{mm}-{dd}.log`), y luego habilitar la rotación de registros (la rotación de registros le permite realizar alguna acción en los archivos de registro cuando se exceden los límites especificados).
+Es posible que desee purgar los registros transcurrido cierto tiempo, o que la ley se lo exija (es decir, el tiempo durante el cual se permite legalmente conservar los registros puede estar limitado por ley). Puede lograrlo incluyendo marcadores de fecha/hora en los nombres de sus archivos de registro, según lo especificado en la configuración del paquete (por ejemplo, `{yyyy}-{mm}-{dd}.log`), y luego habilitar la rotación de registros (la rotación de registros le permite realizar alguna acción en los archivos de registro cuando se exceden los límites especificados).
 
-Por ejemplo: Si se me exigiera legalmente que borrara los registros después de 30 días, podría especificar `{dd}.log` en los nombres de mis archivos de registro (`{dd}` representa días), establecer el valor de `log_rotation_limit` en 30, y establecer el valor de `log_rotation_action` en `Delete`.
+Por ejemplo: si se me exigiera legalmente borrar los registros después de 30 días, podría especificar `{dd}.log` en los nombres de mis archivos de registro (`{dd}` representa días), establecer el valor de `log_rotation_limit` en 30, y establecer el valor de `log_rotation_action` en `Delete`.
 
-Por el contrario, si está obligado a conservar registros por un período prolongado de tiempo, puede no utilizar la rotación de registros, o puede establecer el valor de `log_rotation_action` en `Archive`, para comprimir archivos de registro, lo que reduce la cantidad total de espacio en disco que ocupan.
+Por el contrario, si está obligado a conservar registros durante un período prolongado, puede no utilizar la rotación de registros o establecer el valor de `log_rotation_action` en `Archive`, para comprimir los archivos de registro, lo que reduce el espacio total en disco que ocupan.
 
 *Directivas de configuración relevantes:*
 - `logging` -> `log_rotation_action`
@@ -2213,58 +2213,58 @@ Por el contrario, si está obligado a conservar registros por un período prolon
 
 ##### 9.3.4 TRUNCAMIENTO DE REGISTROS
 
-También es posible truncar archivos de registro individuales cuando exceden un cierto tamaño, si esto es algo que podría necesitar o querer hacer.
+También es posible truncar archivos de registro individuales cuando superan un tamaño determinado, si lo necesita o lo desea.
 
 *Directivas de configuración relevantes:*
 - `logging` -> `truncate`
 
 ##### 9.3.5 SEUDONIMIZACIÓN DE DIRECCIONES IP
 
-Primeramente, si no está familiarizado con el término, "seudonimización" se refiere al procesamiento de datos personales como tal que ya no se puede identificar a ningún sujeto de datos específico sin información adicional, y siempre que dicha información adicional se mantenga por separado y esté sujeta a medidas técnicas y organizativas para garantizar que los datos personales no puedan identificarse a ninguna persona física.
+En primer lugar, si no está familiarizado con el término, "seudonimización" se refiere al tratamiento de datos personales de tal manera que ya no puedan atribuirse a un interesado específico sin utilizar información adicional, siempre que dicha información adicional figure por separado y esté sujeta a medidas técnicas y organizativas destinadas a garantizar que los datos personales no se atribuyan a una persona física identificada o identificable.
 
 Los siguientes recursos pueden ayudar a explicarlo con más detalle:
 - [[confilegal.com] La importancia del seudonimización en el nuevo Reglamento de Protección de Datos](https://confilegal.com/20170129-la-importancia-del-seudonimizacion-en-el-nuevo-reglamento-de-proteccion-de-datos/)
 - [[forlopd.es] ¿Cómo me protege la seudonimización?](https://www.forlopd.es/web/blog/index.php/seudonimizacion-y-proteccion-de-datos/)
 - [[Wikipedia] Seudonimización](https://es.wikipedia.org/wiki/Seudonimizaci%C3%B3n)
 
-En algunas circunstancias, se le puede ser legalmente requerido anonimizar o seudonimizar cualquier PII recopilada, procesada, o almacenada. Aunque este concepto ha existe desde hace bastante tiempo, GDPR/DSGVO menciona especialmente, y específicamente alienta "seudonimización".
+En algunas circunstancias, se le puede exigir legalmente anonimizar o seudonimizar cualquier PII recopilada, tratada o almacenada. Aunque este concepto existe desde hace bastante tiempo, el GDPR/DSGVO menciona expresamente la "seudonimización" y la fomenta de manera específica.
 
-CIDRAM es capaz de seudonimizar las direcciones IP cuando las registra, si es algo que podría necesitar o querer hacer. Cuando CIDRAM seudonimizar de direcciones IP, cuando se registra, el octeto final de las direcciones IPv4, y todo lo que ocurre después de la segunda parte de las direcciones IPv6 está representado por una "x" (redondeando efectivamente las direcciones IPv4 a la dirección inicial de la 24 subred en la que tienen en cuenta, y las direcciones IPv6 a la dirección inicial de la 32 subred en la que tienen en cuenta).
+CIDRAM puede seudonimizar las direcciones IP cuando las registra, si es algo que usted pueda necesitar o querer. Cuando CIDRAM seudonimiza las direcciones IP al registrarlas, el último octeto de las direcciones IPv4 y todo lo que sigue a la segunda parte de las direcciones IPv6 se representa con una "x" (lo que equivale, en la práctica, a redondear las direcciones IPv4 a la dirección inicial de la subred /24 en la que se incluyen, y las direcciones IPv6 a la dirección inicial de la subred /32 en la que se incluyen).
 
 *Nota: El proceso de seudonimización de las direcciones IP en CIDRAM no afecta la función de seguimiento de las direcciones IP en CIDRAM. Si esto es un problema para usted, puede ser mejor desactivar por completo el seguimiento de IP.*
 
 *Directivas de configuración relevantes:*
 - `legal` -> `pseudonymise_ip_addresses`
 
-##### 9.3.6 OMITIENDO INFORMACIÓN DE REGISTRO
+##### 9.3.6 OMISIÓN DE INFORMACIÓN DE REGISTRO
 
-Si desea ir un paso más allá al evitar que se registren por completo los tipos de información específicos, también es posible hacerlo. En la página de configuración, consulte la directiva de configuración `fields` para controlar qué campos aparecen en las entradas de registro y en la página "Acceso Denegado".
+Si desea ir un paso más allá evitando que se registren por completo ciertos tipos de información, también es posible hacerlo. En la página de configuración, consulte la directiva de configuración `fields` para controlar qué campos aparecen en las entradas de registro y en la página "Acceso Denegado".
 
 ![fields](https://raw.githubusercontent.com/CIDRAM/Docs/master/assets/fields.png)
 
-*Nota: No hay ninguna razón para seudonimizar direcciones IP al omitirlas de los registros por completo.*
+*Nota: No hay motivo para seudonimizar las direcciones IP si las omite por completo de los registros.*
 
 *Directivas de configuración relevantes:*
 - `general` -> `fields`
 
-##### 9.3.7 ESTADÍSTICA
+##### 9.3.7 ESTADÍSTICAS
 
-CIDRAM es opcionalmente capaz de rastrear estadísticas tales como el número total de eventos de bloque o instancias de CAPTCHA que han ocurrido desde algún punto particular en el tiempo. Esta característica está deshabilitada de manera predeterminada, pero se puede habilitar a través de la configuración del paquete. Esta característica solo rastrea el número total de eventos ocurridos, y no incluye ninguna información sobre eventos específicos (y por lo tanto, no debe considerarse como PII).
+Opcionalmente, CIDRAM puede rastrear estadísticas como el número total de eventos de bloqueo o de instancias de CAPTCHA ocurridos desde un momento determinado. Esta característica está deshabilitada de forma predeterminada, pero se puede habilitar a través de la configuración del paquete. Solo rastrea el número total de eventos ocurridos y no incluye ninguna información sobre eventos específicos (por lo que no debe considerarse PII).
 
 *Directivas de configuración relevantes:*
 - `general` -> `statistics`
 
-##### 9.3.8 ENCRIPTACIÓN
+##### 9.3.8 CIFRADO
 
-CIDRAM no encripta su caché ni ninguna información de registro. [Encriptación](https://es.wikipedia.org/wiki/Cifrado_(criptograf%C3%ADa)) del caché y del registro se puede introducir en el futuro, pero no hay planes actuales para esto. Si le preocupa que terceros no autorizados accedan a partes de CIDRAM que puedan contener PII o información confidencial, como su caché o registros, recomendaría que CIDRAM no se instale en una ubicación de acceso público (por ejemplo, instale CIDRAM fuera del directorio `public_html` o equivalente disponible para la mayoría de los servidores web estándar) y que los permisos apropiadamente restrictivos se apliquen para el directorio donde reside (en particular, para el directorio vault). Si eso no es suficiente para abordar sus inquietudes, configure CIDRAM de forma que los tipos de información que causen sus inquietudes no se recopilen o registrado en primer lugar (por ejemplo, a modo de deshabilitar el registro).
+CIDRAM no cifra su caché ni ninguna información de registro. El [cifrado](https://es.wikipedia.org/wiki/Cifrado_(criptograf%C3%ADa)) del caché y del registro podría introducirse en el futuro, pero actualmente no hay planes para ello. Si le preocupa que terceros no autorizados accedan a partes de CIDRAM que puedan contener PII o información confidencial, como su caché o registros, recomiendo no instalar CIDRAM en una ubicación de acceso público (por ejemplo, instálelo fuera del directorio `public_html` o equivalente, disponible en la mayoría de los servidores web estándar) y aplicar permisos adecuadamente restrictivos al directorio donde reside (en particular, al directorio vault). Si eso no basta para disipar sus inquietudes, configure CIDRAM de modo que los tipos de información que le preocupan no se recopilen ni se registren en primer lugar (por ejemplo, deshabilitando el registro).
 
 #### 9.4 COOKIES
 
-CIDRAM establece [cookies](https://es.wikipedia.org/wiki/Cookie_(inform%C3%A1tica)) en dos puntos en su base de código. El primer punto, dependiendo de cómo se haya configurado `lockto`, CIDRAM puede establecer una cookie para recordar cuándo un usuario ha completado un CAPTCHA. El segundo punto, cuando un usuario ha iniciado una sesión en el front-end, CIDRAM establece una cookie para poder recordar al usuario para solicitudes posteriores (es decir, las cookies se usan para autenticar al usuario en una sesión).
+CIDRAM establece [cookies](https://es.wikipedia.org/wiki/Cookie_(inform%C3%A1tica)) en dos puntos de su base de código. En el primero, dependiendo de cómo esté configurado `lockto`, CIDRAM puede establecer una cookie para recordar cuándo un usuario ha completado un CAPTCHA. En el segundo, cuando un usuario inicia sesión en el front-end, CIDRAM establece una cookie para poder recordar al usuario en solicitudes posteriores (es decir, las cookies se usan para autenticar al usuario en una sesión).
 
-En ambos casos, las advertencias de cookies se muestran prominentemente (cuando sea aplicable), advirtiendo al usuario que las cookies se establecerán si participan en las acciones pertinentes. Las cookies no se establecen en ningún otro punto en la base de código.
+En ambos casos, las advertencias de cookies se muestran de forma destacada (cuando sea aplicable), advirtiendo al usuario que se establecerán cookies si realiza las acciones pertinentes. Las cookies no se establecen en ningún otro punto de la base de código.
 
-*Nota: Las API CAPTCHA "invisibles" pueden ser incompatibles con las leyes de cookies en algunas jurisdicciones, y debería ser evitada por cualquier sitio web sujeto a dichas leyes. Optar por utilizar las otras API proporcionadas, o simplemente deshabilitar CAPTCHA por completo, puede ser preferible.*
+*Nota: Las API CAPTCHA "invisibles" pueden ser incompatibles con las leyes de cookies en algunas jurisdicciones, y deberían evitarse en cualquier sitio web sujeto a dichas leyes. Optar por utilizar las otras API proporcionadas, o simplemente deshabilitar CAPTCHA por completo, puede ser preferible.*
 
 *Directivas de configuración relevantes:*
 - `captcha` -> `lockto`
@@ -2272,31 +2272,31 @@ En ambos casos, las advertencias de cookies se muestran prominentemente (cuando 
 
 #### 9.5 MARKETING Y PUBLICIDAD
 
-CIDRAM no recopila ni procesa ninguna información con fines comerciales o publicitarios, y tampoco vende ni obtiene ganancias de ninguna información recopilada o registrada. CIDRAM no es una empresa comercial, ni está relacionada con ningún interés comercial, por lo que hacer estas cosas no tendría ningún sentido. Este ha sido el caso desde el comienzo del proyecto, y sigue siendo el caso hoy en día. Además, hacer estas cosas sería contraproducente para el espíritu y el propósito del proyecto como un todo, y mientras continúe manteniendo el proyecto, nunca sucederá.
+CIDRAM no recopila ni procesa ninguna información con fines comerciales o publicitarios, ni vende ni obtiene beneficios de ninguna información recopilada o registrada. CIDRAM no es una empresa comercial, ni está relacionada con ningún interés comercial, por lo que hacer estas cosas no tendría ningún sentido. Este ha sido el caso desde el comienzo del proyecto, y sigue siendo el caso hoy en día. Además, hacer estas cosas sería contrario al espíritu y al propósito del proyecto en su conjunto y, mientras yo siga manteniéndolo, nunca sucederá.
 
 #### 9.6 POLÍTICA DE PRIVACIDAD
 
 En algunas circunstancias, se le puede exigir legalmente que muestre claramente un enlace a su política de privacidad en todas las páginas y secciones de su sitio web. Esto puede ser importante como un medio para garantizar que los usuarios estén bien informados sobre sus prácticas de privacidad exactas, los tipos de información personal que recopila y cómo piensa utilizarla. Para poder incluir un enlace en la página "Acceso Denegado" de CIDRAM, se proporciona una directiva de configuración para especificar la URL de su política de privacidad.
 
-*Nota: Se recomienda encarecidamente que su página de política de privacidad no quede detrás de la protección de CIDRAM. Si CIDRAM protege su página de política de privacidad, y un usuario bloqueado por CIDRAM hace clic en el enlace a su política de privacidad, se volverá a bloquear y no podrá ver su política de privacidad. Idealmente, debe enlace a una copia estática de su política de privacidad, como una página HTML, o un archivo de texto sin formato que no esté protegido por CIDRAM.*
+*Nota: Se recomienda encarecidamente que su página de política de privacidad no quede detrás de la protección de CIDRAM. Si CIDRAM protege su página de política de privacidad, y un usuario bloqueado por CIDRAM hace clic en el enlace a su política de privacidad, volverá a ser bloqueado y no podrá ver su política de privacidad. Idealmente, debería enlazar a una copia estática de su política de privacidad, como una página HTML, o un archivo de texto sin formato que no esté protegido por CIDRAM.*
 
 *Directivas de configuración relevantes:*
 - `legal` -> `privacy_policy`
 
 #### 9.7 GDPR/DSGVO
 
-El Reglamento General de Protección de Datos (GDPR) es un reglamento de la Unión Europea, que entra en vigor el 25 Mayo de 2018. El objetivo principal de la regulación es dar control a los ciudadanos y residentes de la UE con respecto a sus propios datos personales, y unificar la regulación dentro de la UE con respecto a la privacidad y los datos personales.
+El Reglamento General de Protección de Datos (GDPR) es un reglamento de la Unión Europea, que entró en vigor el 25 de mayo de 2018. El objetivo principal de la regulación es dar control a los ciudadanos y residentes de la UE con respecto a sus propios datos personales, y unificar la regulación dentro de la UE con respecto a la privacidad y los datos personales.
 
-El reglamento contiene disposiciones específicas relativas al procesamiento de [información de identificación personal](https://es.wikipedia.org/wiki/Informaci%C3%B3n_personal) de cualquier "sujeto de datos" (cualquier persona física identificada o identificable) de la UE o dentro de ella. Para cumplir con la regulación, las "empresas" (según lo definido por la regulación) y cualquier sistema y proceso relevante deben implementar "privacidad por diseño" como estándar, debe usar la configuración de privacidad más alta posible, debe implementar las salvaguardas necesarias para cualquier información almacenada o procesada (incluyendo, pero no limitado a, la implementación de seudonimización o anonimización completa de datos), debe declarar clara e inequívocamente los tipos de datos que recopilan, cómo lo procesan, por qué motivos, por cuánto tiempo lo retienen, y si comparten estos datos con terceros, los tipos de datos compartidos con terceros, cómo, por qué, y así sucesivamente.
+El reglamento contiene disposiciones específicas relativas al procesamiento de [información de identificación personal](https://es.wikipedia.org/wiki/Informaci%C3%B3n_personal) de cualquier "sujeto de datos" (cualquier persona física identificada o identificable) de la UE o dentro de ella. Para cumplir con la regulación, las "empresas" (según lo definido por la regulación) y cualquier sistema y proceso relevante deben implementar "privacidad por diseño" como estándar, deben usar la configuración de privacidad más alta posible, deben implementar las salvaguardas necesarias para cualquier información almacenada o procesada (incluyendo, pero no limitado a, la implementación de seudonimización o anonimización completa de datos), deben declarar clara e inequívocamente los tipos de datos que recopilan, cómo los procesan, por qué motivos, por cuánto tiempo los conservan y si comparten estos datos con terceros, los tipos de datos compartidos con terceros, cómo, por qué, y así sucesivamente.
 
 Los datos no pueden procesarse a menos que haya una base legal para hacerlo, según lo definido por la regulación. Generalmente, esto significa que para procesar los datos de un sujeto de datos de manera legal, debe hacerse de conformidad con las obligaciones legales, o solo después de que se haya obtenido el consentimiento explícito, bien informado e inequívoco del sujeto de los datos.
 
-Debido a que algunos aspectos de la regulación pueden evolucionar en el tiempo, para evitar la propagación de información desactualizada, puede ser mejor aprender sobre la regulación desde una fuente autorizada, en lugar de simplemente incluir la información relevante aquí en la documentación del paquete (que puede con el tiempo se volverá obsoleto a medida que la regulación evolucione).
+Debido a que algunos aspectos de la regulación pueden evolucionar en el tiempo, para evitar la propagación de información desactualizada, puede ser mejor aprender sobre la regulación desde una fuente autorizada, en lugar de simplemente incluir la información relevante aquí en la documentación del paquete (que puede quedar obsoleta con el tiempo, a medida que evolucione la regulación).
 
-[EUR-Lex](https://eur-lex.europa.eu/) (una parte del sitio web oficial de la Unión Europea que proporciona información sobre la legislación de la UE) proporciona amplia información sobre GDPR/DSGVO, disponible en 24 idiomas diferentes (al momento de escribir esto), y disponible para su descarga en formato PDF. Definitivamente recomendaría leer la información que proporcionan, para aprender más sobre GDPR/DSGVO:
+[EUR-Lex](https://eur-lex.europa.eu/) (una parte del sitio web oficial de la Unión Europea que proporciona información sobre la legislación de la UE) proporciona amplia información sobre GDPR/DSGVO, disponible en 24 idiomas diferentes (al momento de escribir esto), y disponible para su descarga en formato PDF. Recomiendo encarecidamente leer la información que proporcionan, para aprender más sobre GDPR/DSGVO:
 - [REGLAMENTO (UE) 2016/679 DEL PARLAMENTO EUROPEO Y DEL CONSEJO](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=celex:32016R0679)
 
-Alternativamente, hay una breve descripción (no autoritativa) de GDPR/DSGVO disponible en Wikipedia:
+Alternativamente, hay una breve descripción (no oficial) de GDPR/DSGVO disponible en Wikipedia:
 - [Reglamento General de Protección de Datos](https://es.wikipedia.org/wiki/Reglamento_General_de_Protecci%C3%B3n_de_Datos)
 
 ---
@@ -2306,45 +2306,45 @@ Alternativamente, hay una breve descripción (no autoritativa) de GDPR/DSGVO dis
 
 #### 10.0 Actualización a CIDRAM v3
 
-Existen diferencias significativas entre v3 y las versiones principales anteriores. Es importante destacar que la forma en que funcionan los puntos de entrada, la forma en que se estructuran los módulos, y la forma en que funciona el actualizador para v3 es diferente a la forma en que funcionaban esas cosas para las versiones principales anteriores. Debido a estas diferencias, la mejor manera de actualizar a v3 desde versiones principales anteriores sería realizar una instalación nueva.
+Existen diferencias significativas entre v3 y las versiones principales anteriores. Cabe destacar que la forma en que funcionan los puntos de entrada, la forma en que se estructuran los módulos y la forma en que funciona el actualizador en v3 son distintas de las de las versiones principales anteriores. Debido a estas diferencias, la mejor manera de actualizar a v3 desde versiones principales anteriores sería realizar una instalación nueva.
 
 Si desea conservar su configuración y sus reglas auxiliares, antes de comenzar el proceso de actualización, vaya a la página de copia de seguridad del front-end. Desde allí, se pueden exportar las reglas auxiliares y de configuración. La exportación hará que se descargue un archivo. Después de actualizar a la nueva versión principal, ese archivo se puede usar para importar los datos exportados previamente a la instalación.
 
-Debido a los cambios en la forma en que se estructuran los módulos, los módulos destinados a las versiones principales anteriores deberán reescribirse para que funcionen correctamente para v3. La migración directa no funcionará. Lo mismo es cierto para los eventos.
+Debido a los cambios en la forma en que se estructuran los módulos, los módulos destinados a las versiones principales anteriores deberán reescribirse para que funcionen correctamente para v3. La migración directa no funcionará. Lo mismo ocurre con los eventos.
 
-La forma en que se estructuran los archivos de firmas no ha cambiado, por lo que los archivos de firmas destinados a las versiones principales anteriores se pueden migrar directamente a v3 sin que se anticipen problemas.
+La forma en que se estructuran los archivos de firmas no ha cambiado, por lo que los archivos de firmas destinados a las versiones principales anteriores se pueden migrar directamente a v3 sin que se prevean problemas.
 
-Los módulos, archivos de firma, y eventos tienen cada uno sus propios directorios dedicados, lo cual es una nueva adición desde v3 (entonces, para v3, cada uno iría a sus respectivos directorios dedicados, en lugar de a la raíz de la vault).
+Los módulos, los archivos de firmas y los eventos tienen cada uno su propio directorio dedicado, algo nuevo desde v3 (así, en v3, cada uno iría a su directorio dedicado, en lugar de a la raíz de la vault).
 
-Algunos de los archivos de firma, módulos, y listas de bloqueo disponibles públicamente para versiones principales anteriores han quedado obsoletos, por lo que no todo estará disponible para v3. En la mayoría de los casos, no serán necesarios de todos modos, debido a las nuevas características y funciones principales agregadas desde v3.
+Algunos de los archivos de firmas, módulos y listas de bloqueo disponibles públicamente para versiones principales anteriores han quedado obsoletos, por lo que no todo estará disponible para v3. En la mayoría de los casos, de todos modos no serán necesarios, debido a las nuevas características y funciones principales agregadas en v3.
 
-Hay algunos cambios sutiles en la forma en que se estructuran las reglas auxiliares, y hay cambios en la configuración, pero si usa la función de importación/exportación en la página de copia de seguridad del front-end, no necesitará volver a escribir, ajustar, o recrear manualmente nada. Al importar, CIDRAM sabe lo que se necesita y lo manejará automáticamente.
+Hay algunos cambios sutiles en la forma en que se estructuran las reglas auxiliares, y hay cambios en la configuración, pero si usa la función de importación/exportación en la página de copia de seguridad del front-end, no necesitará volver a escribir, ajustar ni recrear manualmente nada. Al importar, CIDRAM sabe qué se necesita y lo gestionará automáticamente.
 
-Para obtener una lista de los cambios introducidos por la v3 (por ejemplo, características agregadas, características eliminadas, etc), consulte el [registro de cambios de la v3](https://github.com/CIDRAM/CIDRAM/blob/v3/Changelog.md#v300).
+Para obtener una lista de los cambios introducidos por la v3 (por ejemplo, características agregadas, características eliminadas, etc.), consulte el [registro de cambios de la v3](https://github.com/CIDRAM/CIDRAM/blob/v3/Changelog.md#v300).
 
 #### 10.1 Actualización a CIDRAM v4 desde una versión anterior a CIDRAM v3
 
-Consulte lo anterior: Se recomienda una nueva instalación.
+Consulte lo anterior: se recomienda una instalación nueva.
 
 #### 10.2 Actualización a CIDRAM v4 desde CIDRAM v3
 
 1. En primer lugar, vaya a la página de actualizaciones del front-end y, si hay actualizaciones disponibles, asegúrese de instalarlas todas. Esto garantiza que cualquier código escrito más recientemente que pueda ser necesario para actualizar versiones principales correctamente estará disponible para el actualizador, y también ayuda a reducir la cantidad de trabajo que el actualizador necesitará hacer cuando actualice versiones principales más adelante.
 
-2. Vaya a la página de configuración del front-end y busque __`frontend➡remotes`__. En la lista, donde veas `/v3/`, cámbiala a `/v4/`. Haga clic en actualizar para guardar su configuración. Este cambio le indica al actualizador que seleccione la versión principal deseada cuando busque actualizaciones.
+2. Vaya a la página de configuración del front-end y busque __`frontend➡remotes`__. En la lista, donde vea `/v3/`, cámbiela por `/v4/`. Haga clic en actualizar para guardar su configuración. Este cambio le indica al actualizador que seleccione la versión principal deseada cuando busque actualizaciones.
 
-3. Vaya a la página de copia de seguridad del front-end. Seleccione exportar, marque las casillas de verificación para configuración, para estadísticas, y para reglas auxiliares, y luego presione OK para descargar una copia de seguridad. Se han realizado algunos cambios. Por ejemplo, se ha eliminado la acción "no registrar" de las reglas auxiliares (se puede usar la opción "suprimir registro" para lograr lo mismo). Necesitará importar esta copia de seguridad nuevamente a CIDRAM después de la actualización.
+3. Vaya a la página de copia de seguridad del front-end. Seleccione exportar, marque las casillas de verificación de configuración, estadísticas y reglas auxiliares, y luego presione OK para descargar una copia de seguridad. Se han realizado algunos cambios. Por ejemplo, se ha eliminado la acción "no registrar" de las reglas auxiliares (se puede usar la opción "suprimir registro" para lograr lo mismo). Necesitará importar esta copia de seguridad nuevamente a CIDRAM después de la actualización.
 
-4. Vaya a la página de actualizaciones del front-end. Ahora deberían aparecer las actualizaciones para la nueva versión principal. Para evitar tiempos de espera, antes de actualizar todo, primero intente actualizar solo el core CIDRAM o el front-end CIDRAM (ya que ambos son dependencias mutuas entre sí, actualizar uno debería actualizar ambos automáticamente de todos modos). Como la estructura de la página y el estilo CSS para el front-end han cambiado significativamente entre las versiones principales, inicialmente puede parecer roto después de la actualización; no es así. Vaya a cualquier otra página front-end y presione Ctrl+F5 para intentar realizar una actualización completa (es decir, una actualización mediante la cual el navegador obtiene una copia nueva del estilo CSS y otros periféricos en lugar de confiar en su caché). La estructura de la página y el estilo CSS deberían entonces aparecer correctamente. Si no es así, intenta borrar el caché de tu navegador.
+4. Vaya a la página de actualizaciones del front-end. Ahora deberían aparecer las actualizaciones para la nueva versión principal. Para evitar tiempos de espera, antes de actualizar todo, primero intente actualizar solo el core CIDRAM o el front-end CIDRAM (ya que ambos son dependencias mutuas entre sí, actualizar uno debería actualizar ambos automáticamente de todos modos). Como la estructura de la página y el estilo CSS para el front-end han cambiado significativamente entre las versiones principales, el front-end puede parecer roto al principio después de la actualización; no lo está. Vaya a cualquier otra página del front-end y presione Ctrl+F5 para intentar realizar una recarga completa (es decir, una recarga en la que el navegador obtiene una copia nueva del estilo CSS y de otros recursos en lugar de confiar en su caché). La estructura de la página y el estilo CSS deberían entonces aparecer correctamente. Si no es así, intente borrar el caché de su navegador.
 
-5. Ahora que se han actualizado el core y el front-end, y la estructura de la página y el estilo CSS aparecen correctamente, puedes actualizar todo lo demás. Vaya a la página de actualizaciones del front-end y, si ve el botón en la parte superior de la página, haga clic en actualizar todo.
+5. Ahora que se han actualizado el core y el front-end, y la estructura de la página y el estilo CSS aparecen correctamente, puede actualizar todo lo demás. Vaya a la página de actualizaciones del front-end y, si ve el botón en la parte superior de la página, haga clic en actualizar todo.
 
-6. Para garantizar que no haya ninguna actualización incorrecta persistente, ya sea pasada o presente, ni ningún archivo dañado en la instalación, y para garantizar que todo esté como debería estar, haga clic en reparar todo. Muy raramente debería convertirse en un problema real, pero es mejor ir a lo seguro.
+6. Para asegurarse de que no persista ninguna actualización incorrecta, pasada o presente, ni haya archivos dañados en la instalación, y de que todo esté como debe, haga clic en reparar todo. Muy raramente debería llegar a ser un problema real, pero es mejor ir a lo seguro.
 
-7. Vaya a la página de copia de seguridad del front-end. Seleccione importar, marque las casillas de verificación para configuración, para estadísticas, y para reglas auxiliares, haga clic en el botón para seleccionar un archivo, localice y seleccione la copia de seguridad que descargó anteriormente, y presione OK para importar esa copia de seguridad. CIDRAM realizará automáticamente cualquier ajuste necesario para adaptarse a los cambios.
+7. Vaya a la página de copia de seguridad del front-end. Seleccione importar, marque las casillas de verificación de configuración, estadísticas y reglas auxiliares, haga clic en el botón para seleccionar un archivo, localice y seleccione la copia de seguridad que descargó anteriormente, y presione OK para importar esa copia de seguridad. CIDRAM realizará automáticamente cualquier ajuste necesario para adaptarse a los cambios.
 
-8. Ahora que ha actualizado con éxito las versiones principales, es posible que desee explorar brevemente la página de configuración del front-end debido a los cambios introducidos por la nueva versión principal (por ejemplo, para las características recientemente introducidas). Dejando esto de lado, ya has completado la actualización. La nueva versión principal no introduce ningún cambio en los archivos de firma, módulos, o eventos, por lo que no necesita preocuparse por eso al actualizar.
+8. Ahora que ha actualizado con éxito las versiones principales, es posible que desee explorar brevemente la página de configuración del front-end debido a los cambios introducidos por la nueva versión principal (por ejemplo, para las características recientemente introducidas). Aparte de esto, ya ha completado la actualización. La nueva versión principal no introduce cambios en los archivos de firmas, módulos ni eventos, así que no tiene que preocuparse por eso al actualizar.
 
-Para obtener una lista de los cambios introducidos por la v4 (por ejemplo, características agregadas, características eliminadas, etc), consulte el [registro de cambios de la v4](https://github.com/CIDRAM/CIDRAM/blob/v4/Changelog.md#v400).
+Para obtener una lista de los cambios introducidos por la v4 (por ejemplo, características agregadas, características eliminadas, etc.), consulte el [registro de cambios de la v4](https://github.com/CIDRAM/CIDRAM/blob/v4/Changelog.md#v400).
 
 ---
 
