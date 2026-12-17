@@ -62,7 +62,6 @@ The English version of the documentation is the original, authoritative source. 
 *Progress (line removed when done):*
 - readme.ar.md
 - readme.id.md
-- readme.it.md
 - readme.ja.md
 - readme.ko.md
 - readme.pt.md
