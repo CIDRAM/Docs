@@ -46,7 +46,7 @@ Este documento y varias traducciones del mismo se pueden encontrar aquí:
 
 En primer lugar, necesitará una copia nueva de CIDRAM para trabajar. Puede descargar la última versión de CIDRAM desde el repositorio [CIDRAM/CIDRAM](https://github.com/CIDRAM/CIDRAM). Específicamente, necesitará una copia nueva del directorio "vault" (todo lo que esté fuera del directorio "vault" y su contenido se puede eliminar o descartar sin preocupaciones).
 
-Antes de v3, era necesario instalar CIDRAM en algún lugar dentro de su raíz pública para poder acceder al front-end de CIDRAM. Sin embargo, a partir de v3 eso ya no es necesario y, para maximizar la seguridad y evitar el acceso no autorizado a CIDRAM y sus archivos, se recomienda instalar CIDRAM *fuera* de su raíz pública. No importa exactamente dónde instale CIDRAM, siempre que sea un lugar accesible para PHP, razonablemente seguro y con el que esté satisfecho. Tampoco es necesario mantener el nombre del directorio "vault", por lo que puede renombrarlo como prefiera (pero, por comodidad, la documentación continuará refiriéndose a él como el directorio "vault").
+Antes de v3, era necesario instalar CIDRAM en algún lugar dentro de su raíz pública para poder acceder al front-end de CIDRAM. Sin embargo, a partir de v3 eso ya no es necesario y, para maximizar la seguridad y evitar el acceso no autorizado a CIDRAM y sus archivos, se recomienda instalar CIDRAM *fuera* de su raíz pública. Puede instalar CIDRAM donde prefiera, siempre que el lugar sea accesible para PHP y razonablemente seguro. Tampoco es necesario mantener el nombre del directorio "vault", por lo que puede renombrarlo como prefiera (pero, por comodidad, la documentación continuará refiriéndose a él como el directorio "vault").
 
 Cuando esté listo, cargue el directorio "vault" en la ubicación elegida y asegúrese de que tenga los permisos necesarios para que PHP pueda escribir en él (dependiendo del sistema, a veces no necesitará hacer nada; otras veces deberá establecer CHMOD 755 en el directorio y, si hay problemas con 755, puede probar con 777, aunque 777 no se recomienda porque es menos seguro).
 
@@ -90,7 +90,7 @@ En otros casos, el lugar más apropiado para crear su punto de entrada sería lo
 
 #### 2.3 CONFIGURACIÓN Y PERSONALIZACIÓN
 
-Se recomienda encarecidamente que revise la configuración de su nueva instalación para que pueda ajustarla según sus necesidades. También es posible que desee instalar módulos adicionales o archivos de firmas, crear reglas auxiliares o implementar otras personalizaciones para que su instalación se adapte mejor a sus necesidades. Recomiendo usar el front-end para hacer estas cosas.
+Se recomienda encarecidamente que revise la configuración de su nueva instalación y la ajuste según sus necesidades. También es posible que desee instalar módulos adicionales o archivos de firmas, crear reglas auxiliares o implementar otras personalizaciones para que su instalación se adapte mejor a sus necesidades. Recomiendo usar el front-end para ello.
 
 ---
 
@@ -110,11 +110,11 @@ CIDRAM se puede actualizar manualmente o a través del front-end. CIDRAM tambié
 
 #### 4.0 CUÁL ES EL FRONT-END.
 
-El front-end proporciona una manera cómoda y fácil de mantener, administrar y actualizar la instalación de CIDRAM. Puede ver, compartir y descargar archivos de registro a través de la página de registros, puede modificar la configuración a través de la página de configuración, puede instalar y desinstalar componentes a través de la página de actualizaciones, y puede cargar, descargar y modificar archivos en su vault a través del administrador de archivos.
+El front-end proporciona una manera cómoda de mantener, administrar y actualizar la instalación de CIDRAM. Puede ver, compartir y descargar archivos de registro a través de la página de registros, puede modificar la configuración a través de la página de configuración, puede instalar y desinstalar componentes a través de la página de actualizaciones, y puede cargar, descargar y modificar archivos en su vault a través del administrador de archivos.
 
 #### 4.1 CÓMO ACCEDER AL FRONT-END.
 
-Del mismo modo que necesitó crear un punto de entrada para que CIDRAM protegiera su sitio web, también deberá crear uno para acceder al front-end. Tal punto de entrada consta de tres cosas:
+Al igual que para proteger su sitio web, deberá crear un punto de entrada para acceder al front-end. Tal punto de entrada consta de tres cosas:
 
 1. Inclusión del archivo "loader.php" en un punto apropiado en su base de código o CMS.
 2. Instanciación del front-end de CIDRAM.
@@ -150,11 +150,11 @@ Además, para una seguridad óptima, se recomienda encarecidamente habilitar la 
 
 #### 4.2 CÓMO UTILIZAR EL FRONT-END.
 
-Las instrucciones se proporcionan en cada página del front-end, para explicar la manera correcta de usarlo y su propósito. Si necesita más explicaciones o cualquier ayuda especial, póngase en contacto con el soporte. Alternativamente, hay algunos videos disponibles en YouTube que podrían servir como demostración.
+Las instrucciones se proporcionan en cada página del front-end, para explicar la manera correcta de usarlo y su propósito. Si necesita más explicaciones o cualquier ayuda especial, póngase en contacto con el soporte. Alternativamente, hay algunos videos de demostración disponibles en YouTube.
 
 #### 4.3 AUTENTICACIÓN DE DOS FACTORES
 
-Es posible hacer que el front-end sea más seguro habilitando la autenticación de dos factores ("2FA"). Al iniciar sesión con una cuenta con 2FA habilitada, se envía un correo electrónico a la dirección de correo electrónico asociada con esa cuenta. Este correo electrónico contiene un "código 2FA", que el usuario debe ingresar, además del nombre de usuario y la contraseña, para poder iniciar sesión con esa cuenta. Esto significa que la obtención de la contraseña de una cuenta no sería suficiente para que un atacante pueda iniciar sesión en ella, ya que también necesitaría tener acceso a la dirección de correo electrónico asociada con esa cuenta para poder recibir y utilizar el código 2FA asociado a la sesión, lo que hace que el front-end sea más seguro.
+Es posible hacer que el front-end sea más seguro habilitando la autenticación de dos factores ("2FA"). Al iniciar sesión con una cuenta con 2FA habilitada, se envía un correo electrónico a la dirección de correo electrónico asociada con esa cuenta. Este correo electrónico contiene un "código 2FA", que el usuario debe ingresar, además del nombre de usuario y la contraseña, para iniciar sesión con esa cuenta. Esto significa que obtener la contraseña de una cuenta no sería suficiente para que un atacante pueda iniciar sesión en ella, ya que también necesitaría acceso a la dirección de correo electrónico asociada con esa cuenta para recibir el código 2FA de la sesión, lo que hace que el front-end sea más seguro.
 
 En primer lugar, para habilitar la autenticación de dos factores, instale el componente PHPMailer mediante la página de actualizaciones del front-end. CIDRAM utiliza PHPMailer para enviar correos electrónicos.
 
@@ -480,7 +480,7 @@ __*Marcador de posición – Explicación – Ejemplo basado en 2024-04-30T18:27
 `{t:z}` – La zona horaria (con dos puntos) – P.ej. +08:00.
 
 ##### "ipaddr" `[string]`
-- ¿Dónde puedo encontrar la dirección IP de las solicitudes entrantes? (Útil para servicios como Cloudflare). Predefinido = REMOTE_ADDR. ¡AVISO: No cambie esto a menos que sepa lo que está haciendo!
+- ¿Dónde puedo encontrar la dirección IP de las solicitudes entrantes? (Útil para servicios como Cloudflare). Predefinido = REMOTE_ADDR. ¡AVISO: No cambie esto a menos que comprenda las consecuencias!
 
 ```
 ipaddr
@@ -521,9 +521,8 @@ http_response_header_code───[Predefinido]─[Legal]─[Prohibido]
 │ ofrece por diversión y comodidad, pero generalmente no se recomienda.
 ├─451 (451 Unavailable For Legal Reasons (No disponible por razones legales)): Recomendado cuando se bloquea principalmente por razones legales. No
 │ recomendado en otros contextos.
-└─503 (503 Service Unavailable (Servicio no disponible)): Más robusto, pero menos fácil de usar. Recomendado para cuando está bajo
-  ataque, o para cuando se trata de tráfico no deseado extremadamente
-  persistente.
+└─503 (503 Service Unavailable (Servicio no disponible)): Más robusto, pero menos fácil de usar. Recomendado cuando está bajo
+  ataque, o al tratar con tráfico no deseado extremadamente persistente.
 ```
 
 __1.__ Cuando el "modo silencioso" está activo, se utilizará el mensaje de estado HTTP definido por `general➡silent_mode_response_header_code` (esto tiene la mayor precedencia).
@@ -670,7 +669,7 @@ numbers
 ```
 
 ##### "emailaddr" `[string]`
-- Si lo desea, puede suministrar aquí una dirección de correo electrónico que se mostrará a los usuarios cuando sean bloqueados, para que la utilicen como punto de contacto para soporte y/o asistencia en caso de que hayan sido bloqueados por error. ADVERTENCIA: Cualquier dirección de correo electrónico que suministre aquí será adquirida, sin duda, por spambots y scrapers mientras se utilice aquí; por ello, si decide suministrar una dirección de correo electrónico aquí, se recomienda encarecidamente asegurarse de que sea una dirección desechable y/o una dirección a la que no le importe que se envíe correo no deseado en grandes cantidades (en otras palabras, es probable que no quiera usar su correo electrónico personal o comercial principal).
+- Si lo desea, puede suministrar aquí una dirección de correo electrónico que se mostrará a los usuarios cuando sean bloqueados, para que la utilicen como punto de contacto para soporte en caso de que hayan sido bloqueados por error. ADVERTENCIA: Cualquier dirección de correo electrónico que suministre aquí será casi con seguridad recopilada por spambots y scrapers. Si decide suministrar una, se recomienda encarecidamente usar una dirección desechable o una dirección para la que recibir correo no deseado no sea un problema (es decir, no use su dirección personal o comercial principal).
 
 ##### "emailaddr_display_style" `[string]`
 - ¿Cómo prefiere que se presente la dirección de correo electrónico a los usuarios?
@@ -682,7 +681,7 @@ emailaddr_display_style
 ```
 
 ##### "default_dns" `[string]`
-- Una lista de los servidores DNS que se utilizarán para las búsquedas de nombres de host. ¡AVISO: No cambie esto a menos que sepa lo que está haciendo!
+- Una lista de los servidores DNS que se utilizarán para las búsquedas de nombres de host. ¡AVISO: No cambie esto a menos que comprenda las consecuencias!
 
 __FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.es.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="es-ES">¿Qué puedo usar para "default_dns"?</a>*
 
@@ -840,7 +839,7 @@ log_rotation_action
 - ¿Incluir las solicitudes bloqueadas de IP prohibidas en los archivos de registro? True = Sí [Predefinido]; False = No.
 
 ##### "log_sanitisation" `[bool]`
-- Cuando se utiliza la página de archivos de registro del front-end para ver los datos de registro, CIDRAM sanea los datos de registro antes de mostrarlos, para proteger a los usuarios de los ataques XSS y otras amenazas potenciales que podrían estar contenidas en ellos. Sin embargo, de forma predefinida, los datos no se sanean durante el registro. Esto es para asegurar que los datos de registro se conserven con precisión, para ayudar a cualquier análisis heurístico o forense que pueda ser necesario en el futuro. Pero, si un usuario intenta leer los datos de registro con herramientas externas, y esas herramientas externas no realizan su propio saneamiento, el usuario podría quedar expuesto a ataques XSS. Si es necesario, puede cambiar el comportamiento predefinido con esta directiva de configuración. True = Sanear los datos al registrarlos (los datos se conservan con menos precisión, pero el riesgo de XSS es menor). False = No sanear los datos al registrarlos (los datos se conservan con mayor precisión, pero el riesgo de XSS es mayor) [Predefinido].
+- Cuando se utiliza la página de archivos de registro del front-end para ver los datos de registro, CIDRAM sanea los datos de registro antes de mostrarlos, para proteger a los usuarios de los ataques XSS y otras amenazas potenciales que podrían estar contenidas en ellos. Sin embargo, de forma predefinida, los datos no se sanean durante el registro. Esto es para asegurar que los datos de registro se conserven con precisión, para ayudar a cualquier análisis heurístico o forense que pueda ser necesario en el futuro. Si un usuario lee los datos de registro con herramientas externas que no realizan su propio saneamiento, podría quedar expuesto a ataques XSS. Si es necesario, puede cambiar el comportamiento predefinido con esta directiva de configuración. True = Sanear los datos al registrarlos (los datos se conservan con menos precisión, pero el riesgo de XSS es menor). False = No sanear los datos al registrarlos (los datos se conservan con mayor precisión, pero el riesgo de XSS es mayor) [Predefinido].
 
 #### "frontend" (Categoría)
 Configuración para el front-end.
@@ -935,7 +934,7 @@ __Uno por firma.__ Una firma puede invocar múltiples perfiles, pero puede usar 
 
 __Prioridad.__ Una opción seleccionada siempre tiene prioridad sobre una opción no seleccionada. Por ejemplo, si hay varias palabras abreviadas en juego, pero solo una de ellas está configurada como bloqueada, la solicitud seguirá bloqueada.
 
-__Puntos finales humanos y servicios en la nube.__ Un servicio en la nube puede referirse a proveedores de alojamiento web, granjas de servidores, centros de datos o una serie de otras cosas. Un punto final humano se refiere a los medios por los cuales una persona accede a Internet, por ejemplo, a través de un proveedor de servicios de Internet. Una red generalmente proporciona solo uno u otro, pero a veces puede proporcionar ambos. Procuramos no identificar nunca como servicios en la nube los posibles puntos finales humanos. Por lo tanto, un servicio en la nube puede identificarse como algo distinto si su rango es compartido por puntos finales humanos conocidos. Del mismo modo, procuramos identificar siempre como servicios en la nube aquellos cuyos rangos no son compartidos por ningún punto final humano conocido. Por lo tanto, una solicitud identificada explícitamente como un servicio en la nube probablemente no comparta su rango con ningún punto final humano conocido. Asimismo, una solicitud identificada explícitamente por ataques o riesgo de spam probablemente sí lo comparta. Sin embargo, Internet siempre está cambiando, los propósitos de las redes varían con el tiempo y los rangos se compran y venden constantemente, así que manténgase atento y vigilante ante los falsos positivos.
+__Puntos finales humanos y servicios en la nube.__ Un servicio en la nube puede referirse a proveedores de alojamiento web, granjas de servidores, centros de datos u otros proveedores similares. Un punto final humano se refiere a los medios por los cuales una persona accede a Internet, por ejemplo, a través de un proveedor de servicios de Internet. Una red generalmente proporciona solo uno u otro, pero a veces puede proporcionar ambos. Procuramos no identificar nunca como servicios en la nube los posibles puntos finales humanos. Por lo tanto, un servicio en la nube puede identificarse como algo distinto si su rango es compartido por puntos finales humanos conocidos. Del mismo modo, procuramos identificar siempre como servicios en la nube aquellos cuyos rangos no son compartidos por ningún punto final humano conocido. Por lo tanto, una solicitud identificada explícitamente como un servicio en la nube probablemente no comparta su rango con ningún punto final humano conocido. Asimismo, una solicitud identificada explícitamente por ataques o riesgo de spam probablemente sí lo comparta. Sin embargo, Internet siempre está cambiando, los propósitos de las redes varían con el tiempo y los rangos se compran y venden constantemente, así que esté atento a los falsos positivos.
 
 ##### "default_tracktime" `[string]`
 - La duración durante la cual se deben rastrear las direcciones IP. Predefinido = 7d0°0′0″ (1 semana).
@@ -952,11 +951,11 @@ __Puntos finales humanos y servicios en la nube.__ Un servicio en la nube puede 
 ```
 conflict_response
 ├─0 (No bloquear la solicitud.): Si prefiere que las solicitudes se bloqueen solo cuando esté seguro de que
-│ son maliciosas, o prefiere pecar de cauteloso con respecto a los falsos
-│ positivos (a costa de que ocasionalmente entre tráfico no deseado), elija
-│ esta opción. Si prefiere que se bloqueen las solicitudes si no está seguro
-│ de que sean benignas, o prefiere pecar de vigilante (a costa de producir
-│ falsos positivos ocasionales), elija una de las otras opciones disponibles.
+│ son maliciosas, o prefiere minimizar los falsos positivos (a costa de que
+│ ocasionalmente entre tráfico no deseado), elija esta opción. Si prefiere
+│ que se bloqueen las solicitudes si no está seguro de que sean benignas, o
+│ prefiere un bloqueo más estricto (a costa de producir falsos positivos
+│ ocasionales), elija una de las otras opciones disponibles.
 ├─409 (409 Conflict (Conflicto)): Recomendado para conflictos de recursos (por ejemplo, conflictos de fusión,
 │ conflictos de acceso a archivos, etc.). No recomendado en otros contextos.
 └─429 (429 Too Many Requests (Demasiadas solicitudes)): Recomendado para la limitación de tasa, cuando se trata de ataques DDoS, y
@@ -989,7 +988,7 @@ search_engines───[¿Intentar verificar?]─[¿Bloquear negativos?]─[¿Bl
 
 __¿Qué son "positivos" y "negativos"?__ Cuando se verifica la identidad presentada por una solicitud, un resultado exitoso podría describirse como "positivo" o "negativo". Cuando se confirma que la identidad presentada es la verdadera, se describe como "positivo". Cuando se confirma que la identidad presentada es falsa, se describe como "negativo". Sin embargo, un resultado fallido (por ejemplo, la verificación falló, o no se puede determinar la veracidad de la identidad presentada) no se describiría como "positivo" ni "negativo". En cambio, un resultado fallido se describiría simplemente como no verificado. Cuando no se intenta verificar la identidad presentada por una solicitud, la solicitud también se describiría como no verificada. Los términos solo tienen sentido en el contexto en el que se reconoce la identidad presentada por una solicitud y, por lo tanto, donde la verificación es posible. En los casos en que la identidad presentada no coincida con las opciones proporcionadas anteriormente, o cuando no se presente ninguna identidad, las opciones proporcionadas anteriormente se vuelven irrelevantes.
 
-__¿Qué son los "bypasses de un solo golpe"?__ En algunos casos, una solicitud con verificación positiva aún puede bloquearse como resultado de los archivos de firmas, módulos u otras condiciones de la solicitud, y pueden ser necesarios bypasses para evitar falsos positivos. Cuando un bypass está destinado a tratar exactamente una infracción, ni más ni menos, ese bypass podría describirse como un "bypass de un solo golpe".
+__¿Qué son los "bypasses de un solo golpe"?__ En algunos casos, una solicitud con verificación positiva aún puede bloquearse como resultado de los archivos de firmas, módulos u otras condiciones de la solicitud, y pueden ser necesarios bypasses para evitar falsos positivos. Cuando un bypass está destinado a tratar exactamente una infracción, ese bypass podría describirse como un "bypass de un solo golpe".
 
 * Esta opción tiene un bypass correspondiente en `bypasses➡used`. Se recomienda asegurarse de que la casilla de verificación del bypass correspondiente esté marcada de la misma manera que la casilla de verificación para intentar verificar esta opción.
 
@@ -1007,7 +1006,7 @@ social_media───[¿Intentar verificar?]─[¿Bloquear negativos?]─[¿Bloq
 
 __¿Qué son "positivos" y "negativos"?__ Cuando se verifica la identidad presentada por una solicitud, un resultado exitoso podría describirse como "positivo" o "negativo". Cuando se confirma que la identidad presentada es la verdadera, se describe como "positivo". Cuando se confirma que la identidad presentada es falsa, se describe como "negativo". Sin embargo, un resultado fallido (por ejemplo, la verificación falló, o no se puede determinar la veracidad de la identidad presentada) no se describiría como "positivo" ni "negativo". En cambio, un resultado fallido se describiría simplemente como no verificado. Cuando no se intenta verificar la identidad presentada por una solicitud, la solicitud también se describiría como no verificada. Los términos solo tienen sentido en el contexto en el que se reconoce la identidad presentada por una solicitud y, por lo tanto, donde la verificación es posible. En los casos en que la identidad presentada no coincida con las opciones proporcionadas anteriormente, o cuando no se presente ninguna identidad, las opciones proporcionadas anteriormente se vuelven irrelevantes.
 
-__¿Qué son los "bypasses de un solo golpe"?__ En algunos casos, una solicitud con verificación positiva aún puede bloquearse como resultado de los archivos de firmas, módulos u otras condiciones de la solicitud, y pueden ser necesarios bypasses para evitar falsos positivos. Cuando un bypass está destinado a tratar exactamente una infracción, ni más ni menos, ese bypass podría describirse como un "bypass de un solo golpe".
+__¿Qué son los "bypasses de un solo golpe"?__ En algunos casos, una solicitud con verificación positiva aún puede bloquearse como resultado de los archivos de firmas, módulos u otras condiciones de la solicitud, y pueden ser necesarios bypasses para evitar falsos positivos. Cuando un bypass está destinado a tratar exactamente una infracción, ese bypass podría describirse como un "bypass de un solo golpe".
 
 * Esta opción tiene un bypass correspondiente en `bypasses➡used`. Se recomienda asegurarse de que la casilla de verificación del bypass correspondiente esté marcada de la misma manera que la casilla de verificación para intentar verificar esta opción.
 
@@ -1030,7 +1029,7 @@ other───[¿Intentar verificar?]─[¿Bloquear negativos?]─[¿Bloquear so
 
 __¿Qué son "positivos" y "negativos"?__ Cuando se verifica la identidad presentada por una solicitud, un resultado exitoso podría describirse como "positivo" o "negativo". Cuando se confirma que la identidad presentada es la verdadera, se describe como "positivo". Cuando se confirma que la identidad presentada es falsa, se describe como "negativo". Sin embargo, un resultado fallido (por ejemplo, la verificación falló, o no se puede determinar la veracidad de la identidad presentada) no se describiría como "positivo" ni "negativo". En cambio, un resultado fallido se describiría simplemente como no verificado. Cuando no se intenta verificar la identidad presentada por una solicitud, la solicitud también se describiría como no verificada. Los términos solo tienen sentido en el contexto en el que se reconoce la identidad presentada por una solicitud y, por lo tanto, donde la verificación es posible. En los casos en que la identidad presentada no coincida con las opciones proporcionadas anteriormente, o cuando no se presente ninguna identidad, las opciones proporcionadas anteriormente se vuelven irrelevantes.
 
-__¿Qué son los "bypasses de un solo golpe"?__ En algunos casos, una solicitud con verificación positiva aún puede bloquearse como resultado de los archivos de firmas, módulos u otras condiciones de la solicitud, y pueden ser necesarios bypasses para evitar falsos positivos. Cuando un bypass está destinado a tratar exactamente una infracción, ni más ni menos, ese bypass podría describirse como un "bypass de un solo golpe".
+__¿Qué son los "bypasses de un solo golpe"?__ En algunos casos, una solicitud con verificación positiva aún puede bloquearse como resultado de los archivos de firmas, módulos u otras condiciones de la solicitud, y pueden ser necesarios bypasses para evitar falsos positivos. Cuando un bypass está destinado a tratar exactamente una infracción, ese bypass podría describirse como un "bypass de un solo golpe".
 
 * Esta opción tiene un bypass correspondiente en `bypasses➡used`. Se recomienda asegurarse de que la casilla de verificación del bypass correspondiente esté marcada de la misma manera que la casilla de verificación para intentar verificar esta opción.
 
@@ -1266,7 +1265,7 @@ captcha_title
 #### "rate_limiting" (Categoría)
 Configuración para limitar la tasa de acceso (no recomendado para uso general).
 
-Tenga en cuenta que, al igual que con todas las demás funciones de CIDRAM, la función de limitación de tasa de CIDRAM solo se puede aplicar a aquellas páginas y recursos a los que CIDRAM está conectado. Por lo general, eso significaría que los recursos que no sean PHP no estarían cubiertos, excepto cuando fueran atendidos explícitamente por recursos PHP conectados. Si puede usar un módulo de servidor, cPanel, o alguna otra herramienta de red para aplicar la limitación de tasa, sería mejor usar eso en lugar de la función de limitación de tasa de CIDRAM. También tenga en cuenta que un usuario suficientemente motivado podría fácilmente eludir la limitación de tasa rotando su dirección IP o cambiando a un proveedor proxy o VPN que CIDRAM aún no conoce, y tenga en cuenta que la limitación de tasa puede ser muy molesta para los usuarios finales reales. A veces puede ser necesario, pero rara vez es deseable.
+Tenga en cuenta que, al igual que con todas las demás funciones de CIDRAM, la función de limitación de tasa de CIDRAM solo se puede aplicar a aquellas páginas y recursos a los que CIDRAM está conectado. Por lo general, eso significaría que los recursos que no sean PHP no estarían cubiertos, excepto cuando fueran atendidos explícitamente por recursos PHP conectados. Si puede usar un módulo de servidor, cPanel, o alguna otra herramienta de red para aplicar la limitación de tasa, sería mejor usar eso en lugar de la función de limitación de tasa de CIDRAM. También tenga en cuenta que un usuario decidido podría fácilmente eludir la limitación de tasa rotando su dirección IP o cambiando a un proveedor proxy o VPN que CIDRAM aún no conoce, y que la limitación de tasa puede ser muy frustrante para los usuarios legítimos. A veces puede ser necesario, pero rara vez es deseable.
 
 ##### "max_bandwidth" `[string]`
 - La cantidad máxima de ancho de banda permitida dentro del período de asignación antes de habilitar los límites de tasa para solicitudes futuras. Un valor de 0 desactiva este tipo de limitación de tasa. Predefinido = 0KB.
@@ -1418,7 +1417,7 @@ Ejemplo: `127.0.0.1/32 Greylist`
 
 Si se utiliza "Deny", cuando se activa la firma, suponiendo que no se haya activado ninguna firma de lista blanca para la dirección IP y/o el CIDR dados, se denegará el acceso a la página protegida. "Deny" es lo que debe utilizar para bloquear efectivamente una dirección IP y/o un CIDR. Cuando se activan firmas que utilizan "Deny", el script genera su página de "Acceso Denegado" y se cancela la solicitud a la página protegida.
 
-El valor de `[Param]` aceptado por "Deny" se mostrará en la página de "Acceso Denegado" y se presentará al cliente/usuario como la razón indicada por la que se le deniega el acceso a la página solicitada. Puede ser una frase corta y sencilla que explique por qué ha decidido bloquearlo (cualquier cosa debería bastar, incluso un simple "no quiero que estés en mi sitio"), o una de un pequeño conjunto de palabras abreviadas que proporciona el script y que, si se utiliza, el script sustituirá por una explicación preparada de antemano de por qué se ha bloqueado al cliente/usuario.
+El valor de `[Param]` aceptado por "Deny" se mostrará en la página de "Acceso Denegado" y se presentará al cliente/usuario como la razón indicada por la que se le deniega el acceso a la página solicitada. Puede ser una frase corta y sencilla que explique por qué ha decidido bloquearlo (cualquier cosa debería bastar, incluso un simple "No se permite el acceso a este sitio"), o una de un pequeño conjunto de palabras abreviadas que proporciona el script y que, si se utiliza, el script sustituirá por una explicación preparada de antemano de por qué se ha bloqueado al cliente/usuario.
 
 Las explicaciones preparadas de antemano admiten L10N y el script puede traducirlas según el idioma que se especifique en la directiva `lang` de la configuración del script. Además, puede indicar al script que ignore las firmas "Deny" según el valor de su `[Param]` (si se utilizan estas palabras abreviadas) mediante las directivas especificadas por la configuración del script (cada palabra abreviada tiene una directiva correspondiente, ya sea para procesar las firmas correspondientes o para ignorarlas). Sin embargo, los valores de `[Param]` que no utilicen estas palabras abreviadas no admiten L10N y, por lo tanto, el script NO los traducirá; además, no se pueden controlar directamente mediante la configuración del script.
 
@@ -1476,7 +1475,7 @@ Si desea que las firmas expiren después de cierto tiempo, de manera similar a l
 Expires: 2016.12.31
 ```
 
-Las firmas expiradas nunca se desencadenan en ninguna solicitud, sin importar qué.
+Las firmas expiradas nunca se desencadenan.
 
 ##### 6.1.2 ETIQUETAS DE ORIGEN
 
@@ -1620,7 +1619,7 @@ general:
 
 ##### 6.3.0 IGNORANDO LAS SECCIONES DE FIRMA
 
-Además, si desea que CIDRAM ignore por completo algunas secciones específicas dentro de cualquiera de los archivos de firmas, puede utilizar el archivo `ignore.dat` para especificar qué secciones ignorar. En una línea nueva, escriba `Ignore`, seguido de un espacio, seguido del nombre de la sección que desea que CIDRAM ignore (vea el ejemplo siguiente).
+Si desea que CIDRAM ignore por completo algunas secciones específicas dentro de cualquiera de los archivos de firmas, puede utilizar el archivo `ignore.dat` para especificar qué secciones ignorar. En una línea nueva, escriba `Ignore`, seguido de un espacio, seguido del nombre de la sección que desea que CIDRAM ignore (vea el ejemplo siguiente).
 
 ```
 Ignore Sección 1
@@ -1630,7 +1629,7 @@ Esto también se puede lograr utilizando la interfaz proporcionada por la págin
 
 ##### 6.3.1 REGLAS AUXILIARES
 
-Si le parece demasiado complicado escribir sus propios archivos de firmas o módulos personalizados, una alternativa más sencilla puede ser utilizar la interfaz proporcionada por la página de "reglas auxiliares" del front-end de CIDRAM. Al seleccionar las opciones apropiadas y especificar detalles sobre tipos específicos de solicitudes, puede indicar a CIDRAM cómo responder a esas solicitudes. Las "reglas auxiliares" se ejecutan después de que todos los archivos de firmas y módulos ya hayan terminado de ejecutarse.
+Si considera demasiado complicado escribir sus propios archivos de firmas o módulos personalizados, una alternativa más sencilla puede ser utilizar la interfaz proporcionada por la página de "reglas auxiliares" del front-end de CIDRAM. Al seleccionar las opciones apropiadas y especificar detalles sobre tipos específicos de solicitudes, puede indicar a CIDRAM cómo responder a esas solicitudes. Las "reglas auxiliares" se ejecutan después de que todos los archivos de firmas y módulos ya hayan terminado de ejecutarse.
 
 ###### 6.3.1.1 CONDICIONES DE LAS REGLAS AUXILIARES
 
@@ -1998,7 +1997,7 @@ Sí. La forma más fácil de hacerlo sería instalar el módulo BGPView o el mó
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>¿Con qué frecuencia se actualizan las firmas?
 
-La frecuencia de actualización varía según los archivos de firmas en cuestión. Todos los mantenedores de archivos de firmas para CIDRAM suelen intentar mantener sus firmas lo más actualizadas posible, pero como todos tenemos otros compromisos y una vida fuera del proyecto, y como ninguno de nosotros recibe compensación económica (ni pago) por su trabajo en el proyecto, no se puede garantizar un calendario de actualización preciso. Por lo general, las firmas se actualizan cuando hay tiempo suficiente para hacerlo, y los mantenedores suelen priorizar según la necesidad y la frecuencia con la que se producen cambios entre rangos. Siempre se agradece la ayuda, si está dispuesto a ofrecerla.
+La frecuencia de actualización varía según los archivos de firmas en cuestión. Todos los mantenedores de archivos de firmas para CIDRAM suelen intentar mantener sus firmas lo más actualizadas posible, pero como todos tenemos otros compromisos y una vida fuera del proyecto, y como ninguno de nosotros recibe remuneración por su trabajo en el proyecto, no se puede garantizar un calendario de actualización preciso. Por lo general, las firmas se actualizan cuando hay tiempo suficiente para hacerlo, y los mantenedores suelen priorizar según la necesidad y la frecuencia con la que se producen cambios entre rangos. Siempre se agradece la ayuda, si está dispuesto a ofrecerla.
 
 #### <a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>¡He encontrado un problema mientras uso CIDRAM y no sé qué hacer al respecto! ¡Por favor, ayúdenme!
 
@@ -2009,7 +2008,7 @@ La frecuencia de actualización varía según los archivos de firmas en cuestió
 
 #### <a name="BLOCKED_WHAT_TO_DO"></a>¡CIDRAM me ha bloqueado el acceso a un sitio web que quiero visitar! ¡Por favor, ayúdenme!
 
-CIDRAM proporciona un medio para que los propietarios de sitios web bloqueen el tráfico indeseable, pero corresponde a los propietarios decidir por sí mismos cómo quieren usar CIDRAM. En el caso de falsos positivos relacionados con los archivos de firmas que normalmente se incluyen en CIDRAM, pueden hacerse correcciones; pero, para que se le desbloquee en sitios web concretos, deberá plantearlo a los propietarios de esos sitios. Cuando se hacen correcciones, estos tendrán, como mínimo, que actualizar sus archivos de firmas y/o su instalación; y en otros casos (por ejemplo, cuando han modificado su instalación, han creado sus propias firmas personalizadas, etc.), la responsabilidad de resolver su problema es enteramente suya y queda totalmente fuera de nuestro control.
+CIDRAM proporciona un medio para que los propietarios de sitios web bloqueen el tráfico indeseable, pero corresponde a los propietarios decidir por sí mismos cómo quieren usar CIDRAM. En el caso de falsos positivos relacionados con los archivos de firmas que normalmente se incluyen en CIDRAM, pueden hacerse correcciones; pero, para que se le desbloquee en sitios web concretos, deberá ponerse en contacto con los propietarios de esos sitios. Cuando se hacen correcciones, estos tendrán, como mínimo, que actualizar sus archivos de firmas y/o su instalación; y en otros casos (por ejemplo, cuando han modificado su instalación, han creado sus propias firmas personalizadas, etc.), la responsabilidad de resolver su problema es enteramente suya, ya que queda fuera de nuestro control.
 
 #### <a name="MINIMUM_PHP_VERSION_V3"></a>Quiero usar CIDRAM v2~v4 con una versión de PHP anterior a la 7.2; ¿puede ayudarme?
 
@@ -2084,7 +2083,7 @@ IP | Operador
 
 #### <a name="PROTECT_OTHER_THINGS"></a>¿Puedo usar CIDRAM para proteger cosas que no sean sitios web (por ejemplo, servidores de correo electrónico, FTP, SSH, IRC, etc.)?
 
-Puede (legalmente), pero no debería (ni técnica ni prácticamente). Nuestra licencia no limita las tecnologías en las que se puede implementar CIDRAM, pero CIDRAM es un WAF (firewall de aplicaciones web) y siempre se ha diseñado para proteger sitios web. Como no se diseñó pensando en otras tecnologías, es improbable que sea eficaz o brinde protección fiable para ellas, es probable que la implementación sea difícil y el riesgo de falsos positivos y de detecciones omitidas es muy alto.
+Legalmente es posible, pero no se recomienda por razones técnicas y prácticas. Nuestra licencia no limita las tecnologías en las que se puede implementar CIDRAM, pero CIDRAM es un WAF (firewall de aplicaciones web) y siempre se ha diseñado para proteger sitios web. Como no se diseñó pensando en otras tecnologías, es improbable que sea eficaz o brinde protección fiable para ellas, es probable que la implementación sea difícil y el riesgo de falsos positivos y de detecciones omitidas es muy alto.
 
 #### <a name="CDN_CACHING_PROBLEMS"></a>¿Se producirán problemas si uso CIDRAM al mismo tiempo que uso CDN o servicios de caché?
 
@@ -2150,7 +2149,7 @@ CIDRAM ofrece la opción de utilizar PDO para fines de almacenamiento en caché.
 
 Cuando la conexión con la base de datos se realiza correctamente pero la tabla necesaria no existe, CIDRAM intentará crearla automáticamente. Sin embargo, este comportamiento no se ha probado exhaustivamente y no se puede garantizar que funcione.
 
-Esto, por supuesto, solo se aplica si realmente desea que CIDRAM use PDO. Si le basta con que CIDRAM utilice el almacenamiento en caché en archivos planos (su configuración predeterminada) o cualquiera de las otras opciones de almacenamiento en caché proporcionadas, no tendrá que preocuparse de configurar bases de datos, tablas, etc.
+Esto, por supuesto, solo se aplica si realmente desea que CIDRAM use PDO. Si el almacenamiento en caché en archivos planos (la configuración predeterminada) o cualquiera de las otras opciones de almacenamiento en caché proporcionadas le resulta suficiente, no necesitará configurar bases de datos, tablas, etc.
 
 La estructura que se describe a continuación usa "cidram" como nombre de la base de datos, pero puede usar el nombre que desee para su base de datos, siempre que ese mismo nombre se replique en su configuración DSN.
 
@@ -2312,7 +2311,7 @@ Una solicitud está __marcada para su uso__ con un CAPTCHA cuando algo la ha sel
 
 El propósito de esta sección de la documentación es describir posibles consideraciones legales relativas al uso y la implementación del paquete, y proporcionar cierta información básica relacionada. Esto puede ser importante para algunos usuarios como un medio para garantizar el cumplimiento de los requisitos legales que puedan existir en los países en los que operan, y algunos usuarios pueden necesitar ajustar las políticas de su sitio web de acuerdo con esta información.
 
-En primer lugar, tenga en cuenta que yo (el autor del paquete) no soy abogado ni profesional jurídico cualificado de ningún tipo. Por lo tanto, no estoy legalmente cualificado para ofrecer asesoramiento jurídico. Además, en algunos casos, los requisitos legales exactos pueden variar entre diferentes países y jurisdicciones, y estos diferentes requisitos legales pueden a veces entrar en conflicto (como, por ejemplo, en el caso de países que favorecen los [derechos de privacidad](https://es.wikipedia.org/wiki/Derecho_a_la_intimidad) y el [derecho a ser olvidado](https://es.wikipedia.org/wiki/Derecho_al_olvido), frente a los países que favorecen la [retención de datos extendida](https://es.wikipedia.org/wiki/Retenci%C3%B3n_de_datos_de_telecomunicaci%C3%B3n)). Considere también que el acceso al paquete no está restringido a países o jurisdicciones específicos, y por lo tanto, es probable que la base de usuarios del paquete sea geográficamente diversa. Teniendo en cuenta estos puntos, no estoy en condiciones de decir qué significa "cumplir la ley" para todos los usuarios, en todos los aspectos. Sin embargo, espero que la información de este documento le ayude a decidir qué debe hacer para cumplir la ley en el contexto del paquete. Si tiene alguna duda o inquietud con respecto a la información aquí incluida, o si necesita ayuda y asesoramiento adicional desde una perspectiva legal, le recomiendo consultar a un profesional jurídico cualificado.
+Tenga en cuenta que yo (el autor del paquete) no soy abogado ni profesional jurídico cualificado de ningún tipo. Por lo tanto, no estoy legalmente cualificado para ofrecer asesoramiento jurídico. Además, en algunos casos, los requisitos legales exactos pueden variar entre diferentes países y jurisdicciones, y estos diferentes requisitos legales pueden a veces entrar en conflicto (como, por ejemplo, en el caso de países que favorecen los [derechos de privacidad](https://es.wikipedia.org/wiki/Derecho_a_la_intimidad) y el [derecho a ser olvidado](https://es.wikipedia.org/wiki/Derecho_al_olvido), frente a los países que favorecen la [retención de datos extendida](https://es.wikipedia.org/wiki/Retenci%C3%B3n_de_datos_de_telecomunicaci%C3%B3n)). Considere también que el acceso al paquete no está restringido a países o jurisdicciones específicos, y por lo tanto, es probable que la base de usuarios del paquete sea geográficamente diversa. Teniendo en cuenta estos puntos, no estoy en condiciones de decir qué significa "cumplir la ley" para todos los usuarios, en todos los aspectos. Sin embargo, espero que la información de este documento le ayude a decidir qué debe hacer para cumplir la ley en el contexto del paquete. Si tiene alguna duda o inquietud con respecto a la información aquí incluida, o si necesita ayuda y asesoramiento adicional desde una perspectiva legal, le recomiendo consultar a un profesional jurídico cualificado.
 
 #### 9.1 RESPONSABILIDAD
 
@@ -2491,7 +2490,7 @@ CIDRAM puede seudonimizar las direcciones IP cuando las registra, si es algo que
 
 ##### 9.3.6 OMISIÓN DE INFORMACIÓN DE REGISTRO
 
-Si desea ir un paso más allá evitando que se registren por completo ciertos tipos de información, también es posible hacerlo. En la página de configuración, consulte la directiva de configuración `fields` para controlar qué campos aparecen en las entradas de registro y en la página "Acceso Denegado".
+Si desea ir más allá evitando que se registren por completo ciertos tipos de información, también es posible hacerlo. En la página de configuración, consulte la directiva de configuración `fields` para controlar qué campos aparecen en las entradas de registro y en la página "Acceso Denegado".
 
 ![fields](https://raw.githubusercontent.com/CIDRAM/Docs/master/assets/fields.png)
 
@@ -2587,11 +2586,11 @@ Consulte lo anterior: se recomienda una instalación nueva.
 
 3. Vaya a la página de copia de seguridad del front-end. Seleccione exportar, marque las casillas de verificación de configuración, estadísticas y reglas auxiliares, y luego presione OK para descargar una copia de seguridad. Se han realizado algunos cambios. Por ejemplo, se ha eliminado la acción "no registrar" de las reglas auxiliares (se puede usar la opción "suprimir registro" para lograr lo mismo). Necesitará importar esta copia de seguridad nuevamente a CIDRAM después de la actualización.
 
-4. Vaya a la página de actualizaciones del front-end. Ahora deberían aparecer las actualizaciones para la nueva versión principal. Para evitar tiempos de espera, antes de actualizar todo, primero intente actualizar solo el core CIDRAM o el front-end CIDRAM (ya que ambos son dependencias mutuas entre sí, actualizar uno debería actualizar ambos automáticamente de todos modos). Como la estructura de la página y el estilo CSS para el front-end han cambiado significativamente entre las versiones principales, el front-end puede parecer roto al principio después de la actualización; no lo está. Vaya a cualquier otra página del front-end y presione Ctrl+F5 para intentar realizar una recarga completa (es decir, una recarga en la que el navegador obtiene una copia nueva del estilo CSS y de otros recursos en lugar de confiar en su caché). La estructura de la página y el estilo CSS deberían entonces aparecer correctamente. Si no es así, intente borrar el caché de su navegador.
+4. Vaya a la página de actualizaciones del front-end. Ahora deberían aparecer las actualizaciones para la nueva versión principal. Para evitar tiempos de espera, antes de actualizar todo, primero intente actualizar solo el core CIDRAM o el front-end CIDRAM (ya que ambos son dependencias mutuas entre sí, actualizar uno debería actualizar ambos automáticamente de todos modos). Como la estructura de la página y el estilo CSS para el front-end han cambiado significativamente entre las versiones principales, el front-end puede parecer roto al principio después de la actualización; esto es normal. Vaya a cualquier otra página del front-end y presione Ctrl+F5 para intentar realizar una recarga completa (es decir, una recarga en la que el navegador obtiene una copia nueva del estilo CSS y de otros recursos en lugar de confiar en su caché). La estructura de la página y el estilo CSS deberían entonces aparecer correctamente. Si no es así, intente borrar el caché de su navegador.
 
 5. Ahora que se han actualizado el core y el front-end, y la estructura de la página y el estilo CSS aparecen correctamente, puede actualizar todo lo demás. Vaya a la página de actualizaciones del front-end y, si ve el botón en la parte superior de la página, haga clic en actualizar todo.
 
-6. Para asegurarse de que no persista ninguna actualización incorrecta, pasada o presente, ni haya archivos dañados en la instalación, y de que todo esté como debe, haga clic en reparar todo. Muy raramente debería llegar a ser un problema real, pero es mejor ir a lo seguro.
+6. Para asegurarse de que no persista ninguna actualización incorrecta, pasada o presente, ni haya archivos dañados en la instalación, y de que todo esté como debe, haga clic en reparar todo. Rara vez es necesario, pero es una precaución útil.
 
 7. Vaya a la página de copia de seguridad del front-end. Seleccione importar, marque las casillas de verificación de configuración, estadísticas y reglas auxiliares, haga clic en el botón para seleccionar un archivo, localice y seleccione la copia de seguridad que descargó anteriormente, y presione OK para importar esa copia de seguridad. CIDRAM realizará automáticamente cualquier ajuste necesario para adaptarse a los cambios.
 
@@ -2602,4 +2601,4 @@ Para obtener una lista de los cambios introducidos por la v4 (por ejemplo, carac
 ---
 
 
-Última Actualización: 17 de Diciembre de 2026 (2026.12.17).
+Última Actualización: 18 de Diciembre de 2026 (2026.12.18).
