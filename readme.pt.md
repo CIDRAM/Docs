@@ -1542,6 +1542,28 @@ Profile: Example;Just some generic stuff;Foo;Bar
 Origin: BB
 ```
 
+##### 6.1.5 INTERVALOS DE DATAS PARA ASSINATURAS INDIVIDUAIS
+
+As etiquetas de expiração aplicam-se a uma seção de assinaturas inteira. Para limitar uma única assinatura a um intervalo de datas, adicione `from`, `until` ou ambos ao final da linha da assinatura.
+
+```
+# Ativa a partir do início de 1º de janeiro de 2027.
+1.2.3.4/32 Deny Generic from 2027.01.01
+
+# Ativa até o início de 1º de fevereiro de 2027.
+2.3.4.5/32 Deny Generic until 2027.02.01
+
+# Ativa apenas durante janeiro de 2027.
+4.5.6.7/32 Deny Generic from 2027.01.01 until 2027.02.01
+```
+
+- As datas devem usar o formato `AAAA.MM.DD` ou `AAAA-MM-DD`.
+- Uma assinatura torna-se ativa às 00:00 da sua data `from` e deixa de estar ativa às 00:00 da sua data `until` (a própria data `until` não está incluída). O fuso horário é definido pela diretiva de configuração `general➡timezone`.
+- Ao usar ambos, `from` deve ser escrito antes de `until`. Na ordem inversa, `until` não é reconhecido como limite de data e continua a fazer parte do valor de `[Param]`.
+- A partir do CIDRAM v4.2.4, os limites de data funcionam com ou sem um valor `[Param]` (por exemplo, `1.2.3.4/32 Whitelist until 2027.02.01`). Nas versões anteriores, são ignorados em assinaturas sem um valor `[Param]`, de modo que uma assinatura `Whitelist` ou `Greylist` com data está sempre ativa. Para essas versões, adicione qualquer palavra como valor de `[Param]` (por exemplo, `1.2.3.4/32 Whitelist Temporary until 2027.02.01`).
+
+As regras auxiliares também suportam limites de data (consulte [datas de início e de expiração das regras auxiliares](#user-content-AUX_DATES)).
+
 #### 6.2 YAML
 
 ##### 6.2.0 YAML BÁSICOS
@@ -1610,6 +1632,168 @@ Isso também pode ser alcançado usando a interface fornecida pela página "list
 ##### 6.3.1 REGRAS AUXILIARES
 
 Se você acha que escrever seus próprios arquivos de assinatura personalizados ou módulos personalizados é muito complicado para você, uma alternativa mais simples pode ser usar a interface fornecida pela página "regras auxiliares" do front-end do CIDRAM. Ao selecionar as opções apropriadas e especificar detalhes sobre os tipos de solicitações específicos, você pode instruir o CIDRAM sobre como responder a essas solicitações. "Regras auxiliares" são executadas depois que todos os arquivos de assinatura e módulos já tiverem terminado a execução.
+
+###### 6.3.1.1 CONDIÇÕES DAS REGRAS AUXILIARES
+
+Cada regra auxiliar pode verificar valores de uma solicitação, como o seu endereço IP, agente de usuário, URI, contagem de assinaturas ou motivo do bloqueio. Para cada condição, escolha um método de correspondência e insira um ou mais valores. Uma condição também pode ser invertida escolhendo a sua opção "não é igual a" (≠) em vez da sua opção "é igual a" (=) (com outros métodos de correspondência, estas podem ser exibidas como ≇ e ≅, ou ≉ e ≈). Nos dados das regras auxiliares, são listadas em `But not if matches` e `If matches`, respectivamente.
+
+Os métodos de correspondência disponíveis são:
+
+- **Comparação direta de strings** compara diretamente o valor da condição com o valor fornecido. As comparações numéricas também são suportadas quando o valor fornecido começa com `>`, `>=`, `<` ou `<=` seguido de um número. Alguns exemplos são `>1000`, `>=100`, `<10` e `<=1`. As comparações diretas e numéricas são úteis para valores como `SignatureCount` e `Infractions`.
+- **Curingas ao estilo do Windows** usam `*` para corresponder a zero ou mais caracteres. Por exemplo, `Mozilla*Firefox*` corresponde a strings de agente de usuário que contêm tanto o identificador Mozilla como o identificador Firefox. A correspondência diferencia maiúsculas de minúsculas e aplica-se ao valor inteiro. Este método não usa `?` nem outros caracteres curinga.
+- **Expressões regulares** usam padrões PHP/PCRE. O padrão deve incluir delimitadores e pode incluir modificadores, por exemplo `/^Cloud service.*$/i`. Os grupos de captura podem ser usados no nome da regra ou no motivo detalhado do bloqueio através de referências retroativas como `\1`.
+- **Detectar automaticamente** detecta a sintaxe de expressão regular quando o valor fornecido tem a forma de um padrão delimitado válido. Caso contrário, usa curingas ao estilo do Windows se o valor contiver `*`, ou comparação direta/numérica se não contiver. Use este método quando for provável que os valores de uma regra exijam formatos diferentes, ou selecione explicitamente um método quando for importante uma correspondência previsível e sem ambiguidades.
+
+Os campos de correspondência usam **Razão bloqueada** e **Razão bloqueada (detalhado)** para diferentes tipos de informação:
+
+- **Razão bloqueada** é o motivo curto e cumulativo registrado nos logs. Pode incluir o nome curto do motivo, dados de origem ou do provedor e dados de localização das assinaturas. Por exemplo: `Cloud service ("UK-2 Limited", L19762:F0, [AE])`.
+- **Razão bloqueada (detalhado)** é a mensagem mais longa destinada a explicar o bloqueio ao usuário. Pode conter texto ou HTML e pode variar de um idioma ou de uma assinatura para outra.
+
+Por exemplo, para corresponder ao prefixo `Cloud service` do motivo detalhado, escolha **Curingas ao estilo do Windows** e insira `Cloud service*`. Para corresponder ao motivo curto apenas por texto exato, escolha **Comparação direta de strings** e insira o motivo curto completo sem o `!` final, porque a interface pode adicionar essa pontuação fora do valor armazenado do campo.
+
+A lógica de correspondência determina se uma regra é acionada:
+
+- **Qualquer** (`Any`) aciona quando pelo menos uma condição `If matches` corresponde. As condições `But not if matches` excluem a regra.
+- **Todas** (`All`) exige que cada condição `If matches` corresponda e que nenhuma condição `But not if matches` corresponda.
+
+Uma regra sem condições `If matches` e apenas com condições `But not if matches` também pode funcionar como regra de exclusão com a lógica **Todas**: é acionada se nenhuma das condições excluídas corresponder.
+
+Por exemplo, estes dados de regra auxiliar correspondem a uma solicitação com uma contagem elevada de assinaturas proveniente de um perfil não estrito e bloqueiam-na:
+
+```yaml
+Block high-signature requests:
+ Logic: "All"
+ Block:
+  If matches:
+   Profiles:
+    - "Non-strict"
+   SignatureCount:
+    - ">=3"
+ Reason: "High-signature-count request"
+```
+
+A regra combina uma condição de perfil e uma condição numérica `>=3` sobre a contagem de assinaturas. Como usa a lógica **Todas**, ambas as condições têm de corresponder.
+
+###### 6.3.1.2 <a name="AUX_DATES"></a>DATAS DE INÍCIO E DE EXPIRAÇÃO DAS REGRAS AUXILIARES
+
+A uma regra auxiliar pode opcionalmente ser atribuída uma data de início, uma data de expiração ou ambas. Na página das regras auxiliares, são os campos que indicam quando a regra deve começar e quando deve expirar. Nos dados das regras auxiliares, chamam-se `From` e `Expiry`:
+
+```yaml
+Block example bot during January:
+ Logic: "Any"
+ Method: "WinEx"
+ From: "2027.01.01"
+ Expiry: "2027.02.01"
+ Block:
+  If matches:
+   UA:
+    - "*ExampleBot*"
+```
+
+Tal como nos limites de data das assinaturas, o formato é `AAAA.MM.DD` ou `AAAA-MM-DD`, e a regra está ativa desde o início da data `From` até o início da data `Expiry`.
+
+*`Method` define o método de correspondência: `RegEx` para expressões regulares, `WinEx` para curingas ao estilo do Windows, ou `Auto` para detecção automática. Quando omitido, é usada a comparação direta de strings.*
+
+###### 6.3.1.3 GRUPOS DE CAPTURA E REFERÊNCIAS RETROATIVAS
+
+O texto capturado por uma expressão regular pode ser inserido no nome da regra (que passa a ser o motivo curto) e no motivo detalhado do bloqueio. Use `\1` para o primeiro grupo de captura, `\2` para o segundo, e assim por diante.
+
+```yaml
+Unwanted agent \1:
+ Logic: "Any"
+ Method: "RegEx"
+ Block:
+  If matches:
+   UA:
+    - "~(EvilBot|BadBot)/([0-9.]+)~"
+ Reason: "Requests from \1 (version \2) aren't permitted."
+```
+
+Para uma solicitação com o agente de usuário `Mozilla EvilBot/2.1`, o motivo curto é `Unwanted agent EvilBot` e o motivo detalhado é `Requests from EvilBot (version 2.1) aren't permitted.`.
+
+A condição que fornece o texto capturado depende da lógica de correspondência:
+
+- **Qualquer** (`Any`): a primeira condição que corresponde fornece o texto capturado.
+- **Todas** (`All`): apenas a condição avaliada em último lugar fornece o texto capturado. O CIDRAM avalia as condições numa ordem fixa própria, não na ordem em que estão escritas na regra (por exemplo, a query é avaliada antes do referrer, que é avaliado antes do agente de usuário). Se a condição avaliada em último lugar não for uma expressão regular com grupos de captura, as referências retroativas não são substituídas.
+
+O texto capturado vem da solicitação e, portanto, pode ser escolhido por quem a envia. A partir do CIDRAM v4.2.4, os caracteres especiais de HTML no texto capturado são escapados (por isso podem aparecer como entidades, como `&lt;`, nos logs). As versões anteriores inserem o texto capturado tal como está, inclusive na página exibida aos usuários bloqueados. Em qualquer dos casos, é melhor restringir os grupos de captura aos caracteres esperados (como `[0-9.]+`), em vez de capturar qualquer coisa (como `.+`).
+
+###### 6.3.1.4 <a name="AUX_EMAIL"></a>NOTIFICAÇÕES POR E-MAIL
+
+Uma regra auxiliar pode enviar-lhe um e-mail quando é acionada.
+
+1. Instale o componente PHPMailer através da página de atualizações do front-end e preencha as suas diretivas de configuração.
+2. Preencha tanto `general➡email_notification_address` como `general➡email_notification_name`. Nenhuma notificação é gerada se qualquer um deles estiver vazio.
+3. Na página das regras auxiliares, ative para a regra a opção **Envie notificação de desencadeamento para o endereço de e-mail configurado para notificações**. Nos dados das regras auxiliares, isto corresponde a `Email: true`.
+4. Mantenha ativada a etapa **Processar a fila de notificação do desencadeamento de e-mail** em `general➡stages`.
+
+A diretiva `general➡email_notification_when` controla quando as notificações são enviadas:
+
+Valor | Comportamento
+:--|:--
+`Immediately` | É enviado um e-mail por cada solicitação que desencadeia uma notificação.
+`After24Hours` | As notificações são colocadas em fila e enviadas agrupadas pela primeira solicitação processada pelo menos 24 horas após o envio anterior.
+`ManuallyOnly` | As notificações permanecem em fila até serem desencadeadas manualmente.
+
+*Aviso: `Immediately` não tem limite de frequência. Uma regra que corresponde com frequência pode gerar um volume muito grande de e-mails. Use-o apenas para regras que se espera que correspondam raramente.*
+
+Cada notificação inclui detalhes da solicitação, incluindo o seu endereço IP completo, mesmo quando a pseudonimização de endereços IP está ativada.
+
+**Desencadear manualmente as notificações em fila.** As notificações em fila também podem ser enviadas a partir do seu próprio script PHP, por exemplo, via cron. Isto funciona tanto com `After24Hours` como com `ManuallyOnly`.
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+$CIDRAM = new \CIDRAM\CIDRAM\Core();
+$CIDRAM->initialiseCache();
+$CIDRAM->manuallyTrigger();
+```
+
+Antes do CIDRAM v4.2.4, `initialiseCache` tem de ser chamado antes de `manuallyTrigger` (as versões posteriores fazem-no automaticamente). Se o seu arquivo de configuração ou de cache não estiver na localização padrão (por exemplo, ao usar um arquivo de configuração separado para cada domínio), passe os respectivos caminhos ao construtor: `new \CIDRAM\CIDRAM\Core($ConfigurationPath, $CachePath)`.
+
+Com `ManuallyOnly`, a fila é descartada se passarem sete dias sem que uma nova notificação seja adicionada, por isso agende a execução do script com mais frequência do que isso (por exemplo, diariamente):
+
+```
+0 6 * * * php /path/to/your/send-notifications.php
+```
+
+###### 6.3.1.5 WEBHOOKS
+
+Um webhook é uma URL para a qual o CIDRAM envia dados quando uma regra é acionada, e que pode ser usada para notificar outro software sobre o evento. Na página das regras auxiliares, use **Adicione um webhook**. Nos dados das regras auxiliares:
+
+```yaml
+Report example bot:
+ Logic: "Any"
+ Method: "WinEx"
+ Profile:
+  If matches:
+   UA:
+    - "*ExampleBot*"
+ Webhooks:
+  - "https://example.com/hook?ip={IPAddr}"
+```
+
+- O CIDRAM envia uma solicitação `POST` contendo informações sobre a solicitação, como `ID`, `DateTime`, `IPAddr`, `UA`, `rURI`, `SignatureCount` e `WhyReason`.
+- Os marcadores de posição como `{IPAddr}` ou `{UA}` na URL são substituídos pelos valores correspondentes (codificados para URL).
+- Os webhooks aplicam-se independentemente de a solicitação ser bloqueada ou não.
+- A etapa **Executar webhooks** tem de estar ativada em `general➡stages` (está por padrão).
+- Os webhooks são chamados durante o processamento da solicitação do visitante, por isso um ponto de extremidade lento atrasa a resposta. O tempo limite padrão é definido por `general➡default_timeout`.
+- Os dados enviados incluem o endereço IP completo do visitante, mesmo quando a pseudonimização de endereços IP está ativada. Envie-os apenas para pontos de extremidade em que confie, de preferência via HTTPS, e tenha em conta as suas obrigações em matéria de privacidade.
+
+As seções de assinaturas também podem definir um webhook, através de [YAML](#user-content-SECTION6):
+
+```
+1.2.3.4/32 Deny Generic
+Tag: Example
+---
+Webhook:
+ URL: "https://example.com/hook"
+ Timeout: 3
+ Params:
+  summary: "{IPAddr} - {WhyReason}"
+```
+
+`Params` adiciona campos extras aos dados enviados, e os marcadores de posição nos seus valores são substituídos pelos valores correspondentes. Requer o CIDRAM v4.2.4 ou posterior (nas versões anteriores, usá-lo causa um erro fatal).
 
 ##### 6.3.2 SALVAR E ATIVAR ARQUIVOS DE ASSINATURA PERSONALIZADOS
 
@@ -1706,6 +1890,66 @@ Variável | Descrição
 `$this->BlockInfo['Request_Method']` | O método de solicitação para a solicitação atual.
 `$this->BlockInfo['Protocol']` | O protocolo para a solicitação atual.
 
+#### 6.7 <a name="REPORTING"></a>RELATÓRIOS
+
+Os módulos podem reportar endereços IP e podem registrar "manipuladores de relatórios" para decidir o que acontece com esses relatórios (por exemplo, enviá-los para um serviço externo).
+
+##### 6.7.0 ENVIAR UM RELATÓRIO
+
+`$this->Reporter->report` aceita 3 parâmetros: `$Categories` (um inteiro ou um array de inteiros), `$Comments` (uma string ou um array de strings) e `$IP` (o endereço IP reportado). Os números de categoria seguem as [categorias de denúncia do AbuseIPDB](https://www.abuseipdb.com/categories).
+
+Os relatórios sobre o mesmo endereço IP são combinados durante uma solicitação.
+
+##### 6.7.1 REGISTRAR UM MANIPULADOR DE RELATÓRIOS
+
+`$this->Reporter->addHandler` aceita um callable, que recebe 2 parâmetros:
+
+- `array $Report`, contendo `Categories` (um array de números de categoria), `Comments` (uma única string, começando por `Automated report` seguido da data e hora) e `IP`.
+- `string $DateTime`, a hora do relatório no formato ISO 8601.
+
+Este módulo de exemplo bloqueia solicitações a um arquivo específico, reporta-as e grava cada relatório num arquivo:
+
+```PHP
+<?php
+$this->Reporter->addHandler(function (array $Report, string $DateTime) {
+    \file_put_contents($this->Vault . 'my-reports.log', $Report['IP'] . ' ' . $Report['Comments'] . "\n", \FILE_APPEND);
+});
+
+if ($this->trigger(\strpos($this->BlockInfo['rURI'], '/secret.sql') !== false, 'Probe')) {
+    $this->Reporter->report([15, 21], ['Probe for SQL dumps detected.'], $this->BlockInfo['IPAddr']);
+}
+```
+
+##### 6.7.2 QUANDO OS MANIPULADORES SÃO CHAMADOS
+
+Os manipuladores são chamados uma vez por cada endereço IP reportado, depois de os módulos e as regras auxiliares terminarem a execução. De notar:
+
+- Um relatório só é passado aos manipuladores se tiver pelo menos uma categoria e pelo menos um comentário.
+- Nenhum manipulador é chamado para solicitações em whitelist, quando uma regra auxiliar suprime os relatórios ou quando a etapa **Enviar denúncias** está desativada.
+- Quando nenhum manipulador está registrado, os relatórios não são enviados para lugar nenhum. Se `logging➡report_log` estiver definido, os relatórios com comentários continuam a ser registrados em log (marcados como falhados).
+
+#### 6.8 <a name="READING_IP_TRACKING"></a>LER DADOS DE RASTREAMENTO DE IP A PARTIR DE OUTRO CÓDIGO PHP
+
+Outro código PHP pode ler os dados de rastreamento de IP do CIDRAM através do seu cache (CIDRAM v4+):
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+$CIDRAM = new \CIDRAM\CIDRAM\Core();
+$CIDRAM->initialiseCache();
+
+// O número de infrações de um endereço IP, ou false se não estiver a ser rastreado.
+$Infractions = $CIDRAM->Cache->getEntry('Tracking-192.0.2.1');
+
+// Todos os endereços IP rastreados.
+$Entries = $CIDRAM->Cache->getAllEntriesWhere('~^Tracking-(?!.*-MinimumTime$)(.+)$~', '\1');
+foreach ($Entries as $IPAddr => $Entry) {
+    echo $IPAddr . ': ' . $Entry['Data'] . ' infractions, expires ' . date('c', $Entry['Time']) . "\n";
+}
+```
+
+Um endereço IP é banido quando o seu número de infrações atinge `signatures➡infraction_limit`. Se o seu arquivo de configuração ou de cache não estiver na localização padrão, passe os respectivos caminhos ao construtor, conforme descrito para as [notificações por e-mail](#user-content-AUX_EMAIL).
+
 ---
 
 
@@ -1747,6 +1991,7 @@ Os módulos foram disponibilizados para garantir que os seguintes pacotes e prod
 - [Quando eu ativar ou desativar os módulos ou os arquivos de assinatura através da página de atualizações, eles os classificam alfanumericamente na configuração. Posso mudar a maneira como eles são classificados?](#user-content-CHANGE_COMPONENT_SORT_ORDER)
 - [O que é um "PDO DSN"? Como posso usar o PDO com o CIDRAM?](#user-content-HOW_TO_USE_PDO)
 - [CIDRAM está bloqueando cronjobs; Como consertar isto?](#user-content-BLOCK_CRON)
+- [O que significam "dentro do limite de assinaturas" e "marcada para uso" no caso dos CAPTCHAs?](#user-content-SIGNATURE_LIMIT_AND_MARKED)
 
 #### <a name="BLOCK_ENTIRE_COUNTRIES"></a>CIDRAM pode bloquear países inteiros?
 
@@ -2052,6 +2297,14 @@ Como alternativa, se isso não for possível, mas o endereço IP do seu servidor
 
 Se você tentou todas essas ideias e nenhuma delas funcionou para você, ou se precisar de ajuda para descobrir como fazê-lo, você pode criar um novo issue na página de issues do CIDRAM para solicitar ajuda.
 
+#### <a name="SIGNATURE_LIMIT_AND_MARKED"></a>O que significam "dentro do limite de assinaturas" e "marcada para uso" no caso dos CAPTCHAs?
+
+Estes termos aparecem nas descrições das opções de `captcha➡usemode`.
+
+Cada vez que uma assinatura é acionada, a "contagem de assinaturas" da solicitação aumenta em um (os bypasses reduzem-na). Uma solicitação está __dentro do limite de assinaturas__ quando a sua contagem de assinaturas não excede `captcha➡signature_limit`. Por exemplo, com um limite de `1`, a uma solicitação bloqueada que acionou uma assinatura pode ser oferecido um CAPTCHA, mas a uma solicitação bloqueada que acionou duas, não. Isto permite oferecer CAPTCHAs a solicitações apenas ligeiramente suspeitas, mas não a solicitações bloqueadas por vários motivos.
+
+Uma solicitação está __marcada para uso__ com um CAPTCHA quando algo a selecionou especificamente para esse CAPTCHA, como uma regra auxiliar com a opção **Marcar para uso com** ativada para esse CAPTCHA. Com `usemode` 2, às solicitações bloqueadas só é oferecido o CAPTCHA se estiverem marcadas para uso. Com `usemode` 5, o mesmo se aplica às solicitações bloqueadas, e o CAPTCHA também é oferecido às solicitações não bloqueadas.
+
 ---
 
 
@@ -2346,4 +2599,4 @@ Para uma lista das alterações introduzidas pela v4 (por exemplo, recursos adic
 ---
 
 
-Última Atualização: 16 de Dezembro de 2026 (2026.12.16).
+Última Atualização: 17 de Dezembro de 2026 (2026.12.17).

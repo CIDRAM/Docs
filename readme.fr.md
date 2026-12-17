@@ -315,7 +315,7 @@ stages───[Activer cette étape ?]─[Enregistrer les erreurs générées 
 ├─Tracking ("Exécuter la surveillance d'IP")
 ├─RL ("Exécuter la limitation du débit")
 ├─CAPTCHA ("Déployer les CAPTCHA (requêtes bloquées)")
-├─Reporting ("Traitez les rapports")
+├─Reporting ("Traiter les rapports")
 ├─Statistics ("Mettre à jour les statistiques")
 ├─Webhooks ("Exécuter les webhooks")
 ├─TriggerNotifications ("Traiter la file d'attente des e-mails de notification de déclenchement")
