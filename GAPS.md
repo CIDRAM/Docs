@@ -48,7 +48,6 @@ Because the documentation has been written slowly over numerous years, the taste
 - readme.it.md
 - readme.ja.md
 - readme.ko.md
-- readme.pt.md
 - readme.ru.md
 - readme.ur.md
 - readme.vi.md
