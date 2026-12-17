@@ -43,7 +43,6 @@ Because the documentation has been written slowly over numerous years, the taste
 *Progress (line removed when done):*
 - readme.ar.md
 - readme.id.md
-- readme.it.md
 - readme.ja.md
 - readme.ko.md
 - readme.ru.md
