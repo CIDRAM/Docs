@@ -64,7 +64,6 @@ The English version of the documentation is the original, authoritative source. 
 - readme.id.md
 - readme.ja.md
 - readme.ko.md
-- readme.pt.md
 - readme.ru.md
 - readme.ur.md
 - readme.vi.md
@@ -74,3 +73,7 @@ The English version of the documentation is the original, authoritative source. 
 ## 6. Extend and/or improve intelligibility for the installation and usage instructions
 
 Based on [#455](https://github.com/CIDRAM/CIDRAM/issues/455), it's possible that the current level of intelligibility for the installation and usage instructions might be insufficient for less-experienced users to fully comprehend, or that the phrasing currently used might feel somewhat cryptic. Working to extend the instructions or to otherwise improve on intelligibility to help such users could be beneficial.
+
+## 7. Check UI label references against the l10n data
+
+In the translated readmes, instructions that tell users to click a particular button or select a particular option (e.g., "Click Update to save the configuration") quote the label by name. Those quoted labels should match the labels actually shown by the corresponding l10n data (`vault/l10n/frontend/<language>.yml` and `vault/l10n/core/<language>.yml`), but spelling and grammar corrections, tone changes, and original machine translations might have caused mismatches. Once all the spelling and grammar checks (section 5) and tone audits (section 4) are complete, all the translated readmes (and the English one) should be checked for such mismatches, correcting either the readme or the l10n data, whichever is most correct.
