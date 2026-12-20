@@ -48,8 +48,6 @@ Because the documentation has been written slowly over numerous years, the taste
 - readme.ru.md
 - readme.ur.md
 - readme.vi.md
-- readme.zh-Hans.md
-- readme.zh-Hant.md
 
 ## 5. Basic spellchecking and grammar checking
 
