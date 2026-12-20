@@ -1071,7 +1071,7 @@ __"سنگل ہٹ بائی پاس" کیا ہیں؟__ کچھ معاملات میں
 <div dir="rtl"><ul><li>تصدیق کے تناظر میں دیگر خصوصیات کو ایڈجسٹ کرنے کے کنٹرولز.</li></ul></div>
 
 ```
-adjust───[HCaptcha کا استعمال نہ کریں]─[Friendly Captcha کا استعمال نہ کریں]─[Cloudflare Turnstile کا استعمال نہ کریں]
+adjust───[hCaptcha کا استعمال نہ کریں]─[Friendly Captcha کا استعمال نہ کریں]─[Cloudflare Turnstile کا استعمال نہ کریں]
 ├─Negatives ("بلاک شدہ منفی")
 └─NonVerified ("بلاک شدہ غیر تصدیق شدہ")
 ```
@@ -2433,4 +2433,4 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - لاگ ان.
 ---
 
 
-<div dir="rtl">آخری تازہ کاری: ۱۶ دسمبر ۲۰۲۶ (۲۰۲۶.۱۲.۱۶).</div>
+<div dir="rtl">آخری تازہ کاری: ۲۰ دسمبر ۲۰۲۶ (۲۰۲۶.۱۲.۲۰).</div>

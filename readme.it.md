@@ -480,7 +480,7 @@ __*Segnaposto – Spiegazione – Esempio basato sul 2024-04-30T18:27:49+08:00.*
 `{t:z}` – Il fuso orario (con i due punti) – Per esempio, +08:00.
 
 ##### "ipaddr" `[string]`
-- Dove trovare l'indirizzo IP da cui proviene la richiesta? (Utile per servizi come Cloudflare). Predefinito = REMOTE_ADDR. AVVISO: non modificare questa direttiva se non ne comprendi le conseguenze.
+- Dove trovare l'indirizzo IP da cui proviene la richiesta? Utile per servizi come Cloudflare. Predefinito = REMOTE_ADDR. AVVISO: non modificare questa direttiva se non ne comprendi le conseguenze.
 
 ```
 ipaddr
@@ -2600,4 +2600,4 @@ Per un elenco delle modifiche introdotte dalla v4 (ad esempio, funzionalità agg
 ---
 
 
-Ultimo Aggiornamento: 18 Dicembre 2026 (2026.12.18).
+Ultimo Aggiornamento: 20 Dicembre 2026 (2026.12.20).

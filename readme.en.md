@@ -480,7 +480,7 @@ __*Placeholder – Explanation – Example based on 2024-04-30T18:27:49+08:00.*_
 `{t:z}` – The timezone (with colon) – E.g., +08:00.
 
 ##### "ipaddr" `[string]`
-- Where to find the IP address of connecting requests? (Useful for services such as Cloudflare.) Default = REMOTE_ADDR. WARNING: Don't change this unless you understand the consequences.
+- Where to find the IP address of connecting requests? Useful for services such as Cloudflare. Default = REMOTE_ADDR. WARNING: Don't change this unless you understand the consequences.
 
 ```
 ipaddr
@@ -2600,4 +2600,4 @@ For a list of the changes introduced by v4 (e.g., features added, features remov
 ---
 
 
-Last Updated: 14 December 2026 (2026.12.14).
+Last Updated: 20 December 2026 (2026.12.20).

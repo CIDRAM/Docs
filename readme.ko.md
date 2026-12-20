@@ -1037,7 +1037,7 @@ __"단일 히트 바이 패스"란 무엇입니까?__ 어떤 경우에는 서명
 - 검증과 관련하여 다른 기능을 조정하는 컨트롤입니다.
 
 ```
-adjust───[HCaptcha 억제]─[Friendly Captcha 억제]─[Cloudflare Turnstile 억제]
+adjust───[hCaptcha 억제]─[Friendly Captcha 억제]─[Cloudflare Turnstile 억제]
 ├─Negatives ("차단된 네거티브")
 └─NonVerified ("차단된 검증되지 않은")
 ```
@@ -2335,4 +2335,4 @@ v4에서 도입된 변경 사항 목록(추가된 기능, 제거된 기능, 등�
 ---
 
 
-최종 업데이트 : 2026년 12월 16일.
+최종 업데이트 : 2026년 12월 20일.

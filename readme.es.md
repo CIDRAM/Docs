@@ -480,7 +480,7 @@ __*Marcador de posición – Explicación – Ejemplo basado en 2024-04-30T18:27
 `{t:z}` – La zona horaria (con dos puntos) – P.ej. +08:00.
 
 ##### "ipaddr" `[string]`
-- ¿Dónde puedo encontrar la dirección IP de las solicitudes entrantes? (Útil para servicios como Cloudflare). Predefinido = REMOTE_ADDR. ¡AVISO: No cambie esto a menos que comprenda las consecuencias!
+- ¿Dónde puedo encontrar la dirección IP de las solicitudes entrantes? Útil para servicios como Cloudflare. Predefinido = REMOTE_ADDR. ¡AVISO: No cambie esto a menos que comprenda las consecuencias!
 
 ```
 ipaddr
@@ -2601,4 +2601,4 @@ Para obtener una lista de los cambios introducidos por la v4 (por ejemplo, carac
 ---
 
 
-Última Actualización: 18 de Diciembre de 2026 (2026.12.18).
+Última Actualización: 20 de Diciembre de 2026 (2026.12.20).

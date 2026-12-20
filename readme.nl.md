@@ -480,7 +480,7 @@ __*Tijdelijke aanduiding – Uitleg – Voorbeeld gebaseerd op 2024-04-30T18:27:
 `{t:z}` – De tijdzone (met dubbele punt) – B.v., +08:00.
 
 ##### "ipaddr" `[string]`
-- Waar is het IP-adres van inkomende verzoeken te vinden? (Handig voor diensten zoals Cloudflare.) Standaard = REMOTE_ADDR. WAARSCHUWING: Verander dit niet, tenzij u de gevolgen begrijpt.
+- Waar is het IP-adres van inkomende verzoeken te vinden? Handig voor diensten zoals Cloudflare. Standaard = REMOTE_ADDR. WAARSCHUWING: Verander dit niet, tenzij u de gevolgen begrijpt.
 
 ```
 ipaddr
@@ -2617,4 +2617,4 @@ Raadpleeg de [v4-changelog](https://github.com/CIDRAM/CIDRAM/blob/v4/Changelog.m
 ---
 
 
-Laatst Bijgewerkt: 16 December 2026 (2026.12.16).
+Laatst Bijgewerkt: 20 December 2026 (2026.12.20).
