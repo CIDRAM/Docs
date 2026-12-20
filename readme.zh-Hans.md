@@ -480,7 +480,7 @@ __*占位符 – 解释 – 基于 2024-04-30T18:27:49+08:00 的示例。*__<br 
 `{t:z}` – 时区（带冒号） – 例如，+08:00。
 
 ##### “ipaddr” `[string]`
-- 应从哪里获取连接请求的 IP 地址？（对 Cloudflare 等服务有用）。 默认值 = REMOTE_ADDR。 警告：除非您了解这样做的后果，否则请勿更改此项！
+- 应从哪里获取连接请求的 IP 地址？对 Cloudflare 等服务有用。 默认值 = REMOTE_ADDR。 警告：除非您了解这样做的后果，否则请勿更改此项！
 
 ```
 ipaddr
@@ -1517,6 +1517,28 @@ Profile: Example;Just some generic stuff;Foo;Bar
 Origin: BB
 ```
 
+##### 6.1.5 单个特征码的日期范围
+
+过期标签应用于整个特征码章节。 要将单个特征码限制在某个日期范围内，请在特征码行的末尾添加 `from`、`until` 或两者。
+
+```
+# 自 2027 年 1 月 1 日起生效。
+1.2.3.4/32 Deny Generic from 2027.01.01
+
+# 持续生效至 2027 年 2 月 1 日开始时。
+2.3.4.5/32 Deny Generic until 2027.02.01
+
+# 仅在 2027 年 1 月期间生效。
+4.5.6.7/32 Deny Generic from 2027.01.01 until 2027.02.01
+```
+
+- 日期必须使用 `YYYY.MM.DD` 或 `YYYY-MM-DD` 格式。
+- 特征码从其 `from` 日期 00:00 开始生效，并在其 `until` 日期 00:00 停止生效（不包含 `until` 日期本身）。 时区由 `general➡timezone` 配置指令设置。
+- 同时使用两者时，`from` 必须写在 `until` 之前。 顺序相反时，`until` 不会被识别为日期限制，而会保留为 `[Param]` 值的一部分。
+- 自 CIDRAM v4.2.4 起，无论是否带有 `[Param]` 值，日期限制均可正常工作（例如，`1.2.3.4/32 Whitelist until 2027.02.01`）。 在更早的版本中，没有 `[Param]` 值的特征码会忽略日期限制，因此带日期限制的 `Whitelist` 或 `Greylist` 特征码始终处于生效状态。 对于这些版本，请添加任意单词作为 `[Param]` 值（例如，`1.2.3.4/32 Whitelist Temporary until 2027.02.01`）。
+
+辅助规则也支持日期限制（请参阅[辅助规则的开始和到期日期](#user-content-AUX_DATES)）。
+
 #### 6.2 YAML
 
 ##### 6.2.0 YAML基本概念
@@ -1585,6 +1607,168 @@ Ignore 章节一
 ##### 6.3.1 辅助规则
 
 如果您觉得编写自定义特征码文件或自定义模块过于复杂，更简单的替代方案可能是使用 CIDRAM 前端的“辅助规则”页面提供的接口。 通过选择适当的选项并指定有关特定类型请求的详细信息，您可以指示 CIDRAM 如何响应这些请求。 “辅助规则”会在所有特征码文件和模块执行完毕之后执行。
+
+###### 6.3.1.1 辅助规则条件
+
+每条辅助规则都可以测试请求中的值，例如其 IP 地址、用户代理、URI、特征码计数或阻止原因。 对于每个条件，请选择一种匹配方法并输入一个或多个值。 也可以通过选择“不等于”选项（≠）而不是“等于”选项（=）来反转条件（对于其他匹配方法，这些选项可能显示为 ≇ 和 ≅，或 ≉ 和 ≈）。 在辅助规则数据中，它们分别列在 `But not if matches` 和 `If matches` 下。
+
+可用的匹配方法如下：
+
+- **直接字符串比较**直接将条件值与提供的值进行比较。 当提供的值以 `>`、`>=`、`<` 或 `<=` 后跟数字开头时，也支持数值比较。 示例包括 `>1000`、`>=100`、`<10` 和 `<=1`。 直接比较和数值比较适用于 `SignatureCount` 和 `Infractions` 等值。
+- **Windows 风格通配符**使用 `*` 匹配零个或多个字符。 例如，`Mozilla*Firefox*` 可匹配同时包含 Mozilla 和 Firefox 标识符的用户代理字符串。 匹配区分大小写，并应用于整个值。 此方法不使用 `?` 或其他通配符。
+- **正则表达式**使用 PHP/PCRE 模式。 模式必须包含分隔符，并且可以包含标志，例如 `/^Cloud service.*$/i`。 可以使用捕获组，并通过 `\1` 之类的反向引用在规则名称或详细阻止原因中使用它们。
+- **自动检测**会在提供的值构成有效的、带分隔符的模式时将其识别为正则表达式。 否则，当值包含 `*` 时使用 Windows 风格通配符，不包含时则使用直接比较/数值比较。 当规则中的值可能需要不同格式时，请使用此方法；当可预测且无歧义的匹配很重要时，请明确选择一种方法。
+
+匹配字段使用 **为什么被阻止** 和 **为什么被阻止（详细）** 来承载不同种类的信息：
+
+- **为什么被阻止** 是记录在日志中的简短、累积的原因。 它可能包含简短原因名称、来源或提供商数据，以及特征码位置数据。 例如：`Cloud service ("UK-2 Limited", L19762:F0, [AE])`。
+- **为什么被阻止（详细）** 是旨在向用户解释阻止原因的较长消息。 它可能包含普通文本或 HTML，并且可能因语言或特征码而异。
+
+例如，要匹配详细原因中的 `Cloud service` 前缀，请选择 **Windows 风格通配符** 并输入 `Cloud service*`。 若仅按精确文本匹配简短原因，请选择 **直接字符串比较** 并输入不含末尾 `!` 的完整简短原因，因为界面可能会将该标点附加在存储的字段值之外。
+
+匹配逻辑决定规则是否触发：
+
+- **任意**：当至少一个 `If matches` 条件匹配时触发。 `But not if matches` 条件会排除该规则。
+- **全部**：要求每个 `If matches` 条件都匹配，且每个 `But not if matches` 条件都不匹配。
+
+没有 `If matches` 条件、只有 `But not if matches` 条件的规则，也可以配合 **全部** 逻辑用作排除规则：当所有被排除的条件都不匹配时，该规则就会触发。
+
+例如，以下辅助规则数据会匹配带有 `Non-strict`（非严格）剖析值且特征码计数较高的请求并将其阻止：
+
+```yaml
+Block high-signature requests:
+ Logic: "All"
+ Block:
+  If matches:
+   Profiles:
+    - "Non-strict"
+   SignatureCount:
+    - ">=3"
+ Reason: "High-signature-count request"
+```
+
+该规则组合了一个剖析条件和一个数值为 `>=3` 的特征码计数条件。 由于它使用 **全部** 逻辑，两个条件都必须匹配。
+
+###### 6.3.1.2 <a name="AUX_DATES"></a>辅助规则的开始和到期日期
+
+可以视需要为辅助规则指定开始日期、到期日期或两者。 在辅助规则页面上，这些字段分别用于设置规则应当开始及到期的日期。 在辅助规则数据中，它们名为 `From` 和 `Expiry`：
+
+```yaml
+Block example bot during January:
+ Logic: "Any"
+ Method: "WinEx"
+ From: "2027.01.01"
+ Expiry: "2027.02.01"
+ Block:
+  If matches:
+   UA:
+    - "*ExampleBot*"
+```
+
+与特征码日期限制一样，格式为 `YYYY.MM.DD` 或 `YYYY-MM-DD`，规则自 `From` 日期开始时起生效，至 `Expiry` 日期开始时停止生效。
+
+*`Method` 用于设置匹配方法：`RegEx` 表示正则表达式，`WinEx` 表示 Windows 风格通配符，`Auto` 表示自动检测。 省略时，将使用直接字符串比较。*
+
+###### 6.3.1.3 捕获组和反向引用
+
+正则表达式捕获的文本可以插入到规则名称（将作为简短原因）和详细阻止原因中。 使用 `\1` 表示第一个捕获组，`\2` 表示第二个捕获组，依此类推。
+
+```yaml
+Unwanted agent \1:
+ Logic: "Any"
+ Method: "RegEx"
+ Block:
+  If matches:
+   UA:
+    - "~(EvilBot|BadBot)/([0-9.]+)~"
+ Reason: "Requests from \1 (version \2) aren't permitted."
+```
+
+对于用户代理为 `Mozilla EvilBot/2.1` 的请求，简短原因为 `Unwanted agent EvilBot`，详细原因为 `Requests from EvilBot (version 2.1) aren't permitted.`。
+
+提供捕获文本的条件取决于匹配逻辑：
+
+- **任意**：第一个匹配的条件提供捕获的文本。
+- **全部**：只有最后评估的条件提供捕获的文本。 CIDRAM 按自身固定的顺序评估条件，而不是按规则中书写的顺序（例如，查询会先于引用者评估，引用者又先于用户代理评估）。 如果最后评估的条件不是带有捕获组的正则表达式，反向引用将保持未替换状态。
+
+捕获的文本来自请求，因此可以由任何发送该请求的人选择。 自 CIDRAM v4.2.4 起，捕获文本中的 HTML 特殊字符会被转义（因此它们在日志中可能显示为 `&lt;` 等实体）。 较早版本会按原样插入捕获的文本，包括将其插入到向被阻止用户显示的页面中。 无论哪种情况，最好将捕获组限制为您预期的字符（例如 `[0-9.]+`），而不是捕获任何内容（例如 `.+`）。
+
+###### 6.3.1.4 <a name="AUX_EMAIL"></a>电子邮件通知
+
+辅助规则被触发时，可以向您发送电子邮件。
+
+1. 通过前端更新页面安装 PHPMailer 组件，并填写其配置指令。
+2. 填写 `general➡email_notification_address` 和 `general➡email_notification_name` 两项。 如果其中任意一项为空，则不会生成任何通知。
+3. 在辅助规则页面上，为该规则启用 **向已配置的电子邮件通知地址发送触发通知**。 在辅助规则数据中，该项为 `Email: true`。
+4. 保持 `general➡stages` 中的 **处理电子邮件触发通知队列** 阶段处于启用状态。
+
+`general➡email_notification_when` 指令控制何时发送通知：
+
+值 | 行为
+:--|:--
+`Immediately` | 每次触发通知的请求都会发送一封电子邮件。
+`After24Hours` | 通知会先进入队列；自上次发送后至少经过 24 小时，处理到第一个请求时再合并发送。
+`ManuallyOnly` | 通知会进入队列，直到手动触发时才发送。
+
+*警告：`Immediately` 没有速率限制。 频繁匹配的规则可能会产生大量电子邮件。 仅应对预期很少匹配的规则使用此选项。*
+
+每条通知都包含请求的详细信息，包括其完整 IP 地址，即使启用了 IP 地址假名化也是如此。
+
+**手动触发队列中的通知。** 队列中的通知也可以通过您自己的 PHP 脚本发送，例如通过 cron 发送。 这适用于 `After24Hours` 和 `ManuallyOnly` 两种模式。
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+$CIDRAM = new \CIDRAM\CIDRAM\Core();
+$CIDRAM->initialiseCache();
+$CIDRAM->manuallyTrigger();
+```
+
+在 CIDRAM v4.2.4 之前，必须先调用 `initialiseCache`，再调用 `manuallyTrigger`（后续版本会自动执行此操作）。 如果您的配置文件或缓存文件不在默认位置（例如，为每个域使用单独的配置文件时），请将其路径传递给构造函数：`new \CIDRAM\CIDRAM\Core($ConfigurationPath, $CachePath)`。
+
+使用 `ManuallyOnly` 时，如果七天过去且没有向队列添加新通知，队列将被丢弃，因此请安排脚本更频繁地运行（例如每天）：
+
+```
+0 6 * * * php /path/to/your/send-notifications.php
+```
+
+###### 6.3.1.5 webhook
+
+webhook 是一个 URL，当规则被触发时，CIDRAM 会向其发送数据，可用于通知其他软件该事件。 在辅助规则页面上，请使用 **添加 webhook**。 在辅助规则数据中：
+
+```yaml
+Report example bot:
+ Logic: "Any"
+ Method: "WinEx"
+ Profile:
+  If matches:
+   UA:
+    - "*ExampleBot*"
+ Webhooks:
+  - "https://example.com/hook?ip={IPAddr}"
+```
+
+- CIDRAM 会发送一个 `POST` 请求，其中包含有关该请求的信息，例如 `ID`、`DateTime`、`IPAddr`、`UA`、`rURI`、`SignatureCount` 和 `WhyReason`。
+- URL 中的 `{IPAddr}` 或 `{UA}` 等占位符会被替换为相应的值（经 URL 编码）。
+- 无论请求是否被阻止，webhook 均会生效。
+- 必须在 `general➡stages` 中启用 **执行 webhook** 阶段（该阶段默认已启用）。
+- webhook 会在处理访问者的请求期间被调用，因此若端点响应较慢，就会造成延迟。 默认时间限制由 `general➡default_timeout` 设置。
+- 发送的数据包含访问者的完整 IP 地址，即使启用了 IP 地址假名化也是如此。 请仅将其发送到您信任的端点，最好通过 HTTPS 发送，并考虑您的隐私义务。
+
+特征码章节也可以通过 [YAML](#user-content-SECTION6) 定义 webhook：
+
+```
+1.2.3.4/32 Deny Generic
+Tag: Example
+---
+Webhook:
+ URL: "https://example.com/hook"
+ Timeout: 3
+ Params:
+  summary: "{IPAddr} - {WhyReason}"
+```
+
+`Params` 会向发送的数据中添加额外字段，其值中的占位符会被替换为相应的值。 它需要 CIDRAM v4.2.4 或更高版本（在较早版本中使用它会导致致命错误）。
 
 ##### 6.3.2 保存和激活自定义特征码文件
 
@@ -1681,6 +1865,66 @@ if (strlen($this->CIDRAM['Hostname']) && $this->CIDRAM['Hostname'] !== $this->Bl
 `$this->BlockInfo['Request_Method']` | 当前请求的请求方法。
 `$this->BlockInfo['Protocol']` | 当前请求的协议。
 
+#### 6.7 <a name="REPORTING"></a>报告
+
+模块可以报告 IP 地址，并且可以注册“报告处理程序”，以决定如何处理这些报告（例如，将其发送到外部服务）。
+
+##### 6.7.0 提交报告
+
+`$this->Reporter->report` 接受 3 个参数：`$Categories`（一个整数或整数数组）、`$Comments`（一个字符串或字符串数组）和 `$IP`（被报告的 IP 地址）。 类别编号遵循 [AbuseIPDB 的报告类别](https://www.abuseipdb.com/categories)。
+
+在一次请求期间，针对同一 IP 地址的报告会合并。
+
+##### 6.7.1 注册报告处理程序
+
+`$this->Reporter->addHandler` 接受一个可调用值（callable），该值接收 2 个参数：
+
+- `array $Report`，包含 `Categories`（类别编号数组）、`Comments`（单个字符串，以 `Automated report` 以及日期和时间开头）和 `IP`。
+- `string $DateTime`，报告的时间，采用 ISO 8601 格式。
+
+以下示例模块会阻止对特定文件的请求，报告这些请求，并将每份报告写入文件：
+
+```PHP
+<?php
+$this->Reporter->addHandler(function (array $Report, string $DateTime) {
+    \file_put_contents($this->Vault . 'my-reports.log', $Report['IP'] . ' ' . $Report['Comments'] . "\n", \FILE_APPEND);
+});
+
+if ($this->trigger(\strpos($this->BlockInfo['rURI'], '/secret.sql') !== false, 'Probe')) {
+    $this->Reporter->report([15, 21], ['Probe for SQL dumps detected.'], $this->BlockInfo['IPAddr']);
+}
+```
+
+##### 6.7.2 何时调用处理程序
+
+处理程序会针对每个被报告的 IP 地址各调用一次，调用发生在模块和辅助规则执行完毕之后。 请注意：
+
+- 只有当报告至少包含一个类别和至少一条评论时，报告才会传递给处理程序。
+- 对于已列入白名单的请求，或者当辅助规则抑制报告、**执行报告** 阶段被禁用时，不会调用任何处理程序。
+- 当未注册任何处理程序时，报告不会发送到任何地方。 如果设置了 `logging➡report_log`，带有评论的报告仍会被记录（标记为失败）。
+
+#### 6.8 <a name="READING_IP_TRACKING"></a>从其他 PHP 代码读取 IP 追踪数据
+
+其他 PHP 代码可以通过 CIDRAM 的缓存读取其 IP 追踪数据（CIDRAM v4+）：
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+$CIDRAM = new \CIDRAM\CIDRAM\Core();
+$CIDRAM->initialiseCache();
+
+// 一个 IP 地址的违规次数；如果该 IP 未被追踪，则为 false。
+$Infractions = $CIDRAM->Cache->getEntry('Tracking-192.0.2.1');
+
+// 所有被追踪的 IP 地址。
+$Entries = $CIDRAM->Cache->getAllEntriesWhere('~^Tracking-(?!.*-MinimumTime$)(.+)$~', '\1');
+foreach ($Entries as $IPAddr => $Entry) {
+    echo $IPAddr . ': ' . $Entry['Data'] . ' infractions, expires ' . date('c', $Entry['Time']) . "\n";
+}
+```
+
+当某个 IP 地址的违规次数达到 `signatures➡infraction_limit` 时，该 IP 地址会被禁止。 如果您的配置文件或缓存文件不在默认位置，请按照[电子邮件通知](#user-content-AUX_EMAIL)中所述，将其路径传递给构造函数。
+
 ---
 
 
@@ -1722,6 +1966,7 @@ if (strlen($this->CIDRAM['Hostname']) && $this->CIDRAM['Hostname'] !== $this->Bl
 - [当我通过更新页面启用或停用模块或特征码文件时，它们会在配置中按字母数字排序。 我可以更改它们的排序方式吗？](#user-content-CHANGE_COMPONENT_SORT_ORDER)
 - [“PDO DSN”是什么？如何将 PDO 与 CIDRAM 一起使用？](#user-content-HOW_TO_USE_PDO)
 - [CIDRAM 正在阻止 cron 任务。 如何解决这个问题？](#user-content-BLOCK_CRON)
+- [对于验证码，“在特征码限制之内”和“已标记为使用”分别是什么意思？](#user-content-SIGNATURE_LIMIT_AND_MARKED)
 
 #### <a name="BLOCK_ENTIRE_COUNTRIES"></a>CIDRAM 可以阻止整个国家吗？
 
@@ -2018,6 +2263,14 @@ CIDRAM 的`pdo_dsn`应配置如下。
 或者，如果无法做到这一点，但您的 cron 服务器的 IP 地址相对固定且可预测，您可以尝试将该 IP 地址列入白名单：在自定义特征码文件中为其创建白名单特征码，或创建一条辅助规则将其列入白名单。 如果您的 cron 服务器的 IP 地址定期轮换且不太可预测，但仍来自同一个特定网络，您可以尝试在 `ignore.dat` 文件中列出负责阻止它的特征码章节的名称。
 
 如果您已尝试以上方法仍无法解决问题，或需要进一步协助，请在 CIDRAM 的 issues 页面创建一个新的 issue。
+
+#### <a name="SIGNATURE_LIMIT_AND_MARKED"></a>对于验证码，“在特征码限制之内”和“已标记为使用”分别是什么意思？
+
+这些术语出现在 `captcha➡usemode` 选项的说明中。
+
+每次触发特征码时，请求的“特征码计数”都会增加 1（旁路会使其减少）。 当请求的特征码计数不超过 `captcha➡signature_limit` 时，该请求即处于 __特征码限制之内__。 例如，当限制为 `1` 时，触发了一个特征码的被阻止请求可以获得验证码，但触发了两个特征码的被阻止请求则无法获得。 这使验证码可以提供给仅稍有可疑的请求，而不会提供给因多个原因被阻止的请求。
+
+当某个功能专门为该验证码选择了此请求时（例如，某条辅助规则启用了针对该验证码的 **标记为使用** 选项），该请求就 __被标记为使用__ 该验证码。 使用 `usemode` 2 时，被阻止的请求只有在其已标记为使用时才会获得验证码。 使用 `usemode` 5 时，被阻止的请求同样如此，而未阻止的请求也会获得验证码。
 
 ---
 

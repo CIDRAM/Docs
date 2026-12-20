@@ -480,7 +480,7 @@ __*佔位符 – 解釋 – 基於 2024-04-30T18:27:49+08:00 的範例。*__<br 
 `{t:z}` – 時區（附冒號） – 例如，+08:00。
 
 ##### 「ipaddr」 `[string]`
-- 應從哪裡取得連線請求的 IP 位址？（對 Cloudflare 等服務有用）。 預設值 = REMOTE_ADDR。 警告：除非您了解這樣做的後果，否則請勿變更此項！
+- 應從哪裡取得連線請求的 IP 位址？對 Cloudflare 等服務有用。 預設值 = REMOTE_ADDR。 警告：除非您了解這樣做的後果，否則請勿變更此項！
 
 ```
 ipaddr
@@ -1517,6 +1517,28 @@ Profile: Example;Just some generic stuff;Foo;Bar
 Origin: BB
 ```
 
+##### 6.1.5 個別特徵碼的日期範圍
+
+過期標籤套用於整個特徵碼章節。 若要將單一特徵碼限制在日期範圍內，請在特徵碼行末尾加入 `from`、`until` 或兩者。
+
+```
+# 自 2027 年 1 月 1 日起生效。
+1.2.3.4/32 Deny Generic from 2027.01.01
+
+# 持續生效至 2027 年 2 月 1 日開始時。
+2.3.4.5/32 Deny Generic until 2027.02.01
+
+# 僅在 2027 年 1 月期間生效。
+4.5.6.7/32 Deny Generic from 2027.01.01 until 2027.02.01
+```
+
+- 日期必須使用 `YYYY.MM.DD` 或 `YYYY-MM-DD` 格式。
+- 特徵碼會在其 `from` 日期 00:00 開始生效，並在其 `until` 日期 00:00 停止生效（不包含 `until` 日期本身）。 時區由 `general➡timezone` 設定指令決定。
+- 同時使用兩者時，`from` 必須寫在 `until` 之前。 順序相反時，`until` 不會被識別為日期限制，並會保留為 `[Param]` 值的一部分。
+- 自 CIDRAM v4.2.4 起，無論是否帶有 `[Param]` 值，日期限制均可正常運作（例如，`1.2.3.4/32 Whitelist until 2027.02.01`）。 在較早的版本中，沒有 `[Param]` 值的特徵碼會忽略日期限制，因此帶有日期限制的 `Whitelist` 或 `Greylist` 特徵碼始終處於啟用狀態。 對於這些版本，請加入任意字詞作為 `[Param]` 值（例如，`1.2.3.4/32 Whitelist Temporary until 2027.02.01`）。
+
+輔助規則也支援日期限制（請參閱[輔助規則的開始與到期日期](#user-content-AUX_DATES)）。
+
 #### 6.2 YAML
 
 ##### 6.2.0 YAML基本概念
@@ -1585,6 +1607,168 @@ Ignore 章節一
 ##### 6.3.1 輔助規則
 
 如果您覺得編寫自訂特徵碼檔案或自訂模組過於複雜，更簡單的替代方案可能是使用 CIDRAM 前端的「輔助規則」頁面提供的介面。 透過選擇適當的選項並指定有關特定類型請求的詳細資訊，您可以指示 CIDRAM 如何回應這些請求。 「輔助規則」會在所有的特徵碼檔案和模組執行完畢之後執行。
+
+###### 6.3.1.1 輔助規則條件
+
+每條輔助規則都可以測試請求中的值，例如其 IP 位址、使用者代理、URI、特徵碼計數或阻止原因。 對於每個條件，請選擇一種匹配方法並輸入一個或多個值。 也可以透過選擇「不等於」選項（≠）而不是「等於」選項（=）來反轉條件（對於其他匹配方法，這些選項可能顯示為 ≇ 和 ≅，或 ≉ 和 ≈）。 在輔助規則資料中，它們分別列在 `But not if matches` 和 `If matches` 下。
+
+可用的匹配方法如下：
+
+- **直接字串比較**會將條件值與提供的值直接比較。 當提供的值以 `>`、`>=`、`<` 或 `<=` 後跟數字開頭時，也支援數值比較。 範例包括 `>1000`、`>=100`、`<10` 和 `<=1`。 直接比較和數值比較適用於 `SignatureCount` 和 `Infractions` 等值。
+- **Windows 風格萬用字元**使用 `*` 匹配零個或多個字元。 例如，`Mozilla*Firefox*` 可匹配同時包含 Mozilla 和 Firefox 識別碼的使用者代理字串。 匹配區分大小寫，並套用於整個值。 此方法不使用 `?` 或其他萬用字元。
+- **正規表示式**使用 PHP/PCRE 模式。 模式必須包含分隔符，並且可以包含旗標，例如 `/^Cloud service.*$/i`。 可以使用擷取群組，並透過 `\1` 之類的反向參照在規則名稱或詳細阻止原因中使用它們。
+- **自動偵測**會在提供的值構成有效的、帶分隔符的模式時將其識別為正規表示式。 否則，當值包含 `*` 時使用 Windows 風格萬用字元，不包含時則使用直接比較/數值比較。 當規則中的值可能需要不同格式時，請使用此方法；當可預測且無歧義的匹配很重要時，請明確選擇一種方法。
+
+匹配欄位使用 **為什麼被阻止** 和 **為什麼被阻止（詳細）** 來承載不同種類的資訊：
+
+- **為什麼被阻止** 是記錄在日誌中的簡短、累積的原因。 它可能包含簡短原因名稱、來源或供應商資料，以及特徵碼位置資料。 例如：`Cloud service ("UK-2 Limited", L19762:F0, [AE])`。
+- **為什麼被阻止（詳細）** 是旨在向使用者解釋阻止原因的較長訊息。 它可能包含一般文字或 HTML，並且可能因語言或特徵碼而異。
+
+例如，要匹配詳細原因中的 `Cloud service` 前綴，請選擇 **Windows 風格萬用字元** 並輸入 `Cloud service*`。 若僅按精確文字匹配簡短原因，請選擇 **直接字串比較** 並輸入不含末尾 `!` 的完整簡短原因，因為介面可能會將該標點附加在儲存的欄位值之外。
+
+匹配邏輯決定規則是否觸發：
+
+- **任意**：當至少一個 `If matches` 條件匹配時觸發。 `But not if matches` 條件會排除該規則。
+- **全部**：要求每個 `If matches` 條件都匹配，且每個 `But not if matches` 條件都不匹配。
+
+沒有 `If matches` 條件、只有 `But not if matches` 條件的規則，也可以配合 **全部** 邏輯用作排除規則：當所有被排除的條件都不匹配時，該規則就會觸發。
+
+例如，以下輔助規則資料會匹配帶有 `Non-strict`（非嚴格）剖析值且特徵碼計數較高的請求並將其阻止：
+
+```yaml
+Block high-signature requests:
+ Logic: "All"
+ Block:
+  If matches:
+   Profiles:
+    - "Non-strict"
+   SignatureCount:
+    - ">=3"
+ Reason: "High-signature-count request"
+```
+
+此規則結合了一個剖析條件與數值為 `>=3` 的特徵碼計數條件。 由於它使用 **全部** 邏輯，兩個條件都必須匹配。
+
+###### 6.3.1.2 <a name="AUX_DATES"></a>輔助規則的開始與到期日期
+
+可以視需要為輔助規則指定開始日期、到期日期或兩者。 在輔助規則頁面上，這些欄位分別用於設定規則應當開始及到期的日期。 在輔助規則資料中，它們名為 `From` 和 `Expiry`：
+
+```yaml
+Block example bot during January:
+ Logic: "Any"
+ Method: "WinEx"
+ From: "2027.01.01"
+ Expiry: "2027.02.01"
+ Block:
+  If matches:
+   UA:
+    - "*ExampleBot*"
+```
+
+與特徵碼日期限制一樣，格式為 `YYYY.MM.DD` 或 `YYYY-MM-DD`，規則自 `From` 日期開始時起生效，至 `Expiry` 日期開始時停止生效。
+
+*`Method` 用於設定匹配方法：`RegEx` 表示正規表示式，`WinEx` 表示 Windows 風格萬用字元，`Auto` 表示自動偵測。 省略時，將使用直接字串比較。*
+
+###### 6.3.1.3 擷取群組與反向參照
+
+正規表示式擷取的文字可以插入到規則名稱（將作為簡短原因）和詳細阻止原因中。 使用 `\1` 表示第一個擷取群組，`\2` 表示第二個擷取群組，依此類推。
+
+```yaml
+Unwanted agent \1:
+ Logic: "Any"
+ Method: "RegEx"
+ Block:
+  If matches:
+   UA:
+    - "~(EvilBot|BadBot)/([0-9.]+)~"
+ Reason: "Requests from \1 (version \2) aren't permitted."
+```
+
+對於使用者代理為 `Mozilla EvilBot/2.1` 的請求，簡短原因為 `Unwanted agent EvilBot`，詳細原因為 `Requests from EvilBot (version 2.1) aren't permitted.`。
+
+提供擷取文字的條件取決於匹配邏輯：
+
+- **任意**：第一個匹配的條件提供擷取的文字。
+- **全部**：只有最後評估的條件提供擷取的文字。 CIDRAM 按自身固定的順序評估條件，而不是按規則中書寫的順序（例如，查詢會先於引用者評估，引用者又先於使用者代理評估）。 如果最後評估的條件不是帶有擷取群組的正規表示式，反向參照將保持未替換狀態。
+
+擷取的文字來自請求，因此可以由任何傳送該請求的人選擇。 自 CIDRAM v4.2.4 起，擷取文字中的 HTML 特殊字元會被跳脫（因此它們在日誌中可能顯示為 `&lt;` 等實體）。 較早版本會按原樣插入擷取的文字，包括將其插入到向被阻止使用者顯示的頁面中。 無論哪種情況，最好將擷取群組限制為您預期的字元（例如 `[0-9.]+`），而不是擷取任何內容（例如 `.+`）。
+
+###### 6.3.1.4 <a name="AUX_EMAIL"></a>電子郵件通知
+
+輔助規則被觸發時，可以向您傳送電子郵件。
+
+1. 透過前端更新頁面安裝 PHPMailer 元件，並填寫其設定指令。
+2. 填寫 `general➡email_notification_address` 和 `general➡email_notification_name` 兩項。 如果其中任意一項為空，則不會產生任何通知。
+3. 在輔助規則頁面上，為該規則啟用 **向已設定的電子郵件通知位址傳送觸發通知**。 在輔助規則資料中，該項為 `Email: true`。
+4. 保持 `general➡stages` 中的 **處理電子郵件觸發通知佇列** 階段處於啟用狀態。
+
+`general➡email_notification_when` 設定指令控制何時傳送通知：
+
+值 | 行為
+:--|:--
+`Immediately` | 每次觸發通知的請求都會傳送一封電子郵件。
+`After24Hours` | 通知會先進入佇列；自上次傳送後至少經過 24 小時，處理到第一個請求時再合併傳送。
+`ManuallyOnly` | 通知會進入佇列，直到手動觸發時才傳送。
+
+*警告：`Immediately` 沒有速率限制。 經常匹配的規則可能會產生大量電子郵件。 僅應對預期很少匹配的規則使用此選項。*
+
+每則通知都包含請求的詳細資訊，包括其完整 IP 位址，即使啟用了 IP 位址假名化也是如此。
+
+**手動觸發佇列中的通知。** 佇列中的通知也可以透過您自己的 PHP 指令碼傳送，例如透過 cron 傳送。 這適用於 `After24Hours` 和 `ManuallyOnly` 兩種模式。
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+$CIDRAM = new \CIDRAM\CIDRAM\Core();
+$CIDRAM->initialiseCache();
+$CIDRAM->manuallyTrigger();
+```
+
+在 CIDRAM v4.2.4 之前，必須先呼叫 `initialiseCache`，再呼叫 `manuallyTrigger`（後續版本會自動執行此操作）。 如果您的設定檔或快取檔案不在預設位置（例如，為每個網域使用單獨的設定檔時），請將其路徑傳遞給建構函式：`new \CIDRAM\CIDRAM\Core($ConfigurationPath, $CachePath)`。
+
+使用 `ManuallyOnly` 時，如果七天過去且沒有向佇列加入新通知，佇列將被捨棄，因此請安排指令碼更頻繁地執行（例如每天）：
+
+```
+0 6 * * * php /path/to/your/send-notifications.php
+```
+
+###### 6.3.1.5 webhook
+
+webhook 是一個 URL，當規則被觸發時，CIDRAM 會向其傳送資料，可用於通知其他軟體該事件。 在輔助規則頁面上，請使用 **新增 webhook**。 在輔助規則資料中：
+
+```yaml
+Report example bot:
+ Logic: "Any"
+ Method: "WinEx"
+ Profile:
+  If matches:
+   UA:
+    - "*ExampleBot*"
+ Webhooks:
+  - "https://example.com/hook?ip={IPAddr}"
+```
+
+- CIDRAM 會傳送一個 `POST` 請求，其中包含有關該請求的資訊，例如 `ID`、`DateTime`、`IPAddr`、`UA`、`rURI`、`SignatureCount` 和 `WhyReason`。
+- URL 中的 `{IPAddr}` 或 `{UA}` 等佔位符會被替換為相應的值（經 URL 編碼）。
+- 無論請求是否被阻止，webhook 均會生效。
+- 必須在 `general➡stages` 中啟用 **執行 webhook** 階段（該階段預設已啟用）。
+- webhook 會在處理訪客的請求期間被呼叫，因此若端點回應較慢，就會造成延遲。 預設時間限制由 `general➡default_timeout` 設定。
+- 傳送的資料包含訪客的完整 IP 位址，即使啟用了 IP 位址假名化也是如此。 請僅將其傳送到您信任的端點，最好透過 HTTPS 傳送，並考慮您的隱私義務。
+
+特徵碼章節也可以透過 [YAML](#user-content-SECTION6) 定義 webhook：
+
+```
+1.2.3.4/32 Deny Generic
+Tag: Example
+---
+Webhook:
+ URL: "https://example.com/hook"
+ Timeout: 3
+ Params:
+  summary: "{IPAddr} - {WhyReason}"
+```
+
+`Params` 會向傳送的資料中加入額外欄位，其值中的佔位符會被替換為相應的值。 它需要 CIDRAM v4.2.4 或更高版本（在較早版本中使用它會導致致命錯誤）。
 
 ##### 6.3.2 儲存和啟用自訂特徵碼檔案
 
@@ -1681,6 +1865,66 @@ if (strlen($this->CIDRAM['Hostname']) && $this->CIDRAM['Hostname'] !== $this->Bl
 `$this->BlockInfo['Request_Method']` | 目前請求的請求方法。
 `$this->BlockInfo['Protocol']` | 目前請求的協定。
 
+#### 6.7 <a name="REPORTING"></a>報告
+
+模組可以報告 IP 位址，並且可以註冊「報告處理常式」，以決定如何處理這些報告（例如，將其傳送到外部服務）。
+
+##### 6.7.0 提交報告
+
+`$this->Reporter->report` 接受 3 個參數：`$Categories`（一個整數或整數陣列）、`$Comments`（一個字串或字串陣列）和 `$IP`（被報告的 IP 位址）。 類別編號遵循 [AbuseIPDB 的報告類別](https://www.abuseipdb.com/categories)。
+
+在一次請求期間，針對同一 IP 位址的報告會合併。
+
+##### 6.7.1 註冊報告處理常式
+
+`$this->Reporter->addHandler` 接受一個可呼叫值（callable），該值接收 2 個參數：
+
+- `array $Report`，包含 `Categories`（類別編號陣列）、`Comments`（單一字串，以 `Automated report` 以及日期和時間開頭）和 `IP`。
+- `string $DateTime`，報告的時間，採用 ISO 8601 格式。
+
+以下範例模組會阻止對特定檔案的請求，報告這些請求，並將每份報告寫入檔案：
+
+```PHP
+<?php
+$this->Reporter->addHandler(function (array $Report, string $DateTime) {
+    \file_put_contents($this->Vault . 'my-reports.log', $Report['IP'] . ' ' . $Report['Comments'] . "\n", \FILE_APPEND);
+});
+
+if ($this->trigger(\strpos($this->BlockInfo['rURI'], '/secret.sql') !== false, 'Probe')) {
+    $this->Reporter->report([15, 21], ['Probe for SQL dumps detected.'], $this->BlockInfo['IPAddr']);
+}
+```
+
+##### 6.7.2 何時呼叫處理常式
+
+處理常式會針對每個被報告的 IP 位址各呼叫一次，呼叫發生在模組和輔助規則執行完畢之後。 請注意：
+
+- 只有當報告至少包含一個類別和至少一則留言時，報告才會傳遞給處理常式。
+- 對於已列入白名單的請求，或者當輔助規則抑制報告、**執行報告** 階段被停用時，不會呼叫任何處理常式。
+- 當未註冊任何處理常式時，報告不會傳送到任何地方。 如果設定了 `logging➡report_log`，帶有留言的報告仍會被記錄（標記為失敗）。
+
+#### 6.8 <a name="READING_IP_TRACKING"></a>從其他 PHP 程式碼讀取 IP 追蹤資料
+
+其他 PHP 程式碼可以透過 CIDRAM 的快取讀取其 IP 追蹤資料（CIDRAM v4+）：
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+$CIDRAM = new \CIDRAM\CIDRAM\Core();
+$CIDRAM->initialiseCache();
+
+// 一個 IP 位址的違規次數；如果該 IP 未被追蹤，則為 false。
+$Infractions = $CIDRAM->Cache->getEntry('Tracking-192.0.2.1');
+
+// 所有被追蹤的 IP 位址。
+$Entries = $CIDRAM->Cache->getAllEntriesWhere('~^Tracking-(?!.*-MinimumTime$)(.+)$~', '\1');
+foreach ($Entries as $IPAddr => $Entry) {
+    echo $IPAddr . ': ' . $Entry['Data'] . ' infractions, expires ' . date('c', $Entry['Time']) . "\n";
+}
+```
+
+當某個 IP 位址的違規次數達到 `signatures➡infraction_limit` 時，該 IP 位址會被禁止。 如果您的設定檔或快取檔案不在預設位置，請按照[電子郵件通知](#user-content-AUX_EMAIL)中所述，將其路徑傳遞給建構函式。
+
 ---
 
 
@@ -1722,6 +1966,7 @@ if (strlen($this->CIDRAM['Hostname']) && $this->CIDRAM['Hostname'] !== $this->Bl
 - [當我透過更新頁面啟用或停用模組或特徵碼檔案時，它們會在配置中按字母數字順序排列。 我可以改變它們的排序方式嗎？](#user-content-CHANGE_COMPONENT_SORT_ORDER)
 - [「PDO DSN」 是什麼？如何將 PDO 與 CIDRAM 一起使用？](#user-content-HOW_TO_USE_PDO)
 - [CIDRAM 正在阻止 cron 任務。 如何解決這個問題？](#user-content-BLOCK_CRON)
+- [對於驗證碼，「在特徵碼限制之內」和「已標記為使用」分別是什麼意思？](#user-content-SIGNATURE_LIMIT_AND_MARKED)
 
 #### <a name="BLOCK_ENTIRE_COUNTRIES"></a>CIDRAM 可以阻止整個國家嗎？
 
@@ -2018,6 +2263,14 @@ CIDRAM 的`pdo_dsn`應配置如下。
 或者，如果無法做到這一點，但您的 cron 伺服器的 IP 位址相對固定且可預測，您可以嘗試將該 IP 位址列入白名單：在自訂特徵碼檔案中為其建立白名單特徵碼，或建立一條輔助規則將其列入白名單。 如果您的 cron 伺服器的 IP 位址定期輪換且不太可預測，但仍來自同一個特定網路，您可以嘗試在 `ignore.dat` 檔案中列出負責阻止它的特徵碼章節的名稱。
 
 如果您已嘗試以上方法仍無法解決問題，或需要進一步協助，請在 CIDRAM 的 issues 頁面建立一個新的 issue。
+
+#### <a name="SIGNATURE_LIMIT_AND_MARKED"></a>對於驗證碼，「在特徵碼限制之內」和「已標記為使用」分別是什麼意思？
+
+這些術語出現在 `captcha➡usemode` 選項的說明中。
+
+每次觸發特徵碼時，請求的「特徵碼計數」都會增加 1（旁路會使其減少）。 當請求的特徵碼計數不超過 `captcha➡signature_limit` 時，該請求即處於 __特徵碼限制之內__。 例如，當限制為 `1` 時，觸發了一個特徵碼的被阻止請求可以獲得驗證碼，但觸發了兩個特徵碼的被阻止請求則無法獲得。 這使驗證碼可以提供給僅稍有可疑的請求，而不會提供給因多個原因被阻止的請求。
+
+當某個功能專門為該驗證碼選擇了此請求時（例如，某條輔助規則啟用了針對該驗證碼的 **標記為使用** 選項），該請求就 __被標記為使用__ 該驗證碼。 使用 `usemode` 2 時，被阻止的請求只有在其已標記為使用時才會獲得驗證碼。 使用 `usemode` 5 時，被阻止的請求同樣如此，而未阻止的請求也會獲得驗證碼。
 
 ---
 

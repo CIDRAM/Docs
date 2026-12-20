@@ -31,8 +31,6 @@ readme.ko.md | - | - | - | - | - | - | - | - | - | - | - | -
 readme.ru.md | - | - | - | - | - | - | - | - | - | - | - | -
 readme.ur.md | - | - | - | - | - | - | - | - | - | - | - | -
 readme.vi.md | - | - | - | - | - | - | - | - | - | - | - | -
-readme.zh-Hans.md | - | - | - | - | - | - | - | - | - | - | - | -
-readme.zh-Hant.md | - | - | - | - | - | - | - | - | - | - | - | -
 
 ## 4. Tone audit
 
