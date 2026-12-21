@@ -64,13 +64,13 @@ require_once '/path/to/the/vault/directory/loader.php';
 (new \CIDRAM\CIDRAM\Core())->protect();
 ```
 
-如果您使用 Apache 網路伺服器並且可以存取`php.ini`，則可以使用`auto_prepend_file`指令在任何PHP請求發出時執行CIDRAM。 在這種情況下，建立入口點的最合適位置是在其自己的檔案中，然後您將在`auto_prepend_file`指令中引用該檔案。
+如果您使用 Apache 網路伺服器並且可以存取 `php.ini`，則可以使用 `auto_prepend_file` 指令在任何 PHP 請求發出時執行 CIDRAM。在這種情況下，建立入口點的最合適位置是在其自己的檔案中，然後您將在 `auto_prepend_file` 指令中引用該檔案。
 
 例子：
 
 `auto_prepend_file = "/path/to/your/entrypoint.php"`
 
-或者在`.htaccess`檔案中：
+或者在 `.htaccess` 檔案中：
 
 `php_value auto_prepend_file "/path/to/your/entrypoint.php"`
 
@@ -367,7 +367,7 @@ fields───[此欄位是否應出現在日誌項目中？]─[此欄位是�
 
 ** 需要 ASN 查詢功能（例如，透過 IP-API 或 BGPView 模組）。
 
-!! 這是一個低熵用戶端提示。用戶端提示是一項新的、實驗性的網路技術，目前尚未在所有瀏覽器和主要用戶端中獲得廣泛支援。*參見：<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>。* 雖然用戶端提示對於指紋識別可能很有用，但由於其尚未獲得廣泛支援，因此不應假設或依賴請求中存在此類提示（換句話說，基於其不存在而阻止請求並非好做法）。
+!! 這是一個低熵用戶端提示。用戶端提示是一項新的、實驗性的網路技術，目前尚未在所有瀏覽器和主要用戶端中獲得廣泛支援。 *參見：<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>。* 雖然用戶端提示對於指紋識別可能很有用，但由於其尚未獲得廣泛支援，因此不應假設或依賴請求中存在此類提示（換句話說，基於其不存在而阻止請求並非好做法）。
 
 ##### 「timezone」 `[string]`
 - 用於指定要使用的時區（例如 Africa/Cairo、America/New_York、Asia/Tokyo、Australia/Perth、Europe/Berlin、Pacific/Guam 等）。 指定「SYSTEM」可讓 PHP 自動為您處理。
@@ -1772,19 +1772,19 @@ Webhook:
 
 ##### 6.3.2 儲存和啟用自訂特徵碼檔案
 
-對於CIDRAM v2及更早，在vault中，您會找到兩個檔案： `ipv4_custom.dat.RenameMe` 和 `ipv6_custom.dat.RenameMe`。 您可以將自訂特徵碼儲存到這些檔案中，或者，如果您願意，您可以為您的自訂特徵碼建立新檔案，並隨意命名。 對於CIDRAM v2及更早，自訂特徵碼檔案必須儲存在 vault 目錄的根目錄中。
+對於 CIDRAM v2 及更早，在 vault 中，您會找到兩個檔案： `ipv4_custom.dat.RenameMe` 和 `ipv6_custom.dat.RenameMe`。 您可以將自訂特徵碼儲存到這些檔案中，或者，如果您願意，您可以為您的自訂特徵碼建立新檔案，並隨意命名。 對於 CIDRAM v2 及更早，自訂特徵碼檔案必須儲存在 vault 目錄的根目錄中。
 
-對於CIDRAM v3及更高，沒有預先提供的自訂特徵碼檔案，但您可以為自訂特徵碼建立新檔案，並隨意命名。 對於CIDRAM v3及更高，自訂特徵碼檔案必須儲存在CIDRAM安裝的「signatures」目錄中。
+對於 CIDRAM v3 及更高，沒有預先提供的自訂特徵碼檔案，但您可以為自訂特徵碼建立新檔案，並隨意命名。 對於 CIDRAM v3 及更高，自訂特徵碼檔案必須儲存在 CIDRAM 安裝的「signatures」目錄中。
 
-若要「啟動」自訂特徵碼檔案，必須透過設定檔中的「ipv4」或「ipv6」配置指令來引用它們（取決於自訂特徵碼檔案是用於IPv4特徵碼還是 IPv6特徵碼）。
+若要「啟動」自訂特徵碼檔案，必須透過設定檔中的「ipv4」或「ipv6」配置指令來引用它們（取決於自訂特徵碼檔案是用於 IPv4 特徵碼還是 IPv6 特徵碼）。
 
-對於CIDRAM v2及更早，「ipv4」和「ipv6」位於「signatures」配置類別下。
+對於 CIDRAM v2 及更早，「ipv4」和「ipv6」位於「signatures」配置類別下。
 
-對於CIDRAM v3及更高，「ipv4」和「ipv6」位於「components」配置類別下。
+對於 CIDRAM v3 及更高，「ipv4」和「ipv6」位於「components」配置類別下。
 
 #### 6.4 <a name="MODULE_BASICS"></a>基本概念（針對模組）
 
-模組可用於擴展CIDRAM 的功能，執行額外的任務，或處理額外的邏輯。
+模組可用於擴展 CIDRAM 的功能，執行額外的任務，或處理額外的邏輯。
 
 由於模組是作為 PHP 檔案編寫的，如果您對 CIDRAM 程式碼庫有足夠的了解，就可以按自己的意願組織模組結構，並按自己的意願編寫模組特徵碼（在 PHP 所允許的範圍內）。
 
@@ -2142,7 +2142,7 @@ CIDRAM 可以選擇使用 PDO 進行快取。 要使其正常運作，您需要�
    ╚═════════════════════════════════════════════════╝
 ```
 
-CIDRAM 的`pdo_dsn`應配置如下。
+CIDRAM 的 `pdo_dsn` 應配置如下。
 
 ```
 取決於所使用的資料庫驅動程式……

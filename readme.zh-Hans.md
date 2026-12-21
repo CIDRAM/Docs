@@ -64,13 +64,13 @@ require_once '/path/to/the/vault/directory/loader.php';
 (new \CIDRAM\CIDRAM\Core())->protect();
 ```
 
-如果您使用Apache网络服务器并且可以访问`php.ini`，则可以使用`auto_prepend_file`指令在任何PHP请求发出时执行CIDRAM。 在这种情况下，创建入口点的最合适位置是在其自己的文件中，然后您将在`auto_prepend_file`指令中引用该文件。
+如果您使用 Apache 网络服务器并且可以访问 `php.ini`，则可以使用 `auto_prepend_file` 指令在任何 PHP 请求发出时执行 CIDRAM。在这种情况下，创建入口点的最合适位置是在其自己的文件中，然后您将在 `auto_prepend_file` 指令中引用该文件。
 
 例子：
 
 `auto_prepend_file = "/path/to/your/entrypoint.php"`
 
-或者在`.htaccess`文件中：
+或者在 `.htaccess` 文件中：
 
 `php_value auto_prepend_file "/path/to/your/entrypoint.php"`
 
@@ -367,7 +367,7 @@ fields───[此字段是否应出现在日志条目中？]─[此字段是�
 
 ** 需要 ASN 查找功能（例如，通过 IP-API 或 BGPView 模块）。
 
-!! 这是一个低熵客户端提示。客户端提示是一项新的、实验性的网络技术，目前尚未在所有浏览器和主要客户端中得到广泛支持。*参见：<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>。* 虽然客户端提示对于指纹识别可能很有用，但由于其尚未得到广泛支持，因此不应假定或依赖请求中存在此类提示（换句话说，基于其不存在而阻止请求并非好做法）。
+!! 这是一个低熵客户端提示。客户端提示是一项新的、实验性的网络技术，目前尚未在所有浏览器和主要客户端中得到广泛支持。 *参见：<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>。* 虽然客户端提示对于指纹识别可能很有用，但由于其尚未得到广泛支持，因此不应假定或依赖请求中存在此类提示（换句话说，基于其不存在而阻止请求并非好做法）。
 
 ##### “timezone” `[string]`
 - 用于指定要使用的时区（例如 Africa/Cairo、America/New_York、Asia/Tokyo、Australia/Perth、Europe/Berlin、Pacific/Guam 等）。 指定“SYSTEM”可让 PHP 自动为您处理。
@@ -1772,19 +1772,19 @@ Webhook:
 
 ##### 6.3.2 保存和激活自定义特征码文件
 
-对于CIDRAM v2及更早，在vault中，您会找到两个文件： `ipv4_custom.dat.RenameMe` 和 `ipv6_custom.dat.RenameMe`。 您可以将自定义特征码保存到这些文件中，或者，如果您愿意，您可以为您的自定义特征码创建新文件，并随意命名。 对于CIDRAM v2及更早，自定义特征码文件必须保存在vault目录的根中。
+对于 CIDRAM v2 及更早，在 vault 中，您会找到两个文件： `ipv4_custom.dat.RenameMe` 和 `ipv6_custom.dat.RenameMe`。 您可以将自定义特征码保存到这些文件中，或者，如果您愿意，您可以为您的自定义特征码创建新文件，并随意命名。 对于 CIDRAM v2 及更早，自定义特征码文件必须保存在 vault 目录的根中。
 
-对于CIDRAM v3及更高，没有预先提供的自定义特征码文件，但您可以为自定义特征码创建新文件，并随意命名。 对于CIDRAM v3及更高，自定义特征码文件必须保存在CIDRAM安装的“signatures”目录中。
+对于 CIDRAM v3 及更高，没有预先提供的自定义特征码文件，但您可以为自定义特征码创建新文件，并随意命名。 对于 CIDRAM v3 及更高，自定义特征码文件必须保存在 CIDRAM 安装的“signatures”目录中。
 
-要“激活”自定义特征码文件，必须通过配置文件中的“ipv4”或“ipv6”配置指令引用它们（取决于自定义特征码文件是用于IPv4特征码还是 IPv6特征码）。
+要“激活”自定义特征码文件，必须通过配置文件中的“ipv4”或“ipv6”配置指令引用它们（取决于自定义特征码文件是用于 IPv4 特征码还是 IPv6 特征码）。
 
-对于CIDRAM v2及更早，“ipv4”和“ipv6”位于“signatures”配置类别下。
+对于 CIDRAM v2 及更早，“ipv4”和“ipv6”位于“signatures”配置类别下。
 
-对于CIDRAM v3及更高，“ipv4”和“ipv6”位于“components”配置类别下。
+对于 CIDRAM v3 及更高，“ipv4”和“ipv6”位于“components”配置类别下。
 
 #### 6.4 <a name="MODULE_BASICS"></a>基本概念（针对模块）
 
-模块可用于扩展CIDRAM 的功能，执行额外的任务，或处理额外的逻辑。
+模块可用于扩展 CIDRAM 的功能，执行额外的任务，或处理额外的逻辑。
 
 由于模块是作为 PHP 文件编写的，如果您对 CIDRAM 代码库有足够的了解，就可以按自己的意愿组织模块结构，并按自己的意愿编写模块特征码（在 PHP 所允许的范围内）。
 
@@ -2142,7 +2142,7 @@ CIDRAM 可以选择使用 PDO 进行缓存。 要使其正常工作，您需要�
    ╚═════════════════════════════════════════════════╝
 ```
 
-CIDRAM 的`pdo_dsn`应配置如下。
+CIDRAM 的 `pdo_dsn` 应配置如下。
 
 ```
 取决于所使用的数据库驱动程序……
