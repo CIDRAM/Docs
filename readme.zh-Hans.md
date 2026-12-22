@@ -92,6 +92,8 @@ require_once '/path/to/the/vault/directory/loader.php';
 
 强烈建议您检查新安装的配置，并根据需要进行调整。 您可能还想安装其他模块和特征码文件、创建辅助规则或实施其他自定义，以便您的安装能够最好地满足您的需求。 我建议使用前端来完成这些操作。
 
+作为预防措施，建议在进行重大更改之前将自己的 IP 地址列入白名单，并导出配置备份。 如果您确实阻止了自己或被锁在自己的 CIDRAM 安装之外，请参阅[我阻止了自己，或者被锁在自己的 CIDRAM 安装之外了！该如何恢复？](#user-content-RECOVERY)
+
 ---
 
 
@@ -1949,6 +1951,7 @@ foreach ($Entries as $IPAddr => $Entry) {
 - [特征码多久更新一次？](#user-content-SIGNATURE_UPDATE_FREQUENCY)
 - [我在使用 CIDRAM 时遇到了问题，不知道该怎么办！请帮忙！](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
 - [我被 CIDRAM 阻止访问我想访问的网站！请帮忙！](#user-content-BLOCKED_WHAT_TO_DO)
+- [我阻止了自己，或者被锁在自己的 CIDRAM 安装之外了！该如何恢复？](#user-content-RECOVERY)
 - [我想将 CIDRAM v2~v4 与早于 7.2 的 PHP 版本一起使用；您能帮帮我吗？](#user-content-MINIMUM_PHP_VERSION_V3)
 - [我可以用单个 CIDRAM 安装保护多个域吗？](#user-content-PROTECT_MULTIPLE_DOMAINS)
 - [我不想自行安装和配置它；我可以付钱请您全权代办吗？](#user-content-PAY_YOU_TO_DO_IT)
@@ -1986,6 +1989,56 @@ foreach ($Entries as $IPAddr => $Entry) {
 #### <a name="BLOCKED_WHAT_TO_DO"></a>我被 CIDRAM 阻止访问我想访问的网站！请帮忙！
 
 CIDRAM 为网站所有者提供了一种阻止不良流量的手段，但网站所有者须自行决定如何使用 CIDRAM。 如果出现与 CIDRAM 默认提供的特征码文件相关的误报，可以进行纠正；但若要从特定网站解除阻止，您需要联系相关网站的所有者。 在需要进行纠正的情况下，他们至少需要更新其特征码文件和/或安装。 在其他情况下（例如他们修改了安装、创建了自己的自定义特征码等），相关网站所有者应自行负责解决您的问题；这不在我们的控制范围内。
+
+#### <a name="RECOVERY"></a>我阻止了自己，或者被锁在自己的 CIDRAM 安装之外了！该如何恢复？
+
+*本条目面向网站所有者和管理员。 如果您是访问他人网站时被阻止的访客，请改为参阅[上面的条目](#user-content-BLOCKED_WHAT_TO_DO)。*
+
+请选择最符合您自身情况的下列情形。
+
+__我被自己的网站阻止了，但仍能访问前端。__ 前端入口点通常不受保护（请参阅第 4.1 节），因此您通常仍然可以登录。
+- 使用“IP 测试”页面测试您的 IP 地址。 “阻止原因”字段会说明它为什么被阻止。
+- 如果您的 IP 地址因违规而被禁止，请打开“IP 追踪”页面并清除其条目（另请参阅[什么是“违规”？](#user-content-WHAT_ARE_INFRACTIONS)）。
+- 否则，请在“辅助规则”页面上创建一条规则，使用“将请求列入白名单”操作，并设置针对您 IP 地址的条件。
+
+__我被阻止了，而且无法访问前端。__
+- 尝试从其他 IP 地址访问前端（例如，通过移动数据或其他网络），然后按上述方法继续。 请注意，VPN 也可能被阻止。
+- 或者，通过直接编辑文件将您的 IP 地址列入白名单。 在“signatures”目录中创建一个新的自定义特征码文件，其中包含类似 `203.0.113.45/32 Whitelist` 的一行（使用您自己的 IP 地址；对于 IPv6，请使用 `/128`），然后在配置文件的 `components` 类别下的 `ipv4`（或 `ipv6`）指令中引用它（请参阅第 6.3.2 节）。
+
+__我因登录尝试失败次数过多而被锁定在前端之外__（“已达到最大登录尝试次数；访问被拒绝。”）。 在 `frontend➡max_login_attempts` 次失败尝试（默认值 = 5）之后，CIDRAM 会在至少一天内拒绝来自该 IP 地址的进一步登录尝试（如果您将 `max_login_attempts` 设置为高于默认值，则时间更长）。
+- 您可以等待，或者从其他 IP 地址登录。
+- 或者，清除缓存。 如果您使用的是平面文件缓存（在未使用其他缓存时的默认方式），请从 vault 中删除 `cache.dat` 文件。 这也会丢弃其他缓存数据（例如统计信息和 IP 追踪数据），但不会影响功能。 如果您使用的是 APCu、Memcached、Redis 或 PDO，请从相应的缓存中删除以 `supplementary_cache_options➡prefix` 的值（默认值 = `CIDRAM_`）为前缀的条目，或根据您的设置清空该缓存。
+
+__我忘记了我的前端密码。__ 前端账户存储在您的配置文件中，其条目名称为 `user.` 后跟用户名，每个条目包含一个密码哈希和一个权限值（`1` 表示完全访问权限）。 要替换密码，请生成新的哈希（例如，使用下面的命令），并用结果替换该条目中的 `password` 值。 请尽快再次将其更改为只有您知道的内容，并且不要保留默认密码。
+
+```
+php -r 'echo password_hash("your-new-password", PASSWORD_DEFAULT), "\n";'
+```
+
+__我的配置文件丢失、损坏或被清空了（例如，因更新所致）。__
+- CIDRAM 会继续使用 `defaults.yml` 中的默认值运行，但您的自定义设置将不会生效，并且任何人都无法登录前端：出于安全原因，默认的 `admin`/`password` 登录信息未包含在 `defaults.yml` 中。
+- 如果您有备份（例如，从“备份”页面导出的备份），请将其恢复。 否则，请在 vault 中创建一个仅包含一个账户条目的新 `config.yml`，如下所示（将哈希替换为您自己的哈希），然后登录并根据需要重新配置：
+
+```YAML
+user.admin:
+ password: "$2y$10$..."
+ permissions: 1
+```
+
+- 如果 `defaults.yml` 本身丢失或无法读取，CIDRAM 会完全停止工作，并显示“[CIDRAM] Can't read the defaults file! Can't continue until this is resolved.”（仅英文）。 请从同一版本软件包的全新副本中恢复 `defaults.yml`。
+- 为避免发生这种情况，请在更新或进行重大更改之前导出配置备份。
+
+__从命令行进行测试。__ 如果您无法使用前端，仍然可以通过 CLI 模式检查某个 IP 地址是否已被阻止。 创建一个包含以下内容的脚本，从终端运行它（例如，`php /path/to/script.php`），然后输入 `test` 后跟该 IP 地址（CLI 模式无法通过 Web 服务器使用）。
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+(new \CIDRAM\CIDRAM\FrontEnd())->cli();
+```
+
+__作为最后的手段，__ 您可以暂时移除或注释掉用于保护网站的入口点（例如 `auto_prepend_file` 条目，或调用“protect”方法的代码），以便在您解决问题期间让 CIDRAM 停止阻止任何内容。 在您恢复它之前，您的网站将不受保护。
+
+如果此处未涵盖您的情况，或者您需要进一步说明，请在 [issues 页面](https://github.com/CIDRAM/CIDRAM/issues)创建一个新的 issue。
 
 #### <a name="MINIMUM_PHP_VERSION_V3"></a>我想将 CIDRAM v2~v4 与早于 7.2 的 PHP 版本一起使用；您能帮帮我吗？
 
@@ -2570,4 +2623,4 @@ v3 与之前的主要版本之间存在显著差异。 特别是，入口点、�
 ---
 
 
-最后更新：2026 年 12 月 20 日。
+最后更新：2026 年 12 月 22 日。

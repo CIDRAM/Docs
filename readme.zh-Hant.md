@@ -92,6 +92,8 @@ require_once '/path/to/the/vault/directory/loader.php';
 
 強烈建議您檢查新安裝的設定，並根據需要進行調整。 您可能還想安裝其他模組和特徵碼檔案、建立輔助規則或實施其他自訂，以便您的安裝能夠最好地滿足您的需求。 我建議使用前端來完成這些操作。
 
+作為預防措施，建議在進行重大變更之前將自己的 IP 位址列入白名單，並匯出設定備份。 如果您確實阻止了自己或被鎖在自己的 CIDRAM 安裝之外，請參閱[我阻止了自己，或者被鎖在自己的 CIDRAM 安裝之外了！該如何恢復？](#user-content-RECOVERY)
+
 ---
 
 
@@ -1949,6 +1951,7 @@ foreach ($Entries as $IPAddr => $Entry) {
 - [特徵碼多久更新一次？](#user-content-SIGNATURE_UPDATE_FREQUENCY)
 - [我在使用 CIDRAM 時遇到了問題，不知道該怎麼辦！請幫忙！](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
 - [我被 CIDRAM 阻止存取我想存取的網站！請幫忙！](#user-content-BLOCKED_WHAT_TO_DO)
+- [我阻止了自己，或者被鎖在自己的 CIDRAM 安裝之外了！該如何恢復？](#user-content-RECOVERY)
 - [我想將 CIDRAM v2~v4 與早於 7.2 的 PHP 版本一起使用；您能幫幫我嗎？](#user-content-MINIMUM_PHP_VERSION_V3)
 - [我可以用單個 CIDRAM 安裝保護多個網域嗎？](#user-content-PROTECT_MULTIPLE_DOMAINS)
 - [我不想自行安裝並設定它；我可以付錢請您全權代辦嗎？](#user-content-PAY_YOU_TO_DO_IT)
@@ -1986,6 +1989,56 @@ foreach ($Entries as $IPAddr => $Entry) {
 #### <a name="BLOCKED_WHAT_TO_DO"></a>我被 CIDRAM 阻止存取我想存取的網站！請幫忙！
 
 CIDRAM 讓網站所有者能夠阻止不良流量，但網站所有者須自行決定如何使用 CIDRAM。 如果出現與 CIDRAM 預設提供的特徵碼檔案相關的假陽性，可以進行校正；但若要從特定網站解除阻止，您需要聯絡相關網站的所有者。 在需要進行校正的情況下，他們至少需要更新其特徵碼檔案和/或安裝。 在其他情況下（例如他們修改了安裝、建立了自己的自訂特徵碼等），相關網站所有者應自行負責解決您的問題；這不在我們的控制範圍內。
+
+#### <a name="RECOVERY"></a>我阻止了自己，或者被鎖在自己的 CIDRAM 安裝之外了！該如何恢復？
+
+*本條目適用於網站所有者與管理員。 如果您是存取他人網站時被阻止的訪客，請改為參閱[上方的條目](#user-content-BLOCKED_WHAT_TO_DO)。*
+
+請選擇最符合您自身情況的下列情形。
+
+__我被自己的網站阻止了，但仍能存取前端。__ 前端入口點通常不受保護（請參閱第 4.1 節），因此您通常仍然可以登入。
+- 使用「IP 測試」頁面測試您的 IP 位址。 「阻止原因」欄位會說明它為什麼被阻止。
+- 如果您的 IP 位址因違規而被禁止，請開啟「IP 追蹤」頁面並清除其項目（另請參閱[什麼是「違規」？](#user-content-WHAT_ARE_INFRACTIONS)）。
+- 否則，請在「輔助規則」頁面上建立一條規則，使用「將請求列入白名單」操作，並設定針對您 IP 位址的條件。
+
+__我被阻止了，且無法存取前端。__
+- 嘗試從其他 IP 位址存取前端（例如，透過行動數據或其他網路），然後按上述方法繼續。 請注意，VPN 也可能被阻止。
+- 或者，透過直接編輯檔案將您的 IP 位址列入白名單。 在「signatures」目錄中建立一個新的自訂特徵碼檔案，其中包含類似 `203.0.113.45/32 Whitelist` 的一行（使用您自己的 IP 位址；對於 IPv6，請使用 `/128`），然後在設定檔的 `components` 類別下的 `ipv4`（或 `ipv6`）指令中參照它（請參閱第 6.3.2 節）。
+
+__我因登入嘗試失敗次數過多而被鎖定在前端之外__（「已達到最大登入嘗試次數；存取被拒絕。」）。 在 `frontend➡max_login_attempts` 次失敗嘗試（預設值 = 5）之後，CIDRAM 會在至少一天內拒絕來自該 IP 位址的進一步登入嘗試（如果您將 `max_login_attempts` 設定為高於預設值，則時間更長）。
+- 您可以等待，或者從其他 IP 位址登入。
+- 或者，清除快取。 如果您使用的是平面檔案快取（在未使用其他快取時的預設方式），請從 vault 中刪除 `cache.dat` 檔案。 這也會捨棄其他快取資料（例如統計資訊與 IP 追蹤資料），但不會影響功能。 如果您使用的是 APCu、Memcached、Redis 或 PDO，請從相應的快取中刪除以 `supplementary_cache_options➡prefix` 的值（預設值 = `CIDRAM_`）為前綴的項目，或根據您的設定清空該快取。
+
+__我忘記了我的前端密碼。__ 前端帳戶儲存在您的設定檔中，其項目名稱為 `user.` 後跟使用者名稱，每個項目包含一個密碼雜湊與一個權限值（`1` 表示完整存取權限）。 若要取代密碼，請產生新的雜湊（例如，使用下列命令），並以結果取代該項目中的 `password` 值。 請盡快再次將其變更為只有您知道的內容，並且不要保留預設密碼。
+
+```
+php -r 'echo password_hash("your-new-password", PASSWORD_DEFAULT), "\n";'
+```
+
+__我的設定檔遺失、損毀或被清空了（例如，因更新所致）。__
+- CIDRAM 會繼續使用 `defaults.yml` 中的預設值運作，但您的自訂設定將不會套用，而且任何人都無法登入前端：出於安全考量，預設的 `admin`/`password` 登入資訊未包含在 `defaults.yml` 中。
+- 如果您有備份（例如，從「備份」頁面匯出的備份），請將其還原。 否則，請在 vault 中建立一個僅包含一個帳戶項目的新 `config.yml`，如下所示（將雜湊替換為您自己的雜湊），然後登入並視需要重新設定：
+
+```YAML
+user.admin:
+ password: "$2y$10$..."
+ permissions: 1
+```
+
+- 如果 `defaults.yml` 本身遺失或無法讀取，CIDRAM 會完全停止運作，並顯示「[CIDRAM] Can't read the defaults file! Can't continue until this is resolved.」（僅英文）。 請從相同版本軟體包的全新副本中還原 `defaults.yml`。
+- 為避免發生這種情況，請在更新或進行重大變更之前匯出設定備份。
+
+__從命令列進行測試。__ 如果您無法使用前端，仍然可以透過 CLI 模式檢查某個 IP 位址是否已被阻止。 建立一個包含以下內容的指令碼，從終端機執行它（例如，`php /path/to/script.php`），然後輸入 `test` 後跟該 IP 位址（CLI 模式無法透過網頁伺服器使用）。
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+(new \CIDRAM\CIDRAM\FrontEnd())->cli();
+```
+
+__作為最後的手段，__ 您可以暫時移除或註解掉用於保護網站的入口點（例如 `auto_prepend_file` 條目，或呼叫「protect」方法的程式碼），以便在您解決問題期間讓 CIDRAM 停止阻止任何內容。 在您還原它之前，您的網站將不受保護。
+
+如果此處未涵蓋您的情況，或者您需要進一步說明，請在 [issues 頁面](https://github.com/CIDRAM/CIDRAM/issues)建立一個新的 issue。
 
 #### <a name="MINIMUM_PHP_VERSION_V3"></a>我想將 CIDRAM v2~v4 與早於 7.2 的 PHP 版本一起使用；您能幫幫我嗎？
 
@@ -2568,4 +2621,4 @@ v3 與先前的主要版本之間存在顯著差異。 特別是，入口點、�
 ---
 
 
-最後更新：2026 年 12 月 20 日。
+最後更新：2026 年 12 月 22 日。
