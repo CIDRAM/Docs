@@ -2668,4 +2668,4 @@ Eine Liste der mit v4 eingeführten Änderungen (z.B. hinzugefügte oder entfern
 ---
 
 
-Zuletzt aktualisiert: 16. Dezember 2026 (2026.12.16).
+Zuletzt aktualisiert: 22. Dezember 2026 (2026.12.22).

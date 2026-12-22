@@ -1542,6 +1542,28 @@ Origin: BB
 Defers to: preferred_signatures.dat
 ```
 
+##### 6.1.5 CÁC KHOẢNG THỜI GIAN CHO TỪNG CHỮ KÝ
+
+Các thẻ hết hạn áp dụng cho toàn bộ phần chữ ký. Để giới hạn một chữ ký trong một khoảng thời gian nhất định, hãy thêm `from`, `until` hoặc cả hai vào cuối dòng chữ ký đó.
+
+```
+# Có hiệu lực từ đầu ngày 1 tháng 1 năm 2027.
+1.2.3.4/32 Deny Generic from 2027.01.01
+
+# Có hiệu lực cho đến đầu ngày 1 tháng 2 năm 2027.
+2.3.4.5/32 Deny Generic until 2027.02.01
+
+# Chỉ có hiệu lực trong tháng 1 năm 2027.
+4.5.6.7/32 Deny Generic from 2027.01.01 until 2027.02.01
+```
+
+- Ngày tháng phải sử dụng định dạng `YYYY.MM.DD` hoặc `YYYY-MM-DD`.
+- Một chữ ký bắt đầu có hiệu lực vào lúc 00:00 ngày ghi trong mục `from` và chấm dứt hiệu lực vào lúc 00:00 ngày ghi trong mục `until` (bản thân ngày ghi trong mục `until` không được bao gồm trong khoảng thời gian có hiệu lực). Múi giờ được thiết lập thông qua chỉ thị cấu hình `general➡timezone`.
+- Khi sử dụng cả hai, `from` phải được viết trước `until`. Theo thứ tự ngược lại, `until` không được nhận diện là một giới hạn ngày tháng mà vẫn là một phần của giá trị `[Param]`.
+- Các giới hạn ngày tháng hoạt động với hoặc không có giá trị `[Param]` (ví dụ, `1.2.3.4/32 Whitelist until 2027.02.01`) kể từ phiên bản CIDRAM v4.2.4. Trong các phiên bản trước, chúng bị bỏ qua đối với các chữ ký không có giá trị `[Param]`, do đó một chữ ký `Whitelist` hoặc `Greylist` có kèm ngày tháng sẽ luôn ở trạng thái hoạt động. Đối với các phiên bản đó, hãy thêm bất kỳ từ nào làm giá trị `[Param]` (ví dụ, `1.2.3.4/32 Whitelist Temporary until 2027.02.01`).
+
+Các quy tắc phụ trợ cũng hỗ trợ giới hạn ngày (nhìn thấy [ngày bắt đầu và ngày hết hạn của quy tắc phụ trợ](#user-content-AUX_DATES)).
+
 ##### 6.1.4 GẮN THẺ HỒ SƠ
 
 Gắn thẻ hồ sơ cung cấp một phương tiện hiển thị thông tin bổ sung tại trang kiểm tra IP, và có thể được tận dụng bởi các mô-đun và các quy tắc phụ trợ để có hành vi phức tạp hơn và việc ra quyết định được tinh chỉnh.

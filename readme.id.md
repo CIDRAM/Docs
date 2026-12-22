@@ -32,7 +32,7 @@ CIDRAM dapat diunduh gratis dari sini:
 - [Bitbucket](https://bitbucket.org/Maikuolan/cidram).
 - [Codeberg](https://codeberg.org/Maikuolan/CIDRAM).
 
-Dokumen ini dan berbagai terjemahannya dapat ditemukan disini:
+Dokumen ini dan berbagai terjemahannya dapat ditemukan di sini:
 - [GitHub](https://github.com/CIDRAM/Docs).
 - [Bitbucket](https://bitbucket.org/Maikuolan/cidram-docs).
 - [Codeberg](https://codeberg.org/Maikuolan/CIDRAM-Docs).
@@ -46,7 +46,7 @@ Dokumen ini dan berbagai terjemahannya dapat ditemukan disini:
 
 Pertama, Anda memerlukan salinan CIDRAM baru. Anda dapat mengunduh arsip yang barisi CIDRAM versi terbaru dari repositori [CIDRAM/CIDRAM](https://github.com/CIDRAM/CIDRAM). Lebih spesifik, Anda memerlukan salinan direktori "vault" (semuanya dari arsip selain direktori "vault" dan isinya dapat dihapus atau diabaikan dengan aman).
 
-Sebelum v3, Anda perlu menginstal CIDRAM di suatu tempat di dalam root publik Anda agar dapat mengakses front-end CIDRAM. Namun, dari v3 dan seterusnya, ini tidak perlu, dan untuk memaksimalkan keamanan dan untuk mencegah akses yang tidak diotorisasi ke CIDRAM dan filenya, disarankan untuk menginstal CIDRAM *di luar* root publik Anda. Tidak masalah persis dimana Anda memilih untuk menginstal CIDRAM, selama PHP dapat mengaksesnya, dan selama itu di suatu tempat yang cukup aman dan Anda puas dengan. Juga tidak perlu mempertahankan nama direktori "vault", jadi Anda dapat mengganti nama "vault" menjadi nama apapun yang Anda inginkan (tetapi demi kenyamanan, dokumentasi akan terus merujuknya sebagai direktori "vault").
+Sebelum v3, Anda perlu menginstal CIDRAM di suatu tempat di dalam root publik Anda agar dapat mengakses front-end CIDRAM. Namun, dari v3 dan seterusnya, ini tidak perlu, dan untuk memaksimalkan keamanan dan untuk mencegah akses yang tidak diotorisasi ke CIDRAM dan filenya, disarankan untuk menginstal CIDRAM *di luar* root publik Anda. Tidak masalah persis di mana Anda memilih untuk menginstal CIDRAM, selama PHP dapat mengaksesnya, dan selama itu di suatu tempat yang cukup aman dan Anda puas dengan. Juga tidak perlu mempertahankan nama direktori "vault", jadi Anda dapat mengganti nama "vault" menjadi nama apapun yang Anda inginkan (tetapi demi kenyamanan, dokumentasi akan terus merujuknya sebagai direktori "vault").
 
 Saat Anda siap, upload direktori "vault" ke lokasi yang Anda pilih, dan pastikan direktori tersebut memiliki izin yang diperlukan agar PHP dapat menulis ke direktori (tergantung pada sistem yang dimaksud, terkadang Anda tidak perlu melakukan apapun, atau terkadang Anda perlu menyetel CHMOD 755 ke direktori, atau jika ada masalah dengan 755, Anda dapat mencoba 777, tetapi 777 tidak disarankan karena kurang aman).
 
@@ -140,13 +140,13 @@ $CIDRAM->protect();
 $CIDRAM->view();
 ```
 
-Tempat paling tepat untuk membuat titik masuk untuk front-end adalah di file miliknya sendiri. Tidak seperti titik masuk yang Anda dibuat sebelumnya, Anda ingin titik masuk front-end Anda menjadi hanya dapat diakses melalui permintaan langsung untuk file tertentu dimana titik masuk ada, jadi dalam kasus ini, Anda tidak ingin menggunakan `auto_prepend_file` atau `.htaccess`.
+Tempat paling tepat untuk membuat titik masuk untuk front-end adalah di file miliknya sendiri. Tidak seperti titik masuk yang Anda dibuat sebelumnya, Anda ingin titik masuk front-end Anda menjadi hanya dapat diakses melalui permintaan langsung untuk file tertentu di mana titik masuk ada, jadi dalam kasus ini, Anda tidak ingin menggunakan `auto_prepend_file` atau `.htaccess`.
 
 Setelah membuat titik masuk front-end Anda, gunakan browser Anda untuk mengaksesnya. Anda harus disajikan dengan halaman login. Pada halaman login, masukkan nama pengguna dan kata sandi default (admin/password) dan tekan tombol login.
 
 Catat: Setelah Anda dimasukkan untuk pertama kalinya, untuk mencegah akses tidak sah ke manajemen bagian depan, Anda harus segera mengubah nama pengguna dan kata sandi Anda! Ini sangat penting, karena itu mungkin untuk meng-upload kode PHP sewenang-wenang untuk situs web Anda melalui bagian depan.
 
-Juga, untuk keamanan yang optimal, memungkinkan "autentikasi dua faktor" untuk semua akun bagian depan sangat disarankan (petunjuk disediakan dibawah).
+Juga, untuk keamanan yang optimal, memungkinkan "autentikasi dua faktor" untuk semua akun bagian depan sangat disarankan (petunjuk disediakan di bawah).
 
 #### 4.2 BAGAIMANA CARA MENGGUNAKAN MANAJEMEN BAGIAN DEPAN.
 
@@ -162,7 +162,7 @@ Setelah Anda menginstal PHPMailer, Anda harus mengisi direktif konfigurasi untuk
 
 Selanjutnya, Anda harus mengaitkan alamat email dengan akun, sehingga CIDRAM tahu ke mana harus mengirim 2FA kode ketika masuk dengan akun tersebut. Untuk melakukan ini, gunakan alamat email sebagai nama pengguna untuk akun tersebut (seperti `foo@bar.tld`), atau sertakan alamat email sebagai bagian dari nama pengguna dengan cara yang sama seperti ketika mengirim email secara normal (seperti `Foo Bar <foo@bar.tld>`).
 
-Catat: Melindungi vault Anda terhadap akses yang tidak sah (misalnya, dengan memperketat keamanan server Anda dan izin akses publik), sangat penting disini, karena akses tidak sah ke file konfigurasi Anda (yang disimpan dalam vault Anda), dapat berisiko mengekspos konfigurasi SMTP Anda (termasuk nama pengguna dan kata sandi SMTP). Anda harus memastikan bahwa vault Anda diamankan dengan benar sebelum mengaktifkan autentikasi dua faktor. Jika Anda tidak dapat melakukan ini, setidaknya Anda harus membuat akun email baru, yang didedikasikan untuk tujuan ini, untuk mengurangi risiko yang terkait dengan konfigurasi SMTP yang diekspos.
+Catat: Melindungi vault Anda terhadap akses yang tidak sah (misalnya, dengan memperketat keamanan server Anda dan izin akses publik), sangat penting di sini, karena akses tidak sah ke file konfigurasi Anda (yang disimpan dalam vault Anda), dapat berisiko mengekspos konfigurasi SMTP Anda (termasuk nama pengguna dan kata sandi SMTP). Anda harus memastikan bahwa vault Anda diamankan dengan benar sebelum mengaktifkan autentikasi dua faktor. Jika Anda tidak dapat melakukan ini, setidaknya Anda harus membuat akun email baru, yang didedikasikan untuk tujuan ini, untuk mengurangi risiko yang terkait dengan konfigurasi SMTP yang diekspos.
 
 ---
 
@@ -480,7 +480,7 @@ __*Placeholder – Penjelasan – Contoh berdasarkan 2024-04-30T18:27:49+08:00.*
 `{t:z}` – Zona waktu (dengan titik dua) – Misalnya, +08:00.
 
 ##### "ipaddr" `[string]`
-- Dimana menemukan alamat IP dari menghubungkan permintaan? Berguna untuk layanan seperti Cloudflare. Default = REMOTE_ADDR. PERINGATAN: Jangan ganti ini kecuali Anda tahu apa yang Anda lakukan!
+- Di mana menemukan alamat IP dari menghubungkan permintaan? Berguna untuk layanan seperti Cloudflare. Default = REMOTE_ADDR. PERINGATAN: Jangan ganti ini kecuali Anda tahu apa yang Anda lakukan!
 
 ```
 ipaddr
@@ -670,7 +670,7 @@ numbers
 ```
 
 ##### "emailaddr" `[string]`
-- Jika Anda ingin, Anda dapat menyediakan alamat email sini untuk diberikan kepada pengguna ketika diblokir, bagi mereka untuk menggunakan sebagai metode kontak untuk dukungan dan/atau bantuan untuk dalam hal mereka menjadi diblokir keliru atau diblokir oleh kesalahan. PERINGATAN: Apapun alamat email Anda menyediakan sini akan pasti diperoleh oleh spambots dan pencakar/scrapers ketika digunakan disini, dan karena itu, jika Anda ingin memberikan alamat email disini, itu sangat direkomendasikan Anda memastikan bahwa alamat email yang Anda berikan disini adalah alamat yang dapat dibuang dan/atau adalah alamat Anda tidak keberatan menjadi di-spam (dengan kata lain, Anda mungkin tidak ingin untuk menggunakan Anda alamat email yang personal primer atau bisnis primer).
+- Jika Anda ingin, Anda dapat menyediakan alamat email sini untuk diberikan kepada pengguna ketika diblokir, bagi mereka untuk menggunakan sebagai metode kontak untuk dukungan dan/atau bantuan untuk dalam hal mereka menjadi diblokir keliru atau diblokir oleh kesalahan. PERINGATAN: Apapun alamat email Anda menyediakan sini akan pasti diperoleh oleh spambots dan pencakar/scrapers ketika digunakan di sini, dan karena itu, jika Anda ingin memberikan alamat email di sini, itu sangat direkomendasikan Anda memastikan bahwa alamat email yang Anda berikan di sini adalah alamat yang dapat dibuang dan/atau adalah alamat Anda tidak keberatan menjadi di-spam (dengan kata lain, Anda mungkin tidak ingin untuk menggunakan Anda alamat email yang personal primer atau bisnis primer).
 
 ##### "emailaddr_display_style" `[string]`
 - Bagaimana Anda lebih suka alamat email yang akan disajikan kepada pengguna?
@@ -743,10 +743,10 @@ disabled_channels
 ```
 
 ##### "request_proxy" `[string]`
-- Jika Anda ingin permintaan keluar dikirim melalui proksi, tentukan proksi tersebut disini. Jika tidak, biarkan ini kosong.
+- Jika Anda ingin permintaan keluar dikirim melalui proksi, tentukan proksi tersebut di sini. Jika tidak, biarkan ini kosong.
 
 ##### "request_proxyauth" `[string]`
-- Jika mengirim permintaan keluar melalui proksi dan jika proksi tersebut memerlukan nama pengguna dan kata sandi, tentukan nama pengguna dan kata sandi tersebut disini (misalnya, `user:pass`). Jika tidak, biarkan ini kosong.
+- Jika mengirim permintaan keluar melalui proksi dan jika proksi tersebut memerlukan nama pengguna dan kata sandi, tentukan nama pengguna dan kata sandi tersebut di sini (misalnya, `user:pass`). Jika tidak, biarkan ini kosong.
 
 ##### "default_timeout" `[int]`
 - Batas waktu default yang digunakan untuk permintaan eksternal? Default = 12 detik.
@@ -755,10 +755,10 @@ disabled_channels
 - Daftar jalur yang dianggap sebagai halaman sensitif. Setiap jalur yang terdaftar akan diperiksa terhadap URI yang direkonstruksi bila diperlukan. Jalur yang dimulai dengan garis miring ke depan akan diperlakukan sebagai literal, dan dicocokkan dari komponen jalur permintaan selanjutnya. Jika tidak, jalur yang dimulai dengan karakter non-alfanumerik, dan diakhiri dengan karakter yang sama (atau karakter yang sama ditambah tanda "i" opsional) akan diperlakukan sebagai ekspresi reguler. Jenis jalur lain apapun akan diperlakukan sebagai literal, dan dapat dicocokkan dari bagian manapun dari URI. Apakah jalur dianggap sebagai halaman sensitif dapat memengaruhi perilaku beberapa modul, tetapi sebaliknya tidak berpengaruh apapun.
 
 ##### "email_notification_address" `[string]`
-- Jika Anda memilih untuk menerima notifikasi dari CIDRAM melalui email, misalnya, ketika aturan tambahan tertentu dipicu, Anda dapat menentukan alamat penerima untuk notifikasi tersebut disini.
+- Jika Anda memilih untuk menerima notifikasi dari CIDRAM melalui email, misalnya, ketika aturan tambahan tertentu dipicu, Anda dapat menentukan alamat penerima untuk notifikasi tersebut di sini.
 
 ##### "email_notification_name" `[string]`
-- Jika Anda memilih untuk menerima notifikasi dari CIDRAM melalui email, misalnya, ketika aturan tambahan tertentu dipicu, Anda dapat menentukan nama penerima untuk notifikasi tersebut disini.
+- Jika Anda memilih untuk menerima notifikasi dari CIDRAM melalui email, misalnya, ketika aturan tambahan tertentu dipicu, Anda dapat menentukan nama penerima untuk notifikasi tersebut di sini.
 
 ##### "email_notification_when" `[string]`
 - Kapan harus mengirim notifikasi setelah mereka dibuat.
@@ -825,10 +825,10 @@ Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file l
 - Memotong file log ketika mereka mencapai ukuran tertentu? Nilai adalah ukuran maksimum dalam B/KB/MB/GB/TB yang bisa ditambahkan untuk file log sebelum dipotong. Nilai default 0KB menonaktifkan pemotongan (file log dapat tumbuh tanpa batas waktu). Catat: Berlaku untuk file log individu! Ukuran file log tidak dianggap secara kolektif.
 
 ##### "log_rotation_limit" `[int]`
-- Rotasi log membatasi jumlah file log yang seharusnya ada pada satu waktu. Ketika file log baru dibuat, jika jumlah total file log melebihi batas yang ditentukan, tindakan yang ditentukan akan dilakukan. Anda dapat menentukan batas yang diinginkan disini. Nilai 0 akan menonaktifkan rotasi log.
+- Rotasi log membatasi jumlah file log yang seharusnya ada pada satu waktu. Ketika file log baru dibuat, jika jumlah total file log melebihi batas yang ditentukan, tindakan yang ditentukan akan dilakukan. Anda dapat menentukan batas yang diinginkan di sini. Nilai 0 akan menonaktifkan rotasi log.
 
 ##### "log_rotation_action" `[string]`
-- Rotasi log membatasi jumlah file log yang seharusnya ada pada satu waktu. Ketika file log baru dibuat, jika jumlah total file log melebihi batas yang ditentukan, tindakan yang ditentukan akan dilakukan. Anda dapat menentukan tindakan yang diinginkan disini.
+- Rotasi log membatasi jumlah file log yang seharusnya ada pada satu waktu. Ketika file log baru dibuat, jika jumlah total file log melebihi batas yang ditentukan, tindakan yang ditentukan akan dilakukan. Anda dapat menentukan tindakan yang diinginkan di sini.
 
 ```
 log_rotation_action
@@ -929,7 +929,7 @@ __2.__ Jika Anda memerlukan pengguna untuk dapat mengakses situs web Anda melalu
 
 __3.__ Penggunaan langsung dalam tanda tangan tidak didukung, tetapi mungkin dipanggil dengan cara lain dalam keadaan tertentu.
 
-__4.__ Mengacu pada kasus dimana kata-kata singkat tidak digunakan sama sekali, atau tidak dikenali oleh CIDRAM.
+__4.__ Mengacu pada kasus di mana kata-kata singkat tidak digunakan sama sekali, atau tidak dikenali oleh CIDRAM.
 
 __Satu per tanda tangan.__ Tanda tangan dapat memanggil beberapa profil, tetapi hanya dapat menggunakan satu kata singkat. Ada kemungkinan bahwa beberapa kata singkat mungkin cocok, tetapi karena hanya satu dapat digunakan, kami bertujuan untuk selalu menggunakan hanya yang paling cocok.
 
@@ -987,11 +987,11 @@ search_engines───[Mencoba memverifikasi?]─[Blokir negatif?]─[Blokir pe
 └─YoudaoBot ("YoudaoBot")
 ```
 
-__Apa itu "positif" dan "negatif"?__ Saat memverifikasi identitas yang disajikan oleh permintaan, hasil yang berhasil dapat digambarkan sebagai "positif" atau "negatif". Ketika identitas yang disajikan dikonfirmasi sebagai identitas sebenarnya, itu akan digambarkan sebagai "positif". Ketika identitas yang disajikan dikonfirmasi sebagai dipalsukan, itu akan digambarkan sebagai "negatif". Namun, hasil yang tidak berhasil (misalnya, verifikasi gagal, atau kebenaran identitas yang disajikan tidak dapat ditentukan) tidak akan digambarkan sebagai "positif" atau "negatif". Sebaliknya, hasil yang tidak berhasil akan digambarkan sebagai tidak diverifikasi. Ketika tidak ada upaya untuk memverifikasi identitas yang disajikan oleh permintaan, permintaan tersebut juga akan digambarkan sebagai tidak diverifikasi. Istilah tersebut masuk akal hanya dalam konteks dimana identitas yang disajikan oleh permintaan dikenali, dan jadi, dimana verifikasi dimungkinkan. Jika identitas yang disajikan tidak sesuai dengan opsi yang diberikan di atas, atau jika tidak ada identitas yang disajikan, opsi yang diberikan di atas menjadi tidak relevan.
+__Apa itu "positif" dan "negatif"?__ Saat memverifikasi identitas yang disajikan oleh permintaan, hasil yang berhasil dapat digambarkan sebagai "positif" atau "negatif". Ketika identitas yang disajikan dikonfirmasi sebagai identitas sebenarnya, itu akan digambarkan sebagai "positif". Ketika identitas yang disajikan dikonfirmasi sebagai dipalsukan, itu akan digambarkan sebagai "negatif". Namun, hasil yang tidak berhasil (misalnya, verifikasi gagal, atau kebenaran identitas yang disajikan tidak dapat ditentukan) tidak akan digambarkan sebagai "positif" atau "negatif". Sebaliknya, hasil yang tidak berhasil akan digambarkan sebagai tidak diverifikasi. Ketika tidak ada upaya untuk memverifikasi identitas yang disajikan oleh permintaan, permintaan tersebut juga akan digambarkan sebagai tidak diverifikasi. Istilah tersebut masuk akal hanya dalam konteks di mana identitas yang disajikan oleh permintaan dikenali, dan jadi, di mana verifikasi dimungkinkan. Jika identitas yang disajikan tidak sesuai dengan opsi yang diberikan di atas, atau jika tidak ada identitas yang disajikan, opsi yang diberikan di atas menjadi tidak relevan.
 
-__Apa itu "bypass satu pelanggaran"?__ Dalam beberapa kasus, permintaan diverifikasi secara positif mungkin masih diblokir sebagai akibat dari file tanda tangan, modul, atau kondisi permintaan lainnya, dan bypass mungkin diperlukan untuk menghindari positif palsu. Dalam kasus dimana bypass dimaksudkan untuk menangani tepat satu pelanggaran, tidak lebih dan tidak kurang, bypass seperti itu dapat digambarkan sebagai "bypass satu pelanggaran".
+__Apa itu "bypass satu pelanggaran"?__ Dalam beberapa kasus, permintaan diverifikasi secara positif mungkin masih diblokir sebagai akibat dari file tanda tangan, modul, atau kondisi permintaan lainnya, dan bypass mungkin diperlukan untuk menghindari positif palsu. Dalam kasus di mana bypass dimaksudkan untuk menangani tepat satu pelanggaran, tidak lebih dan tidak kurang, bypass seperti itu dapat digambarkan sebagai "bypass satu pelanggaran".
 
-* Opsi ini memiliki bypass terkait dibawah `bypasses➡used`. Direkomendasikan untuk memastikan bahwa kotak centang untuk bypass terkait ditandai dengan cara yang sama seperti kotak centang untuk mencoba memverifikasi opsi ini.
+* Opsi ini memiliki bypass terkait di bawah `bypasses➡used`. Direkomendasikan untuk memastikan bahwa kotak centang untuk bypass terkait ditandai dengan cara yang sama seperti kotak centang untuk mencoba memverifikasi opsi ini.
 
 ##### "social_media" `[string]`
 - Kontrol untuk memverifikasi permintaan dari platform media sosial.
@@ -1005,11 +1005,11 @@ social_media───[Mencoba memverifikasi?]─[Blokir negatif?]─[Blokir perm
 └─Twitterbot ("*!! Twitterbot")
 ```
 
-__Apa itu "positif" dan "negatif"?__ Saat memverifikasi identitas yang disajikan oleh permintaan, hasil yang berhasil dapat digambarkan sebagai "positif" atau "negatif". Ketika identitas yang disajikan dikonfirmasi sebagai identitas sebenarnya, itu akan digambarkan sebagai "positif". Ketika identitas yang disajikan dikonfirmasi sebagai dipalsukan, itu akan digambarkan sebagai "negatif". Namun, hasil yang tidak berhasil (misalnya, verifikasi gagal, atau kebenaran identitas yang disajikan tidak dapat ditentukan) tidak akan digambarkan sebagai "positif" atau "negatif". Sebaliknya, hasil yang tidak berhasil akan digambarkan sebagai tidak diverifikasi. Ketika tidak ada upaya untuk memverifikasi identitas yang disajikan oleh permintaan, permintaan tersebut juga akan digambarkan sebagai tidak diverifikasi. Istilah tersebut masuk akal hanya dalam konteks dimana identitas yang disajikan oleh permintaan dikenali, dan jadi, dimana verifikasi dimungkinkan. Jika identitas yang disajikan tidak sesuai dengan opsi yang diberikan di atas, atau jika tidak ada identitas yang disajikan, opsi yang diberikan di atas menjadi tidak relevan.
+__Apa itu "positif" dan "negatif"?__ Saat memverifikasi identitas yang disajikan oleh permintaan, hasil yang berhasil dapat digambarkan sebagai "positif" atau "negatif". Ketika identitas yang disajikan dikonfirmasi sebagai identitas sebenarnya, itu akan digambarkan sebagai "positif". Ketika identitas yang disajikan dikonfirmasi sebagai dipalsukan, itu akan digambarkan sebagai "negatif". Namun, hasil yang tidak berhasil (misalnya, verifikasi gagal, atau kebenaran identitas yang disajikan tidak dapat ditentukan) tidak akan digambarkan sebagai "positif" atau "negatif". Sebaliknya, hasil yang tidak berhasil akan digambarkan sebagai tidak diverifikasi. Ketika tidak ada upaya untuk memverifikasi identitas yang disajikan oleh permintaan, permintaan tersebut juga akan digambarkan sebagai tidak diverifikasi. Istilah tersebut masuk akal hanya dalam konteks di mana identitas yang disajikan oleh permintaan dikenali, dan jadi, di mana verifikasi dimungkinkan. Jika identitas yang disajikan tidak sesuai dengan opsi yang diberikan di atas, atau jika tidak ada identitas yang disajikan, opsi yang diberikan di atas menjadi tidak relevan.
 
-__Apa itu "bypass satu pelanggaran"?__ Dalam beberapa kasus, permintaan diverifikasi secara positif mungkin masih diblokir sebagai akibat dari file tanda tangan, modul, atau kondisi permintaan lainnya, dan bypass mungkin diperlukan untuk menghindari positif palsu. Dalam kasus dimana bypass dimaksudkan untuk menangani tepat satu pelanggaran, tidak lebih dan tidak kurang, bypass seperti itu dapat digambarkan sebagai "bypass satu pelanggaran".
+__Apa itu "bypass satu pelanggaran"?__ Dalam beberapa kasus, permintaan diverifikasi secara positif mungkin masih diblokir sebagai akibat dari file tanda tangan, modul, atau kondisi permintaan lainnya, dan bypass mungkin diperlukan untuk menghindari positif palsu. Dalam kasus di mana bypass dimaksudkan untuk menangani tepat satu pelanggaran, tidak lebih dan tidak kurang, bypass seperti itu dapat digambarkan sebagai "bypass satu pelanggaran".
 
-* Opsi ini memiliki bypass terkait dibawah `bypasses➡used`. Direkomendasikan untuk memastikan bahwa kotak centang untuk bypass terkait ditandai dengan cara yang sama seperti kotak centang untuk mencoba memverifikasi opsi ini.
+* Opsi ini memiliki bypass terkait di bawah `bypasses➡used`. Direkomendasikan untuk memastikan bahwa kotak centang untuk bypass terkait ditandai dengan cara yang sama seperti kotak centang untuk mencoba memverifikasi opsi ini.
 
 ** Memerlukan fungsionalitas pencarian ASN (misalnya, melalui modul IP-API atau BGPView).
 
@@ -1028,13 +1028,13 @@ other───[Mencoba memverifikasi?]─[Blokir negatif?]─[Blokir permintaan 
 └─UptimeRobot ("UptimeRobot")
 ```
 
-__Apa itu "positif" dan "negatif"?__ Saat memverifikasi identitas yang disajikan oleh permintaan, hasil yang berhasil dapat digambarkan sebagai "positif" atau "negatif". Ketika identitas yang disajikan dikonfirmasi sebagai identitas sebenarnya, itu akan digambarkan sebagai "positif". Ketika identitas yang disajikan dikonfirmasi sebagai dipalsukan, itu akan digambarkan sebagai "negatif". Namun, hasil yang tidak berhasil (misalnya, verifikasi gagal, atau kebenaran identitas yang disajikan tidak dapat ditentukan) tidak akan digambarkan sebagai "positif" atau "negatif". Sebaliknya, hasil yang tidak berhasil akan digambarkan sebagai tidak diverifikasi. Ketika tidak ada upaya untuk memverifikasi identitas yang disajikan oleh permintaan, permintaan tersebut juga akan digambarkan sebagai tidak diverifikasi. Istilah tersebut masuk akal hanya dalam konteks dimana identitas yang disajikan oleh permintaan dikenali, dan jadi, dimana verifikasi dimungkinkan. Jika identitas yang disajikan tidak sesuai dengan opsi yang diberikan di atas, atau jika tidak ada identitas yang disajikan, opsi yang diberikan di atas menjadi tidak relevan.
+__Apa itu "positif" dan "negatif"?__ Saat memverifikasi identitas yang disajikan oleh permintaan, hasil yang berhasil dapat digambarkan sebagai "positif" atau "negatif". Ketika identitas yang disajikan dikonfirmasi sebagai identitas sebenarnya, itu akan digambarkan sebagai "positif". Ketika identitas yang disajikan dikonfirmasi sebagai dipalsukan, itu akan digambarkan sebagai "negatif". Namun, hasil yang tidak berhasil (misalnya, verifikasi gagal, atau kebenaran identitas yang disajikan tidak dapat ditentukan) tidak akan digambarkan sebagai "positif" atau "negatif". Sebaliknya, hasil yang tidak berhasil akan digambarkan sebagai tidak diverifikasi. Ketika tidak ada upaya untuk memverifikasi identitas yang disajikan oleh permintaan, permintaan tersebut juga akan digambarkan sebagai tidak diverifikasi. Istilah tersebut masuk akal hanya dalam konteks di mana identitas yang disajikan oleh permintaan dikenali, dan jadi, di mana verifikasi dimungkinkan. Jika identitas yang disajikan tidak sesuai dengan opsi yang diberikan di atas, atau jika tidak ada identitas yang disajikan, opsi yang diberikan di atas menjadi tidak relevan.
 
-__Apa itu "bypass satu pelanggaran"?__ Dalam beberapa kasus, permintaan diverifikasi secara positif mungkin masih diblokir sebagai akibat dari file tanda tangan, modul, atau kondisi permintaan lainnya, dan bypass mungkin diperlukan untuk menghindari positif palsu. Dalam kasus dimana bypass dimaksudkan untuk menangani tepat satu pelanggaran, tidak lebih dan tidak kurang, bypass seperti itu dapat digambarkan sebagai "bypass satu pelanggaran".
+__Apa itu "bypass satu pelanggaran"?__ Dalam beberapa kasus, permintaan diverifikasi secara positif mungkin masih diblokir sebagai akibat dari file tanda tangan, modul, atau kondisi permintaan lainnya, dan bypass mungkin diperlukan untuk menghindari positif palsu. Dalam kasus di mana bypass dimaksudkan untuk menangani tepat satu pelanggaran, tidak lebih dan tidak kurang, bypass seperti itu dapat digambarkan sebagai "bypass satu pelanggaran".
 
-* Opsi ini memiliki bypass terkait dibawah `bypasses➡used`. Direkomendasikan untuk memastikan bahwa kotak centang untuk bypass terkait ditandai dengan cara yang sama seperti kotak centang untuk mencoba memverifikasi opsi ini.
+* Opsi ini memiliki bypass terkait di bawah `bypasses➡used`. Direkomendasikan untuk memastikan bahwa kotak centang untuk bypass terkait ditandai dengan cara yang sama seperti kotak centang untuk mencoba memverifikasi opsi ini.
 
-!! Mayoritas pengguna mungkin ingin ini diblokir, terlepas dari apakah itu asli atau dipalsukan. Ini dapat dicapai dengan tidak memilih "mencoba memverifikasi" dan pilih "blokir permintaan yang tidak diverifikasi". Namun, karena beberapa pengguna mungkin ingin dapat memverifikasi permintaan semacam ini (untuk memblokir permintaan negatif sambil mengizinkan permintaan positif), alih-alih memblokir permintaan tersebut melalui modul, opsi untuk menangani permintaan tersebut disediakan disini.
+!! Mayoritas pengguna mungkin ingin ini diblokir, terlepas dari apakah itu asli atau dipalsukan. Ini dapat dicapai dengan tidak memilih "mencoba memverifikasi" dan pilih "blokir permintaan yang tidak diverifikasi". Namun, karena beberapa pengguna mungkin ingin dapat memverifikasi permintaan semacam ini (untuk memblokir permintaan negatif sambil mengizinkan permintaan positif), alih-alih memblokir permintaan tersebut melalui modul, opsi untuk menangani permintaan tersebut disediakan di sini.
 
 ##### "adjust" `[string]`
 - Kontrol untuk menyesuaikan fitur lain saat dalam konteks verifikasi.
@@ -1049,7 +1049,7 @@ adjust───[Menekan hCaptcha]─[Menekan Friendly Captcha]─[Menekan Cloudf
 Konfigurasi untuk CAPTCHA (menyediakan cara bagi manusia untuk mendapatkan kembali akses ketika diblokir).
 
 ##### "usemode" `[int]`
-- Kapan CAPTCHA harus ditawarkan? Anda dapat menentukan perilaku yang disukai untuk setiap penyedia yang didukung disini.
+- Kapan CAPTCHA harus ditawarkan? Anda dapat menentukan perilaku yang disukai untuk setiap penyedia yang didukung di sini.
 
 ```
 usemode───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
@@ -1118,7 +1118,7 @@ messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 ```
 
 ##### "lockto" `[string]`
-- Dimana mengunci CAPTCHA.
+- Di mana mengunci CAPTCHA.
 
 ```
 lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
@@ -1136,7 +1136,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 ```
 
 ##### "hcaptcha_sitekey" `[string]`
-- Jika Anda ingin menggunakan hCaptcha dengan CIDRAM, Anda perlu memasukkan nilai disini. Jika tidak, Anda dapat mengabaikannya.
+- Jika Anda ingin menggunakan hCaptcha dengan CIDRAM, Anda perlu memasukkan nilai di sini. Jika tidak, Anda dapat mengabaikannya.
 
 Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
 
@@ -1144,7 +1144,7 @@ Lihat juga:
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
 ##### "hcaptcha_secret" `[string]`
-- Jika Anda ingin menggunakan hCaptcha dengan CIDRAM, Anda perlu memasukkan nilai disini. Jika tidak, Anda dapat mengabaikannya.
+- Jika Anda ingin menggunakan hCaptcha dengan CIDRAM, Anda perlu memasukkan nilai di sini. Jika tidak, Anda dapat mengabaikannya.
 
 Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
 
@@ -1152,7 +1152,7 @@ Lihat juga:
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
 ##### "friendly_sitekey" `[string]`
-- Jika Anda ingin menggunakan Friendly Captcha dengan CIDRAM, Anda perlu memasukkan nilai disini. Jika tidak, Anda dapat mengabaikannya.
+- Jika Anda ingin menggunakan Friendly Captcha dengan CIDRAM, Anda perlu memasukkan nilai di sini. Jika tidak, Anda dapat mengabaikannya.
 
 Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
 
@@ -1160,7 +1160,7 @@ Lihat juga:
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
 ##### "friendly_apikey" `[string]`
-- Jika Anda ingin menggunakan Friendly Captcha dengan CIDRAM, Anda perlu memasukkan nilai disini. Jika tidak, Anda dapat mengabaikannya.
+- Jika Anda ingin menggunakan Friendly Captcha dengan CIDRAM, Anda perlu memasukkan nilai di sini. Jika tidak, Anda dapat mengabaikannya.
 
 Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
 
@@ -1168,7 +1168,7 @@ Lihat juga:
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
 ##### "turnstile_sitekey" `[string]`
-- Jika Anda ingin menggunakan Cloudflare Turnstile dengan CIDRAM, Anda perlu memasukkan nilai disini. Jika tidak, Anda dapat mengabaikannya.
+- Jika Anda ingin menggunakan Cloudflare Turnstile dengan CIDRAM, Anda perlu memasukkan nilai di sini. Jika tidak, Anda dapat mengabaikannya.
 
 Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
 
@@ -1176,7 +1176,7 @@ Lihat juga:
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
 ##### "turnstile_secret" `[string]`
-- Jika Anda ingin menggunakan Cloudflare Turnstile dengan CIDRAM, Anda perlu memasukkan nilai disini. Jika tidak, Anda dapat mengabaikannya.
+- Jika Anda ingin menggunakan Cloudflare Turnstile dengan CIDRAM, Anda perlu memasukkan nilai di sini. Jika tidak, Anda dapat mengabaikannya.
 
 Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
 
@@ -1302,7 +1302,7 @@ exceptions
 Opsi cache tambahan. Catat: Mengubah nilai ini berpotensi membuat Anda keluar.
 
 ##### "prefix" `[string]`
-- Nilai yang ditentukan disini akan ditambahkan ke awal kunci untuk semua entri di cache. Default = "CIDRAM_". Ketika beberapa instalasi ada di server, ini dapat berguna untuk menjaga cache mereka terpisah.
+- Nilai yang ditentukan di sini akan ditambahkan ke awal kunci untuk semua entri di cache. Default = "CIDRAM_". Ketika beberapa instalasi ada di server, ini dapat berguna untuk menjaga cache mereka terpisah.
 
 ##### "enable_apcu" `[bool]`
 - Menentukan apakah akan mencoba menggunakan APCu untuk cache. Default = True.
@@ -1387,7 +1387,7 @@ Semua tanda tangan IPv4 mengikuti format: `xxx.xxx.xxx.xxx/yy [Function] [Param]
 - `[Param]` merupakan apapun informasi tambahan mungkin diperlukan oleh `[Function]`.
 
 Semua tanda tangan IPv6 mengikuti format: `xxxx:xxxx:xxxx:xxxx::xxxx/yy [Function] [Param]`.
-- `xxxx:xxxx:xxxx:xxxx::xxxx` merupakan awal dari blok CIDR (oktet dari alamat IP pertama dalam blok). Notasi lengkap dan notasi disingkat keduanya diterima (dan masing-masing HARUS mengikuti standar tepat dan relevan dari notasi IPv6, tetapi dengan satu pengecualian: alamat IPv6 tidak pernah dapat dimulai dengan singkatan bila digunakan dalam tanda tangan untuk skrip ini, karena cara dimana CIDR-CIDR direkonstruksi oleh skrip ini; Sebagai contoh, `::1/128` harus diungkapkan, bila digunakan dalam tanda tangan, sebagai `0::1/128`, dan `::0/128` diungkapkan sebagai `0::/128`).
+- `xxxx:xxxx:xxxx:xxxx::xxxx` merupakan awal dari blok CIDR (oktet dari alamat IP pertama dalam blok). Notasi lengkap dan notasi disingkat keduanya diterima (dan masing-masing HARUS mengikuti standar tepat dan relevan dari notasi IPv6, tetapi dengan satu pengecualian: alamat IPv6 tidak pernah dapat dimulai dengan singkatan bila digunakan dalam tanda tangan untuk skrip ini, karena cara di mana CIDR-CIDR direkonstruksi oleh skrip ini; Sebagai contoh, `::1/128` harus diungkapkan, bila digunakan dalam tanda tangan, sebagai `0::1/128`, dan `::0/128` diungkapkan sebagai `0::/128`).
 - `yy` merupakan ukuran dari blok CIDR [1-128].
 - `[Function]` menginstruksikan skrip apa yang harus dilakukan dengan tanda tangan (bagaimana tanda tangan harus dianggap).
 - `[Param]` merupakan apapun informasi tambahan mungkin diperlukan oleh `[Function]`.
@@ -1438,7 +1438,7 @@ Kata-kata singkat yang tersedia adalah:
 
 ##### 6.1.0 TAG BAGIAN
 
-Jika Anda ingin membagi tanda tangan kustom Anda ke bagian individual, Anda dapat mengidentifikasi bagian individual untuk skrip dengan menambahkan "tag bagian" segera setelah tanda tangan dari setiap bagian, bersama dengan nama bagian tanda tangan Anda (lihat contoh dibawah ini).
+Jika Anda ingin membagi tanda tangan kustom Anda ke bagian individual, Anda dapat mengidentifikasi bagian individual untuk skrip dengan menambahkan "tag bagian" segera setelah tanda tangan dari setiap bagian, bersama dengan nama bagian tanda tangan Anda (lihat contoh di bawah ini).
 
 ```
 # Bagian 1.
@@ -1467,9 +1467,9 @@ Logika sama ini dapat diterapkan untuk memisahkan jenis tag lainnya juga.
 
 Secara khusus, tag bagian bisa sangat berguna untuk debugging bila terjadi positif palsu, dengan menyediakan sarana mudah untuk menemukan sumber masalah yang tepat, dan bisa sangat berguna untuk menyaring entri file log saat melihat file log melalui halaman log depan (nama bagian dapat diklik melalui halaman log depan dan dapat digunakan sebagai kriteria penyaringan). Jika tag bagian diabaikan untuk beberapa tanda tangan tertentu, saat tanda tangan dipicu, CIDRAM menggunakan nama file tanda tangan beserta jenis alamat IP yang diblokir (IPv4 atau IPv6) sebagai fallback, dan demikian, tag bagian sepenuhnya opsional. Mereka mungkin akan merekomendasikan dalam beberapa kasus meskipun, seperti ketika file tanda tangan diberi nama samar-samar atau bila mungkin sulit untuk secara jelas mengidentifikasi sumber tanda tangan yang menyebabkan permintaan diblokir.
 
-##### 6.1.1 TAG KADALUARSA
+##### 6.1.1 TAG KEDALUWARSA
 
-Jika Anda ingin tanda tangan untuk berakhir setelah beberapa waktu, dengan cara yang sama untuk tag bagian, Anda dapat menggunakan "tag kadaluarsa" untuk menentukan kapan tanda tangan harus berhenti menjadi valid. Tag kadaluarsa menggunakan format "TTTT.BB.HH" (lihat contoh dibawah ini).
+Jika Anda ingin tanda tangan untuk berakhir setelah beberapa waktu, dengan cara yang sama untuk tag bagian, Anda dapat menggunakan "tag kedaluwarsa" untuk menentukan kapan tanda tangan harus berhenti menjadi valid. Tag kedaluwarsa menggunakan format "TTTT.BB.HH" (lihat contoh di bawah ini).
 
 ```
 # Bagian 1.
@@ -1478,7 +1478,7 @@ Jika Anda ingin tanda tangan untuk berakhir setelah beberapa waktu, dengan cara 
 Expires: 2016.12.31
 ```
 
-Tanda tangan kadaluarsa tidak akan pernah dipicu pada permintaan apapun, tidak masalah apa.
+Tanda tangan kedaluwarsa tidak akan pernah dipicu pada permintaan apapun, tidak masalah apa.
 
 ##### 6.1.2 TAG ASAL
 
@@ -1502,7 +1502,7 @@ Origin: US
 Tag: Foobar
 ```
 
-Tag apapun dapat digunakan bersamaan, dan semua tag bersifat opsional (lihat contoh dibawah ini).
+Tag apapun dapat digunakan bersamaan, dan semua tag bersifat opsional (lihat contoh di bawah ini).
 
 ```
 # Contoh Bagian.
@@ -1514,7 +1514,7 @@ Expires: 2016.12.31
 
 ##### 6.1.3 TAG PENANGGUH
 
-Ketika sejumlah besar file tanda tangan diinstal dan aktif digunakan, instalasi bisa menjadi sangat kompleks, dan mungkin ada beberapa tanda tangan yang tumpang tindih. Dalam kasus ini, untuk mencegah banyak tanda tangan tumpang tindih dipicu selama kejadian blokir, tag penangguh dapat digunakan untuk menangguhkan bagian tanda tangan tertentu dalam kasus dimana beberapa file tanda tangan kustom lainnya diinstal dan aktif digunakan. Ini mungkin berguna jika beberapa tanda tangan diperbarui lebih sering daripada yang lain, untuk menangguhkan tanda tangan yang kurang sering diperbarui untuk mendukung tanda tangan yang lebih sering diperbarui.
+Ketika sejumlah besar file tanda tangan diinstal dan aktif digunakan, instalasi bisa menjadi sangat kompleks, dan mungkin ada beberapa tanda tangan yang tumpang tindih. Dalam kasus ini, untuk mencegah banyak tanda tangan tumpang tindih dipicu selama kejadian blokir, tag penangguh dapat digunakan untuk menangguhkan bagian tanda tangan tertentu dalam kasus di mana beberapa file tanda tangan kustom lainnya diinstal dan aktif digunakan. Ini mungkin berguna jika beberapa tanda tangan diperbarui lebih sering daripada yang lain, untuk menangguhkan tanda tangan yang kurang sering diperbarui untuk mendukung tanda tangan yang lebih sering diperbarui.
 
 Tag penangguh digunakan serupa dengan jenis tag lainnya. Nilai tag harus cocok dengan file tanda tangan yang diinstal dan aktif digunakan untuk ditangguhkan.
 
@@ -1543,6 +1543,28 @@ Profile: Example;Just some generic stuff;Foo;Bar
 Origin: BB
 ```
 
+##### 6.1.5 RENTANG TANGGAL UNTUK MASING-MASING TANDA TANGAN
+
+Tag kedaluwarsa berlaku untuk keseluruhan bagian tanda tangan. Untuk membatasi satu tanda tangan pada rentang tanggal tertentu, tambahkan `from`, `until`, atau keduanya di akhir baris tanda tangan.
+
+```
+# Aktif mulai awal 1 Januari 2027.
+1.2.3.4/32 Deny Generic from 2027.01.01
+
+# Aktif hingga awal 1 Februari 2027.
+2.3.4.5/32 Deny Generic until 2027.02.01
+
+# Hanya aktif selama Januari 2027.
+4.5.6.7/32 Deny Generic from 2027.01.01 until 2027.02.01
+```
+
+- Tanggal harus menggunakan format `YYYY.MM.DD` atau `YYYY-MM-DD`.
+- Sebuah tanda tangan mulai berlaku pada pukul 00:00 di tanggal `from`, dan berhenti berlaku pada pukul 00:00 di tanggal `until` (tanggal `until` itu sendiri tidak termasuk). Zona waktu diatur melalui direktif konfigurasi `general➡timezone`.
+- Saat menggunakan keduanya, `from` harus ditulis sebelum `until`. Dalam urutan sebaliknya, `until` tidak dikenali sebagai batas tanggal, melainkan tetap menjadi bagian dari nilai `[Param]`.
+- Batasan tanggal dapat berfungsi dengan atau tanpa nilai `[Param]` (misalnya, `1.2.3.4/32 Whitelist until 2027.02.01`) mulai CIDRAM v4.2.4. Pada versi-versi sebelumnya, elemen tersebut diabaikan jika terdapat pada tanda tangan yang tidak memiliki nilai `[Param]`, sehingga tanda tangan `Whitelist` atau `Greylist` yang disertai keterangan tanggal akan selalu aktif. Untuk versi-versi tersebut, tambahkan kata apa pun sebagai nilai `[Param]` (misalnya, `1.2.3.4/32 Whitelist Temporary until 2027.02.01`).
+
+Aturan tambahan juga mendukung batasan tanggal (melihat [tanggal mulai dan tanggal berakhir aturan tambahan](#user-content-AUX_DATES)).
+
 #### 6.2 YAML
 
 ##### 6.2.0 DASAR-DASAR YAML
@@ -1553,7 +1575,7 @@ Penggunaan YAML markup dalam file tanda tangan sepenuhnya opsional (yaitu, Anda 
 
 Catat: Implementasi markup YAML di CIDRAM sangat sederhana dan sangat terbatas; Hal ini dimaksudkan untuk memenuhi kebutuhan spesifik untuk CIDRAM dengan cara yang memiliki keakraban dari YAML markup, tetapi tidak mengikuti dengan spesifikasi resmi (dan karena itu tidak akan berperilaku dalam cara sama seperti implementasi yang lebih menyeluruh di tempat lain, dan mungkin tidak sesuai untuk proyek-proyek lain di tempat lain).
 
-Dalam CIDRAM, segmen markup YAML diidentifikasi untuk skrip oleh tiga tanda hubung ("---"), dan mengakhiri dengan mengandung bagian tanda tangan mereka oleh dua jeda baris. Segmen markup YAML dalam bagian tanda tangan terdiri dari tiga tanda hubung pada baris segera setelah daftar CIDRs dan apapun tag, diikuti dengan daftar dua dimensi dari pasangan kunci-nilai (dimensi pertama, kategori direktif konfigurasi; dimensi kedua, direktif konfigurasi) untuk mana direktif konfigurasi yang harus dimodifikasi (dan yang nilai-nilai) setiap kali tanda tangan dalam yang bagian tanda tangan dipicu (lihat contoh dibawah ini).
+Dalam CIDRAM, segmen markup YAML diidentifikasi untuk skrip oleh tiga tanda hubung ("---"), dan mengakhiri dengan mengandung bagian tanda tangan mereka oleh dua jeda baris. Segmen markup YAML dalam bagian tanda tangan terdiri dari tiga tanda hubung pada baris segera setelah daftar CIDRs dan apapun tag, diikuti dengan daftar dua dimensi dari pasangan kunci-nilai (dimensi pertama, kategori direktif konfigurasi; dimensi kedua, direktif konfigurasi) untuk mana direktif konfigurasi yang harus dimodifikasi (dan yang nilai-nilai) setiap kali tanda tangan dalam yang bagian tanda tangan dipicu (lihat contoh di bawah ini).
 
 ```
 # Foobar 1.
@@ -1600,7 +1622,7 @@ general:
 
 ##### 6.3.0 MENGABAIKAN BAGIAN TANDA TANGAN
 
-Juga, jika Anda ingin CIDRAM untuk sama sekali mengabaikan beberapa bagian tertentu dalam salah satu file tanda tangan, Anda dapat menggunakan file `ignore.dat` untuk menentukan bagian untuk mengabaikan. Pada baris baru, menulis `Ignore`, diikuti dengan spasi, diikuti dengan nama bagian yang Anda ingin CIDRAM untuk mengabaikan (lihat contoh dibawah ini).
+Juga, jika Anda ingin CIDRAM untuk sama sekali mengabaikan beberapa bagian tertentu dalam salah satu file tanda tangan, Anda dapat menggunakan file `ignore.dat` untuk menentukan bagian untuk mengabaikan. Pada baris baru, menulis `Ignore`, diikuti dengan spasi, diikuti dengan nama bagian yang Anda ingin CIDRAM untuk mengabaikan (lihat contoh di bawah ini).
 
 ```
 Ignore Bagian 1
@@ -1632,7 +1654,7 @@ Karena modul ditulis sebagai file PHP, jika Anda cukup mengenal basis kode CIDRA
 
 *Catat: Jika Anda tidak nyaman bekerja dengan kode PHP, menulis modul Anda sendiri tidak disarankan.*
 
-Beberapa fungsi disediakan oleh CIDRAM yang dapat digunakan oleh modul, yang seharusnya membuatnya lebih sederhana dan mudah untuk menulis modul Anda sendiri. Informasi tentang fungsi ini dijelaskan dibawah ini.
+Beberapa fungsi disediakan oleh CIDRAM yang dapat digunakan oleh modul, yang seharusnya membuatnya lebih sederhana dan mudah untuk menulis modul Anda sendiri. Informasi tentang fungsi ini dijelaskan di bawah ini.
 
 #### 6.5 FUNGSIONALITAS MODUL
 
@@ -1688,7 +1710,7 @@ if (strlen($this->CIDRAM['Hostname']) && $this->CIDRAM['Hostname'] !== $this->Bl
 
 Modul mengeksekusi dalam lingkup mereka sendiri, dan variabel apapun yang ditentukan oleh modul, tidak akan dapat diakses ke modul lain, atau ke skrip utama, kecuali jika disimpan dalam array `$CIDRAM` (segala sesuatu yang lain dibuang setelah eksekusi modul selesai).
 
-Tercantum dibawah ini adalah beberapa variabel umum yang mungkin berguna untuk modul Anda:
+Tercantum di bawah ini adalah beberapa variabel umum yang mungkin berguna untuk modul Anda:
 
 Variabel | Deskripsi
 ----|----
@@ -1766,7 +1788,7 @@ Frekuensi pembaruan bervariasi tergantung pada file tanda tangan. Semua penulis 
 
 #### <a name="BLOCKED_WHAT_TO_DO"></a>Saya diblokir oleh CIDRAM dari situs web yang saya ingin mengunjungi! Tolong bantu!
 
-CIDRAM menyediakan sarana bagi pemilik situs web untuk memblokir lalu lintas yang tidak diinginkan, tetapi pemilik situs web bertanggung jawab untuk memutuskan bagaimana mereka ingin menggunakan CIDRAM. Dalam kasus positif palsu yang berkaitan dengan file tanda tangan yang biasanya disertakan dengan CIDRAM, koreksi dapat dibuat, tetapi dalam hal yang tidak terblokir dari situs web tertentu, Anda harus menghubungi pemilik dari situs yang bersangkutan. Dalam kasus dimana koreksi dibuat, setidaknya, mereka harus memperbarui file tanda tangan mereka dan/atau memperbarui instalasi mereka, dan dalam kasus lain (seperti, misalnya, ketika mereka diubah instalasi mereka, membuat tanda tangan kustom, dll), tanggung jawab untuk memecahkan masalah Anda sepenuhnya milik mereka, dan sepenuhnya di luar kendali kita.
+CIDRAM menyediakan sarana bagi pemilik situs web untuk memblokir lalu lintas yang tidak diinginkan, tetapi pemilik situs web bertanggung jawab untuk memutuskan bagaimana mereka ingin menggunakan CIDRAM. Dalam kasus positif palsu yang berkaitan dengan file tanda tangan yang biasanya disertakan dengan CIDRAM, koreksi dapat dibuat, tetapi dalam hal yang tidak terblokir dari situs web tertentu, Anda harus menghubungi pemilik dari situs yang bersangkutan. Dalam kasus di mana koreksi dibuat, setidaknya, mereka harus memperbarui file tanda tangan mereka dan/atau memperbarui instalasi mereka, dan dalam kasus lain (seperti, misalnya, ketika mereka diubah instalasi mereka, membuat tanda tangan kustom, dll), tanggung jawab untuk memecahkan masalah Anda sepenuhnya milik mereka, dan sepenuhnya di luar kendali kita.
 
 #### <a name="MINIMUM_PHP_VERSION_V3"></a>Saya ingin menggunakan CIDRAM v2~v4 dengan versi PHP yang lebih tua dari 7.2; Anda dapat membantu?
 
@@ -1816,7 +1838,7 @@ Ya. Ini dapat dicapai dengan membuat aturan tambahan atau modul kustom.
 
 #### <a name="WHAT_CAN_I_USE_FOR_DEFAULT_DNS"></a>Apa yang bisa saya gunakan untuk "default_dns"?
 
-Jika Anda mencari saran, [public-dns.info](https://public-dns.info/) dan [OpenNIC](https://servers.opennic.org/) berikan daftar ekstensif dari server DNS publik yang dikenal. Atau, lihat tabel dibawah ini:
+Jika Anda mencari saran, [public-dns.info](https://public-dns.info/) dan [OpenNIC](https://servers.opennic.org/) berikan daftar ekstensif dari server DNS publik yang dikenal. Atau, lihat tabel di bawah ini:
 
 IP | Operator
 ---|---
@@ -1859,7 +1881,7 @@ Ini dapat diimplementasikan dengan menggunakan solusi perangkat keras on-premise
 
 #### <a name="CHANGE_COMPONENT_SORT_ORDER"></a>Ketika saya mengaktifkan atau menonaktifkan modul atau file tanda tangan melalui halaman pembaruan, itu memilah mereka secara alfanumerik dalam konfigurasi. Bisakah saya mengubah cara mereka disortir?
 
-Ya. Jika Anda perlu memaksa beberapa file untuk dieksekusikan dalam urutan tertentu, Anda dapat menambahkan beberapa data sewenang-wenang sebelum nama mereka di direktif konfigurasi dimana mereka terdaftar, dipisahkan oleh titik dua. Ketika halaman pembaruan selanjutnya mengurutkan file lagi, data tambahan ini akan mempengaruhi urutan, menyebabkan mereka secara konsekuen mengeksekusi dalam urutan yang Anda inginkan, tanpa perlu mengganti nama mereka.
+Ya. Jika Anda perlu memaksa beberapa file untuk dieksekusikan dalam urutan tertentu, Anda dapat menambahkan beberapa data sewenang-wenang sebelum nama mereka di direktif konfigurasi di mana mereka terdaftar, dipisahkan oleh titik dua. Ketika halaman pembaruan selanjutnya mengurutkan file lagi, data tambahan ini akan mempengaruhi urutan, menyebabkan mereka secara konsekuen mengeksekusi dalam urutan yang Anda inginkan, tanpa perlu mengganti nama mereka.
 
 Misalnya, dengan asumsi direktif konfigurasi dengan file yang tercantum sebagai berikut:
 
@@ -1903,13 +1925,13 @@ Situasi adalah sama ketika file dinonaktifkan. Sebaliknya, jika Anda ingin file 
 
 "DSN" adalah akronim dari "[data source name](https://en.wikipedia.org/wiki/Data_source_name)" (nama sumber data). "PDO DSN" menjelaskan kepada PDO bagaimana seharusnya terhubung ke database.
 
-CIDRAM menyediakan opsi untuk memanfaatkan PDO untuk tujuan caching. Agar ini berfungsi sebagaimana dimaksud, Anda harus mengkonfigurasi CIDRAM yang sesuai, demikian mengaktifkan PDO, membuat basis data baru untuk digunakan oleh CIDRAM (jika Anda belum memiliki basis data untuk digunakan oleh CIDRAM), dan membuat tabel baru di database Anda sesuai dengan struktur yang dijelaskan dibawah.
+CIDRAM menyediakan opsi untuk memanfaatkan PDO untuk tujuan caching. Agar ini berfungsi sebagaimana dimaksud, Anda harus mengkonfigurasi CIDRAM yang sesuai, demikian mengaktifkan PDO, membuat basis data baru untuk digunakan oleh CIDRAM (jika Anda belum memiliki basis data untuk digunakan oleh CIDRAM), dan membuat tabel baru di database Anda sesuai dengan struktur yang dijelaskan di bawah.
 
 Ketika koneksi basis data berhasil, tetapi tabel yang diperlukan tidak ada, akan berusaha membuatnya secara otomatis. Namun, perilaku ini belum diuji secara luas dan kesuksesan tidak dapat dijamin.
 
 Ini, tentu saja, hanya berlaku jika Anda ingin CIDRAM menggunakan PDO. Jika Anda cukup senang untuk CIDRAM untuk menggunakan caching flatfile (per konfigurasi default), atau salah satu dari berbagai opsi caching lain yang disediakan, Anda tidak perlu repot-repot menyusahkan diri Anda dengan mengatur database, tabel dan sebagainya.
 
-Struktur yang dijelaskan dibawah menggunakan "cidram" sebagai nama basis datanya, tetapi Anda dapat menggunakan nama yang Anda inginkan untuk basis data Anda, asalkan nama yang sama direplikasi pada konfigurasi DSN Anda.
+Struktur yang dijelaskan di bawah menggunakan "cidram" sebagai nama basis datanya, tetapi Anda dapat menggunakan nama yang Anda inginkan untuk basis data Anda, asalkan nama yang sama direplikasi pada konfigurasi DSN Anda.
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -1923,7 +1945,7 @@ Struktur yang dijelaskan dibawah menggunakan "cidram" sebagai nama basis datanya
    ╚═════════════════════════════════════════════════╝
 ```
 
-Direktif konfigurasi `pdo_dsn` harus dikonfigurasi seperti dijelaskan dibawah.
+Direktif konfigurasi `pdo_dsn` harus dikonfigurasi seperti dijelaskan di bawah.
 
 ```
 Tergantung pada driver basis data yang digunakan...
@@ -2061,7 +2083,7 @@ Jika Anda sudah mencoba semua ide ini dan tidak ada bekerja untuk Anda, atau jik
 
 Bagian dokumentasi ini dimaksudkan untuk menjelaskan kemungkinan pertimbangan hukum mengenai penggunaan dan implementasi paket, dan untuk memberikan beberapa informasi dasar terkait. Ini mungkin penting bagi beberapa pengguna sebagai sarana untuk memastikan kepatuhan dengan persyaratan hukum yang mungkin ada di negara tempat mereka beroperasi, dan beberapa pengguna mungkin perlu menyesuaikan kebijakan situs web mereka sesuai dengan informasi ini.
 
-Pertama dan terutama, silakan menyadari bahwa saya (penulis paket) bukan seorang pengacara, atau profesional hukum yang berkualitas dalam bentuk apapun. Oleh karena itu, saya secara hukum tidak memenuhi syarat untuk memberikan nasihat hukum. Juga, dalam beberapa kasus, persyaratan hukum yang tepat dapat bervariasi antara negara dan yurisdiksi yang berbeda, dan berbagai persyaratan hukum ini terkadang dapat menimbulkan konflik (seperti, misalnya, dalam kasus negara-negara yang mendukung hak privasi dan hak untuk dilupakan, versus negara-negara yang mendukung retensi data diperpanjang). Pertimbangkan juga bahwa akses ke paket tidak terbatas pada negara atau yurisdiksi tertentu, dan oleh karena itu, pengguna paket cenderung ke geografis yang beragam. Poin-poin ini dianggap, saya tidak dalam posisi untuk menyatakan apa artinya "mematuhi hukum" untuk semua pengguna, dalam semua hal. Namun, saya berharap informasi disini akan membantu Anda untuk mengambil keputusan sendiri mengenai apa yang Anda harus lakukan agar tetap mematuhi hukum dalam konteks paket. Jika Anda memiliki keraguan atau kekhawatiran mengenai informasi disini, atau jika Anda membutuhkan bantuan dan saran tambahan dari perspektif hukum, saya merekomendasikan konsultasi dengan profesional hukum yang berkualitas.
+Pertama dan terutama, silakan menyadari bahwa saya (penulis paket) bukan seorang pengacara, atau profesional hukum yang berkualitas dalam bentuk apapun. Oleh karena itu, saya secara hukum tidak memenuhi syarat untuk memberikan nasihat hukum. Juga, dalam beberapa kasus, persyaratan hukum yang tepat dapat bervariasi antara negara dan yurisdiksi yang berbeda, dan berbagai persyaratan hukum ini terkadang dapat menimbulkan konflik (seperti, misalnya, dalam kasus negara-negara yang mendukung hak privasi dan hak untuk dilupakan, versus negara-negara yang mendukung retensi data diperpanjang). Pertimbangkan juga bahwa akses ke paket tidak terbatas pada negara atau yurisdiksi tertentu, dan oleh karena itu, pengguna paket cenderung ke geografis yang beragam. Poin-poin ini dianggap, saya tidak dalam posisi untuk menyatakan apa artinya "mematuhi hukum" untuk semua pengguna, dalam semua hal. Namun, saya berharap informasi di sini akan membantu Anda untuk mengambil keputusan sendiri mengenai apa yang Anda harus lakukan agar tetap mematuhi hukum dalam konteks paket. Jika Anda memiliki keraguan atau kekhawatiran mengenai informasi di sini, atau jika Anda membutuhkan bantuan dan saran tambahan dari perspektif hukum, saya merekomendasikan konsultasi dengan profesional hukum yang berkualitas.
 
 #### 9.1 TANGGUNG JAWAB DAN KEWAJIBAN HUKUM
 
@@ -2073,7 +2095,7 @@ Tergantung pada konfigurasi dan implementasinya yang tepat, paket dapat berkomun
 
 Bagaimana informasi ini dapat digunakan oleh pihak ketiga ini, tunduk pada berbagai kebijakan yang ditetapkan oleh pihak ketiga ini, dan berada di luar ruang lingkup dokumentasi ini. Namun, dalam semua kasus tersebut, berbagi informasi dengan pihak ketiga ini dapat dinonaktifkan. Dalam semua kasus semacam itu, jika Anda memilih untuk mengaktifkannya, Anda bertanggung jawab untuk meneliti setiap kekhawatiran yang mungkin Anda miliki tentang privasi, keamanan, dan penggunaan PII oleh pihak ketiga ini. Jika ada keraguan, atau jika Anda tidak puas dengan perilaku pihak ketiga ini sehubungan dengan PII, mungkin terbaik adalah menonaktifkan semua pembagian informasi dengan pihak ketiga ini.
 
-Untuk tujuan transparansi, jenis informasi yang dibagikan, dan dengan siapa, dijelaskan dibawah ini.
+Untuk tujuan transparansi, jenis informasi yang dibagikan, dan dengan siapa, dijelaskan di bawah ini.
 
 ##### 9.2.0 PENCARIAN NAMA HOST
 
@@ -2120,9 +2142,9 @@ CIDRAM menyediakan modul opsional untuk memblokir alamat IP yang memiliki catata
 
 #### 9.3 PENCATATAN
 
-Pencatatan adalah bagian penting dari CIDRAM karena sejumlah alasan. Mungkin sulit untuk mendiagnosis dan menyelesaikan kesalahan positif ketika kejadian blokir yang menyebabkan mereka tidak dicatat. Tanpa mencatat kejadian blokir, mungkin sulit untuk memastikan secara akurat seberapa baik kinerja CIDRAM dalam konteks tertentu, dan mungkin sulit untuk menentukan dimana kekurangannya, dan perubahan apa yang mungkin diperlukan untuk konfigurasi atau tanda tangan yang sesuai, agar terus berfungsi sebagaimana dimaksud. Apapun, pencatatan mungkin tidak diinginkan untuk semua pengguna, dan tetap sepenuhnya opsional. Di CIDRAM, pencatatan dinonaktifkan secara default. Untuk mengaktifkannya, CIDRAM harus dikonfigurasi dengan benar.
+Pencatatan adalah bagian penting dari CIDRAM karena sejumlah alasan. Mungkin sulit untuk mendiagnosis dan menyelesaikan kesalahan positif ketika kejadian blokir yang menyebabkan mereka tidak dicatat. Tanpa mencatat kejadian blokir, mungkin sulit untuk memastikan secara akurat seberapa baik kinerja CIDRAM dalam konteks tertentu, dan mungkin sulit untuk menentukan di mana kekurangannya, dan perubahan apa yang mungkin diperlukan untuk konfigurasi atau tanda tangan yang sesuai, agar terus berfungsi sebagaimana dimaksud. Apapun, pencatatan mungkin tidak diinginkan untuk semua pengguna, dan tetap sepenuhnya opsional. Di CIDRAM, pencatatan dinonaktifkan secara default. Untuk mengaktifkannya, CIDRAM harus dikonfigurasi dengan benar.
 
-Juga, apakah pencatatan diizinkan secara hukum, dan sejauh diizinkan secara hukum (misalnya, jenis informasi yang dapat dicatat, untuk berapa lama, dan dalam keadaan apa), dapat bervariasi, tergantung pada yurisdiksi dan pada konteks dimana CIDRAM diimplementasikan (misalnya, apakah Anda beroperasi sebagai individu, sebagai entitas perusahaan, dan apakah secara komersial atau non-komersial). Jadi, mungkin berguna bagi Anda untuk membaca bagian ini dengan seksama.
+Juga, apakah pencatatan diizinkan secara hukum, dan sejauh diizinkan secara hukum (misalnya, jenis informasi yang dapat dicatat, untuk berapa lama, dan dalam keadaan apa), dapat bervariasi, tergantung pada yurisdiksi dan pada konteks di mana CIDRAM diimplementasikan (misalnya, apakah Anda beroperasi sebagai individu, sebagai entitas perusahaan, dan apakah secara komersial atau non-komersial). Jadi, mungkin berguna bagi Anda untuk membaca bagian ini dengan seksama.
 
 Ada beberapa jenis pencatatan yang dapat dilakukan oleh CIDRAM. Berbagai jenis pencatatan melibatkan berbagai jenis informasi, untuk berbagai alasan.
 
@@ -2226,7 +2248,7 @@ Pertama, jika Anda tidak akrab dengan istilah ini, "pseudonimisasi" mengacu pada
 
 Dalam beberapa keadaan, Anda mungkin diperlukan secara hukum untuk membuat dianonimisasi atau dipseudonimisasi setiap PII dikumpulkan, diproses, atau disimpan. Meskipun konsep ini telah ada untuk beberapa waktu sekarang, GDPR/DSGVO terutama menyebutkan, dan secara khusus mendorong "pseudonimisasi".
 
-CIDRAM mampu mem-pseudonimisasi alamat IP ketika melakukan pencatatan, jika ini adalah sesuatu yang mungkin Anda butuhkan atau ingin lakukan. Ketika CIDRAM mem-pseudonimkan alamat IP, saat dicatat, oktet terakhir dari alamat IPv4, dan semuanya setelah bagian kedua dari alamat IPv6 diwakili oleh "x" (efektif membulatkan alamat IPv4 ke alamat awal dari subnet ke-24 dari faktor dimana mereka dimasukkan, dan alamat IPv6 ke alamat awal dari subnet ke-32 dari faktor dimana mereka dimasukkan).
+CIDRAM mampu mem-pseudonimisasi alamat IP ketika melakukan pencatatan, jika ini adalah sesuatu yang mungkin Anda butuhkan atau ingin lakukan. Ketika CIDRAM mem-pseudonimkan alamat IP, saat dicatat, oktet terakhir dari alamat IPv4, dan semuanya setelah bagian kedua dari alamat IPv6 diwakili oleh "x" (efektif membulatkan alamat IPv4 ke alamat awal dari subnet ke-24 dari faktor di mana mereka dimasukkan, dan alamat IPv6 ke alamat awal dari subnet ke-32 dari faktor di mana mereka dimasukkan).
 
 *Catat: Proses pseudonimisasi alamat IP untuk CIDRAM tidak mempengaruhi fitur pelacakan IP untuk CIDRAM. Jika ini masalah bagi Anda, mungkin yang terbaik adalah menonaktifkan pelacakan IP sepenuhnya.*
 
@@ -2288,7 +2310,7 @@ Regulasi ini tersebut berisi ketentuan khusus yang berkaitan dengan pemrosesan "
 
 Data tidak dapat diproses kecuali jika ada dasar yang sah untuk melakukannya, sesuai yang didefinisikan oleh regulasi. Umumnya, ini berarti bahwa untuk memproses data data subjek secara sah, itu harus dilakukan sesuai dengan kewajiban hukum, atau dilakukan hanya setelah persetujuan eksplisit, terinformasi dengan baik, dan tidak ambigu diperoleh dari subjek data.
 
-Karena aspek regulasi dapat berevolusi dalam waktu, untuk menghindari penyebaran informasi yang ketinggalan jaman, mungkin lebih baik untuk belajar tentang regulasi dari sumber yang berwenang, dibandingkan dengan hanya memasukkan informasi yang relevan disini dalam dokumentasi paket (yang akhirnya bisa menjadi usang seiring berkembangnya regulasi).
+Karena aspek regulasi dapat berevolusi dalam waktu, untuk menghindari penyebaran informasi yang ketinggalan jaman, mungkin lebih baik untuk belajar tentang regulasi dari sumber yang berwenang, dibandingkan dengan hanya memasukkan informasi yang relevan di sini dalam dokumentasi paket (yang akhirnya bisa menjadi usang seiring berkembangnya regulasi).
 
 Beberapa sumber bacaan yang direkomendasikan untuk mempelajari informasi lebih lanjut:
 - [REGULATION (EU) 2016/679 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32016R0679)
@@ -2325,11 +2347,11 @@ Lihat di atas: Instalasi baru direkomendasikan.
 
 1. Pertama, buka halaman pembaruan front-end, dan jika ada pembaruan yang tersedia, pastikan untuk menginstal semuanya. Hal ini memastikan bahwa kode apapun yang ditulis baru-baru ini yang mungkin diperlukan untuk memutakhirkan versi utama dengan benar akan tersedia bagi pembaru, dan juga membantu mengurangi jumlah pekerjaan yang perlu dilakukan pembaru saat memutakhirkan versi utama nanti.
 
-2. Buka halaman konfigurasi front-end dan cari __`frontend➡remotes`__. Dalam daftar, dimana Anda melihat `/v3/`, ubahlah ke `/v4/`. Klik memperbarui untuk menyimpan konfigurasi Anda. Perubahan ini memberi tahu pembaru untuk menargetkan versi utama yang dituju saat mencari pembaruan.
+2. Buka halaman konfigurasi front-end dan cari __`frontend➡remotes`__. Dalam daftar, di mana Anda melihat `/v3/`, ubahlah ke `/v4/`. Klik memperbarui untuk menyimpan konfigurasi Anda. Perubahan ini memberi tahu pembaru untuk menargetkan versi utama yang dituju saat mencari pembaruan.
 
 3. Buka halaman pencadangan front-end. Pilih ekspor, centang kotak untuk konfigurasi, untuk statistik, dan untuk aturan tambahan, lalu klik OK untuk mengunduh cadangan. Ada beberapa perubahan. Misalnya, tindakan "jangan catat" telah dihapus dari aturan tambahan (opsi "menekan catatan" dapat digunakan sebagai gantinya untuk mencapai hal yang sama). Anda perlu mengimpor cadangan ini kembali ke CIDRAM setelah melakukan pemutakhiran.
 
-4. Kembali ke halaman pembaruan front-end. Pembaruan untuk versi utama baru sekarang akan muncul. Untuk menghindari waktu habis, sebelum memperbarui semuanya, pertama-tama coba perbarui hanya core atau front-end CIDRAM (karena keduanya saling bergantung satu sama lain, memperbarui satu saja seharusnya akan memperbarui keduanya secara otomatis). Karena struktur halaman dan gaya CSS untuk front-end telah berubah secara signifikan antara versi-versi utama, mungkin awalnya tampak rusak setelah diperbarui; padahal tidak. Buka halaman front-end lain dan klik Ctrl+F5 untuk mencoba melakukan penyegaran paksa (yaitu penyegaran dimana peramban mengambil salinan baru gaya CSS dan periferal lain, dan bukan mengandalkan cache-nya). Struktur halaman dan gaya CSS kemudian akan muncul dengan benar. Jika tidak, coba bersihkan cache peramban Anda.
+4. Kembali ke halaman pembaruan front-end. Pembaruan untuk versi utama baru sekarang akan muncul. Untuk menghindari waktu habis, sebelum memperbarui semuanya, pertama-tama coba perbarui hanya core atau front-end CIDRAM (karena keduanya saling bergantung satu sama lain, memperbarui satu saja seharusnya akan memperbarui keduanya secara otomatis). Karena struktur halaman dan gaya CSS untuk front-end telah berubah secara signifikan antara versi-versi utama, mungkin awalnya tampak rusak setelah diperbarui; padahal tidak. Buka halaman front-end lain dan klik Ctrl+F5 untuk mencoba melakukan penyegaran paksa (yaitu penyegaran di mana peramban mengambil salinan baru gaya CSS dan periferal lain, dan bukan mengandalkan cache-nya). Struktur halaman dan gaya CSS kemudian akan muncul dengan benar. Jika tidak, coba bersihkan cache peramban Anda.
 
 5. Sekarang core dan front-end telah diperbarui, dan struktur halaman serta gaya CSS tampak benar, Anda dapat memperbarui semua hal lainnya. Kembali ke halaman pembaruan front-end, dan jika Anda melihat tombol di bagian atas halaman, klik memperbarui semua.
 
@@ -2344,4 +2366,4 @@ Untuk daftar perubahan yang diperkenalkan oleh v4 (misalnya, fitur yang ditambah
 ---
 
 
-Terakhir Diperbarui: 20 Desember 2026 (2026.12.20).
+Terakhir Diperbarui: 22 Desember 2026 (2026.12.22).
