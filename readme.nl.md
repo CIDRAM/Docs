@@ -92,6 +92,8 @@ In andere gevallen is de meest geschikte plaats om uw ingangspunt te maken zo vr
 
 Het wordt ten zeerste aanbevolen om de configuratie van uw nieuwe installatie te bekijken en deze aan uw behoeften aan te passen. Mogelijk wilt u ook aanvullende modules of signatuurbestanden installeren, aanvullende regels maken, of andere aanpassingen doorvoeren, zodat uw installatie het beste aansluit bij uw wensen. Ik raad aan om de front-end te gebruiken om deze dingen te doen.
 
+Overweeg als voorzorgsmaatregel om vóór ingrijpende wijzigingen uw eigen IP-adres op de witte lijst te zetten en een back-up van uw configuratie te exporteren. Als u uzelf ooit blokkeert of buitensluit, zie dan [Ik heb mezelf geblokkeerd of buitengesloten van mijn eigen CIDRAM-installatie! Hoe kan ik herstellen?](#user-content-RECOVERY)
+
 ---
 
 
@@ -1975,6 +1977,7 @@ Er zijn modules beschikbaar gesteld om ervoor te zorgen dat de volgende pakkette
 - [Hoe vaak worden signatures bijgewerkt?](#user-content-SIGNATURE_UPDATE_FREQUENCY)
 - [Ik ben een probleem tegengekomen tijdens het gebruik van CIDRAM en ik weet niet wat ik eraan moet doen! Help alstublieft!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
 - [Ik ben door CIDRAM geblokkeerd van een website die ik wil bezoeken! Help alstublieft!](#user-content-BLOCKED_WHAT_TO_DO)
+- [Ik heb mezelf geblokkeerd of buitengesloten van mijn eigen CIDRAM-installatie! Hoe kan ik herstellen?](#user-content-RECOVERY)
 - [Ik wil CIDRAM v2~v4 gebruiken met een PHP-versie ouder dan 7.2; Kunt u helpen?](#user-content-MINIMUM_PHP_VERSION_V3)
 - [Kan ik een enkele CIDRAM-installatie gebruiken om meerdere domeinen te beschermen?](#user-content-PROTECT_MULTIPLE_DOMAINS)
 - [Ik wil dit niet zelf installeren en configureren; Kan ik u betalen om alles voor mij te doen?](#user-content-PAY_YOU_TO_DO_IT)
@@ -2013,6 +2016,55 @@ Hoe vaak signatures worden bijgewerkt, verschilt per signatuurbestand. Alle behe
 
 CIDRAM biedt website-eigenaren een manier om ongewenst verkeer te blokkeren, maar het is de verantwoordelijkheid van de website-eigenaren om zelf te beslissen hoe ze CIDRAM willen gebruiken. In het geval van valse positieven met betrekking tot de signatuurbestanden die normaliter met CIDRAM worden meegeleverd, kunnen correcties worden aangebracht, maar om door specifieke websites te worden gedeblokkeerd, moet u contact opnemen met de eigenaren van de websites in kwestie. In gevallen waarin correcties worden aangebracht, moeten zij op zijn minst hun signatuurbestanden en/of installatie bijwerken, en in andere gevallen (zoals bijvoorbeeld wanneer zij hun installatie hebben aangepast, hun eigen aangepaste signatures hebben gemaakt, enz.) is de verantwoordelijkheid om uw probleem op te lossen geheel de hunne, omdat dit buiten onze controle ligt.
 
+#### <a name="RECOVERY"></a>Ik heb mezelf geblokkeerd of buitengesloten van mijn eigen CIDRAM-installatie! Hoe kan ik herstellen?
+
+*Dit item is bedoeld voor website-eigenaren en beheerders. Als u een bezoeker bent die van de website van iemand anders is geblokkeerd, zie dan in plaats daarvan [het item hierboven](#user-content-BLOCKED_WHAT_TO_DO).*
+
+Kies de situatie die het best bij de uwe past.
+
+__Ik ben geblokkeerd van mijn website, maar ik kan nog wel bij de front-end.__ Het ingangspunt van de front-end is normaal gesproken niet beschermd (zie paragraaf 4.1), dus u kunt meestal nog gewoon inloggen.
+- Gebruik de pagina "IP-testen" om uw IP-adres te testen. Het veld "Waarom geblokkeerd" vertelt u waarom het wordt geblokkeerd.
+- Als uw IP-adres is verbannen vanwege overtredingen, open dan de pagina "IP-tracking" en verwijder de vermelding ervan (zie ook [Wat zijn "overtredingen"?](#user-content-WHAT_ARE_INFRACTIONS)).
+- Maak anders op de pagina "Aanvullende regels" een regel aan met de actie "zet het verzoek op de witte lijst" en een voorwaarde voor uw IP-adres.
+
+__Ik ben geblokkeerd en ik kan niet bij de front-end.__
+- Probeer de front-end te bereiken vanaf een ander IP-adres (bijv. via mobiele data of een ander netwerk), en ga daarna verder zoals hierboven. Let op dat ook een VPN geblokkeerd kan zijn.
+- U kunt uw IP-adres ook op de witte lijst zetten door bestanden rechtstreeks te bewerken. Maak in de map "signatures" een nieuw aangepast signatuurbestand aan met een regel zoals `203.0.113.45/32 Whitelist` (met uw eigen IP-adres; gebruik voor IPv6 `/128`), en vermeld het in de richtlijn `ipv4` (of `ipv6`) van de categorie `components` in uw configuratiebestand (zie paragraaf 6.3.2).
+
+__Ik ben buitengesloten van de front-end vanwege te veel mislukte inlogpogingen__ ("Maximaal aantal inlogpogingen overschreden"). Na `frontend➡max_login_attempts` mislukte pogingen (standaard = 5) weigert CIDRAM verdere inlogpogingen vanaf dat IP-adres gedurende ten minste één dag (langer als u `max_login_attempts` hoger hebt ingesteld dan de standaardwaarde).
+- U kunt wachten, of inloggen vanaf een ander IP-adres.
+- U kunt ook de cache wissen. Als u flatfile-caching gebruikt (de standaard wanneer er geen andere cache in gebruik is), verwijder dan het bestand `cache.dat` uit uw vault. Hierdoor worden ook andere gecachete gegevens (bijv. statistieken en IP-tracking) verwijderd, wat de werking niet beïnvloedt. Als u APCu, Memcached, Redis of PDO gebruikt, verwijder dan, afhankelijk van uw opzet, de vermeldingen die beginnen met uw waarde voor `supplementary_cache_options➡prefix` (standaard = `CIDRAM_`) uit de betreffende cache, of leeg die cache.
+
+__Ik ben mijn front-end-wachtwoord vergeten.__ Front-end-accounts worden opgeslagen in uw configuratiebestand, als vermeldingen met de naam `user.` gevolgd door de gebruikersnaam, die elk een wachtwoord-hash en een machtigingswaarde bevatten (`1` betekent volledige toegang). Om een wachtwoord te vervangen, genereert u een nieuwe hash (bijv. met onderstaand commando) en vervangt u de waarde van `password` in de vermelding door het resultaat. Wijzig het zo snel mogelijk opnieuw in iets wat alleen u weet, en laat het standaardwachtwoord niet staan.
+
+```
+php -r 'echo password_hash("uw-nieuwe-wachtwoord", PASSWORD_DEFAULT), "\n";'
+```
+
+__Mijn configuratiebestand ontbreekt, is beschadigd of is overschreven (bijv. door een update).__
+- CIDRAM blijft werken met de standaardwaarden uit `defaults.yml`, maar uw aanpassingen worden niet toegepast, en niemand kan inloggen op de front-end: om veiligheidsredenen is de standaardlogin `admin`/`password` niet opgenomen in `defaults.yml`.
+- Als u een back-up hebt (bijv. een die is geëxporteerd via de pagina "Back-up"), zet die dan terug. Maak anders in uw vault een nieuw `config.yml` aan dat alleen een accountvermelding bevat, zoals hieronder (vervang de hash door uw eigen hash), log daarna in en configureer opnieuw naar wens:
+
+```YAML
+user.admin:
+ password: "$2y$10$..."
+ permissions: 1
+```
+
+- Als `defaults.yml` zelf ontbreekt of onleesbaar is, stopt CIDRAM volledig met werken en toont het "[CIDRAM] Can't read the defaults file! Can't continue until this is resolved." (alleen in het Engels). Zet `defaults.yml` terug vanuit een verse kopie van dezelfde versie van het pakket.
+- Om deze situatie te voorkomen, exporteert u vóór updates of ingrijpende wijzigingen een back-up van uw configuratie.
+
+__Testen vanaf de opdrachtregel.__ Als u de front-end niet kunt gebruiken, kunt u via de CLI-modus nog steeds controleren of een IP-adres wordt geblokkeerd. Maak een script met de volgende inhoud, voer het uit in uw terminal (bijv. `php /path/to/script.php`) en voer `test` in, gevolgd door het IP-adres (de CLI-modus is niet bereikbaar via een webserver).
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+(new \CIDRAM\CIDRAM\FrontEnd())->cli();
+```
+
+__Als laatste redmiddel__ kunt u uw beschermende ingangspunt (bijv. de regel `auto_prepend_file`, of de code die de methode "protect" aanroept) tijdelijk verwijderen of uitcommentariëren, zodat CIDRAM niets meer blokkeert terwijl u het probleem oplost. Uw website is onbeschermd totdat u het herstelt.
+
+Als uw situatie hier niet wordt behandeld, of als u meer uitleg nodig hebt, maak dan een nieuw issue aan op de **[issues-pagina](https://github.com/CIDRAM/CIDRAM/issues)**.
 #### <a name="MINIMUM_PHP_VERSION_V3"></a>Ik wil CIDRAM v2~v4 gebruiken met een PHP-versie ouder dan 7.2; Kunt u helpen?
 
 Nee. PHP≥7.2 is een minimale vereiste voor CIDRAM v2~v4.

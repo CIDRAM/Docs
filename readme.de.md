@@ -92,6 +92,8 @@ Da [CIDRAM als Plugin in der WordPress-Plugin-Datenbank registriert ist](https:/
 
 Es wird dringend empfohlen, die Konfiguration Ihrer neuen Installation zu überprüfen. Möglicherweise möchten Sie auch zusätzliche Module oder Signaturdateien installieren, Hilfsregeln erstellen oder andere Anpassungen vornehmen, damit Ihre Installation Ihren Anforderungen optimal entspricht. Ich empfehle, dafür das Frontend zu verwenden.
 
+Erwägen Sie als Vorsichtsmaßnahme, vor größeren Änderungen Ihre eigene IP-Adresse auf die weiße Liste zu setzen und eine Sicherung Ihrer Konfiguration zu exportieren. Falls Sie sich jemals selbst blockieren oder aussperren, lesen Sie [Ich habe mich selbst blockiert oder bin aus meiner eigenen CIDRAM-Installation ausgesperrt! Wie kann ich das beheben?](#user-content-RECOVERY)
+
 ---
 
 
@@ -1979,6 +1981,7 @@ Es wurden Module bereitgestellt, um sicherzustellen, dass die folgenden Pakete u
 - [Wie häufig werden Signaturen aktualisiert?](#user-content-SIGNATURE_UPDATE_FREQUENCY)
 - [Ich bin bei der Verwendung von CIDRAM auf ein Problem gestoßen und weiß nicht, was ich tun soll! Bitte helfen Sie!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
 - [CIDRAM hat mich von einer Website blockiert, die ich besuchen möchte! Bitte helfen Sie!](#user-content-BLOCKED_WHAT_TO_DO)
+- [Ich habe mich selbst blockiert oder bin aus meiner eigenen CIDRAM-Installation ausgesperrt! Wie kann ich das beheben?](#user-content-RECOVERY)
 - [Ich möchte CIDRAM v2~v4 mit einer PHP-Version älter als 7.2 verwenden; Können Sie helfen?](#user-content-MINIMUM_PHP_VERSION_V3)
 - [Kann ich eine einzige CIDRAM-Installation verwenden, um mehrere Domains zu schützen?](#user-content-PROTECT_MULTIPLE_DOMAINS)
 - [Ich möchte dies nicht selbst installieren und einrichten; Kann ich Sie bezahlen, damit Sie alles für mich erledigen?](#user-content-PAY_YOU_TO_DO_IT)
@@ -2017,6 +2020,55 @@ Die Aktualisierungshäufigkeit hängt von den betreffenden Signaturdateien ab. I
 
 CIDRAM bietet Website-Betreibern eine Möglichkeit, unerwünschten Datenverkehr zu blockieren, aber es liegt in der Verantwortung der Website-Betreiber, selbst zu entscheiden, wie sie CIDRAM nutzen wollen. Bei falsch positiven Ergebnissen in Bezug auf die Signaturdateien, die normalerweise mit CIDRAM geliefert werden, können Korrekturen vorgenommen werden, aber um auf bestimmten Websites entsperrt zu werden, müssen Sie sich an deren Betreiber wenden. In Fällen, in denen Korrekturen vorgenommen werden, müssen diese zumindest ihre Signaturdateien und/oder Installationen aktualisieren, und in anderen Fällen (wie zum Beispiel, wenn sie ihre Installation geändert oder ihre eigenen benutzerdefinierten Signaturen erstellt haben usw.) liegt die Verantwortung, Ihr Problem zu lösen, ganz bei ihnen und ist außerhalb unserer Kontrolle.
 
+#### <a name="RECOVERY"></a>Ich habe mich selbst blockiert oder bin aus meiner eigenen CIDRAM-Installation ausgesperrt! Wie kann ich das beheben?
+
+*Dieser Eintrag richtet sich an Website-Betreiber und Administratoren. Wenn Sie ein Besucher sind, der auf der Website eines anderen blockiert wurde, lesen Sie stattdessen [den Eintrag oben](#user-content-BLOCKED_WHAT_TO_DO).*
+
+Wählen Sie die Situation aus, die Ihrer eigenen am besten entspricht.
+
+__Ich bin von meiner Website blockiert, kann aber noch auf das Frontend zugreifen.__ Der Einstiegspunkt des Frontends ist normalerweise nicht geschützt (siehe Abschnitt 4.1), daher können Sie sich in der Regel weiterhin anmelden.
+- Verwenden Sie die Seite „IP-Test“, um Ihre IP-Adresse zu testen. Das Feld „Warum blockiert“ zeigt Ihnen, warum sie blockiert wird.
+- Wenn Ihre IP-Adresse aufgrund von Verstößen gesperrt wurde, öffnen Sie die Seite „IP-Tracking“ und löschen Sie ihren Eintrag (siehe auch [Was sind „Verstöße“?](#user-content-WHAT_ARE_INFRACTIONS)).
+- Andernfalls erstellen Sie auf der Seite „Hilfsregeln“ eine Regel mit der Aktion „setzen Sie die Anfrage auf die weiße Liste“ und einer Bedingung für Ihre IP-Adresse.
+
+__Ich bin blockiert und kann nicht auf das Frontend zugreifen.__
+- Versuchen Sie, von einer anderen IP-Adresse aus (z. B. über mobile Daten oder ein anderes Netzwerk) auf das Frontend zuzugreifen, und fahren Sie dann wie oben beschrieben fort. Beachten Sie, dass auch ein VPN blockiert sein kann.
+- Alternativ können Sie Ihre IP-Adresse durch direktes Bearbeiten von Dateien auf die weiße Liste setzen. Erstellen Sie im Verzeichnis „signatures“ eine neue benutzerdefinierte Signaturdatei, die eine Zeile wie `203.0.113.45/32 Whitelist` enthält (mit Ihrer eigenen IP-Adresse; bei IPv6 verwenden Sie `/128`), und tragen Sie sie in der Direktive `ipv4` (bzw. `ipv6`) der Kategorie `components` Ihrer Konfigurationsdatei ein (siehe Abschnitt 6.3.2).
+
+__Ich bin wegen zu vieler fehlgeschlagener Anmeldeversuche aus dem Frontend ausgesperrt__ („Maximale Anzahl an Anmeldeversuchen überschritten“). Nach `frontend➡max_login_attempts` fehlgeschlagenen Versuchen (Standardeinstellung = 5) verweigert CIDRAM weitere Anmeldeversuche von dieser IP-Adresse für mindestens einen Tag (länger, wenn Sie `max_login_attempts` höher als die Standardeinstellung eingestellt haben).
+- Sie können warten oder sich von einer anderen IP-Adresse aus anmelden.
+- Alternativ leeren Sie den Cache. Wenn Sie Flatfile-Caching verwenden (die Standardeinstellung, wenn kein anderer Cache verwendet wird), löschen Sie die Datei `cache.dat` aus Ihrem Vault. Dadurch werden auch andere zwischengespeicherte Daten (z. B. Statistiken und IP-Tracking) verworfen, was die Funktionalität nicht beeinträchtigt. Bei APCu, Memcached, Redis oder PDO löschen Sie – je nach Ihrer Einrichtung – die Einträge, die mit Ihrem Wert für `supplementary_cache_options➡prefix` (Standardeinstellung = `CIDRAM_`) beginnen, aus dem betreffenden Cache, oder leeren Sie diesen Cache.
+
+__Ich habe mein Frontend-Passwort vergessen.__ Frontend-Konten werden in Ihrer Konfigurationsdatei gespeichert, als Einträge mit dem Namen `user.` gefolgt vom Benutzernamen, die jeweils einen Passwort-Hash und einen Berechtigungswert enthalten (`1` bedeutet vollständigen Zugriff). Um ein Passwort zu ersetzen, erzeugen Sie einen neuen Hash (z. B. mit dem untenstehenden Befehl) und ersetzen Sie den Wert von `password` im Eintrag durch das Ergebnis. Ändern Sie es so bald wie möglich erneut in etwas, das nur Sie kennen, und belassen Sie nicht das Standardpasswort.
+
+```
+php -r 'echo password_hash("Ihr-neues-Passwort", PASSWORD_DEFAULT), "\n";'
+```
+
+__Meine Konfigurationsdatei fehlt, ist beschädigt oder wurde überschrieben (z. B. durch eine Aktualisierung).__
+- CIDRAM arbeitet weiterhin mit den Standardwerten aus `defaults.yml`, aber Ihre Anpassungen werden nicht angewendet, und niemand kann sich am Frontend anmelden: Aus Sicherheitsgründen ist die Standardanmeldung `admin`/`password` nicht in `defaults.yml` enthalten.
+- Wenn Sie eine Sicherung haben (z. B. eine von der Seite „Datensicherung“ exportierte), stellen Sie sie wieder her. Andernfalls erstellen Sie in Ihrem Vault eine neue `config.yml`, die nur einen Kontoeintrag enthält, wie folgt (ersetzen Sie den Hash durch Ihren eigenen), melden Sie sich dann an und konfigurieren Sie nach Bedarf neu:
+
+```YAML
+user.admin:
+ password: "$2y$10$..."
+ permissions: 1
+```
+
+- Wenn `defaults.yml` selbst fehlt oder nicht lesbar ist, stellt CIDRAM seine Arbeit vollständig ein und zeigt „[CIDRAM] Can't read the defaults file! Can't continue until this is resolved.“ an (nur auf Englisch). Stellen Sie `defaults.yml` aus einer frischen Kopie derselben Paketversion wieder her.
+- Um diese Situation zu vermeiden, exportieren Sie vor Aktualisierungen oder größeren Änderungen eine Sicherung Ihrer Konfiguration.
+
+__Testen über die Kommandozeile.__ Wenn Sie das Frontend nicht verwenden können, können Sie mit dem CLI-Modus dennoch prüfen, ob eine IP-Adresse blockiert wird. Erstellen Sie ein Skript mit dem folgenden Inhalt, führen Sie es in Ihrem Terminal aus (z. B. `php /path/to/script.php`) und geben Sie `test` gefolgt von der IP-Adresse ein (auf den CLI-Modus kann nicht über einen Webserver zugegriffen werden).
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+(new \CIDRAM\CIDRAM\FrontEnd())->cli();
+```
+
+__Als letzte Möglichkeit__ können Sie Ihren schützenden Einstiegspunkt (z. B. den Eintrag `auto_prepend_file` oder den Code, der die Methode „protect“ aufruft) vorübergehend entfernen oder auskommentieren, damit CIDRAM nichts mehr blockiert, während Sie das Problem beheben. Ihre Website bleibt ungeschützt, bis Sie ihn wiederherstellen.
+
+Wenn Ihre Situation hier nicht abgedeckt ist oder Sie weitere Erläuterungen benötigen, erstellen Sie bitte ein neues Issue auf der **[Issues-Seite](https://github.com/CIDRAM/CIDRAM/issues)**.
 #### <a name="MINIMUM_PHP_VERSION_V3"></a>Ich möchte CIDRAM v2~v4 mit einer PHP-Version älter als 7.2 verwenden; Können Sie helfen?
 
 Nein. PHP≥7.2 ist eine Mindestanforderung für CIDRAM v2~v4.

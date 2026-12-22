@@ -92,6 +92,8 @@ In altri casi, il posto più appropriato per creare il tuo punto di ingresso sar
 
 Si consiglia vivamente di rivedere la configurazione della nuova installazione e adattarla alle proprie esigenze. Potresti anche voler installare moduli aggiuntivi, file di firme, creare regole ausiliarie, o implementare altre personalizzazioni in modo che la tua installazione soddisfi al meglio le tue esigenze. Consiglio di usare il front-end per questo.
 
+Per precauzione, valuta di inserire il tuo indirizzo IP in lista bianca e di esportare un backup della tua configurazione prima di apportare modifiche importanti. Se dovessi mai bloccarti da solo o rimanere escluso, consulta [Mi sono bloccato da solo, o sono rimasto escluso dalla mia installazione di CIDRAM! Come posso recuperare l'accesso?](#user-content-RECOVERY)
+
 ---
 
 
@@ -1975,6 +1977,7 @@ I moduli sono stati resi disponibili per garantire che i seguenti pacchetti e pr
 - [Con quale frequenza vengono aggiornate le firme?](#user-content-SIGNATURE_UPDATE_FREQUENCY)
 - [Ho riscontrato un problema utilizzando CIDRAM e non so cosa fare! Aiutami!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
 - [CIDRAM mi ha bloccato l'accesso a un sito web che voglio visitare! Aiutami!](#user-content-BLOCKED_WHAT_TO_DO)
+- [Mi sono bloccato da solo, o sono rimasto escluso dalla mia installazione di CIDRAM! Come posso recuperare l'accesso?](#user-content-RECOVERY)
 - [Voglio usare CIDRAM v2~v4 con una versione di PHP precedente alla 7.2; puoi aiutarmi?](#user-content-MINIMUM_PHP_VERSION_V3)
 - [Posso utilizzare un'installazione singola di CIDRAM per proteggere più domini?](#user-content-PROTECT_MULTIPLE_DOMAINS)
 - [Non voglio installarlo e configurarlo da solo; posso pagarti perché lo faccia per me?](#user-content-PAY_YOU_TO_DO_IT)
@@ -2013,6 +2016,55 @@ La frequenza di aggiornamento varia a seconda dei file di firme in questione. In
 
 CIDRAM fornisce ai proprietari di siti web un mezzo per bloccare il traffico indesiderato, ma spetta ai proprietari dei siti web decidere autonomamente come vogliono usare CIDRAM. Nel caso di falsi positivi relativi ai file di firme normalmente inclusi con CIDRAM, è possibile apportare correzioni; ma per essere sbloccato da siti web specifici, dovrai contattare i proprietari dei siti web in questione. Quando vengono apportate correzioni, questi dovranno, come minimo, aggiornare i propri file di firme e/o la propria installazione; in altri casi (ad esempio, quando hanno modificato la propria installazione, creato firme personalizzate, ecc.), la responsabilità di risolvere il problema è interamente loro, poiché è al di fuori del nostro controllo.
 
+#### <a name="RECOVERY"></a>Mi sono bloccato da solo, o sono rimasto escluso dalla mia installazione di CIDRAM! Come posso recuperare l'accesso?
+
+*Questa voce è destinata ai proprietari di siti web e agli amministratori. Se sei un visitatore a cui è stato bloccato l'accesso al sito web di qualcun altro, consulta invece [la voce qui sopra](#user-content-BLOCKED_WHAT_TO_DO).*
+
+Scegli la situazione che descrive meglio la tua.
+
+__Sono bloccato dal mio sito web, ma riesco ancora ad accedere al front-end.__ Il punto di ingresso del front-end normalmente non è protetto (vedi la sezione 4.1), quindi di solito puoi ancora effettuare l'accesso.
+- Usa la pagina "Test di IP" per testare il tuo indirizzo IP. Il campo "Motivo del blocco" ti dirà perché viene bloccato.
+- Se il tuo indirizzo IP è stato bandito a causa di infrazioni, apri la pagina "Tracciamento IP" e revoca la sua voce (vedi anche [Cosa sono le "infrazioni"?](#user-content-WHAT_ARE_INFRACTIONS)).
+- Altrimenti, nella pagina "Regole ausiliarie" crea una regola che usi l'azione "inserire nella lista bianca la richiesta", con una condizione per il tuo indirizzo IP.
+
+__Sono bloccato e non riesco ad accedere al front-end.__
+- Prova ad accedere al front-end da un altro indirizzo IP (ad es., tramite dati mobili o un'altra rete), poi continua come sopra. Tieni presente che anche una VPN potrebbe essere bloccata.
+- In alternativa, puoi inserire il tuo indirizzo IP in lista bianca modificando direttamente dei file. Crea nella directory "signatures" un nuovo file di firme personalizzato contenente una riga come `203.0.113.45/32 Whitelist` (con il tuo indirizzo IP; per IPv6, usa `/128`), e citalo nella direttiva `ipv4` (o `ipv6`) della categoria `components` del tuo file di configurazione (vedi la sezione 6.3.2).
+
+__Sono escluso dal front-end a causa di troppi tentativi di accesso falliti__ ("Numero massimo di tentativi di accesso superato"). Dopo `frontend➡max_login_attempts` tentativi falliti (predefinito = 5), CIDRAM rifiuta ulteriori tentativi di accesso da quell'indirizzo IP per almeno un giorno (più a lungo se hai impostato `max_login_attempts` a un valore superiore a quello predefinito).
+- Puoi attendere, oppure accedere da un altro indirizzo IP.
+- In alternativa, svuota la cache. Se usi la cache su file singolo (flatfile; il valore predefinito quando non viene usata un'altra cache), elimina il file `cache.dat` dal tuo vault. Questo scarta anche altri dati in cache (ad es., statistiche e tracciamento IP), senza conseguenze sul funzionamento. Se usi APCu, Memcached, Redis o PDO, elimina dalla cache interessata, in base alla tua configurazione, le voci che iniziano con il valore di `supplementary_cache_options➡prefix` (predefinito = `CIDRAM_`), oppure svuota quella cache.
+
+__Ho dimenticato la password del front-end.__ Gli account del front-end sono memorizzati nel tuo file di configurazione, come voci chiamate `user.` seguito dal nome utente, ciascuna contenente un hash della password e un valore di permessi (`1` significa accesso completo). Per sostituire una password, genera un nuovo hash (ad es., con il comando qui sotto) e sostituisci il valore di `password` nella voce con il risultato. Cambiala di nuovo il prima possibile con qualcosa che conosci solo tu, e non lasciare la password predefinita.
+
+```
+php -r 'echo password_hash("la-tua-nuova-password", PASSWORD_DEFAULT), "\n";'
+```
+
+__Il mio file di configurazione manca, è danneggiato o è stato sovrascritto (ad es., da un aggiornamento).__
+- CIDRAM continua a funzionare con i valori predefiniti di `defaults.yml`, ma le tue personalizzazioni non verranno applicate e nessuno potrà accedere al front-end: per motivi di sicurezza, l'accesso predefinito `admin`/`password` non è incluso in `defaults.yml`.
+- Se hai un backup (ad es., uno esportato dalla pagina "Backup"), ripristinalo. Altrimenti, crea nel tuo vault un nuovo `config.yml` contenente solo una voce di account, come qui sotto (sostituendo l'hash con il tuo), poi accedi e riconfigura secondo necessità:
+
+```YAML
+user.admin:
+ password: "$2y$10$..."
+ permissions: 1
+```
+
+- Se `defaults.yml` stesso manca o non è leggibile, CIDRAM smette completamente di funzionare e mostra "[CIDRAM] Can't read the defaults file! Can't continue until this is resolved." (solo in inglese). Ripristina `defaults.yml` da una copia nuova della stessa versione del pacchetto.
+- Per evitare questa situazione, esporta un backup della tua configurazione prima di aggiornare o di apportare modifiche importanti.
+
+__Testare dalla riga di comando.__ Se non puoi usare il front-end, puoi comunque verificare se un indirizzo IP è bloccato usando la modalità CLI. Crea uno script con il seguente contenuto, eseguilo dal tuo terminale (ad es., `php /path/to/script.php`) e inserisci `test` seguito dall'indirizzo IP (alla modalità CLI non si può accedere tramite un server web).
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+(new \CIDRAM\CIDRAM\FrontEnd())->cli();
+```
+
+__Come ultima risorsa__, puoi rimuovere o commentare temporaneamente il tuo punto di ingresso protettivo (ad es., la voce `auto_prepend_file`, o il codice che chiama il metodo "protect") per impedire a CIDRAM di bloccare qualsiasi cosa mentre risolvi il problema. Il tuo sito web resterà privo di protezione finché non lo ripristini.
+
+Se la tua situazione non è trattata qui, o se hai bisogno di ulteriori chiarimenti, crea una nuova issue nella **[pagina delle issue](https://github.com/CIDRAM/CIDRAM/issues)**.
 #### <a name="MINIMUM_PHP_VERSION_V3"></a>Voglio usare CIDRAM v2~v4 con una versione di PHP precedente alla 7.2; puoi aiutarmi?
 
 No. PHP≥7.2 è un requisito minimo per CIDRAM v2~v4.
