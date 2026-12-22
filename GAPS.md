@@ -4,10 +4,6 @@ The purpose of this file is to document gaps within the documentation, providing
 
 When a task has been completed, its corresponding entry here (if it has one) should be removed. When a new gap or potential task has been identified without being worked upon (e.g., the one which identifies the task doesn't want to, doesn't know how to, or doesn't have time to do the task themselves), a corresponding entry (if one doesn't yet exist) should be added.
 
-## 1. Unblocking yourself / recovery guidance:
-
-[CIDRAM/Docs#3](https://github.com/CIDRAM/Docs/issues/3) remains open and suggests a FAQ entry. This is a user-support gap rather than an undocumented feature.
-
 ## 2. Auxiliary-rule tutorials more broadly:
 
 [#265](https://github.com/CIDRAM/CIDRAM/issues/265) is still a useful umbrella item.
@@ -22,15 +18,15 @@ These new sections will need to be translated into the other language versions o
 
 *Progress (checked when sections are done; line removed when ALL sections are done):*
 
-File | 6.1.5 | 6.3.1.1 | 6.3.1.2 | 6.3.1.3 | 6.3.1.4 | 6.3.1.5 | 6.7 | 6.7.0 | 6.7.1 | 6.7.2 | 6.8 | FAQ `SIGNATURE_LIMIT_AND_MARKED`
----|---|---|---|---|---|---|---|---|---|---|---|---
-readme.ar.md | - | - | - | - | - | - | - | - | - | - | - | -
-readme.id.md | - | - | - | - | - | - | - | - | - | - | - | -
-readme.ja.md | - | - | - | - | - | - | - | - | - | - | - | -
-readme.ko.md | - | - | - | - | - | - | - | - | - | - | - | -
-readme.ru.md | - | - | - | - | - | - | - | - | - | - | - | -
-readme.ur.md | - | - | - | - | - | - | - | - | - | - | - | -
-readme.vi.md | - | - | - | - | - | - | - | - | - | - | - | -
+File | 6.1.5 | 6.3.1.1 | 6.3.1.2 | 6.3.1.3 | 6.3.1.4 | 6.3.1.5 | 6.7 | 6.7.0 | 6.7.1 | 6.7.2 | 6.8 | FAQ `SIGNATURE_LIMIT_AND_MARKED` | FAQ `RECOVERY` and 2.3 note
+---|---|---|---|---|---|---|---|---|---|---|---|---|---
+readme.ar.md | - | - | - | - | - | - | - | - | - | - | - | - | -
+readme.id.md | - | - | - | - | - | - | - | - | - | - | - | - | -
+readme.ja.md | - | - | - | - | - | - | - | - | - | - | - | - | -
+readme.ko.md | - | - | - | - | - | - | - | - | - | - | - | - | -
+readme.ru.md | - | - | - | - | - | - | - | - | - | - | - | - | -
+readme.ur.md | - | - | - | - | - | - | - | - | - | - | - | - | -
+readme.vi.md | - | - | - | - | - | - | - | - | - | - | - | - | -
 
 ## 4. Tone audit
 

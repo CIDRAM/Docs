@@ -92,6 +92,8 @@ In other cases, the most appropriate place to create your entrypoint would be at
 
 It's strongly recommended that you review the configuration of your new installation, and adjust it according to your needs. You may also want to install additional modules, signature files, create auxiliary rules, or implement other customisations so that your installation best suits your needs. I recommend using the front-end to do these things.
 
+As a precaution, consider whitelisting your own IP address and exporting a backup of your configuration before making major changes. If you do ever block yourself or get locked out, see [I've blocked myself, or I'm locked out of my own CIDRAM installation! How can I recover?](#user-content-RECOVERY)
+
 ---
 
 
@@ -1970,6 +1972,7 @@ Modules have been made available to ensure that the following packages and produ
 - [How frequently are signatures updated?](#user-content-SIGNATURE_UPDATE_FREQUENCY)
 - [I've encountered a problem while using CIDRAM and I don't know what to do about it! Please help!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
 - [I've been blocked by CIDRAM from a website that I want to visit! Please help!](#user-content-BLOCKED_WHAT_TO_DO)
+- [I've blocked myself, or I'm locked out of my own CIDRAM installation! How can I recover?](#user-content-RECOVERY)
 - [I want to use CIDRAM v2~v4 with a PHP version older than 7.2; Can you help?](#user-content-MINIMUM_PHP_VERSION_V3)
 - [Can I use a single CIDRAM installation to protect multiple domains?](#user-content-PROTECT_MULTIPLE_DOMAINS)
 - [I don't want to install and configure this myself; Can I pay you to do it all for me?](#user-content-PAY_YOU_TO_DO_IT)
@@ -2007,6 +2010,56 @@ Update frequency varies depending on the signature files in question. All mainta
 #### <a name="BLOCKED_WHAT_TO_DO"></a>I've been blocked by CIDRAM from a website that I want to visit! Please help!
 
 CIDRAM provides a means for website owners to block undesirable traffic, but it's the responsibility of website owners to decide for themselves how they want to use CIDRAM. In the case of false positives relating to the signature files normally included with CIDRAM, corrections can be made, but in regards to being unblocked from specific websites, you'll need to contact the owners of the websites in question. In cases where corrections are made, at the very least, they'll need to update their signature files and/or installation, and in other cases (such as, for example, where they've modified their installation, created their own custom signatures, etc), the responsibility to solve your problem is entirely theirs, as it's outside our control.
+
+#### <a name="RECOVERY"></a>I've blocked myself, or I'm locked out of my own CIDRAM installation! How can I recover?
+
+*This entry is for website owners and administrators. If you're a visitor who's been blocked from someone else's website, see [the entry above](#user-content-BLOCKED_WHAT_TO_DO) instead.*
+
+Choose whichever of the following situations best describes your own.
+
+__I'm blocked from my website, but I can still reach the front-end.__ The front-end entrypoint normally isn't protected (see section 4.1), so you can usually still log in.
+- Use the "IP Testing" page to test your IP address. The "Why blocked" field will tell you why it's being blocked.
+- If your IP address has been banned because of infractions, open the "IP Tracking" page and clear its entry (see also [What are "infractions"?](#user-content-WHAT_ARE_INFRACTIONS)).
+- Otherwise, create a rule at the "Auxiliary Rules" page which uses the "Whitelist the request" action, with a condition for your IP address.
+
+__I'm blocked, and I can't reach the front-end.__
+- Try accessing the front-end from a different IP address (e.g., via mobile data or another network), and then continue as above. Note that a VPN may be blocked, too.
+- Alternatively, whitelist your IP address by editing files directly. Create a new custom signature file in the "signatures" directory containing a line such as `203.0.113.45/32 Whitelist` (using your own IP address; for IPv6, use `/128`), and cite it in the `ipv4` (or `ipv6`) directive of the `components` category in your configuration file (see section 6.3.2).
+
+__I'm locked out of the front-end because of too many failed login attempts__ ("Maximum number of login attempts exceeded"). After `frontend➡max_login_attempts` failed attempts (default = 5), CIDRAM refuses further login attempts from that IP address for at least one day (longer if you've set `max_login_attempts` higher than the default).
+- You can wait, or log in from a different IP address.
+- Alternatively, clear the cache. If you're using flatfile caching (the default when no other cache is in use), delete the `cache.dat` file from your vault. This also discards other cached data (e.g., statistics and IP tracking), which doesn't affect functionality. If you're using APCu, Memcached, Redis, or PDO, delete the entries beginning with your `supplementary_cache_options➡prefix` value (default = `CIDRAM_`) from the relevant cache, or flush that cache, as appropriate for your setup.
+
+__I've forgotten my front-end password.__ Front-end accounts are stored in your configuration file, as entries named `user.` followed by the username, each containing a password hash and a permissions value (`1` means complete access). To replace a password, generate a new hash (e.g., using the command below), and replace the `password` value in the entry with the result. Change it again to something only you know as soon as possible, and don't leave the default password in place.
+
+```
+php -r 'echo password_hash("your-new-password", PASSWORD_DEFAULT), "\n";'
+```
+
+__My configuration file is missing, corrupt, or was wiped (e.g., by an update).__
+- CIDRAM continues to work using the default values from `defaults.yml`, but your customisations won't be applied, and nobody can log in to the front-end: for security reasons, the default `admin`/`password` login isn't included in `defaults.yml`.
+- If you have a backup (e.g., one exported from the "Backup" page), restore it. Otherwise, create a new `config.yml` in the vault containing only an account entry, as follows (replacing the hash with your own), and then log in and reconfigure as needed:
+
+```YAML
+user.admin:
+ password: "$2y$10$..."
+ permissions: 1
+```
+
+- If `defaults.yml` itself is missing or unreadable, CIDRAM stops working entirely, displaying "[CIDRAM] Can't read the defaults file! Can't continue until this is resolved." Restore `defaults.yml` from a fresh copy of the same version of the package.
+- To avoid this situation, export a backup of your configuration before updating or making major changes.
+
+__Testing from the command line.__ If you can't use the front-end, you can still check whether an IP address is blocked by using CLI mode. Create a script containing the following, run it from your terminal (e.g., `php /path/to/script.php`), and enter `test` followed by the IP address (CLI mode can't be accessed via a webserver).
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+(new \CIDRAM\CIDRAM\FrontEnd())->cli();
+```
+
+__As a last resort,__ you can temporarily remove or comment out your protecting entrypoint (e.g., the `auto_prepend_file` entry, or the code that calls the "protect" method) to stop CIDRAM from blocking anything while you fix the problem. Your website will be unprotected until you restore it.
+
+If your situation isn't covered here, or if you need further clarification, please create a new issue at the [issues page](https://github.com/CIDRAM/CIDRAM/issues).
 
 #### <a name="MINIMUM_PHP_VERSION_V3"></a>I want to use CIDRAM v2~v4 with a PHP version older than 7.2; Can you help?
 
