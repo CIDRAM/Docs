@@ -2400,16 +2400,16 @@ Un événement de blocage, journalisé dans un fichier journal lisible par un hu
 
 ```
 ID : 1234
-La version du script : CIDRAM v1.6.0
+Version du script : CIDRAM v1.6.0
 Date/Heure : Day, dd Mon 20xx hh:ii:ss +0000
 Adresse IP : x.x.x.x
 Nom d'hôte : dns.hostname.tld
-Signatures Compte : 1
-Signatures Référence : x.x.x.x/xx
-Raison Bloquée : Service de cloud ("Nom de réseau", Lxx:Fx, [XX])!
-Agent Utilisateur : Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.181 Safari/537.36
-Reconstruite URI : https://your-site.tld/index.php
-État CAPTCHA : Activée.
+Nombre de signatures : 1
+Références des signatures : x.x.x.x/xx
+Motif du blocage : Service de cloud ("Nom de réseau", Lxx:Fx, [XX])!
+Agent utilisateur : Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.181 Safari/537.36
+URI reconstruit : https://your-site.tld/index.php
+État du CAPTCHA : Activée.
 ```
 
 Ce même événement de blocage, journalisé dans un fichier journal de style Apache, ressemblerait à ceci :
@@ -2613,4 +2613,4 @@ Pour une liste des modifications introduites par la v4 (par exemple, fonctionnal
 ---
 
 
-Dernière mise à jour : 20 Décembre 2026 (2026.12.20).
+Dernière mise à jour : 22 Décembre 2026 (2026.12.22).

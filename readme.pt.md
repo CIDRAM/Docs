@@ -2396,12 +2396,12 @@ Versão do script: CIDRAM v1.6.0
 Data/Hora: Day, dd Mon 20xx hh:ii:ss +0000
 Endereço IP: x.x.x.x
 Nome do host: dns.hostname.tld
-Contagem da assinaturas: 1
-Assinaturas referência: x.x.x.x/xx
-Razão bloqueada: Serviço de nuvem ("Nome da rede", Lxx:Fx, [XX])!
+Contagem de assinaturas: 1
+Referência de assinaturas: x.x.x.x/xx
+Motivo do bloqueio: Serviço de nuvem ("Nome da rede", Lxx:Fx, [XX])!
 Agente do usuário: Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.181 Safari/537.36
-Reconstruído URI: https://your-site.tld/index.php
-Estado CAPTCHA: Ativado.
+URI reconstruído: https://your-site.tld/index.php
+Estado do CAPTCHA: Ativado.
 ```
 
 Esse mesmo evento de bloqueio, registrado em um arquivo de log no estilo Apache, normalmente tem este aspecto:
@@ -2601,4 +2601,4 @@ Para uma lista das alterações introduzidas pela v4 (por exemplo, recursos adic
 ---
 
 
-Última Atualização: 18 de Dezembro de 2026 (2026.12.18).
+Última Atualização: 22 de Dezembro de 2026 (2026.12.22).

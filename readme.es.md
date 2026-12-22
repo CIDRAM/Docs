@@ -2387,15 +2387,15 @@ Un evento de bloqueo, registrado en un archivo de registro legible por humanos, 
 
 ```
 ID: 1234
-Guion Versión: CIDRAM v1.6.0
+Versión del script: CIDRAM v1.6.0
 Fecha/Hora: Day, dd Mon 20xx hh:ii:ss +0000
 Dirección IP: x.x.x.x
 Nombre de host: dns.hostname.tld
-Firmas Cuentas: 1
-Firmas Referencias: x.x.x.x/xx
-Razón Bloqueado: Servicio en la nube ("Nombre de red", Lxx:Fx, [XX])!
-Agente de Usuario: Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.181 Safari/537.36
-Reconstruida URI: https://your-site.tld/index.php
+Recuento de firmas: 1
+Referencias de firmas: x.x.x.x/xx
+Motivo del bloqueo: Servicio en la nube ("Nombre de red", Lxx:Fx, [XX])!
+Agente de usuario: Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.181 Safari/537.36
+URI reconstruido: https://your-site.tld/index.php
 Estado CAPTCHA: Activado.
 ```
 
@@ -2601,4 +2601,4 @@ Para obtener una lista de los cambios introducidos por la v4 (por ejemplo, carac
 ---
 
 
-Última Actualización: 20 de Diciembre de 2026 (2026.12.20).
+Última Actualización: 22 de Diciembre de 2026 (2026.12.22).

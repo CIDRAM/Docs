@@ -2392,14 +2392,14 @@ Un evento di blocco, registrato in un file di log leggibile da un umano, in gene
 ```
 ID: 1234
 Versione dello script: CIDRAM v1.6.0
-Data/Tempo: Day, dd Mon 20xx hh:ii:ss +0000
+Data/ora: Day, dd Mon 20xx hh:ii:ss +0000
 Indirizzo IP: x.x.x.x
 Nome host: dns.hostname.tld
-Firme Conteggio: 1
-Firme Riferimento: x.x.x.x/xx
-Perché Bloccato: Servizio cloud ("Nome della rete", Lxx:Fx, [XX])!
-User Agent: Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.181 Safari/537.36
-URI Ricostruito: https://your-site.tld/index.php
+Conteggio delle firme: 1
+Riferimento delle firme: x.x.x.x/xx
+Motivo del blocco: Servizio cloud ("Nome della rete", Lxx:Fx, [XX])!
+Agente utente: Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.181 Safari/537.36
+URI ricostruito: https://your-site.tld/index.php
 Stato CAPTCHA: Attivato.
 ```
 
@@ -2600,4 +2600,4 @@ Per un elenco delle modifiche introdotte dalla v4 (ad esempio, funzionalità agg
 ---
 
 
-Ultimo Aggiornamento: 20 Dicembre 2026 (2026.12.20).
+Ultimo Aggiornamento: 22 Dicembre 2026 (2026.12.22).
