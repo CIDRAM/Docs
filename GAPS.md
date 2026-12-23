@@ -22,7 +22,6 @@ File | 6.1.5 | 6.3.1.1 | 6.3.1.2 | 6.3.1.3 | 6.3.1.4 | 6.3.1.5 | 6.7 | 6.7.0 | 6
 ---|---|---|---|---|---|---|---|---|---|---|---|---|---
 readme.ar.md | - | - | - | - | - | - | - | - | - | - | - | - | -
 readme.id.md | ✔️ | - | - | - | - | - | - | - | - | - | - | ✔ | -
-readme.ja.md | ✔️ | - | - | - | - | - | - | - | - | - | - | ✔ | -
 readme.ko.md | ✔️ | - | - | - | - | - | - | - | - | - | - | ✔ | -
 readme.ru.md | ✔️ | - | - | - | - | - | - | - | - | - | - | ✔ | -
 readme.ur.md | - | - | - | - | - | - | - | - | - | - | - | - | -
@@ -62,4 +61,4 @@ Based on [#455](https://github.com/CIDRAM/CIDRAM/issues/455), it's possible that
 
 ## 6. Check UI label references against the l10n data
 
-In the translated readmes, instructions that tell users to click a particular button or select a particular option (e.g., "Click Update to save the configuration") quote the label by name. Those quoted labels should match the labels actually shown by the corresponding l10n data (`vault/l10n/frontend/<language>.yml` and `vault/l10n/core/<language>.yml`), but spelling and grammar corrections, tone changes, and original machine translations might have caused mismatches. Once all the spelling and grammar checks (section 5) and tone audits (section 4) are complete, all the translated readmes (and the English one) should be checked for such mismatches, correcting either the readme or the l10n data, whichever is most correct.
+In the translated readmes, instructions that tell users to click a particular button or select a particular option (e.g., "Click Update to save the configuration") quote the label by name. Those quoted labels should match the labels actually shown by the corresponding l10n data (`vault/l10n/frontend/<language>.yml` and `vault/l10n/core/<language>.yml`), but spelling and grammar corrections, tone changes, and original machine translations might have caused mismatches. Once all the spelling and grammar checks (section 4) and tone audits (section 4) are complete, all the translated readmes (and the English one) should be checked for such mismatches, correcting either the readme or the l10n data, whichever is most correct.
