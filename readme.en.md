@@ -1466,7 +1466,7 @@ In particular, section tags can be very useful for debugging when false positive
 
 ##### 6.1.1 EXPIRY TAGS
 
-If you want signatures to expire after some time, in a similar manner to section tags, you can use an "expiry tag" to specify when signatures should cease to be valid. Expiry tags use the format "YYYY.MM.DD" (see the example below).
+If you want signatures to expire after some time, in a similar manner to section tags, you can use an "expiry tag" to specify when signatures should cease to be valid. Expiry tags use the format `YYYY.MM.DD` (see the example below).
 
 ```
 # Section 1.
@@ -2653,4 +2653,4 @@ For a list of the changes introduced by v4 (e.g., features added, features remov
 ---
 
 
-Last Updated: 22 December 2026 (2026.12.22).
+Last Updated: 23 December 2026 (2026.12.23).

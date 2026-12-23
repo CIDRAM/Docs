@@ -1468,7 +1468,7 @@ En particular, las etiquetas de sección pueden ser muy útiles para la depuraci
 
 ##### 6.1.1 ETIQUETAS DE EXPIRACIÓN
 
-Si desea que las firmas expiren después de cierto tiempo, de manera similar a las etiquetas de sección, puede utilizar una "etiqueta de expiración" para especificar cuándo dejarán de ser válidas las firmas. Las etiquetas de expiración utilizan el formato "AAAA.MM.DD" (vea el ejemplo siguiente).
+Si desea que las firmas expiren después de cierto tiempo, de manera similar a las etiquetas de sección, puede utilizar una "etiqueta de expiración" para especificar cuándo dejarán de ser válidas las firmas. Las etiquetas de expiración utilizan el formato `AAAA.MM.DD` (vea el ejemplo siguiente).
 
 ```
 # Sección 1.
@@ -2653,4 +2653,4 @@ Para obtener una lista de los cambios introducidos por la v4 (por ejemplo, carac
 ---
 
 
-Última Actualización: 22 de Diciembre de 2026 (2026.12.22).
+Última Actualización: 23 de Diciembre de 2026 (2026.12.23).

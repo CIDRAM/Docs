@@ -1471,7 +1471,7 @@ In particolare, le etichette di sezione possono essere molto utili per il debug 
 
 ##### 6.1.1 ETICHETTE DI SCADENZA
 
-Se si desidera che le firme scadano dopo un certo periodo, in modo analogo alle etichette di sezione, è possibile usare un'"etichetta di scadenza" per specificare quando le firme devono cessare di essere valide. Le etichette di scadenza usano il formato "AAAA.MM.GG" (vedere l'esempio qui sotto).
+Se si desidera che le firme scadano dopo un certo periodo, in modo analogo alle etichette di sezione, è possibile usare un'"etichetta di scadenza" per specificare quando le firme devono cessare di essere valide. Le etichette di scadenza usano il formato `AAAA.MM.GG` (vedere l'esempio qui sotto).
 
 ```
 # Sezione 1.
@@ -2652,4 +2652,4 @@ Per un elenco delle modifiche introdotte dalla v4 (ad esempio, funzionalità agg
 ---
 
 
-Ultimo Aggiornamento: 22 Dicembre 2026 (2026.12.22).
+Ultimo Aggiornamento: 23 Dicembre 2026 (2026.12.23).

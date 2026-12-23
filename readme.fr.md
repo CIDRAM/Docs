@@ -1474,7 +1474,7 @@ En particulier, les étiquettes de section peuvent être très utiles pour le d�
 
 ##### 6.1.1 ÉTIQUETTES D'EXPIRATION
 
-Si vous voulez que des signatures expirent après un certain temps, d'une manière similaire aux étiquettes de section, vous pouvez utiliser une « étiquette d'expiration » pour spécifier quand les signatures cesseront d'être valides. Les étiquettes d'expiration utilisent le format « AAAA.MM.JJ » (voir l'exemple ci-dessous).
+Si vous voulez que des signatures expirent après un certain temps, d'une manière similaire aux étiquettes de section, vous pouvez utiliser une « étiquette d'expiration » pour spécifier quand les signatures cesseront d'être valides. Les étiquettes d'expiration utilisent le format `AAAA.MM.JJ` (voir l'exemple ci-dessous).
 
 ```
 # Section 1.
@@ -2665,4 +2665,4 @@ Pour une liste des modifications introduites par la v4 (par exemple, fonctionnal
 ---
 
 
-Dernière mise à jour : 22 Décembre 2026 (2026.12.22).
+Dernière mise à jour : 23 Décembre 2026 (2026.12.23).

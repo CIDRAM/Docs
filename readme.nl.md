@@ -1471,7 +1471,7 @@ In het bijzonder kunnen sectietags erg handig zijn voor foutopsporing wanneer va
 
 ##### 6.1.1 VERVALTIJDTAGS
 
-Als u wilt dat signatures na verloop van tijd vervallen, kunt u, op vergelijkbare wijze als bij sectietags, een "vervaltijdtag" gebruiken om aan te geven wanneer signatures niet meer geldig moeten zijn. Vervaltijdtags gebruiken het formaat "JJJJ.MM.DD" (zie het onderstaande voorbeeld).
+Als u wilt dat signatures na verloop van tijd vervallen, kunt u, op vergelijkbare wijze als bij sectietags, een "vervaltijdtag" gebruiken om aan te geven wanneer signatures niet meer geldig moeten zijn. Vervaltijdtags gebruiken het formaat `JJJJ.MM.DD` (zie het onderstaande voorbeeld).
 
 ```
 # Sectie 1.
@@ -1560,7 +1560,7 @@ Vervaltijdtags gelden voor een hele signatuursectie. Om een afzonderlijke signat
 4.5.6.7/32 Deny Generic from 2027.01.01 until 2027.02.01
 ```
 
-- Datums moeten het formaat `YYYY.MM.DD` of `YYYY-MM-DD` gebruiken.
+- Datums moeten het formaat `JJJJ.MM.DD` of `JJJJ-MM-DD` gebruiken.
 - Een signature wordt actief om 00:00 uur op de `from`-datum, en is niet meer actief vanaf 00:00 uur op de `until`-datum (de `until`-datum zelf valt er niet onder). De tijdzone wordt bepaald door de configuratierichtlijn `general➡timezone`.
 - Als u beide gebruikt, moet `from` vóór `until` staan. In de omgekeerde volgorde wordt `until` niet herkend als datumbeperking, en blijft het onderdeel van de `[Param]`-waarde.
 - Vanaf CIDRAM v4.2.4 werken datumbeperkingen met of zonder `[Param]`-waarde (bijv. `1.2.3.4/32 Whitelist until 2027.02.01`). In eerdere versies worden ze genegeerd bij signatures zonder `[Param]`-waarde, waardoor een `Whitelist`- of `Greylist`-signature met een datum altijd actief is. Voeg voor die versies een willekeurig woord toe als `[Param]`-waarde (bijv. `1.2.3.4/32 Whitelist Temporary until 2027.02.01`).
@@ -1693,7 +1693,7 @@ Block example bot during January:
     - "*ExampleBot*"
 ```
 
-Net als bij de datumbeperkingen voor signatures is het formaat `YYYY.MM.DD` of `YYYY-MM-DD`, en is de regel actief vanaf het begin van de `From`-datum tot het begin van de `Expiry`-datum.
+Net als bij de datumbeperkingen voor signatures is het formaat `JJJJ.MM.DD` of `JJJJ-MM-DD`, en is de regel actief vanaf het begin van de `From`-datum tot het begin van de `Expiry`-datum.
 
 *`Method` bepaalt de vergelijkingsmethode: `RegEx` voor reguliere expressies, `WinEx` voor wildcards in Windows-stijl, of `Auto` voor automatische detectie. Als u dit weglaat, wordt directe stringvergelijking gebruikt.*
 
@@ -2669,4 +2669,4 @@ Raadpleeg de [v4-changelog](https://github.com/CIDRAM/CIDRAM/blob/v4/Changelog.m
 ---
 
 
-Laatst Bijgewerkt: 22 December 2026 (2026.12.22).
+Laatst Bijgewerkt: 23 December 2026 (2026.12.23).

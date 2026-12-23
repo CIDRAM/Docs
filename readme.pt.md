@@ -1472,7 +1472,7 @@ Em particular, as etiquetas de seção podem ser muito úteis para depuração q
 
 ##### 6.1.1 ETIQUETAS DE EXPIRAÇÃO
 
-Se você quiser que as assinaturas expirem depois de algum tempo, de modo semelhante às etiquetas de seção, pode usar uma "etiqueta de expiração" para especificar quando elas devem deixar de ser válidas. Etiquetas de expiração usam o formato "AAAA.MM.DD" (veja o exemplo abaixo).
+Se você quiser que as assinaturas expirem depois de algum tempo, de modo semelhante às etiquetas de seção, pode usar uma "etiqueta de expiração" para especificar quando elas devem deixar de ser válidas. Etiquetas de expiração usam o formato `AAAA.MM.DD` (veja o exemplo abaixo).
 
 ```
 # Seção 1.
@@ -2653,4 +2653,4 @@ Para uma lista das alterações introduzidas pela v4 (por exemplo, recursos adic
 ---
 
 
-Última Atualização: 22 de Dezembro de 2026 (2026.12.22).
+Última Atualização: 23 de Dezembro de 2026 (2026.12.23).

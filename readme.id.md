@@ -1469,7 +1469,7 @@ Secara khusus, tag bagian bisa sangat berguna untuk debugging bila terjadi posit
 
 ##### 6.1.1 TAG KEDALUWARSA
 
-Jika Anda ingin tanda tangan untuk berakhir setelah beberapa waktu, dengan cara yang sama untuk tag bagian, Anda dapat menggunakan "tag kedaluwarsa" untuk menentukan kapan tanda tangan harus berhenti menjadi valid. Tag kedaluwarsa menggunakan format "TTTT.BB.HH" (lihat contoh di bawah ini).
+Jika Anda ingin tanda tangan untuk berakhir setelah beberapa waktu, dengan cara yang sama untuk tag bagian, Anda dapat menggunakan "tag kedaluwarsa" untuk menentukan kapan tanda tangan harus berhenti menjadi valid. Tag kedaluwarsa menggunakan format `TTTT.BB.HH` (lihat contoh di bawah ini).
 
 ```
 # Bagian 1.
@@ -1558,7 +1558,7 @@ Tag kedaluwarsa berlaku untuk keseluruhan bagian tanda tangan. Untuk membatasi s
 4.5.6.7/32 Deny Generic from 2027.01.01 until 2027.02.01
 ```
 
-- Tanggal harus menggunakan format `YYYY.MM.DD` atau `YYYY-MM-DD`.
+- Tanggal harus menggunakan format `TTTT.BB.HH` atau `TTTT-BB-HH`.
 - Sebuah tanda tangan mulai berlaku pada pukul 00:00 di tanggal `from`, dan berhenti berlaku pada pukul 00:00 di tanggal `until` (tanggal `until` itu sendiri tidak termasuk). Zona waktu diatur melalui direktif konfigurasi `general➡timezone`.
 - Saat menggunakan keduanya, `from` harus ditulis sebelum `until`. Dalam urutan sebaliknya, `until` tidak dikenali sebagai batas tanggal, melainkan tetap menjadi bagian dari nilai `[Param]`.
 - Batasan tanggal dapat berfungsi dengan atau tanpa nilai `[Param]` (misalnya, `1.2.3.4/32 Whitelist until 2027.02.01`) mulai CIDRAM v4.2.4. Pada versi-versi sebelumnya, elemen tersebut diabaikan jika terdapat pada tanda tangan yang tidak memiliki nilai `[Param]`, sehingga tanda tangan `Whitelist` atau `Greylist` yang disertai keterangan tanggal akan selalu aktif. Untuk versi-versi tersebut, tambahkan kata apa pun sebagai nilai `[Param]` (misalnya, `1.2.3.4/32 Whitelist Temporary until 2027.02.01`).
@@ -1770,6 +1770,7 @@ Modul telah tersedia untuk memastikan bahwa paket dan produk berikut akan kompat
 - [Ketika saya mengaktifkan atau menonaktifkan modul atau file tanda tangan melalui halaman pembaruan, itu memilah mereka secara alfanumerik dalam konfigurasi. Bisakah saya mengubah cara mereka disortir?](#user-content-CHANGE_COMPONENT_SORT_ORDER)
 - [Apa itu "PDO DSN"? Bagaimana saya bisa menggunakan PDO dengan CIDRAM?](#user-content-HOW_TO_USE_PDO)
 - [CIDRAM memblokir cronjobs; Bagaimana cara memperbaikinya?](#user-content-BLOCK_CRON)
+- [Apa arti "dalam batas tanda tangan" dan "ditandai untuk digunakan" dalam konteks CAPTCHA?](#user-content-SIGNATURE_LIMIT_AND_MARKED)
 
 #### <a name="BLOCK_ENTIRE_COUNTRIES"></a>Dapat CIDRAM blok seluruh negara?
 
@@ -2074,6 +2075,14 @@ Atau, jika alamat IP server cron Anda relatif konsisten dan dapat diprediksi, An
 
 Jika Anda sudah mencoba semua ide ini dan tidak ada bekerja untuk Anda, atau jika Anda perlu bantuan mencari tahu cara melakukannya, Anda dapat membuat issue baru di halaman issues CIDRAM untuk meminta bantuan.
 
+#### <a name="SIGNATURE_LIMIT_AND_MARKED"></a>Apa arti "dalam batas tanda tangan" dan "ditandai untuk digunakan" dalam konteks CAPTCHA?
+
+Istilah-istilah ini muncul dalam deskripsi opsi `captcha➡usemode`.
+
+Setiap kali tanda tangan dipicu, "jumlah tanda tangan" pada permintaan tersebut bertambah satu (tindakan *bypass* akan menguranginya). Sebuah permintaan dianggap __berada dalam batas tanda tangan__ jika jumlah tanda tangannya tidak melebihi `captcha➡signature_limit`. Sebagai contoh, dengan batas `1`, permintaan yang diblokir karena memicu satu tanda tangan dapat diberikan CAPTCHA, namun permintaan yang diblokir karena memicu dua tanda tangan tidak bisa. Hal ini memungkinkan CAPTCHA diberikan kepada permintaan yang hanya sedikit mencurigakan, namun tidak kepada permintaan yang diblokir karena berbagai alasan.
+
+Sebuah permintaan __ditandai untuk digunakan__ dengan CAPTCHA apabila permintaan tersebut secara khusus telah dipilih untuk CAPTCHA tersebut; misalnya, melalui aturan tambahan yang mengaktifkan opsi **Tandai untuk digunakan dengan** untuk CAPTCHA tersebut. Dengan `usemode` 2, permintaan yang diblokir hanya akan diberikan CAPTCHA jika permintaan tersebut ditandai untuk digunakan. Dengan `usemode` 5, ketentuan yang sama berlaku untuk permintaan yang diblokir, dan permintaan yang tidak diblokir pun akan diberikan CAPTCHA.
+
 ---
 
 
@@ -2366,4 +2375,4 @@ Untuk daftar perubahan yang diperkenalkan oleh v4 (misalnya, fitur yang ditambah
 ---
 
 
-Terakhir Diperbarui: 22 Desember 2026 (2026.12.22).
+Terakhir Diperbarui: 23 Desember 2026 (2026.12.23).

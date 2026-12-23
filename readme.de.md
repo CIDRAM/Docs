@@ -1057,11 +1057,11 @@ Konfiguration für CAPTCHAs (bietet Menschen eine Möglichkeit, den Zugang wiede
 ```
 usemode───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 ├─0 (Nie.)
-├─1 (Nur wenn blockiert, innerhalb der Signaturgrenze und nicht verbannt.)
-├─2 (Nur wenn blockiert, speziell für die Verwendung markiert, innerhalb der Signaturgrenze und nicht verbannt.)
-├─3 (Nur wenn innerhalb der Signaturgrenze und nicht verbannt (unabhängig davon, ob blockiert).)
+├─1 (Nur wenn blockiert, innerhalb des Signaturlimits und nicht verbannt.)
+├─2 (Nur wenn blockiert, speziell für die Verwendung markiert, innerhalb des Signaturlimits und nicht verbannt.)
+├─3 (Nur wenn innerhalb des Signaturlimits und nicht verbannt (unabhängig davon, ob blockiert).)
 ├─4 (Nur wenn nicht blockiert.)
-├─5 (Nur wenn nicht blockiert oder wenn speziell für die Verwendung markiert, innerhalb der Signaturgrenze und nicht verbannt.)
+├─5 (Nur wenn nicht blockiert oder wenn speziell für die Verwendung markiert, innerhalb des Signaturlimits und nicht verbannt.)
 └─6 (Nur wenn nicht blockiert, bei Anfragen für sensible Seiten.)
 ```
 
@@ -1073,7 +1073,7 @@ Anfragen können über Hilfsregeln „zur Verwendung markiert“ werden.
 
 Ob eine Anfrage als „sensibel“ eingestuft wird, hängt von <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_sensitive">`general➡sensitive`</a> ab.
 
-Die „Signaturgrenze“ wird durch <a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit">`captcha➡signature_limit`</a> bestimmt.
+Die „Signaturlimit“ wird durch <a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit">`captcha➡signature_limit`</a> bestimmt.
 
 ##### „nonblocked_status_code“ `[int]`
 - Welcher Statuscode sollte verwendet werden, wenn CAPTCHAs bei nicht blockierten Anfragen angezeigt werden?
@@ -1475,7 +1475,7 @@ Sektions-Tags können insbesondere beim Debuggen sehr nützlich sein, wenn falsc
 
 ##### 6.1.1 ABLAUF-TAGS
 
-Wenn Sie möchten, dass Signaturen nach einiger Zeit ablaufen, können Sie, ähnlich wie bei Sektions-Tags, ein „Ablauf-Tag“ verwenden, um anzugeben, wann Signaturen nicht mehr gültig sind. Ablauf-Tags verwenden das Format „JJJJ.MM.TT“ (siehe Beispiel unten).
+Wenn Sie möchten, dass Signaturen nach einiger Zeit ablaufen, können Sie, ähnlich wie bei Sektions-Tags, ein „Ablauf-Tag“ verwenden, um anzugeben, wann Signaturen nicht mehr gültig sind. Ablauf-Tags verwenden das Format `JJJJ.MM.TT` (siehe Beispiel unten).
 
 ```
 # Sektion 1.
@@ -1564,7 +1564,7 @@ Ablauf-Tags gelten für eine ganze Signatursektion. Um eine einzelne Signatur au
 4.5.6.7/32 Deny Generic from 2027.01.01 until 2027.02.01
 ```
 
-- Datumsangaben müssen das Format `YYYY.MM.DD` oder `YYYY-MM-DD` verwenden.
+- Datumsangaben müssen das Format `JJJJ.MM.TT` oder `JJJJ-MM-TT` verwenden.
 - Eine Signatur wird um 00:00 Uhr an ihrem `from`-Datum aktiv und ist ab 00:00 Uhr an ihrem `until`-Datum nicht mehr aktiv (das `until`-Datum selbst ist nicht eingeschlossen). Die Zeitzone wird durch die Konfigurationsdirektive `general➡timezone` festgelegt.
 - Wenn beide verwendet werden, muss `from` vor `until` stehen. In umgekehrter Reihenfolge wird `until` nicht als Datumsbegrenzung erkannt und bleibt Teil des `[Param]`-Werts.
 - Datumsbegrenzungen funktionieren ab CIDRAM v4.2.4 mit und ohne `[Param]`-Wert (z.B. `1.2.3.4/32 Whitelist until 2027.02.01`). In früheren Versionen werden sie bei Signaturen ohne `[Param]`-Wert ignoriert, sodass eine datierte `Whitelist`- oder `Greylist`-Signatur immer aktiv ist. Fügen Sie bei diesen Versionen ein beliebiges Wort als `[Param]`-Wert hinzu (z.B. `1.2.3.4/32 Whitelist Temporary until 2027.02.01`).
@@ -1697,7 +1697,7 @@ Block example bot during January:
     - "*ExampleBot*"
 ```
 
-Wie bei den Datumsbegrenzungen für Signaturen ist das Format `YYYY.MM.DD` oder `YYYY-MM-DD`, und die Regel ist vom Beginn des `From`-Datums bis zum Beginn des `Expiry`-Datums aktiv.
+Wie bei den Datumsbegrenzungen für Signaturen ist das Format `JJJJ.MM.TT` oder `JJJJ-MM-TT`, und die Regel ist vom Beginn des `From`-Datums bis zum Beginn des `Expiry`-Datums aktiv.
 
 *`Method` legt die Vergleichsmethode fest: `RegEx` für reguläre Ausdrücke, `WinEx` für Wildcards im Windows-Stil oder `Auto` für die automatische Erkennung. Wird die Angabe weggelassen, wird der direkte String-Vergleich verwendet.*
 
@@ -2668,4 +2668,4 @@ Eine Liste der mit v4 eingeführten Änderungen (z.B. hinzugefügte oder entfern
 ---
 
 
-Zuletzt aktualisiert: 22. Dezember 2026 (2026.12.22).
+Zuletzt aktualisiert: 23. Dezember 2026 (2026.12.23).

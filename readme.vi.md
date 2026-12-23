@@ -1483,7 +1483,7 @@ Gắn thẻ phần có thể rất hữu ích cho lọc lỗi khi xảy ra sai t
 
 ##### 6.1.1 GẮN THẺ HẾT HẠN
 
-Nếu bạn muốn chữ ký hết hạn sau một thời gian, trong một cách tương tự như gắn thẻ phần, bạn có thể sử dụng một "gắn thẻ hết hạn" để chỉ định khi chữ ký nên hết hiệu lực. Gắn thẻ hết hạn sử dụng định dạng "YYYY.MM.DD" (xem ví dụ dưới đây).
+Nếu bạn muốn chữ ký hết hạn sau một thời gian, trong một cách tương tự như gắn thẻ phần, bạn có thể sử dụng một "gắn thẻ hết hạn" để chỉ định khi chữ ký nên hết hiệu lực. Gắn thẻ hết hạn sử dụng định dạng `YYYY.MM.DD` (xem ví dụ dưới đây).
 
 ```
 # Phần 1.
@@ -1784,6 +1784,7 @@ Các mô-đun đã được cung cấp để đảm bảo rằng các gói và s
 - [Khi tôi kích hoạt hoặc hủy kích hoạt các mô-đun hay các tập tin chữ ký thông qua trang cập nhật, nó sắp xếp chúng theo thứ tự chữ và số trong cấu hình. Tôi có thể thay đổi cách họ được sắp xếp không?](#user-content-CHANGE_COMPONENT_SORT_ORDER)
 - ["PDO DSN" là gì? Làm cách nào tôi có thể sử dụng PDO với CIDRAM?](#user-content-HOW_TO_USE_PDO)
 - [CIDRAM đang chặn cronjobs; Làm thế nào để khắc phục điều này?](#user-content-BLOCK_CRON)
+- [Đối với CAPTCHA, các cụm từ "trong giới hạn chữ ký" và "được đánh dấu để sử dụng" có nghĩa là gì?](#user-content-SIGNATURE_LIMIT_AND_MARKED)
 
 #### <a name="BLOCK_ENTIRE_COUNTRIES"></a>CIDRAM có thể chặn toàn bộ quốc gia?
 
@@ -2085,6 +2086,14 @@ Như một sự thay thế, nếu điều đó là không thể, nhưng địa c
 
 Nếu bạn đã thử tất cả những ý tưởng đó và không ai trong số chúng làm việc cho bạn, hoặc nếu bạn cần giúp đỡ tìm ra cách để làm điều đó, bạn có thể tạo một issue mới tại trang issues của CIDRAM để yêu cầu trợ giúp.
 
+#### <a name="SIGNATURE_LIMIT_AND_MARKED"></a>Đối với CAPTCHA, các cụm từ "trong giới hạn chữ ký" và "được đánh dấu để sử dụng" có nghĩa là gì?
+
+Các thuật ngữ này xuất hiện trong phần mô tả các tùy chọn `captcha➡usemode`.
+
+Mỗi khi một chữ ký được kích hoạt, "số lượng chữ ký" của yêu cầu sẽ tăng thêm một đơn vị (các thao tác đi qua sẽ làm giảm con số này). Một yêu cầu được coi là __trong giới hạn chữ ký__ khi số lượng chữ ký của yêu cầu đó không vượt quá `captcha➡signature_limit`. Ví dụ, với giới hạn là `1`, một yêu cầu bị chặn do kích hoạt một chữ ký có thể được yêu cầu giải CAPTCHA, nhưng một yêu cầu bị chặn do kích hoạt hai chữ ký thì không thể. Điều này cho phép hiển thị CAPTCHA đối với các yêu cầu chỉ hơi đáng ngờ, nhưng không áp dụng cho những yêu cầu bị chặn vì các lý do khác.
+
+Một yêu cầu được __đánh dấu để sử dụng__ với CAPTCHA khi có một thứ gì đó đã chọn yêu cầu đó cho CAPTCHA đó; chẳng hạn như thông qua một quy tắc phụ trợ đã bật tùy chọn **Đánh dấu để sử dụng với** dành cho CAPTCHA đó. Với `usemode` 2, các yêu cầu bị chặn chỉ được hiển thị CAPTCHA nếu chúng được đánh dấu để sử dụng. Với `usemode` 5, điều tương tự cũng áp dụng cho các yêu cầu bị chặn, đồng thời các yêu cầu không bị chặn cũng sẽ được hiển thị CAPTCHA.
+
 ---
 
 
@@ -2377,4 +2386,4 @@ Xem ở trên: Nên cài đặt mới.
 ---
 
 
-Lần cuối cập nhật: 2026.12.16.
+Lần cuối cập nhật: 2026.12.23.
