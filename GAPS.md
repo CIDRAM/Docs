@@ -20,10 +20,10 @@ These new sections will need to be translated into the other language versions o
 
 File | 6.1.5 | 6.3.1.1 | 6.3.1.2 | 6.3.1.3 | 6.3.1.4 | 6.3.1.5 | 6.7 | 6.7.0 | 6.7.1 | 6.7.2 | 6.8 | FAQ `SIGNATURE_LIMIT_AND_MARKED` | FAQ `RECOVERY` and 2.3 note
 ---|---|---|---|---|---|---|---|---|---|---|---|---|---
-readme.ar.md | - | - | - | - | - | - | - | - | - | - | - | - | -
+readme.ar.md | - | - | - | - | - | - | - | - | - | - | - | ✔️ | -
 readme.ko.md | ✔️ | - | - | - | - | - | - | - | - | - | - | ✔ | -
 readme.ru.md | ✔️ | - | - | - | - | - | - | - | - | - | - | ✔ | -
-readme.ur.md | - | - | - | - | - | - | - | - | - | - | - | - | -
+readme.ur.md | - | - | - | - | - | - | - | - | - | - | - | ✔️ | -
 readme.vi.md | ✔️ | - | - | - | - | - | - | - | - | - | - | ✔ | -
 
 ## 3. Tone audit

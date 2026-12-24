@@ -4,7 +4,7 @@
 - 1. [SEPATAH KATA](#user-content-SECTION1)
 - 2. [BAGAIMANA CARA MENGINSTAL](#user-content-SECTION2)
 - 3. [BAGAIMANA CARA MENGGUNAKAN](#user-content-SECTION3)
-- 4. [MANAJEMEN BAGIAN DEPAN](#user-content-SECTION4)
+- 4. [MANAJEMEN FRONT-END](#user-content-SECTION4)
 - 5. [OPSI KONFIGURASI](#user-content-SECTION5)
 - 6. [FORMAT TANDA TANGAN](#user-content-SECTION6)
 - 7. [MASALAH KOMPATIBILITAS DIKETAHUI](#user-content-SECTION7)
@@ -86,7 +86,7 @@ Dalam kasus lain, tempat yang paling tepat untuk membuat titik masuk Anda adalah
 
 [CIDRAM terdaftar sebagai plugin dengan database plugin WordPress](https://wordpress.org/plugins/cidram/), dan Anda dapat menginstal CIDRAM langsung dari plugin dashboard. Anda dapat menginstalnya dengan cara yang sama seperti plugin lainnya, dan tidak ada langkah tambahan yang diperlukan.
 
-*Peringatan: Memperbarui CIDRAM melalui dashboard plugin menghasilkan instalasi yang bersih! Jika Anda telah menyesuaikan instalasi Anda (mengubah konfigurasi, modul terinstal, dll), kustomisasi ini akan hilang saat memperbarui melalui dashboard plugin! File log juga akan hilang saat memperbarui melalui dashboard plugin! Untuk menyimpan file log dan kustomisasi, perbarui melalui halaman pembaruan bagian depan CIDRAM.*
+*Peringatan: Memperbarui CIDRAM melalui dashboard plugin menghasilkan instalasi yang bersih! Jika Anda telah menyesuaikan instalasi Anda (mengubah konfigurasi, modul terinstal, dll), kustomisasi ini akan hilang saat memperbarui melalui dashboard plugin! File log juga akan hilang saat memperbarui melalui dashboard plugin! Untuk menyimpan file log dan kustomisasi, perbarui melalui halaman pembaruan front-end CIDRAM.*
 
 #### 2.3 KONFIGURASI DAN KUSTOMISASI
 
@@ -103,18 +103,18 @@ CIDRAM harus secara otomatis memblokir permintaan yang tidak diinginkan ke websi
 
 Anda dapat menyesuaikan konfigurasi Anda dan menyesuaikan CIDR apa yang diblokir dengan memodifikasi file konfigurasi Anda dan/atau file tanda tangan Anda.
 
-CIDRAM dapat diperbarui secara manual atau melalui bagian depan. CIDRAM juga bisa diperbarui via Composer atau WordPress, jika sudah diinstal dengan cara ini.
+CIDRAM dapat diperbarui secara manual atau melalui front-end. CIDRAM juga bisa diperbarui via Composer atau WordPress, jika sudah diinstal dengan cara ini.
 
 ---
 
 
-### 4. <a name="SECTION4"></a>MANAJEMEN BAGIAN DEPAN
+### 4. <a name="SECTION4"></a>MANAJEMEN FRONT-END
 
-#### 4.0 APA ITU MANAJEMEN BAGIAN DEPAN?
+#### 4.0 APA ITU MANAJEMEN FRONT-END?
 
-Manajemen bagian depan menyediakan cara yang nyaman dan mudah untuk mempertahankan, mengelola, dan memperbarui instalasi CIDRAM Anda. Anda dapat melihat, berbagi, dan mengunduh file log melalui halaman log, Anda dapat mengubah konfigurasi melalui halaman konfigurasi, Anda dapat menginstal dan meng-uninstal/menghapus komponen melalui halaman pembaruan, dan Anda dapat mengunggah, mengunduh, dan memodifikasi file dalam vault Anda melalui manajer file.
+Manajemen front-end menyediakan cara yang nyaman dan mudah untuk mempertahankan, mengelola, dan memperbarui instalasi CIDRAM Anda. Anda dapat melihat, berbagi, dan mengunduh file log melalui halaman log, Anda dapat mengubah konfigurasi melalui halaman konfigurasi, Anda dapat menginstal dan meng-uninstal/menghapus komponen melalui halaman pembaruan, dan Anda dapat mengunggah, mengunduh, dan memodifikasi file dalam vault Anda melalui manajer file.
 
-#### 4.1 BAGAIMANA CARA MENGAKSESKAN MANAJEMEN BAGIAN DEPAN.
+#### 4.1 BAGAIMANA CARA MENGAKSESKAN MANAJEMEN FRONT-END.
 
 Mirip dengan bagaimana Anda perlu membuat titik masuk agar CIDRAM melindungi situs web Anda, Anda juga harus membuat titik masuk untuk mengakses front-end. Titik masuk ini terdiri dari tiga hal:
 
@@ -146,19 +146,19 @@ Tempat paling tepat untuk membuat titik masuk untuk front-end adalah di file mil
 
 Setelah membuat titik masuk front-end Anda, gunakan browser Anda untuk mengaksesnya. Anda akan melihat halaman login. Pada halaman login, masukkan nama pengguna dan kata sandi default (admin/password) dan tekan tombol login.
 
-Catat: Setelah Anda masuk untuk pertama kalinya, untuk mencegah akses tidak sah ke manajemen bagian depan, Anda harus segera mengubah nama pengguna dan kata sandi Anda! Ini sangat penting, karena itu mungkin untuk mengunggah kode PHP sewenang-wenang untuk situs web Anda melalui bagian depan.
+Catat: Setelah Anda masuk untuk pertama kalinya, untuk mencegah akses tidak sah ke manajemen front-end, Anda harus segera mengubah nama pengguna dan kata sandi Anda! Ini sangat penting, karena itu mungkin untuk mengunggah kode PHP sewenang-wenang untuk situs web Anda melalui front-end.
 
-Juga, untuk keamanan yang optimal, memungkinkan "autentikasi dua faktor" untuk semua akun bagian depan sangat disarankan (petunjuk disediakan di bawah).
+Juga, untuk keamanan yang optimal, memungkinkan "autentikasi dua faktor" untuk semua akun front-end sangat disarankan (petunjuk disediakan di bawah).
 
-#### 4.2 BAGAIMANA CARA MENGGUNAKAN MANAJEMEN BAGIAN DEPAN.
+#### 4.2 BAGAIMANA CARA MENGGUNAKAN MANAJEMEN FRONT-END.
 
-Instruksi disediakan pada setiap halaman dari manajemen bagian depan, untuk menjelaskan cara yang benar untuk menggunakannya dan tujuan yang telah ditetapkan. Jika Anda membutuhkan penjelasan lebih lanjut atau bantuan khusus, silakan hubungi dukungan, atau sebagai pilihan lain, ada beberapa video yang tersedia di YouTube yang dapat membantu dengan cara demonstrasi.
+Instruksi disediakan pada setiap halaman dari manajemen front-end, untuk menjelaskan cara yang benar untuk menggunakannya dan tujuan yang telah ditetapkan. Jika Anda membutuhkan penjelasan lebih lanjut atau bantuan khusus, silakan hubungi dukungan, atau sebagai pilihan lain, ada beberapa video yang tersedia di YouTube yang dapat membantu dengan cara demonstrasi.
 
 #### 4.3 AUTENTIKASI DUA FAKTOR
 
-Anda dapat membuat bagian depan lebih aman dengan mengaktifkan autentikasi dua faktor ("2FA"). Saat masuk ke akun berkemampuan 2FA, email dikirim ke alamat email yang terkait dengan akun tersebut. Email ini berisi "kode 2FA", yang kemudian harus dimasukkan oleh pengguna, selain nama pengguna dan kata sandi, agar dapat masuk menggunakan akun tersebut. Ini berarti bahwa mendapatkan kata sandi akun tidak akan cukup bagi peretas atau penyerang potensial untuk dapat masuk ke akun tersebut, karena mereka juga harus sudah memiliki akses ke alamat email yang terkait dengan akun tersebut agar dapat menerima dan memanfaatkan kode 2FA yang terkait dengan sesi, sehingga membuat bagian depan lebih aman.
+Anda dapat membuat front-end lebih aman dengan mengaktifkan autentikasi dua faktor ("2FA"). Saat masuk ke akun berkemampuan 2FA, email dikirim ke alamat email yang terkait dengan akun tersebut. Email ini berisi "kode 2FA", yang kemudian harus dimasukkan oleh pengguna, selain nama pengguna dan kata sandi, agar dapat masuk menggunakan akun tersebut. Ini berarti bahwa mendapatkan kata sandi akun tidak akan cukup bagi peretas atau penyerang potensial untuk dapat masuk ke akun tersebut, karena mereka juga harus sudah memiliki akses ke alamat email yang terkait dengan akun tersebut agar dapat menerima dan memanfaatkan kode 2FA yang terkait dengan sesi, sehingga membuat front-end lebih aman.
 
-Pertama, untuk mengaktifkan autentikasi dua faktor, menggunakan halaman pembaruan bagian depan, instal komponen PHPMailer. CIDRAM menggunakan PHPMailer untuk mengirim email.
+Pertama, untuk mengaktifkan autentikasi dua faktor, menggunakan halaman pembaruan front-end, instal komponen PHPMailer. CIDRAM menggunakan PHPMailer untuk mengirim email.
 
 Setelah Anda menginstal PHPMailer, Anda harus mengisi direktif konfigurasi untuk PHPMailer melalui halaman konfigurasi CIDRAM atau file konfigurasi. Informasi lebih lanjut tentang direktif konfigurasi ini termasuk dalam bagian konfigurasi dokumen ini. Setelah Anda mengisi direktif konfigurasi PHPMailer, atur `enable_two_factor` ke `true`. Autentikasi dua faktor sekarang harus diaktifkan.
 
@@ -511,8 +511,8 @@ http_response_header_code───[Default]─[Hukum]─[Dilarang]
 │ permintaan berhasil. Direkomendasikan untuk permintaan yang tidak diblokir.
 ├─403 (403 Forbidden (Terlarang)): Lebih kuat, tetapi kurang ramah-pengguna. Direkomendasikan untuk kebanyakan
 │ keadaan umum.
-├─410 (410 Gone (Dipergi)): Dapat menyebabkan masalah saat menyelesaikan positif palsu, karena
-│ beberapa browser akan menyimpan pesan status ini di cache dan tidak mengirim
+├─410 (410 Gone (Dipergi)): Dapat menyebabkan masalah saat menyelesaikan positif palsu, karena beberapa
+│ browser akan menyimpan pesan status ini di cache dan tidak mengirim
 │ permintaan berikutnya, bahkan setelah tidak diblokir lagi. Mungkin yang
 │ paling disukai dalam beberapa konteks, untuk jenis lalu lintas tertentu.
 ├─418 (418 I'm a teapot (Saya adalah teko)): Referensi pada lelucon April Mop (<a
@@ -848,17 +848,17 @@ log_rotation_action
 Konfigurasi untuk front-end.
 
 ##### "frontend_log" `[string]`
-- File untuk mencatat upaya masuk bagian depan. Spesifikasikan nama file, atau biarkan kosong untuk menonaktifkan.
+- File untuk mencatat upaya masuk front-end. Spesifikasikan nama file, atau biarkan kosong untuk menonaktifkan.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "signatures_update_event_log" `[string]`
-- File untuk mencatat ketika tanda tangan diperbarui melalui bagian depan. Spesifikasikan nama file, atau biarkan kosong untuk menonaktifkan.
+- File untuk mencatat ketika tanda tangan diperbarui melalui front-end. Spesifikasikan nama file, atau biarkan kosong untuk menonaktifkan.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "max_login_attempts" `[int]`
-- Jumlah maksimum upaya login ke bagian depan. Default = 5.
+- Jumlah maksimum upaya login ke front-end. Default = 5.
 
 ##### "theme" `[string]`
 - Tema yang akan digunakan untuk front-end.
@@ -1294,7 +1294,7 @@ Perlu diingat bahwa seperti halnya semua fitur CIDRAM lainnya, fitur pembatasan 
 exceptions
 ├─Whitelisted ("Permintaan yang masuk daftar putih")
 ├─Verified ("Permintaan yang diverifikasi dari mesin pencari dan media sosial")
-└─FE ("Permintaan ke bagian depan CIDRAM")
+└─FE ("Permintaan ke front-end CIDRAM")
 ```
 
 ##### "segregate" `[bool]`
@@ -1630,11 +1630,11 @@ Juga, jika Anda ingin CIDRAM sama sekali mengabaikan beberapa bagian tertentu da
 Ignore Bagian 1
 ```
 
-Ini juga dapat dicapai dengan menggunakan antarmuka yang disediakan oleh halaman "daftar bagian" dari bagian depan CIDRAM.
+Ini juga dapat dicapai dengan menggunakan antarmuka yang disediakan oleh halaman "daftar bagian" dari front-end CIDRAM.
 
 ##### 6.3.1 ATURAN TAMBAHAN
 
-Jika Anda merasa bahwa menulis file tanda tangan atau modul kustom Anda sendiri terlalu rumit untuk Anda, alternatif yang lebih sederhana mungkin menggunakan antarmuka yang disediakan oleh halaman "aturan tambahan" dari bagian depan CIDRAM. Dengan memilih opsi yang sesuai dan menentukan detail tentang jenis permintaan spesifik, Anda dapat menginstruksikan CIDRAM cara menanggapi permintaan tersebut. "Aturan tambahan" dijalankan setelah semua file tanda tangan dan modul telah selesai dijalankan.
+Jika Anda merasa bahwa menulis file tanda tangan atau modul kustom Anda sendiri terlalu rumit untuk Anda, alternatif yang lebih sederhana mungkin menggunakan antarmuka yang disediakan oleh halaman "aturan tambahan" dari front-end CIDRAM. Dengan memilih opsi yang sesuai dan menentukan detail tentang jenis permintaan spesifik, Anda dapat menginstruksikan CIDRAM cara menanggapi permintaan tersebut. "Aturan tambahan" dijalankan setelah semua file tanda tangan dan modul telah selesai dijalankan.
 
 ###### 6.3.1.1 KONDISI ATURAN TAMBAHAN
 
@@ -2098,7 +2098,7 @@ Ya. Kontribusi untuk proyek ini sangat disambut baik. Silakan lihat "CONTRIBUTIN
 
 #### <a name="CRON_TO_UPDATE_AUTOMATICALLY"></a>Dapatkah saya menggunakan cron untuk mengupdate secara otomatis?
 
-Ya. API dibangun dalam bagian depan untuk berinteraksi dengan halaman pembaruan melalui skrip eksternal. Skrip terpisah, "[Cronable](https://github.com/Maikuolan/Cronable)", tersedia, dan dapat digunakan oleh cron manager atau cron scheduler untuk mengupdate paket ini dan paket didukung lainnya secara otomatis (skrip ini menyediakan dokumentasi sendiri).
+Ya. API dibangun dalam front-end untuk berinteraksi dengan halaman pembaruan melalui skrip eksternal. Skrip terpisah, "[Cronable](https://github.com/Maikuolan/Cronable)", tersedia, dan dapat digunakan oleh cron manager atau cron scheduler untuk mengupdate paket ini dan paket didukung lainnya secara otomatis (skrip ini menyediakan dokumentasi sendiri).
 
 #### <a name="WHAT_ARE_INFRACTIONS"></a>Apa "pelanggaran"?
 
@@ -2494,17 +2494,17 @@ Alamat IP: x.x.x.x - Tanggal/Waktu: Day, dd Mon 20xx hh:ii:ss +0000 - Status CAP
 *Direktif konfigurasi yang bertanggung jawab untuk pencatatan CAPTCHA adalah:*
 - `captcha` -> `log`
 
-##### 9.3.2 LOG BAGIAN DEPAN
+##### 9.3.2 LOG FRONT-END
 
-Jenis pencatatan ini berhubungan dengan upaya masuk bagian depan, dan hanya terjadi ketika pengguna mencoba masuk ke bagian depan (dengan asumsi akses bagian depan diaktifkan).
+Jenis pencatatan ini berhubungan dengan upaya masuk front-end, dan hanya terjadi ketika pengguna mencoba masuk ke front-end (dengan asumsi akses front-end diaktifkan).
 
-Entri log untuk bagian depan berisi alamat IP pengguna yang mencoba masuk, tanggal dan waktu ketika itu terjadi, dan hasil dari upaya tersebut (berhasil masuk, atau gagal masuk). Entri log untuk bagian depan biasanya terlihat seperti ini (sebagai contoh):
+Entri log untuk front-end berisi alamat IP pengguna yang mencoba masuk, tanggal dan waktu ketika itu terjadi, dan hasil dari upaya tersebut (berhasil masuk, atau gagal masuk). Entri log untuk front-end biasanya terlihat seperti ini (sebagai contoh):
 
 ```
 x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Dimasuk.
 ```
 
-*Direktif konfigurasi yang bertanggung jawab untuk pencatatan bagian depan adalah:*
+*Direktif konfigurasi yang bertanggung jawab untuk pencatatan front-end adalah:*
 - `frontend` -> `frontend_log`
 
 ##### 9.3.3 ROTASI LOG
@@ -2559,11 +2559,11 @@ CIDRAM secara opsional dapat melacak statistik seperti jumlah total kejadian blo
 
 ##### 9.3.8 ENKRIPSI
 
-CIDRAM tidak mengenkripsi cache atau informasi log apa pun. [Enkripsi](https://id.wikipedia.org/wiki/Enkripsi) cache dan log dapat diperkenalkan di masa depan, tetapi tidak ada rencana khusus untuk itu saat ini. Jika Anda khawatir tentang pihak ketiga yang tidak sah mendapatkan akses ke bagian depan dari CIDRAM yang mungkin berisi PII atau informasi sensitif seperti cache atau log-nya, saya akan merekomendasikan bahwa CIDRAM tidak diinstal di lokasi yang dapat diakses publik (misalnya, instal CIDRAM di luar direktori `public_html` standar atau yang setara dengan yang tersedia untuk sebagian besar web server standar) dan bahwa perizinan restriktif yang tepat diberlakukan untuk direktori tempat ia tinggal (khususnya, untuk direktori vault). Jika itu tidak cukup untuk mengatasi masalah Anda, konfigurasikan CIDRAM sedemikian rupa sehingga jenis informasi yang menyebabkan kekhawatiran Anda tidak akan dikumpulkan atau dicatat di tempat pertama (seperti, dengan menonaktifkan pencatatan).
+CIDRAM tidak mengenkripsi cache atau informasi log apa pun. [Enkripsi](https://id.wikipedia.org/wiki/Enkripsi) cache dan log dapat diperkenalkan di masa depan, tetapi tidak ada rencana khusus untuk itu saat ini. Jika Anda khawatir tentang pihak ketiga yang tidak sah mendapatkan akses ke front-end dari CIDRAM yang mungkin berisi PII atau informasi sensitif seperti cache atau log-nya, saya akan merekomendasikan bahwa CIDRAM tidak diinstal di lokasi yang dapat diakses publik (misalnya, instal CIDRAM di luar direktori `public_html` standar atau yang setara dengan yang tersedia untuk sebagian besar web server standar) dan bahwa perizinan restriktif yang tepat diberlakukan untuk direktori tempat ia tinggal (khususnya, untuk direktori vault). Jika itu tidak cukup untuk mengatasi masalah Anda, konfigurasikan CIDRAM sedemikian rupa sehingga jenis informasi yang menyebabkan kekhawatiran Anda tidak akan dikumpulkan atau dicatat di tempat pertama (seperti, dengan menonaktifkan pencatatan).
 
 #### 9.4 COOKIE
 
-CIDRAM menetapkan [cookie](https://id.wikipedia.org/wiki/Kuki_HTTP) pada dua titik dalam basis kodenya. Pertama, tergantung pada bagaimana `lockto` telah dikonfigurasi, CIDRAM dapat mengatur cookie untuk mengingat kapan pengguna telah menyelesaikan CAPTCHA. Kedua, ketika pengguna berhasil masuk ke akses bagian depan, CIDRAM menetapkan cookie agar dapat mengingat pengguna untuk permintaan berikutnya (yaitu, cookie digunakan untuk mengautentikasi pengguna ke sesi masuk).
+CIDRAM menetapkan [cookie](https://id.wikipedia.org/wiki/Kuki_HTTP) pada dua titik dalam basis kodenya. Pertama, tergantung pada bagaimana `lockto` telah dikonfigurasi, CIDRAM dapat mengatur cookie untuk mengingat kapan pengguna telah menyelesaikan CAPTCHA. Kedua, ketika pengguna berhasil masuk ke akses front-end, CIDRAM menetapkan cookie agar dapat mengingat pengguna untuk permintaan berikutnya (yaitu, cookie digunakan untuk mengautentikasi pengguna ke sesi masuk).
 
 Dalam kedua kasus, peringatan cookie ditampilkan dengan jelas (bila berlaku), memperingatkan pengguna bahwa cookie akan diatur jika mereka terlibat dalam tindakan yang relevan. Cookie tidak diatur dalam titik lain di basis kode.
 
