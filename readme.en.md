@@ -506,23 +506,23 @@ See also:
 
 ```
 http_response_header_code───[Default]─[Legal]─[Banned]
-├─200 (200 OK): Least robust, but most user-friendly. Automated requests will most likely
+├─200 ("200 OK"): Least robust, but most user-friendly. Automated requests will most likely
 │ interpret this response as indication that the request was successful.
 │ Recommended for non-blocked requests.
-├─403 (403 Forbidden): More robust, but less user-friendly. Recommended for most general
+├─403 ("403 Forbidden"): More robust, but less user-friendly. Recommended for most general
 │ circumstances.
-├─410 (410 Gone): Could cause problems when resolving false positives, because some browsers
+├─410 ("410 Gone"): Could cause problems when resolving false positives, because some browsers
 │ will cache this status message and not send subsequent requests, even after
 │ having been unblocked. May be preferable in some contexts, for certain kinds
 │ of traffic.
-├─418 (418 I'm a teapot): References an April Fools' joke (<a
+├─418 ("418 I'm a teapot"): References an April Fools' joke (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
 │ rel="noopener noreferrer external" target="_blank">RFC 2324</a>). Very
 │ unlikely to be understood by any client, bot, browser, or otherwise.
 │ Provided for amusement and convenience, but not generally recommended.
-├─451 (451 Unavailable For Legal Reasons): Recommended when blocking primarily for legal reasons. Not recommended in
+├─451 ("451 Unavailable For Legal Reasons"): Recommended when blocking primarily for legal reasons. Not recommended in
 │ other contexts.
-└─503 (503 Service Unavailable): Most robust, but least user-friendly. Recommended when under attack, or when
+└─503 ("503 Service Unavailable"): Most robust, but least user-friendly. Recommended when under attack, or when
   dealing with extremely persistent unwanted traffic.
 ```
 
@@ -546,16 +546,16 @@ __6.__ For all other blocked requests, the HTTP status message for "default" wil
 
 ```
 silent_mode_response_header_code
-├─301 (301 Moved Permanently): Instructs the client that the redirect is PERMANENT, and that the request
+├─301 ("301 Moved Permanently"): Instructs the client that the redirect is PERMANENT, and that the request
 │ method used for the redirect MAY be different than the request method used
 │ for the initial request.
-├─302 (302 Found): Instructs the client that the redirect is TEMPORARY, and that the request
+├─302 ("302 Found"): Instructs the client that the redirect is TEMPORARY, and that the request
 │ method used for the redirect MAY be different than the request method used
 │ for the initial request.
-├─307 (307 Temporary Redirect): Instructs the client that the redirect is TEMPORARY, and that the request
+├─307 ("307 Temporary Redirect"): Instructs the client that the redirect is TEMPORARY, and that the request
 │ method used for the redirect may NOT be different than the request method
 │ used for the initial request.
-└─308 (308 Permanent Redirect): Instructs the client that the redirect is PERMANENT, and that the request
+└─308 ("308 Permanent Redirect"): Instructs the client that the redirect is PERMANENT, and that the request
   method used for the redirect may NOT be different than the request method
   used for the initial request.
 ```
@@ -951,15 +951,15 @@ __Human endpoints and cloud services.__ Cloud service may refer to webhosting pr
 
 ```
 conflict_response
-├─0 (Don't block the request.): If you would prefer that requests be blocked only when you're certain
+├─0 ("Don't block the request."): If you would prefer that requests be blocked only when you're certain
 │ they're malign, or if you would prefer to minimise false positives (at the
 │ cost of unwanted traffic occasionally getting through), choose this. If you
 │ would prefer that requests be blocked if you're not certain they're benign,
 │ or if you would prefer stricter blocking (at the cost of occasional false
 │ positives), choose one of the other available options.
-├─409 (409 Conflict): Recommended for resource conflicts (e.g., merge conflicts, file access
+├─409 ("409 Conflict"): Recommended for resource conflicts (e.g., merge conflicts, file access
 │ conflicts, etc). Not recommended in other contexts.
-└─429 (429 Too Many Requests): Recommended for rate limiting, when dealing with DDoS attacks, and for flood
+└─429 ("429 Too Many Requests"): Recommended for rate limiting, when dealing with DDoS attacks, and for flood
   prevention. Not recommended in other contexts.
 ```
 
@@ -1077,19 +1077,19 @@ The "signature limit" is determined by <a onclick="javascript:toggleconfigNav('c
 
 ```
 nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─200 (200 OK): Least robust, but most user-friendly. Automated requests will most likely
+├─200 ("200 OK"): Least robust, but most user-friendly. Automated requests will most likely
 │ interpret this response as indication that the request was successful.
 │ Recommended for non-blocked requests.
-├─403 (403 Forbidden): More robust, but less user-friendly. Recommended for most general
+├─403 ("403 Forbidden"): More robust, but less user-friendly. Recommended for most general
 │ circumstances.
-├─418 (418 I'm a teapot): References an April Fools' joke (<a
+├─418 ("418 I'm a teapot"): References an April Fools' joke (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
 │ rel="noopener noreferrer external" target="_blank">RFC 2324</a>). Very
 │ unlikely to be understood by any client, bot, browser, or otherwise.
 │ Provided for amusement and convenience, but not generally recommended.
-├─429 (429 Too Many Requests): Recommended for rate limiting, when dealing with DDoS attacks, and for flood
+├─429 ("429 Too Many Requests"): Recommended for rate limiting, when dealing with DDoS attacks, and for flood
 │ prevention. Not recommended in other contexts.
-└─451 (451 Unavailable For Legal Reasons): Recommended when blocking primarily for legal reasons. Not recommended in
+└─451 ("451 Unavailable For Legal Reasons"): Recommended when blocking primarily for legal reasons. Not recommended in
   other contexts.
 ```
 
@@ -1109,10 +1109,10 @@ api───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 ```
 messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─cookie_warning ("Show cookie warning?): Depending on the privacy laws of your country or state (e.g., GDPR/DSGVO in
-│ the EU, LGPD in Brazil, etc), this may be legally required."
-└─api_message ("Show API message?): Instructions to the user, appropriate to the API used, regarding the
-  completion of the CAPTCHA."
+├─cookie_warning ("Show cookie warning?"): Depending on the privacy laws of your country or state (e.g., GDPR/DSGVO in
+│ the EU, LGPD in Brazil, etc), this may be legally required.
+└─api_message ("Show API message?"): Instructions to the user, appropriate to the API used, regarding the
+  completion of the CAPTCHA.
 ```
 
 ##### "lockto" `[string]`
@@ -1120,16 +1120,16 @@ messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 ```
 lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─ip ("Lock CAPTCHAs to the IP address of the user completing the CAPTCHA but not to the actual user.): Cookies are NOT used to identify users. When access is regained due to the
+├─ip ("Lock CAPTCHAs to the IP address of the user completing the CAPTCHA but not to the actual user."): Cookies are NOT used to identify users. When access is regained due to the
 │ successful completion of a CAPTCHA, it applies to anyone connecting from the
-│ same IP address."
-├─user ("Lock CAPTCHAs to the user completing the CAPTCHA but not to their IP address.): Cookies are used to identify users. When access is regained due to the
+│ same IP address.
+├─user ("Lock CAPTCHAs to the user completing the CAPTCHA but not to their IP address."): Cookies are used to identify users. When access is regained due to the
 │ successful completion of a CAPTCHA, it applies only to the user completing
 │ the CAPTCHA, and as long as their cookie remains valid, will persist, even
-│ if their IP address changes."
-└─both ("Lock CAPTCHAs to the user completing the CAPTCHA as well as to their IP address.): Cookies are used to identify users. When access is regained due to the
+│ if their IP address changes.
+└─both ("Lock CAPTCHAs to the user completing the CAPTCHA as well as to their IP address."): Cookies are used to identify users. When access is regained due to the
   successful completion of a CAPTCHA, it applies only to the user completing
-  the CAPTCHA, and won't persist if their IP address changes."
+  the CAPTCHA, and won't persist if their IP address changes.
 ```
 
 ##### "hcaptcha_sitekey" `[string]`
@@ -2127,7 +2127,7 @@ IP | Operator
 `45.32.36.36`<br />`45.77.165.194` | [Fourth Estate](https://dns.fourthestate.co/)
 `74.82.42.42` | [Hurricane Electric](https://dns.he.net/)
 `195.46.39.39`<br />`195.46.39.40` | [SafeDNS](https://www.safedns.com/en/features/)
-`89.233.43.71`<br />`91.239.100.100 `<br />`2001:67c:28a4::`<br />`2a01:3a0:53:53::` | [UncensoredDNS](https://blog.uncensoreddns.org/)
+`89.233.43.71`<br />`91.239.100.100`<br />`2001:67c:28a4::`<br />`2a01:3a0:53:53::` | [UncensoredDNS](https://blog.uncensoreddns.org/)
 `208.76.50.50`<br />`208.76.51.51` | [SmartViper](https://www.markosweb.com/free-dns/)
 
 *Note: I make no claims or guarantees regarding the privacy practices, security, efficacy, nor reliability of any DNS services, listed or otherwise. Please do your own research when making decisions about them.*

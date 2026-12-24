@@ -504,27 +504,27 @@ Xem thêm:
 
 ```
 http_response_header_code───[Mặc định]─[Pháp lý]─[Bị cấm]
-├─200 (200 OK): Không mạnh mẽ, nhưng thân thiện với người dùng nhất. Các
+├─200 ("200 OK"): Không mạnh mẽ, nhưng thân thiện với người dùng nhất. Các
 │ yêu cầu tự động rất có thể sẽ diễn giải phản hồi này
 │ là dấu hiệu cho thấy yêu cầu đã thành công. Được khuyến
 │ khích cho các yêu cầu không bị chặn.
-├─403 (403 Forbidden (Bị cấm)): Hơi mạnh mẽ, và thân thiện với người dùng. Được khuyến
+├─403 ("403 Forbidden (Bị cấm)"): Hơi mạnh mẽ, và thân thiện với người dùng. Được khuyến
 │ khích cho hầu hết các trường hợp chung.
-├─410 (410 Gone (Đã biến mất)): Có thể gây ra sự cố khi giải quyết các sai tích cực, vì
+├─410 ("410 Gone (Đã biến mất)"): Có thể gây ra sự cố khi giải quyết các sai tích cực, vì
 │ một số trình duyệt sẽ lưu vào bộ nhớ cache thông báo
 │ trạng thái này và không gửi các yêu cầu tiếp theo, ngay cả
 │ khi đã được bỏ chặn. Có thể thích hợp nhất trong một
 │ số ngữ cảnh, đối với một số loại lưu lượng truy cập
 │ nhất định.
-├─418 (418 I'm a teapot (Tôi là một ấm trà)): Điều này đề cập đến một trò đùa ngày cá tháng tư (<a
+├─418 ("418 I'm a teapot (Tôi là một ấm trà)"): Điều này đề cập đến một trò đùa ngày cá tháng tư (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
 │ rel="noopener noreferrer external" target="_blank">RFC 2324</a>). Rất khó
 │ có thể được hiểu bởi bất kỳ ứng dụng khách, bot, trình
 │ duyệt, hoặc cách nào khác. Được cung cấp để giải trí và
 │ tiện lợi, nhưng thường không được khuyến khích.
-├─451 (451 Unavailable For Legal Reasons (Không có sẵn vì lý do pháp lý)): Được khuyến khích khi chặn chủ yếu vì lý do pháp lý. Không
+├─451 ("451 Unavailable For Legal Reasons (Không có sẵn vì lý do pháp lý)"): Được khuyến khích khi chặn chủ yếu vì lý do pháp lý. Không
 │ được khuyến khích trong các ngữ cảnh khác.
-└─503 (503 Service Unavailable (Dịch vụ không sẵn có)): Mạnh mẽ nhất, nhưng không thân thiện với người dùng.
+└─503 ("503 Service Unavailable (Dịch vụ không sẵn có)"): Mạnh mẽ nhất, nhưng không thân thiện với người dùng.
   Được khuyến khích khi bị tấn công, hoặc khi xử lý lưu
   lượng truy cập không mong muốn và cực kỳ dai dẳng.
 ```
@@ -549,19 +549,19 @@ __6.__ Đối với tất cả các yêu cầu bị chặn khác, thông báo tr
 
 ```
 silent_mode_response_header_code
-├─301 (301 Moved Permanently (Đã di chuyển vĩnh viễn)): Hướng dẫn khách hàng rằng chuyển hướng là VĨNH VIỄN, và
+├─301 ("301 Moved Permanently (Đã di chuyển vĩnh viễn)"): Hướng dẫn khách hàng rằng chuyển hướng là VĨNH VIỄN, và
 │ rằng phương thức yêu cầu được sử dụng cho chuyển hướng
 │ CÓ THỂ khác với phương thức yêu cầu được sử dụng cho
 │ yêu cầu ban đầu.
-├─302 (302 Found (Tìm thấy)): Hướng dẫn khách hàng rằng chuyển hướng là TẠM THỜI, và
+├─302 ("302 Found (Tìm thấy)"): Hướng dẫn khách hàng rằng chuyển hướng là TẠM THỜI, và
 │ rằng phương thức yêu cầu được sử dụng cho chuyển hướng
 │ CÓ THỂ khác với phương thức yêu cầu được sử dụng cho
 │ yêu cầu ban đầu.
-├─307 (307 Temporary Redirect (Chuyển hướng tạm thời)): Hướng dẫn khách hàng rằng chuyển hướng là TẠM THỜI, và
+├─307 ("307 Temporary Redirect (Chuyển hướng tạm thời)"): Hướng dẫn khách hàng rằng chuyển hướng là TẠM THỜI, và
 │ rằng phương thức yêu cầu được sử dụng cho chuyển hướng
 │ có thể KHÔNG khác với phương thức yêu cầu được sử dụng
 │ cho yêu cầu ban đầu.
-└─308 (308 Permanent Redirect (Chuyển hướng vĩnh viễn)): Hướng dẫn khách hàng rằng chuyển hướng là VĨNH VIỄN, và
+└─308 ("308 Permanent Redirect (Chuyển hướng vĩnh viễn)"): Hướng dẫn khách hàng rằng chuyển hướng là VĨNH VIỄN, và
   rằng phương thức yêu cầu được sử dụng cho chuyển hướng
   có thể KHÔNG khác với phương thức yêu cầu được sử dụng
   cho yêu cầu ban đầu.
@@ -958,17 +958,17 @@ __Điểm cuối của con người và dịch vụ điện toán đám mây.__ 
 
 ```
 conflict_response
-├─0 (Đừng chặn yêu cầu.): Nếu bạn muốn các yêu cầu chỉ bị chặn khi bạn chắc chắn
+├─0 ("Đừng chặn yêu cầu."): Nếu bạn muốn các yêu cầu chỉ bị chặn khi bạn chắc chắn
 │ rằng chúng là ác ý, hoặc thích thận trọng hơn với sai tích
 │ cực (với cái giá là thỉnh thoảng có lưu lượng truy cập
 │ không mong muốn đi qua), chọn cái này. Nếu bạn muốn yêu cầu
 │ bị chặn nếu bạn không chắc chắn chúng là vô hại, hoặc
 │ thích giữ cảnh giác (với cái giá là thỉnh thoảng có sai
 │ tích cực), chọn một trong những tùy chọn có sẵn khác.
-├─409 (409 Conflict (Xung đột)): Được khuyến nghị cho các xung đột tài nguyên (v.d., xung
+├─409 ("409 Conflict (Xung đột)"): Được khuyến nghị cho các xung đột tài nguyên (v.d., xung
 │ đột hợp nhất, xung đột truy cập tập tin, vv). Không được
 │ khuyến khích trong các ngữ cảnh khác.
-└─429 (429 Too Many Requests (Quá nhiều yêu cầu)): Được khuyến khích cho giới hạn tốc độ, khi đối phó với
+└─429 ("429 Too Many Requests (Quá nhiều yêu cầu)"): Được khuyến khích cho giới hạn tốc độ, khi đối phó với
   các cuộc tấn công DDoS, và để ngăn chặn lũ lụt. Không
   được khuyến khích trong các ngữ cảnh khác.
 ```
@@ -1087,22 +1087,22 @@ Việc một yêu cầu có được coi là "nhạy cảm" hay không được 
 
 ```
 nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─200 (200 OK): Không mạnh mẽ, nhưng thân thiện với người dùng nhất. Các
+├─200 ("200 OK"): Không mạnh mẽ, nhưng thân thiện với người dùng nhất. Các
 │ yêu cầu tự động rất có thể sẽ diễn giải phản hồi này
 │ là dấu hiệu cho thấy yêu cầu đã thành công. Được khuyến
 │ khích cho các yêu cầu không bị chặn.
-├─403 (403 Forbidden (Bị cấm)): Hơi mạnh mẽ, và thân thiện với người dùng. Được khuyến
+├─403 ("403 Forbidden (Bị cấm)"): Hơi mạnh mẽ, và thân thiện với người dùng. Được khuyến
 │ khích cho hầu hết các trường hợp chung.
-├─418 (418 I'm a teapot (Tôi là một ấm trà)): Điều này đề cập đến một trò đùa ngày cá tháng tư (<a
+├─418 ("418 I'm a teapot (Tôi là một ấm trà)"): Điều này đề cập đến một trò đùa ngày cá tháng tư (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
 │ rel="noopener noreferrer external" target="_blank">RFC 2324</a>). Rất khó
 │ có thể được hiểu bởi bất kỳ ứng dụng khách, bot, trình
 │ duyệt, hoặc cách nào khác. Được cung cấp để giải trí và
 │ tiện lợi, nhưng thường không được khuyến khích.
-├─429 (429 Too Many Requests (Quá nhiều yêu cầu)): Được khuyến khích cho giới hạn tốc độ, khi đối phó với
+├─429 ("429 Too Many Requests (Quá nhiều yêu cầu)"): Được khuyến khích cho giới hạn tốc độ, khi đối phó với
 │ các cuộc tấn công DDoS, và để ngăn chặn lũ lụt. Không
 │ được khuyến khích trong các ngữ cảnh khác.
-└─451 (451 Unavailable For Legal Reasons (Không có sẵn vì lý do pháp lý)): Được khuyến khích khi chặn chủ yếu vì lý do pháp lý. Không
+└─451 ("451 Unavailable For Legal Reasons (Không có sẵn vì lý do pháp lý)"): Được khuyến khích khi chặn chủ yếu vì lý do pháp lý. Không
   được khuyến khích trong các ngữ cảnh khác.
 ```
 
@@ -1122,11 +1122,11 @@ api───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 ```
 messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─cookie_warning ("Hiển thị cảnh báo cookie?): Tùy thuộc vào luật bảo mật của quốc gia hoặc tiểu bang
+├─cookie_warning ("Hiển thị cảnh báo cookie?"): Tùy thuộc vào luật bảo mật của quốc gia hoặc tiểu bang
 │ của bạn (ví dụ, GDPR/DSGVO ở EU, LGPD ở Brazil, vv), điều này
-│ có thể là bắt buộc về mặt pháp lý."
-└─api_message ("Hiển thị thông báo API?): Hướng dẫn cho người dùng, phù hợp với API được sử
-  dụng, về cách hoàn thành CAPTCHA."
+│ có thể là bắt buộc về mặt pháp lý.
+└─api_message ("Hiển thị thông báo API?"): Hướng dẫn cho người dùng, phù hợp với API được sử
+  dụng, về cách hoàn thành CAPTCHA.
 ```
 
 ##### "lockto" `[string]`
@@ -1134,19 +1134,19 @@ messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 ```
 lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─ip ("Khóa CAPTCHA vào địa chỉ IP của người dùng hoàn thành CAPTCHA nhưng không phải vào chính người dùng đó.): Cookie KHÔNG được sử dụng để xác định người dùng. Khi
+├─ip ("Khóa CAPTCHA vào địa chỉ IP của người dùng hoàn thành CAPTCHA nhưng không phải vào chính người dùng đó."): Cookie KHÔNG được sử dụng để xác định người dùng. Khi
 │ quyền truy cập được lấy lại do hoàn thành thành công
 │ CAPTCHA, quyền này sẽ áp dụng cho bất kỳ ai kết nối từ
-│ cùng một địa chỉ IP."
-├─user ("Khóa CAPTCHA đối với người dùng hoàn thành CAPTCHA nhưng không đối với địa chỉ IP của họ.): Cookie được sử dụng để xác định người dùng. Khi quyền
+│ cùng một địa chỉ IP.
+├─user ("Khóa CAPTCHA đối với người dùng hoàn thành CAPTCHA nhưng không đối với địa chỉ IP của họ."): Cookie được sử dụng để xác định người dùng. Khi quyền
 │ truy cập được lấy lại do hoàn thành thành công CAPTCHA,
 │ quyền này chỉ áp dụng cho người dùng hoàn thành CAPTCHA và
 │ sẽ tồn tại miễn là cookie của họ vẫn còn hiệu lực, ngay
-│ cả khi địa chỉ IP của họ thay đổi."
-└─both ("Khóa CAPTCHA đối với người dùng hoàn thành CAPTCHA cũng như đối với địa chỉ IP của họ.): Cookie được sử dụng để xác định người dùng. Khi quyền
+│ cả khi địa chỉ IP của họ thay đổi.
+└─both ("Khóa CAPTCHA đối với người dùng hoàn thành CAPTCHA cũng như đối với địa chỉ IP của họ."): Cookie được sử dụng để xác định người dùng. Khi quyền
   truy cập được lấy lại do hoàn thành thành công CAPTCHA,
   quyền này chỉ áp dụng cho người dùng hoàn thành CAPTCHA và
-  sẽ không còn hiệu lực nếu địa chỉ IP của họ thay đổi."
+  sẽ không còn hiệu lực nếu địa chỉ IP của họ thay đổi.
 ```
 
 ##### "hcaptcha_sitekey" `[string]`
@@ -1871,7 +1871,7 @@ IP | Nhà điều hành
 `45.32.36.36`<br />`45.77.165.194` | [Fourth Estate](https://dns.fourthestate.co/)
 `74.82.42.42` | [Hurricane Electric](https://dns.he.net/)
 `195.46.39.39`<br />`195.46.39.40` | [SafeDNS](https://www.safedns.com/en/features/)
-`89.233.43.71`<br />`91.239.100.100 `<br />`2001:67c:28a4::`<br />`2a01:3a0:53:53::` | [UncensoredDNS](https://blog.uncensoreddns.org/)
+`89.233.43.71`<br />`91.239.100.100`<br />`2001:67c:28a4::`<br />`2a01:3a0:53:53::` | [UncensoredDNS](https://blog.uncensoreddns.org/)
 `208.76.50.50`<br />`208.76.51.51` | [SmartViper](https://www.markosweb.com/free-dns/)
 
 *Chú thích: Tôi không cung cấp quả quyết hoặc đảm bảo về các chính sách bảo mật, tính bảo mật, hiệu quả, và độ tin cậy của bất kỳ dịch vụ DNS nào, được liệt kê hay cách khác. Xin vui lòng làm nghiên cứu của riêng bạn khi đưa ra quyết định về họ.*

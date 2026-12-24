@@ -506,24 +506,24 @@ Lihat juga:
 
 ```
 http_response_header_code───[Default]─[Hukum]─[Dilarang]
-├─200 (200 OK): Paling tidak kuat, tetapi paling ramah-pengguna. Permintaan otomatis
+├─200 ("200 OK"): Paling tidak kuat, tetapi paling ramah-pengguna. Permintaan otomatis
 │ kemungkinan besar akan menafsirkan respons ini sebagai indikasi bahwa
 │ permintaan berhasil. Direkomendasikan untuk permintaan yang tidak diblokir.
-├─403 (403 Forbidden (Terlarang)): Lebih kuat, tetapi kurang ramah-pengguna. Direkomendasikan untuk kebanyakan
+├─403 ("403 Forbidden (Terlarang)"): Lebih kuat, tetapi kurang ramah-pengguna. Direkomendasikan untuk kebanyakan
 │ keadaan umum.
-├─410 (410 Gone (Dipergi)): Dapat menyebabkan masalah saat menyelesaikan positif palsu, karena beberapa
+├─410 ("410 Gone (Dipergi)"): Dapat menyebabkan masalah saat menyelesaikan positif palsu, karena beberapa
 │ browser akan menyimpan pesan status ini di cache dan tidak mengirim
 │ permintaan berikutnya, bahkan setelah tidak diblokir lagi. Mungkin yang
 │ paling disukai dalam beberapa konteks, untuk jenis lalu lintas tertentu.
-├─418 (418 I'm a teapot (Saya adalah teko)): Referensi pada lelucon April Mop (<a
+├─418 ("418 I'm a teapot (Saya adalah teko)"): Referensi pada lelucon April Mop (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
 │ rel="noopener noreferrer external" target="_blank">RFC 2324</a>).
 │ Probabilitas rendah bahwa akan dipahami oleh klien, bot, browser, atau
 │ lainnya. Disediakan untuk hiburan dan kenyamanan, tetapi umumnya tidak
 │ direkomendasikan.
-├─451 (451 Unavailable For Legal Reasons (Tidak tersedia karena alasan hukum)): Direkomendasikan saat memblokir terutama karena alasan hukum. Tidak
+├─451 ("451 Unavailable For Legal Reasons (Tidak tersedia karena alasan hukum)"): Direkomendasikan saat memblokir terutama karena alasan hukum. Tidak
 │ direkomendasikan dalam konteks lain.
-└─503 (503 Service Unavailable (Layanan tidak tersedia)): Paling kuat, tetapi paling tidak ramah-pengguna. Direkomendasikan untuk saat
+└─503 ("503 Service Unavailable (Layanan tidak tersedia)"): Paling kuat, tetapi paling tidak ramah-pengguna. Direkomendasikan untuk saat
   diserang, atau saat berhadapan dengan lalu lintas yang tidak diinginkan yang
   sangat persisten.
 ```
@@ -548,16 +548,16 @@ __6.__ Untuk semua permintaan terblokir lainnya, pesan status HTTP untuk "defaul
 
 ```
 silent_mode_response_header_code
-├─301 (301 Moved Permanently (Dipindahkan Secara Permanen)): Menginstruksikan klien bahwa pengalihan adalah PERMANEN, dan bahwa metode
+├─301 ("301 Moved Permanently (Dipindahkan Secara Permanen)"): Menginstruksikan klien bahwa pengalihan adalah PERMANEN, dan bahwa metode
 │ permintaan yang digunakan untuk pengalihan MUNGKIN berbeda dari metode
 │ permintaan yang digunakan untuk permintaan awal.
-├─302 (302 Found (Ditemukan)): Menginstruksikan klien bahwa pengalihan adalah SEMENTARA, dan bahwa metode
+├─302 ("302 Found (Ditemukan)"): Menginstruksikan klien bahwa pengalihan adalah SEMENTARA, dan bahwa metode
 │ permintaan yang digunakan untuk pengalihan MUNGKIN berbeda dari metode
 │ permintaan yang digunakan untuk permintaan awal.
-├─307 (307 Temporary Redirect (Pengalihan Sementara)): Menginstruksikan klien bahwa pengalihan adalah SEMENTARA, dan bahwa metode
+├─307 ("307 Temporary Redirect (Pengalihan Sementara)"): Menginstruksikan klien bahwa pengalihan adalah SEMENTARA, dan bahwa metode
 │ permintaan yang digunakan untuk pengalihan TIDAK mungkin berbeda dari metode
 │ permintaan yang digunakan untuk permintaan awal.
-└─308 (308 Permanent Redirect (Pengalihan Permanen)): Menginstruksikan klien bahwa pengalihan adalah PERMANEN, dan bahwa metode
+└─308 ("308 Permanent Redirect (Pengalihan Permanen)"): Menginstruksikan klien bahwa pengalihan adalah PERMANEN, dan bahwa metode
   permintaan yang digunakan untuk pengalihan TIDAK mungkin berbeda dari metode
   permintaan yang digunakan untuk permintaan awal.
 ```
@@ -953,15 +953,15 @@ __Titik akhir manusia dan layanan komputasi awan.__ Layanan komputasi awan dapat
 
 ```
 conflict_response
-├─0 (Jangan blokir permintaan tersebut.): Jika Anda lebih suka permintaan diblokir hanya bila Anda yakin permintaan
+├─0 ("Jangan blokir permintaan tersebut."): Jika Anda lebih suka permintaan diblokir hanya bila Anda yakin permintaan
 │ tersebut jahat, atau Anda lebih suka berhati-hati terhadap positif palsu
 │ (dengan risiko lalu lintas yang tidak diinginkan terkadang masuk), pilih
 │ ini. Jika Anda lebih suka permintaan diblokir bila Anda tidak yakin
 │ permintaan tersebut tidak berbahaya, atau Anda lebih suka bersikap waspada
 │ (dengan risiko positif palsu sesekali), pilih dari opsi lain yang tersedia.
-├─409 (409 Konflik): Direkomendasikan untuk konflik sumber daya (misalnya, konflik penggabungan,
+├─409 ("409 Konflik"): Direkomendasikan untuk konflik sumber daya (misalnya, konflik penggabungan,
 │ konflik akses file, dll). Tidak direkomendasikan dalam konteks lain.
-└─429 (429 Too Many Requests (Terlalu Banyak Permintaan)): Direkomendasikan untuk pembatasan laju, saat menangani serangan DDoS, dan
+└─429 ("429 Too Many Requests (Terlalu Banyak Permintaan)"): Direkomendasikan untuk pembatasan laju, saat menangani serangan DDoS, dan
   untuk pencegahan banjir. Tidak direkomendasikan dalam konteks lain.
 ```
 
@@ -1079,20 +1079,20 @@ Apakah suatu permintaan dianggap "sensitif" ditentukan oleh <a onclick="javascri
 
 ```
 nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─200 (200 OK): Paling tidak kuat, tetapi paling ramah-pengguna. Permintaan otomatis
+├─200 ("200 OK"): Paling tidak kuat, tetapi paling ramah-pengguna. Permintaan otomatis
 │ kemungkinan besar akan menafsirkan respons ini sebagai indikasi bahwa
 │ permintaan berhasil. Direkomendasikan untuk permintaan yang tidak diblokir.
-├─403 (403 Forbidden (Terlarang)): Lebih kuat, tetapi kurang ramah-pengguna. Direkomendasikan untuk kebanyakan
+├─403 ("403 Forbidden (Terlarang)"): Lebih kuat, tetapi kurang ramah-pengguna. Direkomendasikan untuk kebanyakan
 │ keadaan umum.
-├─418 (418 I'm a teapot (Saya adalah teko)): Referensi pada lelucon April Mop (<a
+├─418 ("418 I'm a teapot (Saya adalah teko)"): Referensi pada lelucon April Mop (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
 │ rel="noopener noreferrer external" target="_blank">RFC 2324</a>).
 │ Probabilitas rendah bahwa akan dipahami oleh klien, bot, browser, atau
 │ lainnya. Disediakan untuk hiburan dan kenyamanan, tetapi umumnya tidak
 │ direkomendasikan.
-├─429 (429 Too Many Requests (Terlalu Banyak Permintaan)): Direkomendasikan untuk pembatasan laju, saat menangani serangan DDoS, dan
+├─429 ("429 Too Many Requests (Terlalu Banyak Permintaan)"): Direkomendasikan untuk pembatasan laju, saat menangani serangan DDoS, dan
 │ untuk pencegahan banjir. Tidak direkomendasikan dalam konteks lain.
-└─451 (451 Unavailable For Legal Reasons (Tidak tersedia karena alasan hukum)): Direkomendasikan saat memblokir terutama karena alasan hukum. Tidak
+└─451 ("451 Unavailable For Legal Reasons (Tidak tersedia karena alasan hukum)"): Direkomendasikan saat memblokir terutama karena alasan hukum. Tidak
   direkomendasikan dalam konteks lain.
 ```
 
@@ -1112,11 +1112,10 @@ api───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 ```
 messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─cookie_warning ("Tampilkan peringatan cookie?): Bergantung pada undang-undang privasi untuk negara Anda (misalnya,
-│ GDPR/DSGVO di UE, LGPD di Brasil, dll), ini mungkin diwajibkan secara
-│ hukum."
-└─api_message ("Tampilkan pesan API?): Instruksi kepada pengguna, sesuai dengan API yang digunakan, mengenai
-  penyelesaian CAPTCHA."
+├─cookie_warning ("Tampilkan peringatan cookie?"): Bergantung pada undang-undang privasi untuk negara Anda (misalnya,
+│ GDPR/DSGVO di UE, LGPD di Brasil, dll), ini mungkin diwajibkan secara hukum.
+└─api_message ("Tampilkan pesan API?"): Instruksi kepada pengguna, sesuai dengan API yang digunakan, mengenai
+  penyelesaian CAPTCHA.
 ```
 
 ##### "lockto" `[string]`
@@ -1124,17 +1123,17 @@ messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 ```
 lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─ip ("Kunci CAPTCHA pada alamat IP dari pengguna yang menyelesaikan CAPTCHA, tetapi bukan pada pengguna sebenarnya.): Cookie TIDAK digunakan untuk mengidentifikasi pengguna. Jika akses diperoleh
+├─ip ("Kunci CAPTCHA pada alamat IP dari pengguna yang menyelesaikan CAPTCHA, tetapi bukan pada pengguna sebenarnya."): Cookie TIDAK digunakan untuk mengidentifikasi pengguna. Jika akses diperoleh
 │ kembali karena berhasil menyelesaikan CAPTCHA, akses tersebut berlaku bagi
-│ siapa saja yang terhubung dari alamat IP yang sama."
-├─user ("Kunci CAPTCHA untuk pengguna yang menyelesaikan CAPTCHA, tetapi bukan pada alamat IP mereka.): Cookie digunakan untuk mengidentifikasi pengguna. Jika akses diperoleh
+│ siapa saja yang terhubung dari alamat IP yang sama.
+├─user ("Kunci CAPTCHA untuk pengguna yang menyelesaikan CAPTCHA, tetapi bukan pada alamat IP mereka."): Cookie digunakan untuk mengidentifikasi pengguna. Jika akses diperoleh
 │ kembali karena berhasil menyelesaikan CAPTCHA, akses tersebut hanya berlaku
 │ bagi pengguna yang menyelesaikan CAPTCHA, dan selama cookie mereka tetap
-│ valid, akses akan tetap ada, bahkan jika alamat IP mereka berubah."
-└─both ("Kunci CAPTCHA pada pengguna yang menyelesaikan CAPTCHA serta alamat IP mereka.): Cookie digunakan untuk mengidentifikasi pengguna. Jika akses diperoleh
+│ valid, akses akan tetap ada, bahkan jika alamat IP mereka berubah.
+└─both ("Kunci CAPTCHA pada pengguna yang menyelesaikan CAPTCHA serta alamat IP mereka."): Cookie digunakan untuk mengidentifikasi pengguna. Jika akses diperoleh
   kembali karena berhasil menyelesaikan CAPTCHA, akses tersebut hanya berlaku
   bagi pengguna yang menyelesaikan CAPTCHA, dan tidak akan bertahan jika
-  alamat IP mereka berubah."
+  alamat IP mereka berubah.
 ```
 
 ##### "hcaptcha_sitekey" `[string]`
@@ -2132,7 +2131,7 @@ IP | Operator
 `45.32.36.36`<br />`45.77.165.194` | [Fourth Estate](https://dns.fourthestate.co/)
 `74.82.42.42` | [Hurricane Electric](https://dns.he.net/)
 `195.46.39.39`<br />`195.46.39.40` | [SafeDNS](https://www.safedns.com/en/features/)
-`89.233.43.71`<br />`91.239.100.100 `<br />`2001:67c:28a4::`<br />`2a01:3a0:53:53::` | [UncensoredDNS](https://blog.uncensoreddns.org/)
+`89.233.43.71`<br />`91.239.100.100`<br />`2001:67c:28a4::`<br />`2a01:3a0:53:53::` | [UncensoredDNS](https://blog.uncensoreddns.org/)
 `208.76.50.50`<br />`208.76.51.51` | [SmartViper](https://www.markosweb.com/free-dns/)
 
 *Catat: Saya tidak membuat klaim atau jaminan berkenaan dengan praktik privasi, keamanan, keampuhan, atau keandalan untuk layanan DNS apa pun, apakah terdaftar atau sebaliknya. Silakan lakukan penelitian Anda sendiri ketika membuat keputusan tentang mereka.*

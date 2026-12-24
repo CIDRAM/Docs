@@ -506,23 +506,23 @@ Guarda anche:
 
 ```
 http_response_header_code───[Predefinito]─[Legale]─[Vietato]
-├─200 (200 OK): Meno robusto, ma più facile da usare. Molto probabilmente le richieste
+├─200 ("200 OK"): Meno robusto, ma più facile da usare. Molto probabilmente le richieste
 │ automatiche interpreteranno questa risposta come un'indicazione che la
 │ richiesta è riuscita. Consigliato per richieste non bloccate.
-├─403 (403 Forbidden (Vietato)): Un po' più robusto, ma un po' meno facile da usare. Consigliato per la
+├─403 ("403 Forbidden (Vietato)"): Un po' più robusto, ma un po' meno facile da usare. Consigliato per la
 │ maggior parte delle circostanze generali.
-├─410 (410 Gone (Andato)): Potrebbe causare problemi durante la risoluzione dei falsi positivi, perché
+├─410 ("410 Gone (Andato)"): Potrebbe causare problemi durante la risoluzione dei falsi positivi, perché
 │ alcuni browser memorizzano nella cache questo messaggio di stato e non
 │ inviano richieste successive, anche dopo essere stati sbloccati. Può essere
 │ la scelta preferibile in alcuni contesti, per specifici tipi di traffico.
-├─418 (418 I'm a teapot (Sono una teiera)): Fa riferimento a uno scherzo di pesce d'aprile (<a
+├─418 ("418 I'm a teapot (Sono una teiera)"): Fa riferimento a uno scherzo di pesce d'aprile (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
 │ rel="noopener noreferrer external" target="_blank">RFC 2324</a>). È molto
 │ improbabile che venga compreso da nessun client, bot, browser o altro.
 │ Fornito per divertimento, ma generalmente non consigliato.
-├─451 (451 Unavailable For Legal Reasons (Non disponibile per motivi legali)): Consigliato in caso di blocco principalmente per motivi legali. Non
+├─451 ("451 Unavailable For Legal Reasons (Non disponibile per motivi legali)"): Consigliato in caso di blocco principalmente per motivi legali. Non
 │ consigliato in altri contesti.
-└─503 (503 Service Unavailable (Servizio non disponibile)): Più robusto, ma meno facile da usare. Consigliato quando si è sotto
+└─503 ("503 Service Unavailable (Servizio non disponibile)"): Più robusto, ma meno facile da usare. Consigliato quando si è sotto
   attacco, o per gestire traffico indesiderato estremamente persistente.
 ```
 
@@ -546,16 +546,16 @@ __6.__ Per tutte le altre richieste bloccate, verrà utilizzato il messaggio di 
 
 ```
 silent_mode_response_header_code
-├─301 (301 Moved Permanently (Spostato definitivamente)): Indica al client che il reindirizzamento è PERMANENTE, e che il metodo di
+├─301 ("301 Moved Permanently (Spostato definitivamente)"): Indica al client che il reindirizzamento è PERMANENTE, e che il metodo di
 │ richiesta utilizzato per il reindirizzamento PUÒ essere diverso dal metodo
 │ di richiesta utilizzato per la richiesta iniziale.
-├─302 (302 Found (Trovato)): Indica al client che il reindirizzamento è TEMPORANEO, e che il metodo di
+├─302 ("302 Found (Trovato)"): Indica al client che il reindirizzamento è TEMPORANEO, e che il metodo di
 │ richiesta utilizzato per il reindirizzamento PUÒ essere diverso dal metodo
 │ di richiesta utilizzato per la richiesta iniziale.
-├─307 (307 Temporary Redirect (Reindirizzamento temporaneo)): Indica al client che il reindirizzamento è TEMPORANEO, e che il metodo di
+├─307 ("307 Temporary Redirect (Reindirizzamento temporaneo)"): Indica al client che il reindirizzamento è TEMPORANEO, e che il metodo di
 │ richiesta utilizzato per il reindirizzamento NON può essere diverso dal
 │ metodo di richiesta utilizzato per la richiesta iniziale.
-└─308 (308 Permanent Redirect (Reindirizzamento permanente)): Indica al client che il reindirizzamento è PERMANENTE, e che il metodo di
+└─308 ("308 Permanent Redirect (Reindirizzamento permanente)"): Indica al client che il reindirizzamento è PERMANENTE, e che il metodo di
   richiesta utilizzato per il reindirizzamento NON può essere diverso dal
   metodo di richiesta utilizzato per la richiesta iniziale.
 ```
@@ -951,15 +951,15 @@ __Endpoint umani e servizi cloud.__ Il servizio cloud può fare riferimento a pr
 
 ```
 conflict_response
-├─0 (Non bloccare la richiesta.): Se preferisci che le richieste vengano bloccate solo quando sei certo che
+├─0 ("Non bloccare la richiesta."): Se preferisci che le richieste vengano bloccate solo quando sei certo che
 │ siano maligne, o se preferisci ridurre al minimo i falsi positivi (a costo
 │ di far passare occasionalmente traffico indesiderato), scegli questa
 │ opzione. Se preferisci che le richieste vengano bloccate quando non sei
 │ certo che siano benigne, o preferisci un blocco più rigoroso (a costo di
 │ occasionali falsi positivi), scegli una delle altre opzioni disponibili.
-├─409 (409 Conflict (Conflitto)): Consigliato per conflitti di risorse (ad esempio, conflitti di unione,
+├─409 ("409 Conflict (Conflitto)"): Consigliato per conflitti di risorse (ad esempio, conflitti di unione,
 │ conflitti di accesso ai file, ecc.). Non consigliato in altri contesti.
-└─429 (429 Too Many Requests (Troppe richieste)): Consigliato per la limitazione della velocità, quando si tratta di attacchi
+└─429 ("429 Too Many Requests (Troppe richieste)"): Consigliato per la limitazione della velocità, quando si tratta di attacchi
   DDoS, e per la prevenzione delle inondazioni. Non consigliato in altri
   contesti.
 ```
@@ -1078,20 +1078,20 @@ Il "limite di firme" è determinato da <a onclick="javascript:toggleconfigNav('c
 
 ```
 nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─200 (200 OK): Meno robusto, ma più facile da usare. Molto probabilmente le richieste
+├─200 ("200 OK"): Meno robusto, ma più facile da usare. Molto probabilmente le richieste
 │ automatiche interpreteranno questa risposta come un'indicazione che la
 │ richiesta è riuscita. Consigliato per richieste non bloccate.
-├─403 (403 Forbidden (Vietato)): Un po' più robusto, ma un po' meno facile da usare. Consigliato per la
+├─403 ("403 Forbidden (Vietato)"): Un po' più robusto, ma un po' meno facile da usare. Consigliato per la
 │ maggior parte delle circostanze generali.
-├─418 (418 I'm a teapot (Sono una teiera)): Fa riferimento a uno scherzo di pesce d'aprile (<a
+├─418 ("418 I'm a teapot (Sono una teiera)"): Fa riferimento a uno scherzo di pesce d'aprile (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
 │ rel="noopener noreferrer external" target="_blank">RFC 2324</a>). È molto
 │ improbabile che venga compreso da nessun client, bot, browser o altro.
 │ Fornito per divertimento, ma generalmente non consigliato.
-├─429 (429 Too Many Requests (Troppe richieste)): Consigliato per la limitazione della velocità, quando si tratta di attacchi
+├─429 ("429 Too Many Requests (Troppe richieste)"): Consigliato per la limitazione della velocità, quando si tratta di attacchi
 │ DDoS, e per la prevenzione delle inondazioni. Non consigliato in altri
 │ contesti.
-└─451 (451 Unavailable For Legal Reasons (Non disponibile per motivi legali)): Consigliato in caso di blocco principalmente per motivi legali. Non
+└─451 ("451 Unavailable For Legal Reasons (Non disponibile per motivi legali)"): Consigliato in caso di blocco principalmente per motivi legali. Non
   consigliato in altri contesti.
 ```
 
@@ -1111,11 +1111,11 @@ api───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 ```
 messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─cookie_warning ("Mostra avviso sui cookie?): A seconda delle leggi sulla privacy del tuo Paese o Stato (ad esempio,
+├─cookie_warning ("Mostra avviso sui cookie?"): A seconda delle leggi sulla privacy del tuo Paese o Stato (ad esempio,
 │ GDPR/DSGVO nell'UE, LGPD in Brasile, ecc.), ciò potrebbe essere richiesto
-│ per legge."
-└─api_message ("Mostra messaggio API?): Istruzioni all'utente, appropriate all'API utilizzata, in merito al
-  completamento del CAPTCHA."
+│ per legge.
+└─api_message ("Mostra messaggio API?"): Istruzioni all'utente, appropriate all'API utilizzata, in merito al
+  completamento del CAPTCHA.
 ```
 
 ##### "lockto" `[string]`
@@ -1123,18 +1123,17 @@ messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 ```
 lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─ip ("Associare i CAPTCHA all'indirizzo IP dell'utente che completa il CAPTCHA, ma non all'utente effettivo.): I cookie NON vengono utilizzati per identificare gli utenti. Quando
+├─ip ("Associare i CAPTCHA all'indirizzo IP dell'utente che completa il CAPTCHA, ma non all'utente effettivo."): I cookie NON vengono utilizzati per identificare gli utenti. Quando
 │ l'accesso viene ripristinato grazie al completamento con successo di un
-│ CAPTCHA, questo si applica a chiunque si connetta dallo stesso indirizzo
-│ IP."
-├─user ("Associare i CAPTCHA all'utente che completa il CAPTCHA, ma non al suo indirizzo IP.): I cookie vengono utilizzati per identificare gli utenti. Quando l'accesso
+│ CAPTCHA, questo si applica a chiunque si connetta dallo stesso indirizzo IP.
+├─user ("Associare i CAPTCHA all'utente che completa il CAPTCHA, ma non al suo indirizzo IP."): I cookie vengono utilizzati per identificare gli utenti. Quando l'accesso
 │ viene ripristinato grazie al completamento con successo di un CAPTCHA,
 │ questo si applica solo all'utente che ha completato il CAPTCHA e, finché il
-│ suo cookie rimane valido, persisterà, anche se il tuo indirizzo IP cambia."
-└─both ("Associare i CAPTCHA all'utente che completa il CAPTCHA e al suo indirizzo IP.): I cookie vengono utilizzati per identificare gli utenti. Quando l'accesso
+│ suo cookie rimane valido, persisterà, anche se il tuo indirizzo IP cambia.
+└─both ("Associare i CAPTCHA all'utente che completa il CAPTCHA e al suo indirizzo IP."): I cookie vengono utilizzati per identificare gli utenti. Quando l'accesso
   viene ripristinato grazie al completamento con successo di un CAPTCHA,
   questo si applica solo all'utente che ha completato il CAPTCHA e non
-  persisterà se il tuo indirizzo IP cambia."
+  persisterà se il tuo indirizzo IP cambia.
 ```
 
 ##### "hcaptcha_sitekey" `[string]`
@@ -2131,7 +2130,7 @@ IP | Operatore
 `45.32.36.36`<br />`45.77.165.194` | [Fourth Estate](https://dns.fourthestate.co/)
 `74.82.42.42` | [Hurricane Electric](https://dns.he.net/)
 `195.46.39.39`<br />`195.46.39.40` | [SafeDNS](https://www.safedns.com/en/features/)
-`89.233.43.71`<br />`91.239.100.100 `<br />`2001:67c:28a4::`<br />`2a01:3a0:53:53::` | [UncensoredDNS](https://blog.uncensoreddns.org/)
+`89.233.43.71`<br />`91.239.100.100`<br />`2001:67c:28a4::`<br />`2a01:3a0:53:53::` | [UncensoredDNS](https://blog.uncensoreddns.org/)
 `208.76.50.50`<br />`208.76.51.51` | [SmartViper](https://www.markosweb.com/free-dns/)
 
 *Nota: Non faccio alcuna dichiarazione né offro alcuna garanzia riguardo alle pratiche di privacy, alla sicurezza, all'efficacia o all'affidabilità di alcun servizio DNS, elencato o meno. Fai le tue ricerche prima di prendere decisioni su di essi.*

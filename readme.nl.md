@@ -506,24 +506,24 @@ Zie ook:
 
 ```
 http_response_header_code───[Standaard]─[Wettelijke]─[Verbannen]
-├─200 (200 OK): Minst robuust, maar meest gebruiksvriendelijk. Geautomatiseerde verzoeken
+├─200 ("200 OK"): Minst robuust, maar meest gebruiksvriendelijk. Geautomatiseerde verzoeken
 │ zullen dit antwoord hoogstwaarschijnlijk interpreteren als een indicatie dat
 │ het verzoek succesvol was. Aanbevolen voor niet-geblokkeerde verzoeken.
-├─403 (403 Forbidden (Verboden)): Robuuster, maar minder gebruiksvriendelijk. Aanbevolen voor de meeste
+├─403 ("403 Forbidden (Verboden)"): Robuuster, maar minder gebruiksvriendelijk. Aanbevolen voor de meeste
 │ algemene omstandigheden.
-├─410 (410 Gone (Weg)): Kan problemen veroorzaken bij het oplossen van valse positieven, omdat
+├─410 ("410 Gone (Weg)"): Kan problemen veroorzaken bij het oplossen van valse positieven, omdat
 │ sommige browsers dit statusbericht in de cache opslaan en geen volgende
 │ verzoeken verzenden, zelfs niet nadat de blokkering is opgeheven. Kan in
 │ sommige contexten, voor bepaalde soorten verkeer, de meeste voorkeur
 │ verdienen.
-├─418 (418 I'm a teapot (Ik ben een theepot)): Verwijst naar een 1-aprilgrap (<a href="https://tools.ietf.org/html/rfc2324"
+├─418 ("418 I'm a teapot (Ik ben een theepot)"): Verwijst naar een 1-aprilgrap (<a href="https://tools.ietf.org/html/rfc2324"
 │ dir="ltr" hreflang="en-US" rel="noopener noreferrer external"
 │ target="_blank">RFC 2324</a>). Het is zeer onwaarschijnlijk dat deze door
 │ een client, bot, browser, of anderszins wordt begrepen. Geleverd voor
 │ amusement en gemak, maar over het algemeen niet aanbevolen.
-├─451 (451 Unavailable For Legal Reasons (Om juridische redenen onbeschikbaar)): Aanbevolen bij blokkering voornamelijk om juridische redenen. Niet
+├─451 ("451 Unavailable For Legal Reasons (Om juridische redenen onbeschikbaar)"): Aanbevolen bij blokkering voornamelijk om juridische redenen. Niet
 │ aanbevolen in andere contexten.
-└─503 (503 Service Unavailable (Dienst onbeschikbaar)): Meest robuust, maar minst gebruiksvriendelijk. Aanbevolen wanneer u wordt
+└─503 ("503 Service Unavailable (Dienst onbeschikbaar)"): Meest robuust, maar minst gebruiksvriendelijk. Aanbevolen wanneer u wordt
   aangevallen, of wanneer u te maken hebt met extreem hardnekkig ongewenst
   verkeer.
 ```
@@ -548,16 +548,16 @@ __6.__ Voor alle andere geblokkeerde verzoeken wordt het HTTP-statusbericht voor
 
 ```
 silent_mode_response_header_code
-├─301 (301 Moved Permanently (Permanent verhuisd)): Instrueert de client dat de omleiding PERMANENT is, en dat de verzoekmethode
+├─301 ("301 Moved Permanently (Permanent verhuisd)"): Instrueert de client dat de omleiding PERMANENT is, en dat de verzoekmethode
 │ die wordt gebruikt voor de omleiding KAN verschillen van de verzoekmethode
 │ die wordt gebruikt voor het oorspronkelijke verzoek.
-├─302 (302 Found (Gevonden)): Instrueert de client dat de omleiding TIJDELIJK is, en dat de verzoekmethode
+├─302 ("302 Found (Gevonden)"): Instrueert de client dat de omleiding TIJDELIJK is, en dat de verzoekmethode
 │ die wordt gebruikt voor de omleiding KAN verschillen van de verzoekmethode
 │ die wordt gebruikt voor het oorspronkelijke verzoek.
-├─307 (307 Temporary Redirect (Tijdelijke omleiding)): Instrueert de client dat de omleiding TIJDELIJK is, en dat de verzoekmethode
+├─307 ("307 Temporary Redirect (Tijdelijke omleiding)"): Instrueert de client dat de omleiding TIJDELIJK is, en dat de verzoekmethode
 │ die wordt gebruikt voor de omleiding NIET mag verschillen van de
 │ verzoekmethode die wordt gebruikt voor het oorspronkelijke verzoek.
-└─308 (308 Permanent Redirect (Permanente omleiding)): Instrueert de client dat de omleiding PERMANENT is, en dat de verzoekmethode
+└─308 ("308 Permanent Redirect (Permanente omleiding)"): Instrueert de client dat de omleiding PERMANENT is, en dat de verzoekmethode
   die wordt gebruikt voor de omleiding NIET mag verschillen van de
   verzoekmethode die wordt gebruikt voor het oorspronkelijke verzoek.
 ```
@@ -953,16 +953,16 @@ __Menselijke eindpunten en cloud services.__ Cloudservice kan verwijzen naar web
 
 ```
 conflict_response
-├─0 (Blokkeer het verzoek niet.): Als u liever wilt dat verzoeken alleen worden geblokkeerd als u zeker weet
+├─0 ("Blokkeer het verzoek niet."): Als u liever wilt dat verzoeken alleen worden geblokkeerd als u zeker weet
 │ dat ze kwaadaardig zijn, of als u valse positieven zoveel mogelijk wilt
 │ vermijden (ten koste van ongewenst verkeer dat af en toe doorkomt), kiest u
 │ dit. Als u liever wilt dat verzoeken worden geblokkeerd als u niet zeker
 │ weet of ze goedaardig zijn, of als u strengere blokkering verkiest (ten
 │ koste van incidentele valse positieven), kiest u een van de andere
 │ beschikbare opties.
-├─409 (409 Conflict): Aanbevolen bij resourceconflicten (bijv. conflicten bij samenvoegingen,
+├─409 ("409 Conflict"): Aanbevolen bij resourceconflicten (bijv. conflicten bij samenvoegingen,
 │ conflicten bij bestandstoegang, enz.). Niet aanbevolen in andere contexten.
-└─429 (429 Too Many Requests (Te veel verzoeken)): Aanbevolen voor rate limiting, bij het omgaan met DDoS-aanvallen, en voor
+└─429 ("429 Too Many Requests (Te veel verzoeken)"): Aanbevolen voor rate limiting, bij het omgaan met DDoS-aanvallen, en voor
   het voorkomen van overstromingen. Niet aanbevolen in andere contexten.
 ```
 
@@ -1080,19 +1080,19 @@ De "signaturelimiet" wordt bepaald door <a onclick="javascript:toggleconfigNav('
 
 ```
 nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─200 (200 OK): Minst robuust, maar meest gebruiksvriendelijk. Geautomatiseerde verzoeken
+├─200 ("200 OK"): Minst robuust, maar meest gebruiksvriendelijk. Geautomatiseerde verzoeken
 │ zullen dit antwoord hoogstwaarschijnlijk interpreteren als een indicatie dat
 │ het verzoek succesvol was. Aanbevolen voor niet-geblokkeerde verzoeken.
-├─403 (403 Forbidden (Verboden)): Robuuster, maar minder gebruiksvriendelijk. Aanbevolen voor de meeste
+├─403 ("403 Forbidden (Verboden)"): Robuuster, maar minder gebruiksvriendelijk. Aanbevolen voor de meeste
 │ algemene omstandigheden.
-├─418 (418 I'm a teapot (Ik ben een theepot)): Verwijst naar een 1-aprilgrap (<a href="https://tools.ietf.org/html/rfc2324"
+├─418 ("418 I'm a teapot (Ik ben een theepot)"): Verwijst naar een 1-aprilgrap (<a href="https://tools.ietf.org/html/rfc2324"
 │ dir="ltr" hreflang="en-US" rel="noopener noreferrer external"
 │ target="_blank">RFC 2324</a>). Het is zeer onwaarschijnlijk dat deze door
 │ een client, bot, browser, of anderszins wordt begrepen. Geleverd voor
 │ amusement en gemak, maar over het algemeen niet aanbevolen.
-├─429 (429 Too Many Requests (Te veel verzoeken)): Aanbevolen voor rate limiting, bij het omgaan met DDoS-aanvallen, en voor
+├─429 ("429 Too Many Requests (Te veel verzoeken)"): Aanbevolen voor rate limiting, bij het omgaan met DDoS-aanvallen, en voor
 │ het voorkomen van overstromingen. Niet aanbevolen in andere contexten.
-└─451 (451 Unavailable For Legal Reasons (Om juridische redenen onbeschikbaar)): Aanbevolen bij blokkering voornamelijk om juridische redenen. Niet
+└─451 ("451 Unavailable For Legal Reasons (Om juridische redenen onbeschikbaar)"): Aanbevolen bij blokkering voornamelijk om juridische redenen. Niet
   aanbevolen in andere contexten.
 ```
 
@@ -1112,11 +1112,11 @@ api───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 ```
 messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─cookie_warning ("Cookiewaarschuwing weergeven?): Afhankelijk van de privacywetgeving van uw land of staat (bijv.
+├─cookie_warning ("Cookiewaarschuwing weergeven?"): Afhankelijk van de privacywetgeving van uw land of staat (bijv.
 │ GDPR/DSGVO/AVG in de EU, LGPD in Brazilië, enz.) kan dit wettelijk
-│ verplicht zijn."
-└─api_message ("API-bericht weergeven?): Instructies voor de gebruiker, passend bij de gebruikte API, met betrekking
-  tot het invullen van de CAPTCHA."
+│ verplicht zijn.
+└─api_message ("API-bericht weergeven?"): Instructies voor de gebruiker, passend bij de gebruikte API, met betrekking
+  tot het invullen van de CAPTCHA.
 ```
 
 ##### "lockto" `[string]`
@@ -1124,17 +1124,17 @@ messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 ```
 lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
-├─ip ("Koppel CAPTCHA's aan het IP-adres van de gebruiker die de CAPTCHA invult, maar niet aan de gebruiker zelf.): Cookies worden NIET gebruikt om gebruikers te identificeren. Wanneer de
+├─ip ("Koppel CAPTCHA's aan het IP-adres van de gebruiker die de CAPTCHA invult, maar niet aan de gebruiker zelf."): Cookies worden NIET gebruikt om gebruikers te identificeren. Wanneer de
 │ toegang wordt hersteld doordat een CAPTCHA succesvol is voltooid, geldt dit
-│ voor iedereen die verbinding maakt vanaf hetzelfde IP-adres."
-├─user ("Koppel CAPTCHA's aan de gebruiker die de CAPTCHA invult, maar niet aan zijn/haar IP-adres.): Cookies worden gebruikt om gebruikers te identificeren. Wanneer de toegang
+│ voor iedereen die verbinding maakt vanaf hetzelfde IP-adres.
+├─user ("Koppel CAPTCHA's aan de gebruiker die de CAPTCHA invult, maar niet aan zijn/haar IP-adres."): Cookies worden gebruikt om gebruikers te identificeren. Wanneer de toegang
 │ wordt hersteld doordat een CAPTCHA succesvol is voltooid, geldt dit alleen
 │ voor de gebruiker die de CAPTCHA heeft voltooid, en blijft dit behouden
-│ zolang de cookie geldig is, zelfs als het IP-adres verandert."
-└─both ("Koppel CAPTCHA's aan de gebruiker die de CAPTCHA invult en aan zijn/haar IP-adres.): Cookies worden gebruikt om gebruikers te identificeren. Wanneer de toegang
+│ zolang de cookie geldig is, zelfs als het IP-adres verandert.
+└─both ("Koppel CAPTCHA's aan de gebruiker die de CAPTCHA invult en aan zijn/haar IP-adres."): Cookies worden gebruikt om gebruikers te identificeren. Wanneer de toegang
   wordt hersteld doordat een CAPTCHA succesvol is voltooid, geldt dit alleen
   voor de gebruiker die de CAPTCHA heeft voltooid, en blijft niet behouden als
-  zijn/haar IP-adres verandert."
+  zijn/haar IP-adres verandert.
 ```
 
 ##### "hcaptcha_sitekey" `[string]`
@@ -2131,7 +2131,7 @@ IP | Operator
 `45.32.36.36`<br />`45.77.165.194` | [Fourth Estate](https://dns.fourthestate.co/)
 `74.82.42.42` | [Hurricane Electric](https://dns.he.net/)
 `195.46.39.39`<br />`195.46.39.40` | [SafeDNS](https://www.safedns.com/en/features/)
-`89.233.43.71`<br />`91.239.100.100 `<br />`2001:67c:28a4::`<br />`2a01:3a0:53:53::` | [UncensoredDNS](https://blog.uncensoreddns.org/)
+`89.233.43.71`<br />`91.239.100.100`<br />`2001:67c:28a4::`<br />`2a01:3a0:53:53::` | [UncensoredDNS](https://blog.uncensoreddns.org/)
 `208.76.50.50`<br />`208.76.51.51` | [SmartViper](https://www.markosweb.com/free-dns/)
 
 *Notitie: Ik doe geen beweringen en geef geen garanties met betrekking tot de privacypraktijken, beveiliging, werkzaamheid of betrouwbaarheid van enige DNS-service, vermeld of niet. Doe uw eigen onderzoek wanneer u hierover beslissingen neemt.*
