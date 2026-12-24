@@ -2243,7 +2243,7 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - 로그인 했습니다.
 
 다음 자료는 추가 정보를 제공합니다.
 - [[trust-hub.com] What is pseudonymisation?](https://www.trust-hub.com/news/what-is-pseudonymisation/)
-- [[Wikipedia] Pseudonymization](https://en.wikipedia.org/wiki/Pseudonymization)
+- [[Wikipedia] 가명정보화](https://ko.wikipedia.org/wiki/%EA%B0%80%EB%AA%85%EC%A0%95%EB%B3%B4%ED%99%94)
 
 어떤 경우에는, 수집, 처리 또는 저장되는 "PII"에 대해 "anonymisation"또는 "pseudonymisation"을 구현할 법적 구속을받을 수 있습니다. 이 개념은 현재 상당 기간 존재 해 왔지만 GDPR/DSGVO는 "pseudonymisation"을 언급하고 장려합니다.
 
@@ -2366,4 +2366,4 @@ v4에서 도입된 변경 사항 목록(추가된 기능, 제거된 기능, 등�
 ---
 
 
-최종 업데이트 : 2026년 12월 23일.
+최종 업데이트 : 2026년 12월 25일.

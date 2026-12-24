@@ -2478,7 +2478,7 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - 已登录。
 
 您可能希望在一段时间后清除日志，或者可能被法律要求这样做（即，您合法保留日志的时间可能受法律限制）。 您可以通过在日志文件名中包含日期/时间标记（例如，`{yyyy}-{mm}-{dd}.log`），然后启用日志轮转来实现这一点（日志轮转允许您在超出指定限制时对日志文件执行某些操作）。
 
-例如：如果法律要求我在30天后删除日志，我可以在我的日志文件的名称中指定`{dd}.log`（`{dd}`代表天），将`log_rotation_limit`的值设置为30，并将`log_rotation_action`的值设置为`Delete`。
+例如：如果法律要求我在 30 天后删除日志，我可以在我的日志文件的名称中指定 `{dd}.log` （`{dd}` 代表天），将 `log_rotation_limit` 的值设置为 30，并将 `log_rotation_action` 的值设置为 `Delete`。
 
 相反，如果您需要长时间保留日志，您可以选择完全不使用日志轮转，或者将 `log_rotation_action` 的值设置为 `Archive`，以压缩日志文件，从而减少它们占用的磁盘空间总量。
 
@@ -2499,9 +2499,9 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - 已登录。
 
 以下资源可以帮助更详细地解释它：
 - [[trust-hub.com] What is pseudonymisation?](https://www.trust-hub.com/news/what-is-pseudonymisation/)
-- [[Wikipedia] Pseudonymization](https://en.wikipedia.org/wiki/Pseudonymization)
+- [[Wikipedia] 假名化](https://zh.wikipedia.org/wiki/%E5%81%87%E5%90%8D%E5%8C%96)
 
-您可能被法律要求对所收集、处理或存储的任何 PII 进行假名化或匿名化。 虽然这一概念已经存在多年，但 GDPR/DSGVO 明确提到并特别鼓励“pseudonymisation”。
+您可能被法律要求对所收集、处理或存储的任何 PII 进行假名化或匿名化。 虽然这一概念已经存在多年，但 GDPR/DSGVO 明确提到并特别鼓励“假名化”。
 
 如果您希望，CIDRAM 可以在记录日志时对 IP 地址进行假名化。 此时，IPv4 地址的最后八位字节，以及 IPv6 地址的第二部分之后的所有内容，将由“x”表示（这实际上会将 IPv4 地址归并到其所属第 24 个子网的初始地址，并将 IPv6 地址归并到其所属第 32 个子网的初始地址）。
 
@@ -2623,4 +2623,4 @@ v3 与之前的主要版本之间存在显著差异。 特别是，入口点、�
 ---
 
 
-最后更新：2026 年 12 月 23 日。
+最后更新：2026 年 12 月 25 日。

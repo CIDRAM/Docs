@@ -2540,7 +2540,7 @@ Zunächst, falls Ihnen der Begriff nicht vertraut ist: „Pseudonymisierung“ b
 
 Die folgenden Ressourcen können helfen, sie genauer zu erklären:
 - [[johner-institut.de] Anonymisierung und Pseudonymisierung](https://www.johner-institut.de/blog/gesundheitswesen/anonymisierung-und-pseudonymisierung/)
-- [[datenschutzbeauftragter-info.de] Pseudonymisierung – was ist das eigentlich?](https://www.datenschutzbeauftragter-info.de/pseudonymisierung-was-ist-das-eigentlich/)
+- [[datenschutzbeauftragter-info.de] Pseudonymisierung – was ist das eigentlich?](https://www.dr-datenschutz.de/pseudonymisierung-wie-funktioniert-das-eigentlich/)
 - [[Wikipedia] Anonymisierung und Pseudonymisierung](https://de.wikipedia.org/wiki/Anonymisierung_und_Pseudonymisierung)
 
 Unter bestimmten Umständen können Sie gesetzlich verpflichtet sein, alle erhobenen, verarbeiteten oder gespeicherten personenbezogenen Daten zu anonymisieren oder zu pseudonymisieren. Obwohl dieses Konzept schon seit einiger Zeit existiert, erwähnt die GDPR/DSGVO die „Pseudonymisierung“ ausdrücklich und fördert sie besonders.
@@ -2668,4 +2668,4 @@ Eine Liste der mit v4 eingeführten Änderungen (z.B. hinzugefügte oder entfern
 ---
 
 
-Zuletzt aktualisiert: 23. Dezember 2026 (2026.12.23).
+Zuletzt aktualisiert: 25. Dezember 2026 (2026.12.25).
