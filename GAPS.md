@@ -12,21 +12,7 @@ When a task has been completed, its corresponding entry here (if it has one) sho
 - Done (English): 6.3.1.6 (actions), 6.3.1.7 (order of evaluation), 6.3.1.8 (common pitfalls), 6.3.1.9 (condition reference), and FAQ entries `AUX_WHITELIST_SELF`, `AUX_BYPASS_RANGE`, `AUX_BLOCK_PATTERN`, `AUX_EXCEPT_PAGE`, `AUX_LET_THROUGH`, and `AUX_TRIAL`. These new sections still need to be translated into the other languages.
 - To do: the "Additional instructions" feature, which should be documented only after comparing notes and examples.
 
-## 2. Syncing translations
-
-Since v4.2.3 of the docs, a number of `GAPS.md` tasks have been completed, introducing new sections to the authoritative (English) version of the readme.
-
-*See: https://github.com/CIDRAM/Docs/compare/v4.2.3...master#diff-160d694c3c905699fd22a996f3e5e9e3adf92c73072d7b80568b1a73c424915e*
-
-These new sections will need to be translated into the other language versions of the readme to sync up all the translations.
-
-*Progress (checked when sections are done; line removed when ALL sections are done):*
-
-File | 6.1.5 | 6.3.1.1 | 6.3.1.2 | 6.3.1.3 | 6.3.1.4 | 6.3.1.5 | 6.7 | 6.7.0 | 6.7.1 | 6.7.2 | 6.8 | FAQ `SIGNATURE_LIMIT_AND_MARKED` | FAQ `RECOVERY` and 2.3 note
----|---|---|---|---|---|---|---|---|---|---|---|---|---
-readme.ur.md | - | - | - | - | - | - | - | - | - | - | - | ✔️ | -
-
-## 3. Tone audit
+## 2. Tone audit
 
 The intended tone of the documentation should be polite (avoid any potentially rude, impolite, or obnoxious phrasing), formal (the audience is public and we don't know who'll be reading the documentation, so relevant formality should be applied wherever applicable), concise (avoid excessive, needless verbosity wherever possible; when simple words/phrasing and complex words/phrasing are equally capable of conveying the exact same intended meaning, the simpler option is generally preferred to maximise intelligibility for all potential readers; more complex words/phrasing can sometimes be useful to provide greater emphasis, clarification, nuance, or contrast to a point being conveyed, and in those cases, using the more complex words/phrasing could sometimes be justified and preferred, but in cases where the added complexity provides zero benefit, the simpler option would be preferred and the more complex option should be avoided; very highly localised idioms which are difficult to translate should likewise be avoided wherever possible in order to assist future translators, e.g., instead of "on-the-fly", writing "simultaneously", "at the same time", or "on demand" depending on context, because "on-the-fly" doesn't really translate well into any language outside English), instructional (people tend to read documentation when they want to understand or learn about something), and I.T.-oriented (given the purpose of the package which the documentation documents, we can assume that most people reading will have at least some experience in I.T. and in running their own websites, so terminology and phrasing geared toward an I.T. audience would be appropriate).
 
@@ -41,7 +27,7 @@ Because the documentation has been written slowly over numerous years, the taste
 - readme.ur.md
 - readme.vi.md
 
-## 4. Basic spellchecking and grammar checking
+## 3. Basic spellchecking and grammar checking
 
 The English version of the documentation is the original, authoritative source. The other language versions are translations. Many parts of those translations were machine translated and are anticipated to contain numerous spelling and grammar errors, so checking for and correcting those errors remains an ongoing task. The documentation is lengthy and there are multiple supported languages, so this task would be performed in small, well-targeted stages.
 
@@ -54,15 +40,15 @@ The English version of the documentation is the original, authoritative source. 
 - readme.ur.md
 - readme.vi.md
 
-## 5. Extend and/or improve intelligibility for the installation and usage instructions
+## 4. Extend and/or improve intelligibility for the installation and usage instructions
 
 Based on [#455](https://github.com/CIDRAM/CIDRAM/issues/455), it's possible that the current level of intelligibility for the installation and usage instructions might be insufficient for less-experienced users to fully comprehend, or that the phrasing currently used might feel somewhat cryptic. Working to extend the instructions or to otherwise improve on intelligibility to help such users could be beneficial.
 
-## 6. Check UI label references against the l10n data
+## 5. Check UI label references against the l10n data
 
-In the translated readmes, instructions that tell users to click a particular button or select a particular option (e.g., "Click Update to save the configuration") quote the label by name. Those quoted labels should match the labels actually shown by the corresponding l10n data (`vault/l10n/frontend/<language>.yml` and `vault/l10n/core/<language>.yml`), but spelling and grammar corrections, tone changes, and original machine translations might have caused mismatches. Once all the spelling and grammar checks (section 4) and tone audits (section 4) are complete, all the translated readmes (and the English one) should be checked for such mismatches, correcting either the readme or the l10n data, whichever is most correct.
+In the translated readmes, instructions that tell users to click a particular button or select a particular option (e.g., "Click Update to save the configuration") quote the label by name. Those quoted labels should match the labels actually shown by the corresponding l10n data (`vault/l10n/frontend/<language>.yml` and `vault/l10n/core/<language>.yml`), but spelling and grammar corrections, tone changes, and original machine translations might have caused mismatches. Once all the spelling and grammar checks (section 3) and tone audits (section 2) are complete, all the translated readmes (and the English one) should be checked for such mismatches, correcting either the readme or the l10n data, whichever is most correct.
 
-## 7. Section 9.2.5 coverage.
+## 6. Section 9.2.5 coverage.
 
 Section 9.2.5 mentions the BGPView module and the IP-API module because of their role and function in regard to data. Since the last tagged release, two new modules have been committed which each serve a similar role and function: The IP2Location.io module and the VPNDetection module. Section 9.2.5 of each language version of the README should be updated accordingly, so that all four modules are mentioned there.
 
@@ -84,7 +70,7 @@ Section 9.2.5 mentions the BGPView module and the IP-API module because of their
 - readme.zh-Hans.md
 - readme.zh-Hant.md
 
-## 8. Section 9.2.* references to "user IP addresses".
+## 7. Section 9.2.* references to "user IP addresses".
 
 A decision needs to be made: Should references to "user IP addresses" be changed to "visitor IP addresses"? Not all "visitors" are "users" (e.g., bots, search engines, etc), and not all "users" are "visitors" (e.g., the website owner), so the argument could be made that what "user IP addresses" means isn't entirely clear. If decided in the affirmative (to change): This should be done for all language versions of the README (the same as our previous tasks). If decided in the negative (i.e., to not change): Upon deciding, this task entry can be removed.
 
