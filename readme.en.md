@@ -1793,6 +1793,49 @@ Webhook:
 
 `Params` adds extra fields to the data sent, and placeholders in their values are replaced with the corresponding values. It requires CIDRAM v4.2.4 or later (in earlier versions, using it causes a fatal error).
 
+###### 6.3.1.6 <a name="AUX_ACTIONS"></a>AUXILIARY-RULE ACTIONS
+
+When an auxiliary rule matches, it performs an action. The action is chosen from the actions menu at the auxiliary rules page, and in auxiliary-rule data, it's the key that contains the rule's conditions (`Block` in the example in section 6.3.1.1). The available actions are:
+
+| Action | What it does | Further rules processed? |
+|---|---|---|
+| Block | Adds 1 to the signatures count. | Yes |
+| Bypass | Deducts 1 from the signatures count. | Yes |
+| Greylist | Sets the signatures count to 0. | Yes |
+| Whitelist | Sets the signatures count to 0, and marks the request as whitelisted. | No |
+| Redirect | Redirects the request to the rule's target, without blocking it. | Yes |
+| Run | Executes a PHP file from the vault, and acts on its exit code (1 = block, 2 = greylist, 3 = whitelist). | Depends |
+| Profile | Doesn't affect the signatures count; adds a profile tag, which later rules can use as a condition. | Yes |
+
+After all signature files, modules, and auxiliary rules have been processed, the request is blocked if the signatures count is 1 or greater. Blocking, bypassing, and greylisting are therefore all just arithmetic on that count:
+
+- A **bypass** cancels *one* signature. If a request triggers two (for example, if its IP address is listed in two signature sections, or if it's from a listed range *and* its query looks like an injection attempt), a single bypass leaves it blocked. This is useful: a bypass for a range can let ordinary visitors from that range through, while still blocking requests from it that behave badly.
+- A **greylist** and a **whitelist** discard *everything* triggered so far, including detections by modules, and including anything unrelated to why you wanted the rule. If you only mean to forgive one specific signature, use a bypass.
+- A **whitelist** also ends auxiliary-rule processing, so any rules after it won't be evaluated for that request (including any blocking rules).
+
+A single rule can use more than one action (each with its own conditions). Within one rule, actions are checked in the order shown in the table above, regardless of the order in which they're written.
+
+Other options (flags) can be added to a rule to modify what happens when it matches: marking the request for use with, or forcibly disabling, a CAPTCHA provider; suppressing logging, reports, or the output template; tracking the rule's statistics; and sending an email notification (see section 6.3.1.4). These don't affect the signatures count.
+
+###### 6.3.1.7 <a name="AUX_ORDER"></a>ORDER OF EVALUATION
+
+- Auxiliary rules are evaluated after all signature files and modules, so they can see (and react to) what those have already detected, through conditions such as `SignatureCount`, `Signatures`, and `WhyReason`.
+- Rules are evaluated from the top of the auxiliary rules file to the bottom. Order matters for a whitelist (which ends processing), for a greylist (which discards the signatures that earlier rules triggered, but not those that later rules will trigger), and for rules that use the results of an earlier rule (for example, a profile tag or the signatures count).
+- Dates matter too: rules that have not yet started, or that have already expired (section 6.3.1.2), and rules that have been disabled, are skipped entirely.
+
+###### 6.3.1.8 <a name="AUX_PITFALLS"></a>COMMON PITFALLS
+
+Auxiliary rules fail silently: when a rule doesn't do what you expected, there's typically no error, only a request that was (or wasn't) blocked. The following are the most common reasons:
+
+- **A misspelled condition name under "All" logic is ignored, not failed.** CIDRAM only evaluates the condition names that it knows. With "Any" logic, a misspelled condition never matches, so the rule simply never triggers. With "All" logic, the misspelled condition is skipped and the rest of the rule is evaluated without it, so a rule can be *more permissive (or more restrictive) than you intended*. Use the front-end's interface where you can, and double-check hand-written rules.
+- **Conditions must be written directly under `If matches` (or `But not if matches`)**, not nested under a group name. `IPAddr` and `Factors` are on the same level.
+- **The match method applies to the whole rule**, not to each condition. If one condition needs a regular expression and another needs a direct comparison, "Detect automatically" is the simplest option, or split them into separate rules.
+- **Whitelist and greylist forgive everything**, not just what you had in mind. A whitelisted address that's later compromised (or shared with someone who misbehaves) will no longer be protected by CIDRAM at all. Prefer a bypass when you only want to cancel one signature, and when you do whitelist, make the conditions as narrow as practical (for example, an exact IP address, not a whole ISP).
+- **Whitelists and greylists are order-sensitive.** A whitelist ends processing, so rules after it aren't evaluated for the same request. A greylist wipes what earlier rules triggered, but not what later rules trigger. Put them where you want them to take effect, which is usually at the top.
+- **Bypasses stack by one.** If a range is listed twice, one bypass isn't enough (see section 6.3.1.6).
+- **Dynamic IP addresses change.** An exact IP address that was your address yesterday may belong to someone else tomorrow. See the recipes referenced in the FAQ for how to deal with that.
+- **After changing a rule, test it.** The "IP test" page of the front-end shows what CIDRAM would do with an IP address, and the log entry of a blocked request includes a "Conditions inspection" field (intended only for debugging auxiliary rules, and not displayed to blocked users) listing which conditions were checked and whether they matched.
+
 ##### 6.3.2 SAVING AND ACTIVATING CUSTOM SIGNATURE FILES
 
 For CIDRAM v2 and earlier, in the vault, you'll find two files: `ipv4_custom.dat.RenameMe` and `ipv6_custom.dat.RenameMe`. You can save custom signatures in those files, or, if you'd prefer, you can create new files for your custom signatures, naming them whatever you want. For CIDRAM v2 and earlier, custom signature files must be saved in the base of the vault directory.
@@ -2060,6 +2103,50 @@ require_once '/path/to/the/vault/directory/loader.php';
 __As a last resort,__ you can temporarily remove or comment out your protecting entrypoint (e.g., the `auto_prepend_file` entry, or the code that calls the "protect" method) to stop CIDRAM from blocking anything while you fix the problem. Your website will be unprotected until you restore it.
 
 If your situation isn't covered here, or if you need further clarification, please create a new issue at the [issues page](https://github.com/CIDRAM/CIDRAM/issues).
+
+#### <a name="AUX_WHITELIST_SELF"></a>How can I make sure that CIDRAM never blocks me (my own IP address)?
+
+If your network or ISP is listed in a signature file, you can add an [auxiliary rule](#user-content-AUX_ACTIONS) that whitelists your address. Do this from the auxiliary rules page of the front-end, or by adding the following to `auxiliary.yml` directly (replace the address with your own public IP address):
+
+```yaml
+Whitelist my own address:
+ Whitelist:
+  If matches:
+   IPAddr: "203.0.113.45"
+```
+
+The rule has a name (anything you like), an action (`Whitelist`), and a condition (`If matches`) that compares your IP address (`IPAddr`) against the address that you've given. When it matches, CIDRAM resets the request's signature count to 0 and stops evaluating any further rules, so nothing can block you. Test it by using the IP test page with your address.
+
+**If your address changes occasionally (a dynamic IP address):** an exact address might belong to someone else tomorrow, so match the range instead. The `Factors` condition holds every range that contains the address (for example, `203.0.113.0/24`), so you can whitelist your ISP's range:
+
+```yaml
+Whitelist my ISP's range:
+ Whitelist:
+  If matches:
+   Factors: "203.0.113.0/24"
+```
+
+Be aware that this whitelists *everyone* in that range, which could be thousands of other customers of the same ISP. If that's a concern, consider the [bypass recipe](#user-content-AUX_BYPASS_RANGE) instead, which only cancels the range's own signature. Also be aware that a whitelisted address is no longer protected by CIDRAM at all, so a compromised device on it could attack your site unhindered. If you ever lock yourself out of the front-end, see [this entry](#user-content-RECOVERY).
+
+#### <a name="AUX_BYPASS_RANGE"></a>An entire network is blocked, but some of its visitors are legitimate. How can I let them in without removing all protection?
+
+Suppose that a cloud or ISP range is blocked because it's listed in a signature file, but it also includes real visitors (such as customers of yours) that you don't want to block. Whitelisting the range would work, but it would also forgive any attacks from it. A **bypass** is a better fit: it cancels exactly *one* signature, the range's listing, but leaves everything else untouched.
+
+```yaml
+Let visitors from this range through:
+ Bypass:
+  If matches:
+   Factors: "203.0.113.0/24"
+```
+
+With this rule, an ordinary request from the range is allowed (the signature count goes from 1 to 0). But a request from the same range which also triggers something else, such as a script-injection attempt in its query, a bad user agent, or a reputation module, has a signature count of 2, which a single bypass reduces only to 1, so it's still blocked.
+
+Things to watch for:
+
+- If the range is listed in *two* different signature sections (see the log entry of a blocked request, which shows each reason), you'll need one bypass rule for each listing (a second rule with the same condition is fine), or the request remains blocked.
+- A bypass deducts 1 from the signature count, whatever triggered it; it doesn't target the range's listing specifically.
+- If you need a more discriminating exception than the whole range, add more conditions with "All" logic (for example, a specific request path). Every added condition narrows who gets through.
+- Whitelist rules end processing; bypass rules don't. If you also have whitelist rules, put those first.
 
 #### <a name="MINIMUM_PHP_VERSION_V3"></a>I want to use CIDRAM v2~v4 with a PHP version older than 7.2; Can you help?
 
