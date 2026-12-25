@@ -510,8 +510,8 @@ http_response_header_code───[Mặc định]─[Pháp lý]─[Bị cấm]
 │ yêu cầu tự động rất có thể sẽ diễn giải phản hồi này
 │ là dấu hiệu cho thấy yêu cầu đã thành công. Được khuyến
 │ khích cho các yêu cầu không bị chặn.
-├─403 ("403 Forbidden (Bị cấm)"): Mạnh mẽ hơn, nhưng ít thân thiện với người dùng hơn. Được khuyến
-│ khích cho hầu hết các trường hợp chung.
+├─403 ("403 Forbidden (Bị cấm)"): Mạnh mẽ hơn, nhưng ít thân thiện với người dùng hơn.
+│ Được khuyến khích cho hầu hết các trường hợp chung.
 ├─410 ("410 Gone (Đã biến mất)"): Có thể gây ra sự cố khi giải quyết các sai tích cực, vì
 │ một số trình duyệt sẽ lưu vào bộ nhớ cache thông báo
 │ trạng thái này và không gửi các yêu cầu tiếp theo, ngay cả
@@ -961,18 +961,18 @@ __Điểm cuối của con người và dịch vụ điện toán đám mây.__ 
 ```
 conflict_response
 ├─0 ("Đừng chặn yêu cầu."): Nếu bạn muốn các yêu cầu chỉ bị chặn khi bạn chắc chắn
-│ rằng chúng là ác ý, hoặc muốn giảm thiểu sai tích
-│ cực (với cái giá là thỉnh thoảng có lưu lượng truy cập
-│ không mong muốn đi qua), chọn cái này. Nếu bạn muốn yêu cầu
-│ bị chặn nếu bạn không chắc chắn chúng là vô hại, hoặc
-│ muốn chặn nghiêm ngặt hơn (với cái giá là thỉnh thoảng có sai
+│ rằng chúng là ác ý, hoặc muốn giảm thiểu sai tích cực
+│ (với cái giá là thỉnh thoảng có lưu lượng truy cập không
+│ mong muốn đi qua), chọn cái này. Nếu bạn muốn yêu cầu bị
+│ chặn nếu bạn không chắc chắn chúng là vô hại, hoặc muốn
+│ chặn nghiêm ngặt hơn (với cái giá là thỉnh thoảng có sai
 │ tích cực), chọn một trong những tùy chọn có sẵn khác.
 ├─409 ("409 Conflict (Xung đột)"): Được khuyến nghị cho các xung đột tài nguyên (v.d., xung
 │ đột hợp nhất, xung đột truy cập tập tin, vv). Không được
 │ khuyến khích trong các ngữ cảnh khác.
 └─429 ("429 Too Many Requests (Quá nhiều yêu cầu)"): Được khuyến khích cho giới hạn tốc độ, khi đối phó với
-  các cuộc tấn công DDoS, và để ngăn chặn các cuộc tấn công làm ngập. Không
-  được khuyến khích trong các ngữ cảnh khác.
+  các cuộc tấn công DDoS, và để ngăn chặn các cuộc tấn công
+  làm ngập. Không được khuyến khích trong các ngữ cảnh khác.
 ```
 
 #### "verification" (Thể loại)
@@ -1093,8 +1093,8 @@ nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Tur
 │ yêu cầu tự động rất có thể sẽ diễn giải phản hồi này
 │ là dấu hiệu cho thấy yêu cầu đã thành công. Được khuyến
 │ khích cho các yêu cầu không bị chặn.
-├─403 ("403 Forbidden (Bị cấm)"): Mạnh mẽ hơn, nhưng ít thân thiện với người dùng hơn. Được khuyến
-│ khích cho hầu hết các trường hợp chung.
+├─403 ("403 Forbidden (Bị cấm)"): Mạnh mẽ hơn, nhưng ít thân thiện với người dùng hơn.
+│ Được khuyến khích cho hầu hết các trường hợp chung.
 ├─418 ("418 I'm a teapot (Tôi là một ấm trà)"): Điều này đề cập đến một trò đùa ngày cá tháng tư (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
 │ rel="noopener noreferrer external" target="_blank">RFC 2324</a>). Rất khó
@@ -1102,8 +1102,8 @@ nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Tur
 │ duyệt, hoặc cách nào khác. Được cung cấp để giải trí và
 │ tiện lợi, nhưng thường không được khuyến khích.
 ├─429 ("429 Too Many Requests (Quá nhiều yêu cầu)"): Được khuyến khích cho giới hạn tốc độ, khi đối phó với
-│ các cuộc tấn công DDoS, và để ngăn chặn các cuộc tấn công làm ngập. Không
-│ được khuyến khích trong các ngữ cảnh khác.
+│ các cuộc tấn công DDoS, và để ngăn chặn các cuộc tấn công
+│ làm ngập. Không được khuyến khích trong các ngữ cảnh khác.
 └─451 ("451 Unavailable For Legal Reasons (Không có sẵn vì lý do pháp lý)"): Được khuyến khích khi chặn chủ yếu vì lý do pháp lý. Không
   được khuyến khích trong các ngữ cảnh khác.
 ```
