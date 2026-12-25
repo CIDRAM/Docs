@@ -58,3 +58,47 @@ Based on [#455](https://github.com/CIDRAM/CIDRAM/issues/455), it's possible that
 ## 6. Check UI label references against the l10n data
 
 In the translated readmes, instructions that tell users to click a particular button or select a particular option (e.g., "Click Update to save the configuration") quote the label by name. Those quoted labels should match the labels actually shown by the corresponding l10n data (`vault/l10n/frontend/<language>.yml` and `vault/l10n/core/<language>.yml`), but spelling and grammar corrections, tone changes, and original machine translations might have caused mismatches. Once all the spelling and grammar checks (section 4) and tone audits (section 4) are complete, all the translated readmes (and the English one) should be checked for such mismatches, correcting either the readme or the l10n data, whichever is most correct.
+
+## 7. Section 9.2.5 coverage.
+
+Section 9.2.5 mentions the BGPView module and the IP-API module because of their role and function in regard to data. Since the last tagged release, two new modules have been committed which each serve a similar role and function: The IP2Location.io module and the VPNDetection module. Section 9.2.5 of each language version of the README should be updated accordingly, so that all four modules are mentioned there.
+
+*Progress (line removed when done):*
+- readme.ar.md
+- readme.de.md
+- readme.en.md
+- readme.es.md
+- readme.fr.md
+- readme.id.md
+- readme.it.md
+- readme.ja.md
+- readme.ko.md
+- readme.nl.md
+- readme.pt.md
+- readme.ru.md
+- readme.ur.md
+- readme.vi.md
+- readme.zh-Hans.md
+- readme.zh-Hant.md
+
+## 8. Section 9.2.* references to "user IP addresses".
+
+A decision needs to be made: Should references to "user IP addresses" be changed to "visitor IP addresses"? Not all "visitors" are "users" (e.g., bots, search engines, etc), and not all "users" are "visitors" (e.g., the website owner), so the argument could be made that what "user IP addresses" means isn't entirely clear. If decided in the affirmative (to change): This should be done for all language versions of the README (the same as our previous tasks). If decided in the negative (i.e., to not change): Upon deciding, this task entry can be removed.
+
+*Progress (line removed when done):*
+- readme.ar.md
+- readme.de.md
+- readme.en.md
+- readme.es.md
+- readme.fr.md
+- readme.id.md
+- readme.it.md
+- readme.ja.md
+- readme.ko.md
+- readme.nl.md
+- readme.pt.md
+- readme.ru.md
+- readme.ur.md
+- readme.vi.md
+- readme.zh-Hans.md
+- readme.zh-Hant.md
