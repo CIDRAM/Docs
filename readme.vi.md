@@ -6,7 +6,7 @@
 - 3. [CÁCH SỬ DỤNG](#user-content-SECTION3)
 - 4. [QUẢN LÝ FRONT-END](#user-content-SECTION4)
 - 5. [TÙY CHỌN CHO CẤU HÌNH](#user-content-SECTION5)
-- 6. [ĐỊNH DẠNG CỦA CHỬ KÝ](#user-content-SECTION6)
+- 6. [ĐỊNH DẠNG CỦA CHỮ KÝ](#user-content-SECTION6)
 - 7. [NHỮNG VẤN ĐỀ HỢP TƯƠNG TÍCH](#user-content-SECTION7)
 - 8. [NHỮNG CÂU HỎI THƯỜNG GẶP (FAQ)](#user-content-SECTION8)
 - 9. [THÔNG TIN HỢP PHÁP](#user-content-SECTION9)
@@ -19,11 +19,11 @@
 
 ### 1. <a name="SECTION1"></a>LỜI GIỚI THIỆU
 
-CIDRAM (Classless Inter-Domain Routing Access Manager) là một kịch bản PHP được thiết kế để bảo vệ các trang mạng bằng cách ngăn chặn các yêu cầu có nguồn gốc từ các địa chỉ IP coi như là nguồn của lưu lượng không mong muốn, bao gồm (nhưng không giới hạn) giao thông từ thiết bị đầu cuối truy cập không phải con người, dịch vụ điện toán đám mây, chương trình gửi thư rác, công cụ cào, vv. Nó làm điều này bằng cách tính toán CIDR có thể các địa chỉ IP cung cấp từ các yêu cầu gửi đến và sau đó cố gắng để phù hợp với những CIDR có thể chống lại các tập tin chữ ký của nó (các tập tin chữ ký chứa danh sách các CIDR các địa chỉ IP coi như là nguồn của lưu lượng không mong muốn); Nếu trận đấu được tìm thấy, các yêu cầu được chặn.
+CIDRAM (Classless Inter-Domain Routing Access Manager) là một kịch bản PHP được thiết kế để bảo vệ các trang mạng bằng cách ngăn chặn các yêu cầu có nguồn gốc từ các địa chỉ IP coi như là nguồn của lưu lượng không mong muốn, bao gồm (nhưng không giới hạn) giao thông từ thiết bị đầu cuối truy cập không phải con người, dịch vụ điện toán đám mây, chương trình gửi thư rác, công cụ cào, vv. Nó làm điều này bằng cách tính toán CIDR có thể các địa chỉ IP cung cấp từ các yêu cầu gửi đến và sau đó cố gắng so khớp các CIDR có thể đó với các tập tin chữ ký của nó (các tập tin chữ ký chứa danh sách các CIDR các địa chỉ IP coi như là nguồn của lưu lượng không mong muốn); nếu tìm thấy kết quả khớp, yêu cầu sẽ bị chặn.
 
 BẢN QUYỀN [CIDRAM](https://cidram.github.io/) 2016 và hơn GNU/GPLv2 by [Caleb M (Maikuolan)](https://github.com/Maikuolan).
 
-Bản này là chương trình miễn phí; bạn có thể phân phối lại hoạc sửa đổi dưới điều kiện của GNU Giấy Phép Công Cộng xuất bản bởi Free Software Foundation; một trong giấy phép phần hai, hoạc (tùy theo sự lựa chọn của bạn) bất kỳ phiên bản nào sau này. Bản này được phân phối với hy vọng rằng nó sẽ có hữu ích, nhưng mà KHÔNG CÓ BẢO HÀNH; ngay cả những bảo đảm ngụ ý KHẢ NĂNG BÁN HÀNG hoạc PHÙ HỢP VỚI MỤC ĐÍT VÀO. Hảy xem GNU Giấy Phép Công Cộng để biết them chi tiết, nằm trong tập tin `LICENSE.txt`, và kho chứa của tập tin này có thể tiềm đước tại:
+Bản này là chương trình miễn phí; bạn có thể phân phối lại hoặc sửa đổi dưới điều kiện của GNU Giấy Phép Công Cộng xuất bản bởi Free Software Foundation; một trong giấy phép phiên bản hai, hoặc (tùy theo sự lựa chọn của bạn) bất kỳ phiên bản nào sau này. Bản này được phân phối với hy vọng rằng nó sẽ hữu ích, nhưng KHÔNG CÓ BẢO HÀNH; ngay cả những bảo đảm ngụ ý KHẢ NĂNG BÁN HÀNG hoặc PHÙ HỢP VỚI MỤC ĐÍCH CỤ THỂ. Hãy xem GNU Giấy Phép Công Cộng để biết thêm chi tiết, nằm trong tập tin `LICENSE.txt`, và kho chứa của tập tin này có thể tìm được tại:
 - <https://www.gnu.org/licenses/>.
 - <https://opensource.org/licenses/>.
 
@@ -86,20 +86,22 @@ Trong các trường hợp khác, nơi thích hợp nhất để tạo điểm v
 
 [CIDRAM được đăng ký như một plugin với cơ sở dữ liệu plugin của WordPress](https://wordpress.org/plugins/cidram/), và bạn có thể cài đặt CIDRAM trực tiếp từ các bảng điều khiển plugin. Bạn có thể cài đặt nó theo cách tương tự như các plugin khác, và không có bước bổ sung được yêu cầu.
 
-*Cảnh báo: Đang nhật CIDRAM qua bảng điều khiển plugin kết quả trong một cài đặt sạch sẽ! Nếu bạn đã tùy chỉnh cài đặt (thay đổi cấu hình của bạn, cài đặt các mô-đun, vv), những tuỳ chỉnh này sẽ bị mất khi đang nhật thông qua bảng điều khiển plugin! Các tập tin đăng nhập cũng sẽ bị mất khi đang nhật thông qua bảng điều khiển plugin! Để bảo vệ các tập tin đăng nhập và tùy chỉnh, đang nhật thông qua trang đang nhật front-end CIDRAM.*
+*Cảnh báo: Cập nhật CIDRAM qua bảng điều khiển plugin dẫn đến một cài đặt sạch sẽ! Nếu bạn đã tùy chỉnh cài đặt (thay đổi cấu hình của bạn, cài đặt các mô-đun, vv), những tùy chỉnh này sẽ bị mất khi cập nhật thông qua bảng điều khiển plugin! Các tập tin bản ghi cũng sẽ bị mất khi cập nhật thông qua bảng điều khiển plugin! Để giữ lại các tập tin bản ghi và tùy chỉnh, hãy cập nhật thông qua trang cập nhật front-end của CIDRAM.*
 
 #### 2.3 CẤU HÌNH VÀ TÙY CHỈNH
 
 Bạn nên kiểm tra cấu hình của cài đặt mới để có thể điều chỉnh nó theo nhu cầu của bạn. Bạn cũng có thể muốn cài đặt thêm mô-đun, tập tin chữ ký, tạo quy tắc phụ trợ, hoặc triển khai các tùy chỉnh khác để cài đặt của bạn có thể phù hợp nhất với nhu cầu của bạn. Tôi khuyên bạn nên sử dụng front-end để làm những việc này.
+
+Để phòng ngừa, hãy cân nhắc đưa địa chỉ IP của riêng bạn vào danh sách trắng và xuất bản sao lưu cấu hình của bạn trước khi thực hiện các thay đổi lớn. Nếu bạn từng tự chặn mình hoặc bị khóa khỏi cài đặt CIDRAM của riêng bạn, hãy xem [Tôi đã tự chặn mình, hoặc tôi bị khóa khỏi cài đặt CIDRAM của riêng tôi! Làm thế nào để tôi khôi phục?](#user-content-RECOVERY)
 
 ---
 
 
 ### 3. <a name="SECTION3"></a>CÁCH SỬ DỤNG
 
-CIDRAM nên tự động chặn các yêu cầu không mong muốn để trang mạng của bạn mà không cần bất kỳ hỗ trợ bằng tay, trừ cài đặt.
+CIDRAM nên tự động chặn các yêu cầu không mong muốn đến trang mạng của bạn mà không cần bất kỳ hỗ trợ bằng tay nào, ngoài việc cài đặt.
 
-Bạn có thể tùy chỉnh cấu hình của bạn và tùy chỉnh mà CIDR bị chặn bằng cách sửa đổi tập tin cấu hình hay tập tin chữ ký của bạn.
+Bạn có thể tùy chỉnh cấu hình của bạn và tùy chỉnh các CIDR bị chặn bằng cách sửa đổi tập tin cấu hình hay tập tin chữ ký của bạn.
 
 CIDRAM có thể được cập nhật bằng tay hoặc thông qua front-end. CIDRAM cũng có thể được cập nhật qua Composer hoặc WordPress, nếu ban đầu được cài đặt qua các phương tiện đó.
 
@@ -110,7 +112,7 @@ CIDRAM có thể được cập nhật bằng tay hoặc thông qua front-end. C
 
 #### 4.0 FRONT-END LÀ GÌ.
 
-Các front-end cung cấp một cách thuận tiện và dễ dàng để duy trì, quản lý và cập nhật cài đặt CIDRAM của bạn. Bạn có thể xem, chia sẻ và tải về các tập tin bản ghi thông qua các trang bản ghi, bạn có thể sửa đổi cấu hình thông qua các trang cấu hình, bạn có thể cài đặt và gỡ bỏ cài đặt các thành phần thông qua các trang cập nhật, và bạn có thể tải lên, tải về, và sửa đổi các tập tin trong vault của bạn thông qua các quản lý tập tin.
+Các front-end cung cấp một cách thuận tiện và dễ dàng để duy trì, quản lý và cập nhật cài đặt CIDRAM của bạn. Bạn có thể xem, chia sẻ và tải về các tập tin bản ghi thông qua các trang bản ghi, bạn có thể sửa đổi cấu hình thông qua các trang cấu hình, bạn có thể cài đặt và gỡ bỏ cài đặt các thành phần thông qua các trang cập nhật, và bạn có thể tải lên, tải về, và sửa đổi các tập tin trong vault của bạn thông qua trình quản lý tập tin.
 
 #### 4.1 LÀM THẾ NÀO ĐỂ TRUY CẬP FRONT-END.
 
@@ -140,17 +142,17 @@ $CIDRAM->protect();
 $CIDRAM->view();
 ```
 
-Nơi tốt nhất để tạo điểm vào cho front-end là trong tập tin chuyên dụng của riêng nó. Không giống như điểm vào đã tạo trước đó, bạn muốn điểm vào front-end của bạn chỉ được truy cập bằng yêu cầu trực tiếp để tập tin cụ thể nơi điểm vào tồn tại, vì vậy trong trường hợp này, bạn sẽ không muốn sử dụng `auto_prepend_file` hoặc `.htaccess`.
+Nơi tốt nhất để tạo điểm vào cho front-end là trong tập tin chuyên dụng của riêng nó. Không giống như điểm vào đã tạo trước đó, bạn muốn điểm vào front-end của bạn chỉ được truy cập bằng yêu cầu trực tiếp đến tập tin cụ thể nơi điểm vào tồn tại, vì vậy trong trường hợp này, bạn sẽ không muốn sử dụng `auto_prepend_file` hoặc `.htaccess`.
 
 Sau khi đã tạo điểm vào front-end, sử dụng trình duyệt của bạn để truy cập nó. Bạn sẽ được hiển thị với một trang đăng nhập. Tại trang đăng nhập, nhập tên người dùng và mật khẩu mặc định (admin/password) rồi nhấn nút đăng nhập.
 
-Chú thích: Sau khi bạn đã đăng nhập lần đầu tiên, để ngăn chặn truy cập trái phép vào các front-end, bạn phải ngay lập tức thay đổi tên người dùng và mật khẩu của bạn! Điều này là rất quan trọng, bởi vì nó có thể tải lên các mã PHP tùy ý để trang web của bạn thông qua các front-end.
+Chú thích: Sau khi bạn đã đăng nhập lần đầu tiên, để ngăn chặn truy cập trái phép vào các front-end, bạn phải ngay lập tức thay đổi tên người dùng và mật khẩu của bạn! Điều này là rất quan trọng, bởi vì có thể tải lên các mã PHP tùy ý lên trang web của bạn thông qua front-end.
 
 Ngoài ra, để bảo mật tối ưu, hãy bật "xác thực hai yếu tố" cho tất cả tài khoản front-end (hướng dẫn được cung cấp bên dưới).
 
 #### 4.2 LÀM THẾ NÀO ĐỂ SỬ DỤNG FRONT-END.
 
-Các hướng dẫn được cung cấp trên mỗi trang của front-end, để giải thích một cách chính xác để sử dụng nó và mục đích của nó. Nếu bạn cần giải thích thêm hay bất kỳ sự hỗ trợ đặc biệt, vui lòng liên hệ hỗ trợ. Cũng thế, có một số video trên YouTube có thể giúp bằng cách viện trợ trực quan.
+Các hướng dẫn được cung cấp trên mỗi trang của front-end, để giải thích chính xác cách sử dụng nó và mục đích của nó. Nếu bạn cần giải thích thêm hay bất kỳ sự hỗ trợ đặc biệt, vui lòng liên hệ hỗ trợ. Cũng thế, có một số video trên YouTube có thể giúp bằng cách hỗ trợ trực quan.
 
 #### 4.3 2FA (XÁC THỰC HAI YẾU TỐ)
 
@@ -162,7 +164,7 @@ Sau khi bạn đã cài đặt PHPMailer, bạn sẽ cần điền các chỉ th
 
 Tiếp theo, bạn cần liên kết địa chỉ email với tài khoản, để CIDRAM có thể biết nơi gửi mã 2FA khi đăng nhập bằng tài khoản đó. Để thực hiện việc này, hãy sử dụng địa chỉ email làm tên người dùng cho tài khoản (như `foo@bar.tld`), hoặc bao gồm địa chỉ email như một phần của tên người dùng giống như khi gửi email thông thường (như `Foo Bar <foo@bar.tld>`).
 
-Chú thích: Bảo vệ vault của bạn khỏi bị truy cập trái phép (ví dụ, bằng cách tăng cường bảo mật cho máy chủ của bạn và hạn chế quyền truy cập công cộng), là đặc biệt quan trọng ở đây, vì truy cập trái phép vào tập tin cấu hình của bạn (được lưu trữ trong vault của bạn), có thể có nguy cơ phơi bày cài đặt SMTP gửi đi của bạn (bao gồm tên người dùng và mật khẩu SMTP). Bạn nên đảm bảo rằng vault của bạn được bảo mật đúng cách trước khi bật xác thực hai yếu tố. Nếu bạn không thể làm điều này, thì ít nhất, bạn nên tạo một tài khoản email mới, dành riêng cho mục đích này, để giảm thiểu rủi ro liên quan đến các bị phơi bày cài đặt SMTP.
+Chú thích: Bảo vệ vault của bạn khỏi bị truy cập trái phép (ví dụ, bằng cách tăng cường bảo mật cho máy chủ của bạn và hạn chế quyền truy cập công cộng), là đặc biệt quan trọng ở đây, vì truy cập trái phép vào tập tin cấu hình của bạn (được lưu trữ trong vault của bạn), có thể có nguy cơ phơi bày cài đặt SMTP gửi đi của bạn (bao gồm tên người dùng và mật khẩu SMTP). Bạn nên đảm bảo rằng vault của bạn được bảo mật đúng cách trước khi bật xác thực hai yếu tố. Nếu bạn không thể làm điều này, thì ít nhất, bạn nên tạo một tài khoản email mới, dành riêng cho mục đích này, để giảm thiểu rủi ro liên quan đến việc phơi bày cài đặt SMTP.
 
 ---
 
@@ -383,7 +385,7 @@ timezone
 - Múi giờ bù đắp trong phút.
 
 ##### "time_format" `[string]`
-- Định dạng ngày/giờ tháng sử dụng bởi CIDRAM. Tùy chọn bổ sung có thể được bổ sung theo yêu cầu.
+- Định dạng ngày/giờ được sử dụng bởi CIDRAM. Tùy chọn bổ sung có thể được thêm vào theo yêu cầu.
 
 ```
 time_format
@@ -480,7 +482,7 @@ __*Phần giữ chỗ – Giải trình – Ví dụ dựa trên 2024-04-30T18:2
 `{t:z}` – Múi giờ (có dấu hai chấm) – Ví dụ, +08:00.
 
 ##### "ipaddr" `[string]`
-- Nơi để tìm địa chỉ IP của các yêu cầu kết nối? (Hữu ích cho các dịch vụ như Cloudflare). Mặc định = REMOTE_ADDR. CẢNH BÁO: Không thay đổi này, trừ khi bạn biết những gì bạn đang làm!
+- Nơi để tìm địa chỉ IP của các yêu cầu kết nối? Hữu ích cho các dịch vụ như Cloudflare. Mặc định = REMOTE_ADDR. CẢNH BÁO: Không thay đổi điều này, trừ khi bạn biết mình đang làm gì!
 
 ```
 ipaddr
@@ -500,7 +502,7 @@ Xem thêm:
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 
 ##### "http_response_header_code" `[int]`
-- Những gì thông báo trạng thái HTTP mà CIDRAM nên gửi khi yêu cầu bị chặn?
+- CIDRAM nên gửi thông báo trạng thái HTTP nào khi một yêu cầu bị chặn?
 
 ```
 http_response_header_code───[Mặc định]─[Pháp lý]─[Bị cấm]
@@ -508,7 +510,7 @@ http_response_header_code───[Mặc định]─[Pháp lý]─[Bị cấm]
 │ yêu cầu tự động rất có thể sẽ diễn giải phản hồi này
 │ là dấu hiệu cho thấy yêu cầu đã thành công. Được khuyến
 │ khích cho các yêu cầu không bị chặn.
-├─403 ("403 Forbidden (Bị cấm)"): Hơi mạnh mẽ, và thân thiện với người dùng. Được khuyến
+├─403 ("403 Forbidden (Bị cấm)"): Mạnh mẽ hơn, nhưng ít thân thiện với người dùng hơn. Được khuyến
 │ khích cho hầu hết các trường hợp chung.
 ├─410 ("410 Gone (Đã biến mất)"): Có thể gây ra sự cố khi giải quyết các sai tích cực, vì
 │ một số trình duyệt sẽ lưu vào bộ nhớ cache thông báo
@@ -542,10 +544,10 @@ __5.__ Khi bị chặn do nghĩa vụ pháp lý (tức là, khi bị chặn do c
 __6.__ Đối với tất cả các yêu cầu bị chặn khác, thông báo trạng thái HTTP cho "mặc định" sẽ được sử dụng (thông báo này có mức độ ưu tiên thấp nhất).
 
 ##### "silent_mode" `[string]`
-- CIDRAM nên âm thầm chuyển hướng cố gắng truy cập bị chặn thay vì hiển thị trang "Truy cập đã bị từ chối"? Nếu vâng, xác định vị trí để chuyển hướng cố gắng truy cập bị chặn để. Nếu không, để cho biến này được trống.
+- CIDRAM nên âm thầm chuyển hướng cố gắng truy cập bị chặn thay vì hiển thị trang "Truy cập đã bị từ chối"?  Nếu vâng, hãy chỉ định vị trí để chuyển hướng các nỗ lực truy cập bị chặn đến. Nếu không, hãy để trống biến này.
 
 ##### "silent_mode_response_header_code" `[int]`
-- Những gì thông báo trạng thái HTTP mà CIDRAM nên gửi khi âm thầm chuyển hướng các nỗ lực truy cập bị chặn?
+- CIDRAM nên gửi thông báo trạng thái HTTP nào khi âm thầm chuyển hướng các nỗ lực truy cập bị chặn?
 
 ```
 silent_mode_response_header_code
@@ -626,7 +628,7 @@ lang
 - Bản địa hóa theo HTTP_ACCEPT_LANGUAGE bất cứ khi nào có thể? True = Vâng [Mặc định]; False = Không.
 
 ##### "numbers" `[string]`
-- Làm thế nào để bạn thích số được hiển thị? Chọn ví dụ có vẻ chính xác nhất cho bạn.
+- Bạn muốn số được hiển thị như thế nào? Hãy chọn ví dụ có vẻ chính xác nhất đối với bạn.
 
 ```
 numbers
@@ -677,7 +679,7 @@ numbers
 ```
 
 ##### "emailaddr" `[string]`
-- Nếu bạn muốn, bạn có thể cung cấp một địa chỉ email ở đây để được trao cho người dùng khi họ đang bị chặn, cho họ để sử dụng như một điểm tiếp xúc cho hỗ trợ hay giúp đở cho trong trường hợp họ bị chặn bởi nhầm hay lỗi. CẢNH BÁO: Bất kỳ địa chỉ email mà bạn cung cấp ở đây sẽ chắc chắn nhất được mua lại bởi chương trình thư rác và cái nạo trong quá trình con của nó được sử dụng ở đây, và như vậy, nó khuyên rằng nếu bạn chọn để cung cấp một địa chỉ email ở đây, mà bạn đảm bảo rằng địa chỉ email bạn cung cấp ở đây là một địa chỉ dùng một lần hay một địa chỉ mà bạn không nhớ được thư rác (nói cách khác, có thể bạn không muốn sử dụng một cá nhân chính hay kinh doanh chính địa chỉ email).
+- Nếu bạn muốn, bạn có thể cung cấp một địa chỉ email ở đây để được trao cho người dùng khi họ đang bị chặn, cho họ để sử dụng như một điểm tiếp xúc cho hỗ trợ hay giúp đở trong trường hợp họ bị chặn do nhầm hay lỗi. CẢNH BÁO: Bất kỳ địa chỉ email mà bạn cung cấp ở đây sẽ gần như chắc chắn bị thu thập bởi các bot thư rác và các trình thu thập dữ liệu trong quá trình nó được sử dụng ở đây, và như vậy, nó khuyên rằng nếu bạn chọn để cung cấp một địa chỉ email ở đây, mà bạn đảm bảo rằng địa chỉ email bạn cung cấp ở đây là một địa chỉ dùng một lần hay một địa chỉ mà bạn không nhớ được thư rác (nói cách khác, có thể bạn không muốn sử dụng một cá nhân chính hay kinh doanh chính địa chỉ email).
 
 ##### "emailaddr_display_style" `[string]`
 - Bạn muốn địa chỉ email được trình bày như thế nào với người dùng?
@@ -689,9 +691,9 @@ emailaddr_display_style
 ```
 
 ##### "default_dns" `[string]`
-- Danh sách các máy chủ DNS để sử dụng cho tra cứu tên máy. CẢNH BÁO: Không thay đổi này, trừ khi bạn biết những gì bạn đang làm!
+- Danh sách các máy chủ DNS để sử dụng cho tra cứu tên máy. CẢNH BÁO: Không thay đổi điều này, trừ khi bạn biết mình đang làm gì!
 
-__Câu hỏi thường gặp.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.vi.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="vi-VN">Những gì tôi có thể sử dụng cho "default_dns"?</a>*
+__Câu hỏi thường gặp.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.vi.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="vi-VN">Tôi có thể sử dụng gì cho "default_dns"?</a>*
 
 ##### "default_algo" `[string]`
 - Xác định thuật toán nào sẽ sử dụng cho tất cả các mật khẩu và phiên trong tương lai.
@@ -790,21 +792,21 @@ Cấu hình để kích hoạt và vô hiệu hóa các thành phần được s
 - Mô-đun.
 
 ##### "imports" `[string]`
-- Nhập khẩu. Thường được sử dụng để cung cấp thông tin cấu hình của một thành phần cho CIDRAM.
+- Nhập. Thường được sử dụng để cung cấp thông tin cấu hình của một thành phần cho CIDRAM.
 
 ##### "events" `[string]`
 - Trình xử lý sự kiện. Thường được sử dụng để sửa đổi cách CIDRAM hoạt động trong nội bộ hoặc để cung cấp chức năng bổ sung.
 
 #### "logging" (Thể loại)
-Cấu hình liên quan đến ghi nhật ký (cái có thể áp dụng cho các danh mục khác bị loại trừ).
+Cấu hình liên quan đến ghi nhật ký (không bao gồm phần áp dụng cho các danh mục khác).
 
 ##### "standard_log" `[string]`
-- Tập tin có thể đọc con người cho ghi tất cả các nỗ lực truy cập bị chặn. Chỉ định một tên tập tin, hoặc để trống để vô hiệu hóa.
+- Tập tin có thể đọc được bởi con người để ghi tất cả các nỗ lực truy cập bị chặn. Chỉ định một tên tập tin, hoặc để trống để vô hiệu hóa.
 
 Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên của tập tin nhật ký bằng cách sử dụng phần giữ chỗ định dạng thời gian. Phần giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "apache_style_log" `[string]`
-- Tập tin Apache phong cách cho ghi tất cả các nỗ lực truy cập bị chặn. Chỉ định một tên tập tin, hoặc để trống để vô hiệu hóa.
+- Tập tin theo kiểu Apache để ghi tất cả các nỗ lực truy cập bị chặn. Chỉ định một tên tập tin, hoặc để trống để vô hiệu hóa.
 
 Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên của tập tin nhật ký bằng cách sử dụng phần giữ chỗ định dạng thời gian. Phần giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
@@ -829,13 +831,13 @@ Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ và
 Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên của tập tin nhật ký bằng cách sử dụng phần giữ chỗ định dạng thời gian. Phần giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "truncate" `[string]`
-- Dọn dẹp các bản ghi khi họ được một kích thước nhất định? Giá trị là kích thước tối đa bằng B/KB/MB/GB/TB mà một tập tin bản ghi có thể tăng lên trước khi bị dọn dẹp. Giá trị mặc định 0KB sẽ vô hiệu hoá dọn dẹp (các bản ghi có thể tăng lên vô hạn). Lưu ý: Áp dụng cho tập tin riêng biệt! Kích thước tập tin bản ghi không được coi là tập thể.
+- Dọn dẹp các bản ghi khi chúng đạt đến một kích thước nhất định? Giá trị là kích thước tối đa bằng B/KB/MB/GB/TB mà một tập tin bản ghi có thể tăng lên trước khi bị dọn dẹp. Giá trị mặc định 0KB sẽ vô hiệu hoá dọn dẹp (các bản ghi có thể tăng lên vô hạn). Lưu ý: Áp dụng cho tập tin riêng biệt! Kích thước tập tin bản ghi không được tính gộp.
 
 ##### "log_rotation_limit" `[int]`
-- Xoay vòng nhật ký giới hạn số lượng của tập tin nhật ký có cần tồn tại cùng một lúc. Khi các tập tin nhật ký mới được tạo, nếu tổng số lượng tập tin nhật ký vượt quá giới hạn được chỉ định, hành động được chỉ định sẽ được thực hiện. Bạn có thể chỉ định giới hạn mong muốn tại đây. Giá trị 0 sẽ vô hiệu hóa xoay vòng nhật ký.
+- Xoay vòng nhật ký giới hạn số lượng tập tin nhật ký cần tồn tại cùng một lúc. Khi các tập tin nhật ký mới được tạo, nếu tổng số lượng tập tin nhật ký vượt quá giới hạn được chỉ định, hành động được chỉ định sẽ được thực hiện. Bạn có thể chỉ định giới hạn mong muốn tại đây. Giá trị 0 sẽ vô hiệu hóa xoay vòng nhật ký.
 
 ##### "log_rotation_action" `[string]`
-- Xoay vòng nhật ký giới hạn số lượng của tập tin nhật ký có cần tồn tại cùng một lúc. Khi các tập tin nhật ký mới được tạo, nếu tổng số lượng tập tin nhật ký vượt quá giới hạn được chỉ định, hành động được chỉ định sẽ được thực hiện. Bạn có thể chỉ định hành động mong muốn tại đây.
+- Xoay vòng nhật ký giới hạn số lượng tập tin nhật ký cần tồn tại cùng một lúc. Khi các tập tin nhật ký mới được tạo, nếu tổng số lượng tập tin nhật ký vượt quá giới hạn được chỉ định, hành động được chỉ định sẽ được thực hiện. Bạn có thể chỉ định hành động mong muốn tại đây.
 
 ```
 log_rotation_action
@@ -847,7 +849,7 @@ log_rotation_action
 - Bao gồm các yêu cầu bị chặn từ các IP bị cấm trong các tập tin đăng nhập? True = Vâng [Mặc định]; False = Không.
 
 ##### "log_sanitisation" `[bool]`
-- Khi sử dụng trang bản ghi để xem dữ liệu bản ghi, CIDRAM vệ sinh dữ liệu bản ghi trước khi hiển thị nó, để bảo vệ người dùng khỏi các cuộc tấn công XSS và các mối đe dọa tiềm năng khác. Tuy nhiên, theo mặc định, dữ liệu không được vệ sinh trong quá ghi bản ghi. Điều này là để đảm bảo dữ liệu bản ghi được bảo quản chính xác, để hỗ trợ bất kỳ phân tích heuristic hoặc pháp y có thể cần thiết trong tương lai. Tuy nhiên, nếu người dùng cố gắng đọc dữ liệu bản ghi bằng các công cụ bên ngoài, và nếu những công cụ bên ngoài đó không thực hiện quy trình vệ sinh riêng của họ, người dùng có thể tiếp xúc với các cuộc tấn công XSS. Nếu cần, bạn có thể thay đổi hành vi mặc định bằng cách sử dụng chỉ thị cấu hình này. True = Vệ sinh dữ liệu khi ghi nó (dữ liệu được bảo quản ít chính xác hơn, nhưng rủi ro XSS thấp hơn). False = Không vệ sinh dữ liệu khi ghi nó (dữ liệu được bảo quản chính xác hơn, nhưng rủi ro XSS cao hơn) [Mặc định].
+- Khi sử dụng trang bản ghi để xem dữ liệu bản ghi, CIDRAM vệ sinh dữ liệu bản ghi trước khi hiển thị nó, để bảo vệ người dùng khỏi các cuộc tấn công XSS và các mối đe dọa tiềm năng khác. Tuy nhiên, theo mặc định, dữ liệu không được vệ sinh trong quá trình ghi bản ghi. Điều này là để đảm bảo dữ liệu bản ghi được bảo quản chính xác, để hỗ trợ bất kỳ phân tích heuristic hoặc pháp y có thể cần thiết trong tương lai. Tuy nhiên, nếu người dùng cố gắng đọc dữ liệu bản ghi bằng các công cụ bên ngoài, và nếu những công cụ bên ngoài đó không thực hiện quy trình vệ sinh riêng của họ, người dùng có thể tiếp xúc với các cuộc tấn công XSS. Nếu cần, bạn có thể thay đổi hành vi mặc định bằng cách sử dụng chỉ thị cấu hình này. True = Vệ sinh dữ liệu khi ghi nó (dữ liệu được bảo quản ít chính xác hơn, nhưng rủi ro XSS thấp hơn). False = Không vệ sinh dữ liệu khi ghi nó (dữ liệu được bảo quản chính xác hơn, nhưng rủi ro XSS cao hơn) [Mặc định].
 
 #### "frontend" (Thể loại)
 Cấu hình cho front-end.
@@ -942,7 +944,7 @@ __Chỉ một cho mỗi chữ ký.__ Một chữ ký có thể gọi nhiều h�
 
 __Ưu tiên.__ Một tùy chọn được chọn luôn được ưu tiên hơn một tùy chọn không được chọn. Ví dụ, nếu nhiều từ viết tắt có hiệu lực nhưng chỉ một trong số chúng được đặt là bị chặn, yêu cầu sẽ vẫn bị chặn.
 
-__Điểm cuối của con người và dịch vụ điện toán đám mây.__ Dịch vụ điện toán đám mây có thể đề cập đến các nhà cung cấp dịch vụ lưu trữ web, trang trại máy chủ, trung tâm dữ liệu, hoặc một số thứ khác. Điểm cuối của con người đề cập đến phương tiện mà con người truy cập internet, chẳng hạn như bằng cách của một nhà cung cấp dịch vụ internet. Một mạng thường chỉ cung cấp cái này hoặc cái kia, nhưng đôi khi có thể cung cấp cả hai. Chúng tôi mong muốn không bao giờ xác định các điểm cuối tiềm năng của con người là các dịch vụ điện toán đám mây. Do đó, một dịch vụ điện toán đám mây có thể được xác định là một thứ khác nếu phạm vi của nó được chia sẻ bởi các điểm cuối của con người đã biết. Tương tự như vậy, chúng tôi luôn hướng tới xác định các dịch vụ điện toán đám mây, có phạm vi không được chia sẻ bởi bất kỳ điểm cuối của con người nào đã biết, là dịch vụ điện toán đám mây. Do đó, một yêu cầu được xác định rõ ràng là một dịch vụ điện toán đám mây rất có lẽ không chia sẻ phạm vi của nó với bất kỳ điểm cuối của con người nào đã biết. Tương tự như vậy, một yêu cầu được xác định rõ ràng bởi các cuộc tấn công hoặc nguy cơ rác là có lẽ chia sẻ chúng. Tuy nhiên, internet luôn ở trạng thái thay đổi, mục đích của các mạng thay đổi theo thời gian, và các phạm vi luôn được mua hay bán, vì vậy hãy luôn nhận thức và cảnh giác có liên quan đến nguy cơ sai tích cực.
+__Điểm cuối của con người và dịch vụ điện toán đám mây.__ Dịch vụ điện toán đám mây có thể đề cập đến các nhà cung cấp dịch vụ lưu trữ web, trang trại máy chủ, trung tâm dữ liệu, hoặc một số thứ khác. Điểm cuối của con người đề cập đến phương tiện mà con người truy cập internet, chẳng hạn như thông qua một nhà cung cấp dịch vụ internet. Một mạng thường chỉ cung cấp cái này hoặc cái kia, nhưng đôi khi có thể cung cấp cả hai. Chúng tôi mong muốn không bao giờ xác định các điểm cuối tiềm năng của con người là các dịch vụ điện toán đám mây. Do đó, một dịch vụ điện toán đám mây có thể được xác định là một thứ khác nếu phạm vi của nó được chia sẻ bởi các điểm cuối của con người đã biết. Tương tự như vậy, chúng tôi luôn hướng tới xác định các dịch vụ điện toán đám mây, có phạm vi không được chia sẻ bởi bất kỳ điểm cuối của con người nào đã biết, là dịch vụ điện toán đám mây. Do đó, một yêu cầu được xác định rõ ràng là một dịch vụ điện toán đám mây rất có lẽ không chia sẻ phạm vi của nó với bất kỳ điểm cuối của con người nào đã biết. Tương tự như vậy, một yêu cầu được xác định rõ ràng là một cuộc tấn công hoặc thư rác có lẽ chia sẻ phạm vi đó. Tuy nhiên, internet luôn ở trạng thái thay đổi, mục đích của các mạng thay đổi theo thời gian, và các phạm vi luôn được mua hay bán, vì vậy hãy luôn nhận thức và cảnh giác về nguy cơ sai tích cực.
 
 ##### "default_tracktime" `[string]`
 - Khoảng thời gian mà địa chỉ IP sẽ được giám sát. Mặc định = 7d0°0′0″ (1 tuần).
@@ -959,17 +961,17 @@ __Điểm cuối của con người và dịch vụ điện toán đám mây.__ 
 ```
 conflict_response
 ├─0 ("Đừng chặn yêu cầu."): Nếu bạn muốn các yêu cầu chỉ bị chặn khi bạn chắc chắn
-│ rằng chúng là ác ý, hoặc thích thận trọng hơn với sai tích
+│ rằng chúng là ác ý, hoặc muốn giảm thiểu sai tích
 │ cực (với cái giá là thỉnh thoảng có lưu lượng truy cập
 │ không mong muốn đi qua), chọn cái này. Nếu bạn muốn yêu cầu
 │ bị chặn nếu bạn không chắc chắn chúng là vô hại, hoặc
-│ thích giữ cảnh giác (với cái giá là thỉnh thoảng có sai
+│ muốn chặn nghiêm ngặt hơn (với cái giá là thỉnh thoảng có sai
 │ tích cực), chọn một trong những tùy chọn có sẵn khác.
 ├─409 ("409 Conflict (Xung đột)"): Được khuyến nghị cho các xung đột tài nguyên (v.d., xung
 │ đột hợp nhất, xung đột truy cập tập tin, vv). Không được
 │ khuyến khích trong các ngữ cảnh khác.
 └─429 ("429 Too Many Requests (Quá nhiều yêu cầu)"): Được khuyến khích cho giới hạn tốc độ, khi đối phó với
-  các cuộc tấn công DDoS, và để ngăn chặn lũ lụt. Không
+  các cuộc tấn công DDoS, và để ngăn chặn các cuộc tấn công làm ngập. Không
   được khuyến khích trong các ngữ cảnh khác.
 ```
 
@@ -997,7 +999,7 @@ search_engines───[Cố gắng xác minh?]─[Chặn tiêu cực?]─[Chặ
 └─YoudaoBot ("YoudaoBot")
 ```
 
-__"Tích cực" và "tiêu cực" là gì?__ Khi xác minh danh tính được trình bày bởi một yêu cầu, kết quả thành công có thể được mô tả là "tích cực" hoặc "tiêu cực". Trong trường hợp danh tính được trình bày được xác nhận là danh tính thực, danh tính đó sẽ được mô tả là "tích cực". Trong trường hợp danh tính được trình bày được xác nhận là giả mạo, danh tính đó sẽ được mô tả là "tiêu cực". Tuy nhiên, kết quả không thành công (v.d., xác minh không thành công, hoặc không thể xác định tính xác thực của danh tính được trình bày) sẽ không được mô tả là "tích cực" hoặc "tiêu cực". Thay vào đó, một kết quả không thành công sẽ được mô tả đơn giản là chưa được xác minh. Khi không có nỗ lực xác minh danh tính mà một yêu cầu đưa ra được thực hiện, thì yêu cầu đó cũng sẽ được mô tả là chưa được xác minh. Các điều khoản chỉ có ý nghĩa trong bối cảnh mà danh tính được trình bày bởi một yêu cầu được công nhận và do đó, khi có thể xác minh. Trong trường hợp danh tính được trình bày không khớp với các tùy chọn được cung cấp ở trên, hoặc khi không có danh tính nào được trình bày, các tùy chọn được cung cấp ở trên trở nên không liên quan.
+__"Tích cực" và "tiêu cực" là gì?__ Khi xác minh danh tính được trình bày bởi một yêu cầu, kết quả thành công có thể được mô tả là "tích cực" hoặc "tiêu cực". Trong trường hợp danh tính được trình bày được xác nhận là danh tính thực, danh tính đó sẽ được mô tả là "tích cực". Trong trường hợp danh tính được trình bày được xác nhận là giả mạo, danh tính đó sẽ được mô tả là "tiêu cực". Tuy nhiên, kết quả không thành công (v.d., xác minh không thành công, hoặc không thể xác định tính xác thực của danh tính được trình bày) sẽ không được mô tả là "tích cực" hoặc "tiêu cực". Thay vào đó, một kết quả không thành công sẽ được mô tả đơn giản là chưa được xác minh. Khi không có nỗ lực xác minh danh tính mà một yêu cầu đưa ra được thực hiện, thì yêu cầu đó cũng sẽ được mô tả là chưa được xác minh. Các thuật ngữ chỉ có ý nghĩa trong bối cảnh mà danh tính được trình bày bởi một yêu cầu được công nhận và do đó, khi có thể xác minh. Trong trường hợp danh tính được trình bày không khớp với các tùy chọn được cung cấp ở trên, hoặc khi không có danh tính nào được trình bày, các tùy chọn được cung cấp ở trên trở nên không liên quan.
 
 __"Đường tránh một cú đánh" là gì?__ Trong một số trường hợp, yêu cầu đã được xác minh tích cực vẫn có thể bị chặn do tập tin chữ ký, mô-đun, hoặc các điều kiện khác của yêu cầu, và đường tránh có thể cần thiết để tránh sai tích cực. Trong trường hợp sai tích cực gây ra chính xác một vi phạm, một đường tránh như vậy có thể được mô tả là "đường tránh một cú đánh".
 
@@ -1015,7 +1017,7 @@ social_media───[Cố gắng xác minh?]─[Chặn tiêu cực?]─[Chặn 
 └─Twitterbot ("*!! Twitterbot")
 ```
 
-__"Tích cực" và "tiêu cực" là gì?__ Khi xác minh danh tính được trình bày bởi một yêu cầu, kết quả thành công có thể được mô tả là "tích cực" hoặc "tiêu cực". Trong trường hợp danh tính được trình bày được xác nhận là danh tính thực, danh tính đó sẽ được mô tả là "tích cực". Trong trường hợp danh tính được trình bày được xác nhận là giả mạo, danh tính đó sẽ được mô tả là "tiêu cực". Tuy nhiên, kết quả không thành công (v.d., xác minh không thành công, hoặc không thể xác định tính xác thực của danh tính được trình bày) sẽ không được mô tả là "tích cực" hoặc "tiêu cực". Thay vào đó, một kết quả không thành công sẽ được mô tả đơn giản là chưa được xác minh. Khi không có nỗ lực xác minh danh tính mà một yêu cầu đưa ra được thực hiện, thì yêu cầu đó cũng sẽ được mô tả là chưa được xác minh. Các điều khoản chỉ có ý nghĩa trong bối cảnh mà danh tính được trình bày bởi một yêu cầu được công nhận và do đó, khi có thể xác minh. Trong trường hợp danh tính được trình bày không khớp với các tùy chọn được cung cấp ở trên, hoặc khi không có danh tính nào được trình bày, các tùy chọn được cung cấp ở trên trở nên không liên quan.
+__"Tích cực" và "tiêu cực" là gì?__ Khi xác minh danh tính được trình bày bởi một yêu cầu, kết quả thành công có thể được mô tả là "tích cực" hoặc "tiêu cực". Trong trường hợp danh tính được trình bày được xác nhận là danh tính thực, danh tính đó sẽ được mô tả là "tích cực". Trong trường hợp danh tính được trình bày được xác nhận là giả mạo, danh tính đó sẽ được mô tả là "tiêu cực". Tuy nhiên, kết quả không thành công (v.d., xác minh không thành công, hoặc không thể xác định tính xác thực của danh tính được trình bày) sẽ không được mô tả là "tích cực" hoặc "tiêu cực". Thay vào đó, một kết quả không thành công sẽ được mô tả đơn giản là chưa được xác minh. Khi không có nỗ lực xác minh danh tính mà một yêu cầu đưa ra được thực hiện, thì yêu cầu đó cũng sẽ được mô tả là chưa được xác minh. Các thuật ngữ chỉ có ý nghĩa trong bối cảnh mà danh tính được trình bày bởi một yêu cầu được công nhận và do đó, khi có thể xác minh. Trong trường hợp danh tính được trình bày không khớp với các tùy chọn được cung cấp ở trên, hoặc khi không có danh tính nào được trình bày, các tùy chọn được cung cấp ở trên trở nên không liên quan.
 
 __"Đường tránh một cú đánh" là gì?__ Trong một số trường hợp, yêu cầu đã được xác minh tích cực vẫn có thể bị chặn do tập tin chữ ký, mô-đun, hoặc các điều kiện khác của yêu cầu, và đường tránh có thể cần thiết để tránh sai tích cực. Trong trường hợp sai tích cực gây ra chính xác một vi phạm, một đường tránh như vậy có thể được mô tả là "đường tránh một cú đánh".
 
@@ -1038,7 +1040,7 @@ other───[Cố gắng xác minh?]─[Chặn tiêu cực?]─[Chặn các y�
 └─UptimeRobot ("UptimeRobot")
 ```
 
-__"Tích cực" và "tiêu cực" là gì?__ Khi xác minh danh tính được trình bày bởi một yêu cầu, kết quả thành công có thể được mô tả là "tích cực" hoặc "tiêu cực". Trong trường hợp danh tính được trình bày được xác nhận là danh tính thực, danh tính đó sẽ được mô tả là "tích cực". Trong trường hợp danh tính được trình bày được xác nhận là giả mạo, danh tính đó sẽ được mô tả là "tiêu cực". Tuy nhiên, kết quả không thành công (v.d., xác minh không thành công, hoặc không thể xác định tính xác thực của danh tính được trình bày) sẽ không được mô tả là "tích cực" hoặc "tiêu cực". Thay vào đó, một kết quả không thành công sẽ được mô tả đơn giản là chưa được xác minh. Khi không có nỗ lực xác minh danh tính mà một yêu cầu đưa ra được thực hiện, thì yêu cầu đó cũng sẽ được mô tả là chưa được xác minh. Các điều khoản chỉ có ý nghĩa trong bối cảnh mà danh tính được trình bày bởi một yêu cầu được công nhận và do đó, khi có thể xác minh. Trong trường hợp danh tính được trình bày không khớp với các tùy chọn được cung cấp ở trên, hoặc khi không có danh tính nào được trình bày, các tùy chọn được cung cấp ở trên trở nên không liên quan.
+__"Tích cực" và "tiêu cực" là gì?__ Khi xác minh danh tính được trình bày bởi một yêu cầu, kết quả thành công có thể được mô tả là "tích cực" hoặc "tiêu cực". Trong trường hợp danh tính được trình bày được xác nhận là danh tính thực, danh tính đó sẽ được mô tả là "tích cực". Trong trường hợp danh tính được trình bày được xác nhận là giả mạo, danh tính đó sẽ được mô tả là "tiêu cực". Tuy nhiên, kết quả không thành công (v.d., xác minh không thành công, hoặc không thể xác định tính xác thực của danh tính được trình bày) sẽ không được mô tả là "tích cực" hoặc "tiêu cực". Thay vào đó, một kết quả không thành công sẽ được mô tả đơn giản là chưa được xác minh. Khi không có nỗ lực xác minh danh tính mà một yêu cầu đưa ra được thực hiện, thì yêu cầu đó cũng sẽ được mô tả là chưa được xác minh. Các thuật ngữ chỉ có ý nghĩa trong bối cảnh mà danh tính được trình bày bởi một yêu cầu được công nhận và do đó, khi có thể xác minh. Trong trường hợp danh tính được trình bày không khớp với các tùy chọn được cung cấp ở trên, hoặc khi không có danh tính nào được trình bày, các tùy chọn được cung cấp ở trên trở nên không liên quan.
 
 __"Đường tránh một cú đánh" là gì?__ Trong một số trường hợp, yêu cầu đã được xác minh tích cực vẫn có thể bị chặn do tập tin chữ ký, mô-đun, hoặc các điều kiện khác của yêu cầu, và đường tránh có thể cần thiết để tránh sai tích cực. Trong trường hợp sai tích cực gây ra chính xác một vi phạm, một đường tránh như vậy có thể được mô tả là "đường tránh một cú đánh".
 
@@ -1072,7 +1074,7 @@ usemode───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 └─6 (Chỉ khi không bị chặn, ở những yêu cầu trang nhạy cảm.)
 ```
 
-Lưu ý: Các yêu cầu trong danh sách trắng hay đã xác minh và không bị chặn không cần phải hoàn thành CAPTCHA.
+Lưu ý: Các yêu cầu trong danh sách trắng hoặc đã xác minh và không bị chặn không cần phải hoàn thành CAPTCHA.
 
 Cũng lưu ý: CAPTCHA có thể cung cấp một lớp bảo vệ bổ sung, hữu ích chống lại bot và các loại yêu cầu tự động độc hại khác nhau, nhưng sẽ không cung cấp bất kỳ biện pháp bảo vệ nào chống lại con người độc hại.
 
@@ -1091,7 +1093,7 @@ nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Tur
 │ yêu cầu tự động rất có thể sẽ diễn giải phản hồi này
 │ là dấu hiệu cho thấy yêu cầu đã thành công. Được khuyến
 │ khích cho các yêu cầu không bị chặn.
-├─403 ("403 Forbidden (Bị cấm)"): Hơi mạnh mẽ, và thân thiện với người dùng. Được khuyến
+├─403 ("403 Forbidden (Bị cấm)"): Mạnh mẽ hơn, nhưng ít thân thiện với người dùng hơn. Được khuyến
 │ khích cho hầu hết các trường hợp chung.
 ├─418 ("418 I'm a teapot (Tôi là một ấm trà)"): Điều này đề cập đến một trò đùa ngày cá tháng tư (<a
 │ href="https://tools.ietf.org/html/rfc2324" dir="ltr" hreflang="en-US"
@@ -1100,7 +1102,7 @@ nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Tur
 │ duyệt, hoặc cách nào khác. Được cung cấp để giải trí và
 │ tiện lợi, nhưng thường không được khuyến khích.
 ├─429 ("429 Too Many Requests (Quá nhiều yêu cầu)"): Được khuyến khích cho giới hạn tốc độ, khi đối phó với
-│ các cuộc tấn công DDoS, và để ngăn chặn lũ lụt. Không
+│ các cuộc tấn công DDoS, và để ngăn chặn các cuộc tấn công làm ngập. Không
 │ được khuyến khích trong các ngữ cảnh khác.
 └─451 ("451 Unavailable For Legal Reasons (Không có sẵn vì lý do pháp lý)"): Được khuyến khích khi chặn chủ yếu vì lý do pháp lý. Không
   được khuyến khích trong các ngữ cảnh khác.
@@ -1204,7 +1206,7 @@ Xem thêm:
 - Số lượng chữ ký tối đa được phép trước khi đề nghị CAPTCHA bị rút lại. Mặc định = 1.
 
 ##### "log" `[string]`
-- Đăng nhập tất cả các nỗ lực cho CAPTCHA? Nếu có, ghi rõ tên để sử dụng cho các tập tin đăng nhập. Nếu không, đốn biến này.
+- Ghi lại tất cả các nỗ lực CAPTCHA? Nếu có, chỉ rõ tên để sử dụng cho tập tin nhật ký. Nếu không, để trống biến này.
 
 Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên của tập tin nhật ký bằng cách sử dụng phần giữ chỗ định dạng thời gian. Phần giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
@@ -1390,7 +1392,7 @@ used
 ---
 
 
-### 6. <a name="SECTION6"></a>ĐỊNH DẠNG CỦA CHỬ KÝ
+### 6. <a name="SECTION6"></a>ĐỊNH DẠNG CỦA CHỮ KÝ
 
 #### 6.0 KHÁI NIỆM CƠ BẢN (ĐỐI VỚI TẬP TIN CHỮ KÝ)
 
@@ -1410,7 +1412,7 @@ Các tập tin chữ ký cho CIDRAM NÊN sử dụng ngắt dòng trong phong c�
 
 CIDR ký hiệu tóm lược và chính xác là cần thiết, nếu không thì các kịch bản sẽ KHÔNG công nhận các chữ ký. Ngoài ra, tất cả các chữ ký CIDR của kịch bản này PHẢI bắt đầu với một địa chỉ IP số IP có thể phân chia đồng đều vào việc phân chia khối đại diện bởi kích thước khối CIDR của nó (ví dụ, nếu bạn muốn chặn tất cả các IP từ `10.128.0.0` đến `11.127.255.255`, `10.128.0.0/8` sẽ KHÔNG được công nhận bởi các kịch bản, nhưng `10.128.0.0/9` và `11.0.0.0/9` sử dụng kết hợp, SẼ được công nhận bởi các kịch bản).
 
-Bất cứ điều gì trong các tập tin chữ ký không được công nhận như một chữ ký cũng không phải như cú pháp chữ ký liên quan bằng cách của các kịch bản sẽ được BỎ QUA, do đó có nghĩa là bạn có thể an toàn đặt bất kỳ dữ liệu không chữ ký mà bạn muốn vào các tập tin chữ ký mà không phá vỡ chúng và mà không vi phạm các kịch bản. Ý kiến được chấp nhận trong các tập tin chữ ký, và không có định dạng đặc biệt được yêu cầu cho chúng. Shell kiểu băm cho ý kiến được ưa thích, nhưng không được thực thi; Chức năng, nó làm cho không có sự khác biệt với các kịch bản hay không bạn chọn để sử dụng băm Shell kiểu băm cho ý kiến, nhưng sử dụng băm Shell kiểu băm sẽ giúp IDE và biên tập văn bản đơn giản để làm nổi bật một cách chính xác các bộ phận khác nhau của các tập tin chữ ký (và như vậy, Shell kiểu băm có thể hỗ trợ như một trợ thị giác trong khi chỉnh sửa).
+Bất cứ điều gì trong các tập tin chữ ký không được công nhận như một chữ ký cũng không phải như cú pháp chữ ký liên quan bằng cách của các kịch bản sẽ được BỎ QUA, do đó có nghĩa là bạn có thể an toàn đặt bất kỳ dữ liệu không chữ ký mà bạn muốn vào các tập tin chữ ký mà không phá vỡ chúng và mà không vi phạm các kịch bản. Ý kiến được chấp nhận trong các tập tin chữ ký, và không có định dạng đặc biệt được yêu cầu cho chúng. Shell kiểu băm cho ý kiến được ưa thích, nhưng không được thực thi; về mặt chức năng, việc bạn chọn sử dụng dấu băm kiểu shell cho ý kiến hay không không tạo ra sự khác biệt nào với các kịch bản, nhưng sử dụng dấu băm kiểu shell sẽ giúp IDE và biên tập văn bản đơn giản để làm nổi bật một cách chính xác các bộ phận khác nhau của các tập tin chữ ký (và như vậy, Shell kiểu băm có thể hỗ trợ như một trợ thị giác trong khi chỉnh sửa).
 
 Các giá trị có thể có của `[Function]` như sau:
 - Run
@@ -1422,7 +1424,7 @@ Nếu "Run" được sử dụng, khi chữ ký được kích hoạt, các k�
 
 Ví dụ: `127.0.0.0/8 Run example.php`
 
-Điều này có thể hữu ích nếu bạn muốn để thực hiện một số mã PHP cụ thể cho một số IP hay CIDR cụ thể.
+Điều này có thể hữu ích nếu bạn muốn thực hiện một số mã PHP cụ thể cho một số IP hay CIDR cụ thể.
 
 Nếu "Whitelist" được sử dụng, khi chữ ký được kích hoạt, các kịch bản sẽ thiết lập lại tất cả các phát hiện (nếu có bất kỳ phát hiện đã) và phá vỡ các chức năng kiểm tra. `[Param]` bị bỏ qua. Chức năng này là tương đương với danh sách trắng một IP hay CIDR cụ thể chống bị phát hiện.
 
@@ -1432,11 +1434,11 @@ Nếu "Greylist" được sử dụng, khi chữ ký được kích hoạt, c�
 
 Ví dụ: `127.0.0.1/32 Greylist`
 
-Nếu "Deny" được sử dụng, khi chữ ký được kích hoạt, giả sử không có chữ ký danh sách trắng đã được kích hoạt cho các địa chỉ IP hay CIDR thích hợp, truy cập vào các trang được bảo vệ sẽ bị từ chối. "Deny" là những gì bạn sẽ muốn sử dụng để thực sự ngăn chặn một địa chỉ IP hay phạm vi CIDR. Khi bất kỳ chữ ký được kích hoạt đó làm cho sử dụng của "Deny", trang "Truy cập đã bị từ chối" của các kịch bản sẽ được tạo ra và các yêu cầu đến trang bảo vệ sẽ bị giết.
+Nếu "Deny" được sử dụng, khi chữ ký được kích hoạt, giả sử không có chữ ký danh sách trắng đã được kích hoạt cho các địa chỉ IP hay CIDR thích hợp, truy cập vào các trang được bảo vệ sẽ bị từ chối. "Deny" là những gì bạn sẽ muốn sử dụng để thực sự ngăn chặn một địa chỉ IP hay phạm vi CIDR. Khi bất kỳ chữ ký được kích hoạt nào như vậy sử dụng "Deny", trang "Truy cập đã bị từ chối" của các kịch bản sẽ được tạo ra và các yêu cầu đến trang bảo vệ sẽ bị giết.
 
-Giá trị `[Param]` chấp nhận bởi "Deny" sẽ được phân tích để đầu ra trang "Truy cập đã bị từ chối", cung cấp cho các khách hàng / người dùng như các lý do được trích dẫn cho truy cập của họ vào trang yêu cầu được bị từ chối. Nó có thể là một câu ngắn và đơn giản, giải thích lý do tại sao bạn đã chọn để ngăn chặn chúng (bất cứ điều gì là đủ, cái gì đó như "Tôi không muốn bạn trên trang mạng của tôi" sẽ đủ), hay một trong một số ít các từ viết tắt được cung cấp bởi các kịch bản, mà nếu được sử dụng, sẽ được thay thế bởi các kịch bản với một lời giải thích chuẩn bị trước lý do tại sao khách hàng / người dùng đã bị chặn.
+Giá trị `[Param]` chấp nhận bởi "Deny" sẽ được phân tích để đầu ra trang "Truy cập đã bị từ chối", cung cấp cho các khách hàng / người dùng như các lý do được trích dẫn cho việc truy cập của họ vào trang được yêu cầu bị từ chối. Nó có thể là một câu ngắn và đơn giản, giải thích lý do tại sao bạn đã chọn để ngăn chặn chúng (bất cứ điều gì là đủ, cái gì đó như "Tôi không muốn bạn trên trang mạng của tôi" sẽ đủ), hay một trong một số ít các từ viết tắt được cung cấp bởi các kịch bản, mà nếu được sử dụng, sẽ được thay thế bởi các kịch bản với một lời giải thích chuẩn bị trước lý do tại sao khách hàng / người dùng đã bị chặn.
 
-Những lời giải thích trước khi chuẩn bị có hỗ trợ L10N và có thể được dịch bởi kịch bản dựa trên ngôn ngữ mà bạn chỉ định đến tùy chọn `lang` của các cấu hình kịch bản. Ngoài ra, bạn có thể hướng dẫn các kịch bản để bỏ qua chữ ký "Deny" dựa trên giá trị `[Param]` của họ (nếu họ đang sử dụng những từ viết tắt) thông qua các tùy chọn định bởi cấu hình kịch bản (mỗi từ viết tắt có một tùy chọn tương ứng để xử lý chữ ký tương ứng hoặc bỏ qua chúng). Các giá trị `[Param]` mà không sử dụng những từ viết tắt, tuy nhiên, không có hỗ trợ L10N và do đó KHÔNG SẼ được dịch bởi kịch bản, và do đó, không thể được kiểm soát trực tiếp bởi các cấu hình kịch bản.
+Những lời giải thích được chuẩn bị trước có hỗ trợ L10N và có thể được dịch bởi kịch bản dựa trên ngôn ngữ mà bạn chỉ định đến tùy chọn `lang` của các cấu hình kịch bản. Ngoài ra, bạn có thể hướng dẫn các kịch bản để bỏ qua chữ ký "Deny" dựa trên giá trị `[Param]` của họ (nếu họ đang sử dụng những từ viết tắt) thông qua các tùy chọn định bởi cấu hình kịch bản (mỗi từ viết tắt có một tùy chọn tương ứng để xử lý chữ ký tương ứng hoặc bỏ qua chúng). Các giá trị `[Param]` mà không sử dụng những từ viết tắt, tuy nhiên, không có hỗ trợ L10N và do đó KHÔNG SẼ được dịch bởi kịch bản, và do đó, không thể được kiểm soát trực tiếp bởi các cấu hình kịch bản.
 
 Những từ viết tắt có sẵn là:
 - Attacks
@@ -1452,7 +1454,7 @@ Những từ viết tắt có sẵn là:
 
 ##### 6.1.0 GẮN THẺ PHẦN
 
-Nếu bạn muốn chia chữ ký tùy chỉnh của bạn để các phần riêng biệt, bạn có thể xác định những phần riêng lẻ cho các kịch bản bằng cách thêm một "gắn thẻ phần" ngay sau khi có chữ ký của từng phần, với tên của phần chữ ký của bạn (xem ví dụ dưới đây).
+Nếu bạn muốn chia chữ ký tùy chỉnh của bạn thành các phần riêng biệt, bạn có thể xác định những phần riêng lẻ cho các kịch bản bằng cách thêm một "gắn thẻ phần" ngay sau khi có chữ ký của từng phần, với tên của phần chữ ký của bạn (xem ví dụ dưới đây).
 
 ```
 # Phần 1.
@@ -1477,13 +1479,13 @@ Tag: Phần 1
 
 Trong ví dụ trên `1.2.3.4/32` và `2.3.4.5/32` sẽ được xác định như "IPv4", trong khi `4.5.6.7/32` và `5.6.7.8/32` sẽ được xác định như "Phần 1".
 
-Tương tự logic có thể được áp dụng để tách thẻ loại khác.
+Tương tự, logic có thể được áp dụng để tách các loại thẻ khác.
 
 Gắn thẻ phần có thể rất hữu ích cho lọc lỗi khi xảy ra sai tích cực, bằng cách cung cấp một phương tiện dễ dàng để tìm ra chính xác nguồn gốc của vấn đề, và có thể rất hữu ích cho lọc các mục nhập tập tin bản ghi khi xem tập tin bản ghi qua trang bản ghi của front-end (tên phần có thể nhấp qua trang bản ghi của front-end và có thể được sử dụng làm tiêu chí lọc). Nếu gắn thẻ phần bị bỏ qua đối với một số chữ ký cụ thể, khi những chữ ký được kích hoạt, CIDRAM sử dụng tên của tập tin chữ ký cùng với loại địa chỉ IP bị chặn (IPv4 hoặc IPv6) như là một dự phòng, và do đó, các gắn thẻ phần là hoàn toàn tùy chọn. Chúng có thể được khuyên dùng trong một số trường hợp, chẳng hạn như khi tập tin chữ ký được đặt tên mơ hồ hoặc nếu không thì khó xác định được nguồn gốc của chữ ký gây ra yêu cầu bị chặn.
 
 ##### 6.1.1 GẮN THẺ HẾT HẠN
 
-Nếu bạn muốn chữ ký hết hạn sau một thời gian, trong một cách tương tự như gắn thẻ phần, bạn có thể sử dụng một "gắn thẻ hết hạn" để chỉ định khi chữ ký nên hết hiệu lực. Gắn thẻ hết hạn sử dụng định dạng `YYYY.MM.DD` (xem ví dụ dưới đây).
+Nếu bạn muốn chữ ký hết hạn sau một thời gian, theo cách tương tự như gắn thẻ phần, bạn có thể sử dụng một "gắn thẻ hết hạn" để chỉ định khi chữ ký nên hết hiệu lực. Gắn thẻ hết hạn sử dụng định dạng `YYYY.MM.DD` (xem ví dụ dưới đây).
 
 ```
 # Phần 1.
@@ -1498,7 +1500,7 @@ Chữ ký hết hạn sẽ không bao giờ được kích hoạt trên bất k�
 
 Nếu bạn muốn chỉ định quốc gia xuất xứ cho một số chữ ký cụ thể, bạn có thể làm như vậy bằng cách sử dụng một "gắn thẻ xuất xứ". Gắn thẻ xuất xứ chấp nhận một mã "[ISO 3166-1 Alpha-2](https://vi.wikipedia.org/wiki/ISO_3166-1_alpha-2)" tương ứng với quốc gia xuất xứ cho các chữ ký mà nó áp dụng. Các mã này phải được viết bằng chữ hoa (trường hợp thấp hoặc trường hợp hỗn hợp sẽ không hiển thị chính xác). Khi một gắn thẻ xuất xứ được sử dụng, nó được thêm vào mục nhập bản ghi "Tại sao bị chặn" cho bất kỳ yêu cầu bị chặn như là kết quả của chữ ký mà gắn thẻ được áp dụng.
 
-Nếu cài đặt thành phần "flags CSS", khi xem các tập tin bản ghi qua trang bản ghi, thông tin được bổ sung bởi gắn thẻ xuất xứ sẽ được thay thế bằng cờ quốc gia tương ứng với thông tin đó. Thông tin này, dù ở dạng thô hoặc quốc kỳ, có thể nhấp được, và khi được nhấp, sẽ lọc các mục nhập bản ghi bằng cách các mục nhập bản ghi khác tương tự (do đó có hiệu quả cho phép các trang bản ghi để lọc theo cách của quốc gia xuất xứ).
+Nếu thành phần "flags CSS" được cài đặt, khi xem các tập tin bản ghi qua trang bản ghi, thông tin được bổ sung bởi gắn thẻ xuất xứ sẽ được thay thế bằng cờ quốc gia tương ứng với thông tin đó. Thông tin này, dù ở dạng thô hoặc quốc kỳ, có thể nhấp được, và khi được nhấp, sẽ lọc các mục nhập bản ghi bằng cách các mục nhập bản ghi khác tương tự (do đó có hiệu quả cho phép trang bản ghi lọc theo quốc gia xuất xứ).
 
 Chú thích: Về mặt kỹ thuật, đây không phải là bất kỳ dạng geolocation, bởi vì nó không liên quan đến việc tìm nạp bất kỳ thông tin vị trí cụ thể liên quan đến IP, mà đúng hơn, nó chỉ đơn giản cho phép chúng ta xác định rõ ràng một quốc gia xuất xứ cho bất kỳ yêu cầu bị chặn bởi chữ ký cụ thể. Nhiều gắn thẻ xuất xứ được cho phép trong cùng một phần chữ ký.
 
@@ -1542,6 +1544,21 @@ Origin: BB
 Defers to: preferred_signatures.dat
 ```
 
+##### 6.1.4 GẮN THẺ HỒ SƠ
+
+Gắn thẻ hồ sơ cung cấp một phương tiện hiển thị thông tin bổ sung tại trang kiểm tra IP, và có thể được tận dụng bởi các mô-đun và các quy tắc phụ trợ để có hành vi phức tạp hơn và việc ra quyết định được tinh chỉnh.
+
+Gắn thẻ hồ sơ được sử dụng tương tự như các loại gắn thẻ khác. Các giá trị của gắn thẻ hồ sơ có thể được sử dụng như một điều kiện cho các mô-đun và các quy tắc phụ trợ. Gắn thẻ hồ sơ có thể cung cấp nhiều giá trị bằng cách tách các giá trị đó bằng dấu chấm phẩy. Người dùng cuối không bao giờ nhìn thấy các giá trị của gắn thẻ hồ sơ.
+
+Ví dụ:
+
+```
+1.2.3.4/32 Deny Generic
+2.3.4.5/32 Deny Generic
+Profile: Example;Just some generic stuff;Foo;Bar
+Origin: BB
+```
+
 ##### 6.1.5 CÁC KHOẢNG THỜI GIAN CHO TỪNG CHỮ KÝ
 
 Các thẻ hết hạn áp dụng cho toàn bộ phần chữ ký. Để giới hạn một chữ ký trong một khoảng thời gian nhất định, hãy thêm `from`, `until` hoặc cả hai vào cuối dòng chữ ký đó.
@@ -1564,32 +1581,17 @@ Các thẻ hết hạn áp dụng cho toàn bộ phần chữ ký. Để giới 
 
 Các quy tắc phụ trợ cũng hỗ trợ giới hạn ngày (nhìn thấy [ngày bắt đầu và ngày hết hạn của quy tắc phụ trợ](#user-content-AUX_DATES)).
 
-##### 6.1.4 GẮN THẺ HỒ SƠ
-
-Gắn thẻ hồ sơ cung cấp một phương tiện hiển thị thông tin bổ sung tại trang kiểm tra IP, và có thể được tận dụng bởi các mô-đun và các quy tắc phụ trợ để có hành vi phức tạp hơn và việc ra quyết định được tinh chỉnh.
-
-Gắn thẻ hồ sơ được sử dụng tương tự như các loại gắn thẻ khác. Các giá trị của gắn thẻ hồ sơ có thể được sử dụng như một điều kiện cho các mô-đun và các quy tắc phụ trợ. Gắn thẻ hồ sơ có thể cung cấp nhiều giá trị bằng cách tách các giá trị đó bằng dấu chấm phẩy. Người dùng cuối không bao giờ nhìn thấy các giá trị của gắn thẻ hồ sơ.
-
-Ví dụ:
-
-```
-1.2.3.4/32 Deny Generic
-2.3.4.5/32 Deny Generic
-Profile: Example;Just some generic stuff;Foo;Bar
-Origin: BB
-```
-
 #### 6.2 YAML
 
 ##### 6.2.0 YAML CƠ BẢN
 
-Một hình thức đơn giản của YAML có thể được sử dụng trong các tập tin chữ ký cho mục đích xác định các hành vi và các thiết lập cụ thể để phần chữ ký cá nhân. Điều này có thể hữu ích nếu bạn muốn giá trị của chỉ thị cấu hình của bạn để khác biệt trên cơ sở chữ ký cá nhân và phần chữ ký (ví dụ; nếu bạn muốn cung cấp một địa chỉ email cho vé hỗ trợ cho bất kỳ người dùng bị chặn bởi một chữ ký đặc biệt, nhưng không muốn cung cấp một địa chỉ email cho vé hỗ trợ cho người dùng bị chặn bởi bất kỳ chữ ký khác; nếu bạn muốn có một số chữ ký cụ thể để kích hoạt một chuyển hướng trang; nếu bạn muốn đánh dấu một phần chữ ký để sử dụng với hCaptcha; nếu bạn muốn ghi lại cố gắng truy cập bị chặn vào các tập tin riêng biệt trên cơ sở chữ ký cá nhân hay phần chữ ký).
+Một hình thức đơn giản của YAML có thể được sử dụng trong các tập tin chữ ký cho mục đích xác định các hành vi và các thiết lập cụ thể để phần chữ ký cá nhân. Điều này có thể hữu ích nếu bạn muốn giá trị của chỉ thị cấu hình của bạn khác nhau trên cơ sở chữ ký cá nhân và phần chữ ký (ví dụ; nếu bạn muốn cung cấp một địa chỉ email cho vé hỗ trợ cho bất kỳ người dùng bị chặn bởi một chữ ký đặc biệt, nhưng không muốn cung cấp một địa chỉ email cho vé hỗ trợ cho người dùng bị chặn bởi bất kỳ chữ ký khác; nếu bạn muốn có một số chữ ký cụ thể để kích hoạt một chuyển hướng trang; nếu bạn muốn đánh dấu một phần chữ ký để sử dụng với hCaptcha; nếu bạn muốn ghi lại cố gắng truy cập bị chặn vào các tập tin riêng biệt trên cơ sở chữ ký cá nhân hay phần chữ ký).
 
 Sử dụng YAML trong các tập tin chữ ký là không bắt buộc (có nghĩa là, bạn có thể sử dụng nó nếu bạn muốn làm như vậy, nhưng bạn không cần phải làm như vậy), và có thể tận dụng nhiều nhất (nhưng không phải tất cả) tùy chọn cấu hình.
 
 Lưu ý: YAML của CIDRAM là rất đơn giản và rất hạn chế; Nó được thiết kế để đáp ứng yêu cầu cụ thể để CIDRAM trong một cách mà có sự quen thuộc với YAML, nhưng không theo cũng không tuân thủ các thông số kỹ thuật chính thức (và do đó sẽ không cư xử theo cách tương tự như một số biến thể nơi khác, và có thể không thích hợp cho các dự án khác nơi khác).
 
-Trong CIDRAM, phân khúc YAML được xác định để kịch bản bằng ba dấu gạch ngang ("---"), và chấm dứt cùng với phần chữ ký chứa của họ bởi hai ngắt dòng. Một phân khúc YAML điển hình trong phần chữ ký bao gồm ba dấu gạch ngang trên một dòng ngay sau khi danh sách các CIDRs và bất kỳ gắn thẻ, theo sau là một danh sách cặp khóa giá trị hai chiều (chiều đầu tiên, loại tùy chọn cấu hình; chiều thứ cấp, tùy chọn cấu hình) cho những tùy chọn cấu hình mà cần được sửa đổi (và những giá trị) bất cứ khi nào một chữ ký trong đó phần chữ ký được kích hoạt (xem các ví dụ dưới đây).
+Trong CIDRAM, phân khúc YAML được xác định để kịch bản bằng ba dấu gạch ngang ("---"), và chấm dứt cùng với phần chữ ký chứa chúng bằng hai ngắt dòng. Một phân khúc YAML điển hình trong phần chữ ký bao gồm ba dấu gạch ngang trên một dòng ngay sau khi danh sách các CIDRs và bất kỳ gắn thẻ, theo sau là một danh sách cặp khóa giá trị hai chiều (chiều đầu tiên, loại tùy chọn cấu hình; chiều thứ cấp, tùy chọn cấu hình) cho những tùy chọn cấu hình mà cần được sửa đổi (và những giá trị) bất cứ khi nào một chữ ký trong đó phần chữ ký được kích hoạt (xem các ví dụ dưới đây).
 
 ```
 # Foobar 1.
@@ -1636,7 +1638,7 @@ general:
 
 ##### 6.3.0 BỎ QUA PHẦN CHỮ KÝ
 
-Ngoài ra, nếu bạn muốn CIDRAM để hoàn toàn bỏ qua một số phần cụ thể trong bất kỳ tập tin chữ ký, bạn có thể sử dụng các tập tin `ignore.dat` để xác định những phần để bỏ qua. Trên một dòng mới, viết `Ignore`, theo sau là một không gian, theo sau là tên của phần mà bạn muốn CIDRAM để bỏ qua (xem ví dụ dưới đây).
+Nếu bạn muốn CIDRAM hoàn toàn bỏ qua một số phần cụ thể trong bất kỳ tập tin chữ ký, bạn có thể sử dụng các tập tin `ignore.dat` để xác định những phần để bỏ qua. Trên một dòng mới, viết `Ignore`, theo sau là một dấu cách, theo sau là tên của phần mà bạn muốn CIDRAM bỏ qua (xem ví dụ dưới đây).
 
 ```
 Ignore Phần 1
@@ -1647,6 +1649,168 @@ Ignore Phần 1
 ##### 6.3.1 QUY TẮC PHỤ TRỢ
 
 Nếu bạn cảm thấy việc viết các tập tin chữ ký tùy chỉnh hoặc các mô-đun tùy chỉnh của riêng bạn quá phức tạp đối với bạn, một lựa chọn đơn giản hơn có thể là sử dụng giao diện được cung cấp bởi trang "quy tắc phụ trợ" front-end của CIDRAM. Bằng cách chọn các tùy chọn thích hợp và chỉ định chi tiết về các loại yêu cầu cụ thể, bạn có thể hướng dẫn CIDRAM cách trả lời các yêu cầu đó. Các "quy tắc phụ trợ" được thực hiện sau khi tất cả các tập tin chữ ký và mô-đun đã hoàn thành thực hiện.
+
+###### 6.3.1.1 ĐIỀU KIỆN CỦA QUY TẮC PHỤ TRỢ
+
+Mỗi quy tắc phụ trợ có thể kiểm tra các giá trị từ một yêu cầu, chẳng hạn như địa chỉ IP, đại lý người dùng, URI, số lượng chữ ký hoặc lý do chặn của yêu cầu đó. Đối với mỗi điều kiện, hãy chọn một phương pháp so khớp và nhập một hoặc nhiều giá trị. Một điều kiện cũng có thể được đảo ngược bằng cách chọn tùy chọn "không bằng" (≠) thay vì tùy chọn "bằng" (=) của nó (với các phương pháp so khớp khác, chúng có thể được hiển thị dưới dạng ≇ và ≅, hoặc ≉ và ≈). Trong dữ liệu quy tắc phụ trợ, chúng lần lượt được liệt kê dưới `But not if matches` và `If matches`.
+
+Các phương pháp so khớp có sẵn là:
+
+- **So sánh chuỗi trực tiếp** so sánh trực tiếp giá trị của điều kiện với giá trị được cung cấp. So sánh số cũng được hỗ trợ khi giá trị được cung cấp bắt đầu bằng `>`, `>=`, `<` hoặc `<=` theo sau là một số. Ví dụ bao gồm `>1000`, `>=100`, `<10` và `<=1`. So sánh trực tiếp và so sánh số hữu ích cho các giá trị như `SignatureCount` và `Infractions`.
+- **Ký tự đại diện kiểu Windows** sử dụng `*` để khớp với không hoặc nhiều ký tự. Ví dụ, `Mozilla*Firefox*` khớp với các chuỗi đại lý người dùng có chứa cả hai mã nhận dạng Mozilla và Firefox. Việc so khớp phân biệt chữ hoa chữ thường và áp dụng cho toàn bộ giá trị. Phương pháp này không sử dụng `?` hoặc các ký tự đại diện khác.
+- **Biểu thức chính quy** sử dụng các mẫu PHP/PCRE. Mẫu phải bao gồm các dấu phân cách và có thể bao gồm các cờ, ví dụ `/^Cloud service.*$/i`. Các nhóm bắt có thể được sử dụng trong tên quy tắc hoặc lý do chặn chi tiết với các tham chiếu ngược như `\1`.
+- **Tự động phát hiện** phát hiện cú pháp biểu thức chính quy khi giá trị được cung cấp có dạng mẫu có dấu phân cách hợp lệ. Nếu không, nó sử dụng ký tự đại diện kiểu Windows khi giá trị chứa `*`, hoặc so sánh trực tiếp/số khi giá trị không chứa. Hãy sử dụng phương pháp này khi các giá trị từ một quy tắc có khả năng yêu cầu các định dạng khác nhau, hoặc chọn một phương pháp một cách rõ ràng khi việc so khớp có thể dự đoán và rõ ràng là quan trọng.
+
+Các trường so khớp sử dụng **Tại sao bị chặn** và **Tại sao bị chặn (chi tiết hơn)** cho các loại thông tin khác nhau:
+
+- **Tại sao bị chặn** là lý do ngắn, tích lũy được ghi trong bản ghi. Nó có thể bao gồm tên lý do ngắn, dữ liệu xuất xứ hoặc nhà cung cấp, và dữ liệu vị trí chữ ký. Ví dụ: `Cloud service ("UK-2 Limited", L19762:F0, [AE])`.
+- **Tại sao bị chặn (chi tiết hơn)** là thông báo dài hơn nhằm giải thích việc chặn cho người dùng. Nó có thể chứa văn bản hoặc HTML và có thể khác nhau giữa các ngôn ngữ hoặc chữ ký.
+
+Ví dụ, để khớp với tiền tố `Cloud service` của lý do chi tiết, hãy chọn **Ký tự đại diện kiểu Windows** và nhập `Cloud service*`. Để chỉ khớp lý do ngắn theo văn bản chính xác, hãy chọn **So sánh chuỗi trực tiếp** và nhập lý do ngắn đầy đủ mà không có dấu `!` ở cuối, vì giao diện có thể thêm dấu câu đó bên ngoài giá trị trường được lưu trữ.
+
+Logic so khớp xác định liệu một quy tắc có được kích hoạt hay không:
+
+- **Any** được kích hoạt khi có ít nhất một điều kiện `If matches` khớp. Các điều kiện `But not if matches` loại trừ quy tắc.
+- **All** yêu cầu mọi điều kiện `If matches` phải khớp và mọi điều kiện `But not if matches` không khớp.
+
+Một quy tắc không có điều kiện `If matches` nào và chỉ có các điều kiện `But not if matches` cũng có thể hoạt động như một quy tắc loại trừ với logic **All**: nó được kích hoạt nếu không có điều kiện bị loại trừ nào khớp.
+
+Ví dụ, dữ liệu quy tắc phụ trợ này khớp với một yêu cầu có số lượng chữ ký cao từ một hồ sơ không nghiêm ngặt và chặn nó:
+
+```yaml
+Block high-signature requests:
+ Logic: "All"
+ Block:
+  If matches:
+   Profiles:
+    - "Non-strict"
+   SignatureCount:
+    - ">=3"
+ Reason: "High-signature-count request"
+```
+
+Quy tắc kết hợp một điều kiện hồ sơ và một điều kiện số lượng chữ ký dạng số `>=3`. Bởi vì nó sử dụng logic **All**, cả hai điều kiện đều phải khớp.
+
+###### 6.3.1.2 <a name="AUX_DATES"></a>NGÀY BẮT ĐẦU VÀ NGÀY HẾT HẠN CỦA QUY TẮC PHỤ TRỢ
+
+Một quy tắc phụ trợ có thể tùy chọn được cung cấp ngày bắt đầu, ngày hết hạn, hoặc cả hai. Tại trang quy tắc phụ trợ, đây là các trường cho thời điểm quy tắc nên bắt đầu và thời điểm nó nên hết hạn. Trong dữ liệu quy tắc phụ trợ, chúng được đặt tên là `From` và `Expiry`:
+
+```yaml
+Block example bot during January:
+ Logic: "Any"
+ Method: "WinEx"
+ From: "2027.01.01"
+ Expiry: "2027.02.01"
+ Block:
+  If matches:
+   UA:
+    - "*ExampleBot*"
+```
+
+Như với các giới hạn ngày của chữ ký, định dạng là `YYYY.MM.DD` hoặc `YYYY-MM-DD`, và quy tắc có hiệu lực từ đầu ngày `From` cho đến đầu ngày `Expiry`.
+
+*`Method` thiết lập phương pháp so khớp: `RegEx` cho biểu thức chính quy, `WinEx` cho ký tự đại diện kiểu Windows, hoặc `Auto` để tự động phát hiện. Khi bị bỏ qua, so sánh chuỗi trực tiếp được sử dụng.*
+
+###### 6.3.1.3 NHÓM BẮT VÀ THAM CHIẾU NGƯỢC
+
+Văn bản được bắt bởi biểu thức chính quy có thể được chèn vào tên quy tắc (trở thành lý do ngắn) và vào lý do chặn chi tiết. Sử dụng `\1` cho nhóm bắt đầu tiên, `\2` cho nhóm thứ hai, v.v.
+
+```yaml
+Unwanted agent \1:
+ Logic: "Any"
+ Method: "RegEx"
+ Block:
+  If matches:
+   UA:
+    - "~(EvilBot|BadBot)/([0-9.]+)~"
+ Reason: "Requests from \1 (version \2) aren't permitted."
+```
+
+Đối với một yêu cầu có đại lý người dùng `Mozilla EvilBot/2.1`, lý do ngắn là `Unwanted agent EvilBot`, và lý do chi tiết là `Requests from EvilBot (version 2.1) aren't permitted.`.
+
+Điều kiện nào cung cấp văn bản được bắt phụ thuộc vào logic so khớp:
+
+- **Any**: Điều kiện đầu tiên khớp sẽ cung cấp văn bản được bắt.
+- **All**: Chỉ điều kiện được đánh giá cuối cùng mới cung cấp văn bản được bắt. CIDRAM đánh giá các điều kiện theo thứ tự cố định của riêng nó, không theo thứ tự chúng được viết trong quy tắc (ví dụ, truy vấn được đánh giá trước trang giới thiệu, mà trang giới thiệu được đánh giá trước đại lý người dùng). Nếu điều kiện được đánh giá cuối cùng không phải là biểu thức chính quy có nhóm bắt, các tham chiếu ngược sẽ không được thay thế.
+
+Văn bản được bắt đến từ yêu cầu, và do đó có thể được chọn bởi bất kỳ ai gửi yêu cầu. Kể từ CIDRAM v4.2.4, các ký tự đặc biệt HTML trong văn bản được bắt sẽ được thoát (do đó chúng có thể xuất hiện dưới dạng thực thể, như `&lt;`, trong bản ghi). Các phiên bản trước chèn văn bản được bắt nguyên trạng, kể cả vào trang được hiển thị cho người dùng bị chặn. Trong cả hai trường hợp, tốt nhất là giới hạn các nhóm bắt trong các ký tự mà bạn mong đợi (như `[0-9.]+`), thay vì bắt bất cứ thứ gì (như `.+`).
+
+###### 6.3.1.4 <a name="AUX_EMAIL"></a>THÔNG BÁO EMAIL
+
+Một quy tắc phụ trợ có thể gửi email cho bạn khi nó được kích hoạt.
+
+1. Cài đặt thành phần PHPMailer thông qua trang cập nhật front-end, và điền các chỉ thị cấu hình của nó.
+2. Điền cả `general➡email_notification_address` và `general➡email_notification_name`. Không có thông báo nào được tạo nếu một trong hai trống.
+3. Tại trang quy tắc phụ trợ, bật **Gửi thông báo kích hoạt đến địa chỉ thông báo email đã định cấu hình** cho quy tắc đó. Trong dữ liệu quy tắc phụ trợ, đây là `Email: true`.
+4. Giữ giai đoạn **Xử lý hàng đợi thông báo kích hoạt email** được bật tại `general➡stages`.
+
+Chỉ thị `general➡email_notification_when` điều khiển thời điểm gửi thông báo:
+
+Giá trị | Hành vi
+:--|:--
+`Immediately` | Một email được gửi cho mỗi yêu cầu kích hoạt thông báo.
+`After24Hours` | Các thông báo được đưa vào hàng đợi, và được gửi gộp lại với nhau bởi yêu cầu đầu tiên được xử lý ít nhất 24 giờ sau lần gửi trước đó.
+`ManuallyOnly` | Các thông báo được đưa vào hàng đợi cho đến khi được kích hoạt thủ công.
+
+*Cảnh báo: `Immediately` không có giới hạn tần suất. Một quy tắc khớp thường xuyên có thể tạo ra một lượng email rất lớn. Chỉ sử dụng nó cho các quy tắc dự kiến sẽ khớp hiếm khi.*
+
+Mỗi thông báo bao gồm chi tiết của yêu cầu, bao gồm địa chỉ IP đầy đủ của nó, ngay cả khi tính năng giả danh hóa địa chỉ IP được bật.
+
+**Kích hoạt các thông báo trong hàng đợi một cách thủ công.** Các thông báo trong hàng đợi cũng có thể được gửi từ kịch bản PHP của riêng bạn, ví dụ, thông qua cron. Điều này hoạt động với cả `After24Hours` và `ManuallyOnly`.
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+$CIDRAM = new \CIDRAM\CIDRAM\Core();
+$CIDRAM->initialiseCache();
+$CIDRAM->manuallyTrigger();
+```
+
+Trước CIDRAM v4.2.4, `initialiseCache` phải được gọi trước `manuallyTrigger` (các phiên bản sau thực hiện việc này tự động). Nếu tập tin cấu hình hoặc tập tin bộ nhớ đệm của bạn không ở vị trí mặc định của nó (ví dụ, khi sử dụng một tập tin cấu hình riêng cho mỗi tên miền), hãy truyền đường dẫn của chúng vào hàm khởi tạo: `new \CIDRAM\CIDRAM\Core($ConfigurationPath, $CachePath)`.
+
+Với `ManuallyOnly`, hàng đợi bị hủy nếu bảy ngày trôi qua mà không có thông báo mới nào được thêm vào đó, vì vậy hãy lên lịch chạy kịch bản thường xuyên hơn thế (ví dụ, hàng ngày):
+
+```
+0 6 * * * php /path/to/your/send-notifications.php
+```
+
+###### 6.3.1.5 WEBHOOK
+
+Webhook là một URL mà CIDRAM gửi dữ liệu đến khi một quy tắc được kích hoạt, có thể được sử dụng để thông báo cho phần mềm khác về sự kiện đó. Tại trang quy tắc phụ trợ, hãy sử dụng **Thêm webhook**. Trong dữ liệu quy tắc phụ trợ:
+
+```yaml
+Report example bot:
+ Logic: "Any"
+ Method: "WinEx"
+ Profile:
+  If matches:
+   UA:
+    - "*ExampleBot*"
+ Webhooks:
+  - "https://example.com/hook?ip={IPAddr}"
+```
+
+- CIDRAM gửi một yêu cầu `POST` chứa thông tin về yêu cầu đó, như `ID`, `DateTime`, `IPAddr`, `UA`, `rURI`, `SignatureCount` và `WhyReason`.
+- Các trình giữ chỗ như `{IPAddr}` hoặc `{UA}` trong URL được thay thế bằng các giá trị tương ứng (được mã hóa URL).
+- Webhook áp dụng cho dù yêu cầu có bị chặn hay không.
+- Giai đoạn **Thực hiện webhook** phải được bật tại `general➡stages` (nó được bật theo mặc định).
+- Webhook được gọi trong khi yêu cầu của khách truy cập đang được xử lý, vì vậy một điểm cuối chậm sẽ làm chậm phản hồi. Giới hạn thời gian mặc định được đặt bởi `general➡default_timeout`.
+- Dữ liệu được gửi bao gồm địa chỉ IP đầy đủ của khách truy cập, ngay cả khi tính năng giả danh hóa địa chỉ IP được bật. Chỉ gửi nó đến các điểm cuối mà bạn tin cậy, tốt nhất là qua HTTPS, và hãy xem xét các nghĩa vụ về quyền riêng tư của bạn.
+
+Các phần chữ ký cũng có thể định nghĩa một webhook, thông qua [YAML](#user-content-SECTION6):
+
+```
+1.2.3.4/32 Deny Generic
+Tag: Example
+---
+Webhook:
+ URL: "https://example.com/hook"
+ Timeout: 3
+ Params:
+  summary: "{IPAddr} - {WhyReason}"
+```
+
+`Params` thêm các trường bổ sung vào dữ liệu được gửi, và các trình giữ chỗ trong giá trị của chúng được thay thế bằng các giá trị tương ứng. Nó yêu cầu CIDRAM v4.2.4 trở lên (trong các phiên bản trước, sử dụng nó gây ra lỗi nghiêm trọng).
 
 ##### 6.3.2 LƯU VÀ KÍCH HOẠT TẬP TIN CHỮ KÝ TÙY CHỈNH
 
@@ -1664,7 +1828,7 @@ Nếu bạn cảm thấy việc viết các tập tin chữ ký tùy chỉnh ho�
 
 Các mô-đun có thể được sử dụng để mở rộng chức năng của CIDRAM, thực hiện các tác vụ bổ sung hay xử lý logic bổ sung.
 
-Bởi vì các mô-đun được viết như tập tin PHP, nếu bạn đã quen thuộc với mã nguồn CIDRAM, bạn có thể cấu trúc module của bạn tuy nhiên bạn muốn, và viết chữ ký mô-đun của bạn tuy nhiên bạn muốn (trong vòng suy luận những gì có thể với PHP).
+Bởi vì các mô-đun được viết như tập tin PHP, nếu bạn đã quen thuộc với mã nguồn CIDRAM, bạn có thể cấu trúc mô-đun của bạn theo bất kỳ cách nào bạn muốn, và viết chữ ký mô-đun của bạn theo bất kỳ cách nào bạn muốn (trong giới hạn những gì có thể với PHP).
 
 *Lưu ý: Nếu bạn không cảm thấy thoải mái khi làm việc với mã PHP, bạn không nên viết mô-đun riêng của mình.*
 
@@ -1674,15 +1838,15 @@ Một số chức năng được cung cấp bởi CIDRAM cho các mô-đun để
 
 ##### 6.5.0 "$this->trigger"
 
-Chữ ký mô-đun thường được viết bằng `$this->trigger`. Trong hầu hết các trường hợp, sự đóng này sẽ quan trọng hơn bất cứ thứ gì khác để viết mô-đun.
+Chữ ký mô-đun thường được viết bằng `$this->trigger`. Trong hầu hết các trường hợp, phương thức này sẽ quan trọng hơn bất cứ thứ gì khác đối với việc viết mô-đun.
 
 `$this->trigger` chấp nhận 4 tham số: `$Condition`, `$ReasonShort`, `$ReasonLong` (không bắt buộc), và `$DefineOptions` (không bắt buộc).
 
-Thực tế của `$Condition` được đánh giá, và nếu true/đúng, chữ ký là "kích hoạt". Nếu false/sai, chữ ký không phải là "kích hoạt". `$Condition` thường có chứa mã PHP để đánh giá một điều kiện nên làm yêu cầu bị chặn.
+Giá trị đúng/sai của `$Condition` được đánh giá, và nếu true/đúng, chữ ký được "kích hoạt". Nếu false/sai, chữ ký *không* được "kích hoạt". `$Condition` thường có chứa mã PHP để đánh giá một điều kiện nên làm yêu cầu bị chặn.
 
 `$ReasonShort` được trích dẫn trong trường "Tại sao bị chặn" khi chữ ký được "kích hoạt".
 
-`$ReasonLong` là một thông báo tùy chọn được hiển thị cho người dùng / khách hàng khi chúng bị chặn, để giải thích tại sao chúng bị chặn. Nó sử dụng thông báo "Truy cập đã bị từ chối" thông thường khi bị bỏ qua.
+`$ReasonLong` là một thông báo tùy chọn được hiển thị cho người dùng / khách hàng khi chúng bị chặn, để giải thích tại sao chúng bị chặn. Nó sử dụng thông báo "Truy cập đã bị từ chối" tiêu chuẩn làm mặc định khi bị bỏ qua.
 
 `$DefineOptions` là một mảng tùy chọn có chứa cặp khóa / giá trị, được sử dụng để xác định các tùy chọn cấu hình cụ thể cho trường hợp yêu cầu. Tùy chọn cấu hình sẽ được áp dụng khi chữ ký được "kích hoạt".
 
@@ -1694,7 +1858,7 @@ Thực tế của `$Condition` được đánh giá, và nếu true/đúng, ch�
 
 `$this->bypass` chấp nhận 3 tham số: `$Condition`, `$ReasonShort`, và `$DefineOptions` (không bắt buộc).
 
-Thực tế của `$Condition` được đánh giá, và nếu true/đúng, đường tránh là "kích hoạt". Nếu false/sai, đường tránh không phải là "kích hoạt". `$Condition` thường có chứa mã PHP để đánh giá một điều kiện *không* nên làm yêu cầu bị chặn.
+Giá trị đúng/sai của `$Condition` được đánh giá, và nếu true/đúng, đường tránh được "kích hoạt". Nếu false/sai, đường tránh *không* được "kích hoạt". `$Condition` thường có chứa mã PHP để đánh giá một điều kiện *không* nên làm yêu cầu bị chặn.
 
 `$ReasonShort` được trích dẫn trong trường "Tại sao bị chặn" khi đường tránh được "kích hoạt".
 
@@ -1704,7 +1868,7 @@ Thực tế của `$Condition` được đánh giá, và nếu true/đúng, đư
 
 ##### 6.5.2 "$this->dnsReverse"
 
-Điều này có thể được sử dụng để lấy tên máy chủ của một địa chỉ IP. Nếu bạn muốn tạo một mô-đun để chặn tên máy chủ, sự đóng này có thể hữu ích.
+Điều này có thể được sử dụng để lấy tên máy chủ của một địa chỉ IP. Nếu bạn muốn tạo một mô-đun để chặn tên máy chủ, phương thức này có thể hữu ích.
 
 Ví dụ:
 ```PHP
@@ -1722,26 +1886,86 @@ if (strlen($this->CIDRAM['Hostname']) && $this->CIDRAM['Hostname'] !== $this->Bl
 
 #### 6.6 BIẾN MÔ-ĐUN
 
-Mô-đun thực hiện theo phạm vi riêng của chúng, và bất kỳ biến nào được xác định bởi mô-đun, sẽ không thể truy cập vào mô-đun khác, hoặc kịch bản cha mẹ, trừ khi chúng được lưu trữ trong mảng `$CIDRAM` (mọi thứ khác được làm sạch sau khi kết thúc thực hiện mô-đun).
+Mô-đun thực hiện theo phạm vi riêng của chúng, và bất kỳ biến nào được xác định bởi mô-đun, sẽ không thể được truy cập bởi các mô-đun khác, hoặc kịch bản cha, trừ khi chúng được lưu trữ trong mảng `$CIDRAM` (mọi thứ khác được làm sạch sau khi kết thúc thực hiện mô-đun).
 
 Dưới đây là một số biến phổ biến có thể hữu ích cho mô-đun của bạn:
 
 Biến | Chi tiết
 ----|----
-`$this->BlockInfo['DateTime']` | Ngày hiện tại và thời gian.
+`$this->BlockInfo['DateTime']` | Ngày và giờ hiện tại.
 `$this->BlockInfo['IPAddr']` | Địa chỉ IP cho yêu cầu hiện tại.
 `$this->BlockInfo['IPAddrResolved']` | Nếu địa chỉ IP cho yêu cầu hiện tại là địa chỉ 6to4, Teredo, hoặc ISATAP, thì địa chỉ đó sẽ được phân giải thành địa chỉ IPv4 tương đương. Nếu không, thì đó sẽ là địa chỉ IP cho yêu cầu hiện tại.
 `$this->BlockInfo['ScriptIdent']` | Phiên bản kịch bản CIDRAM.
 `$this->BlockInfo['Query']` | Truy vấn (query) cho yêu cầu hiện tại.
 `$this->BlockInfo['Referrer']` | Người giới thiệu (referrer) cho yêu cầu hiện tại (nếu có).
 `$this->BlockInfo['UA']` | Đại lý người dùng (user agent) cho yêu cầu hiện tại.
-`$this->BlockInfo['UALC']` | Đại lý người dùng (user agent) cho yêu cầu hiện tại (trong trường hợp thấp).
+`$this->BlockInfo['UALC']` | Đại lý người dùng (user agent) cho yêu cầu hiện tại (chữ thường).
 `$this->BlockInfo['ReasonMessage']` | Thông báo sẽ được hiển thị cho người dùng / khách hàng cho yêu cầu hiện tại nếu chúng bị chặn.
 `$this->BlockInfo['SignatureCount']` | Số chữ ký kích hoạt cho yêu cầu hiện tại.
 `$this->BlockInfo['Signatures']` | Thông tin tham khảo cho bất kỳ chữ ký nào được kích hoạt cho yêu cầu hiện tại.
 `$this->BlockInfo['WhyReason']` | Thông tin tham khảo cho bất kỳ chữ ký nào được kích hoạt cho yêu cầu hiện tại.
 `$this->BlockInfo['Request_Method']` | Phương thức yêu cầu cho yêu cầu hiện tại.
 `$this->BlockInfo['Protocol']` | Giao thức cho yêu cầu hiện tại.
+
+#### 6.7 <a name="REPORTING"></a>BÁO CÁO
+
+Các mô-đun có thể báo cáo địa chỉ IP, và có thể đăng ký "trình xử lý báo cáo" để quyết định những gì xảy ra với các báo cáo đó (ví dụ, gửi chúng đến một dịch vụ bên ngoài).
+
+##### 6.7.0 GỬI BÁO CÁO
+
+`$this->Reporter->report` chấp nhận 3 tham số: `$Categories` (một số nguyên hoặc một mảng các số nguyên), `$Comments` (một chuỗi hoặc một mảng các chuỗi) và `$IP` (địa chỉ IP đang được báo cáo). Số danh mục tuân theo [các danh mục báo cáo của AbuseIPDB](https://www.abuseipdb.com/categories).
+
+Các báo cáo cho cùng một địa chỉ IP được kết hợp trong một yêu cầu.
+
+##### 6.7.1 ĐĂNG KÝ TRÌNH XỬ LÝ BÁO CÁO
+
+`$this->Reporter->addHandler` chấp nhận một callable, nhận 2 tham số:
+
+- `array $Report`, chứa `Categories` (một mảng các số danh mục), `Comments` (một chuỗi duy nhất, bắt đầu bằng `Automated report` và ngày giờ) và `IP`.
+- `string $DateTime`, thời gian của báo cáo theo định dạng ISO 8601.
+
+Mô-đun ví dụ này chặn các yêu cầu đối với một tập tin cụ thể, báo cáo chúng, và ghi mỗi báo cáo vào một tập tin:
+
+```PHP
+<?php
+$this->Reporter->addHandler(function (array $Report, string $DateTime) {
+    \file_put_contents($this->Vault . 'my-reports.log', $Report['IP'] . ' ' . $Report['Comments'] . "\n", \FILE_APPEND);
+});
+
+if ($this->trigger(\strpos($this->BlockInfo['rURI'], '/secret.sql') !== false, 'Probe')) {
+    $this->Reporter->report([15, 21], ['Probe for SQL dumps detected.'], $this->BlockInfo['IPAddr']);
+}
+```
+
+##### 6.7.2 KHI NÀO TRÌNH XỬ LÝ ĐƯỢC GỌI
+
+Các trình xử lý được gọi một lần cho mỗi địa chỉ IP được báo cáo, sau khi các mô-đun và quy tắc phụ trợ đã hoàn thành thực hiện. Lưu ý:
+
+- Một báo cáo chỉ được truyền cho các trình xử lý nếu nó có ít nhất một danh mục và ít nhất một bình luận.
+- Không có trình xử lý nào được gọi cho các yêu cầu trong danh sách trắng, khi một quy tắc phụ trợ ngăn chặn báo cáo, hoặc khi giai đoạn **Thực hiện báo cáo** bị vô hiệu hóa.
+- Khi không có trình xử lý nào được đăng ký, báo cáo không được gửi đi đâu cả. Nếu `logging➡report_log` được thiết lập, các báo cáo có bình luận vẫn được ghi lại (được đánh dấu là thất bại).
+
+#### 6.8 <a name="READING_IP_TRACKING"></a>ĐỌC DỮ LIỆU GIÁM SÁT IP TỪ MÃ PHP KHÁC
+
+Mã PHP khác có thể đọc dữ liệu giám sát IP của CIDRAM thông qua bộ nhớ đệm của nó (CIDRAM v4 trở lên):
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+$CIDRAM = new \CIDRAM\CIDRAM\Core();
+$CIDRAM->initialiseCache();
+
+// The number of infractions for one IP address, or false if it isn't tracked.
+$Infractions = $CIDRAM->Cache->getEntry('Tracking-192.0.2.1');
+
+// All tracked IP addresses.
+$Entries = $CIDRAM->Cache->getAllEntriesWhere('~^Tracking-(?!.*-MinimumTime$)(.+)$~', '\1');
+foreach ($Entries as $IPAddr => $Entry) {
+    echo $IPAddr . ': ' . $Entry['Data'] . ' infractions, expires ' . date('c', $Entry['Time']) . "\n";
+}
+```
+
+Một địa chỉ IP bị cấm khi số lượng vi phạm của nó đạt đến `signatures➡infraction_limit`. Nếu tập tin cấu hình hoặc tập tin bộ nhớ đệm của bạn không ở vị trí mặc định của nó, hãy truyền đường dẫn của chúng vào hàm khởi tạo, như được mô tả cho [thông báo email](#user-content-AUX_EMAIL).
 
 ---
 
@@ -1767,6 +1991,7 @@ Các mô-đun đã được cung cấp để đảm bảo rằng các gói và s
 - [Tần suất cập nhật chữ ký là bao nhiêu?](#user-content-SIGNATURE_UPDATE_FREQUENCY)
 - [Tôi đã gặp một vấn đề trong khi sử dụng CIDRAM và tôi không biết phải làm gì về nó! Hãy giúp tôi!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
 - [Tôi đã bị chặn bởi CIDRAM từ một trang web mà tôi muốn ghé thăm! Hãy giúp tôi!](#user-content-BLOCKED_WHAT_TO_DO)
+- [Tôi đã tự chặn mình, hoặc tôi bị khóa khỏi cài đặt CIDRAM của riêng tôi! Làm thế nào để tôi khôi phục?](#user-content-RECOVERY)
 - [Tôi muốn sử dụng CIDRAM v2~v4 với phiên bản PHP cũ hơn 7.2; Bạn có thể giúp?](#user-content-MINIMUM_PHP_VERSION_V3)
 - [Tôi có thể sử dụng một cài đặt CIDRAM để bảo vệ nhiều tên miền?](#user-content-PROTECT_MULTIPLE_DOMAINS)
 - [Tôi không muốn lãng phí thời gian bằng cách cài đặt này và đảm bảo rằng nó hoạt động với trang web của tôi; Tôi có thể trả tiền cho bạn để làm điều đó cho tôi?](#user-content-PAY_YOU_TO_DO_IT)
@@ -1777,7 +2002,7 @@ Các mô-đun đã được cung cấp để đảm bảo rằng các gói và s
 - [Tôi có thể sử dụng cron để cập nhật tự động không?](#user-content-CRON_TO_UPDATE_AUTOMATICALLY)
 - ["Vi phạm" là gì?](#user-content-WHAT_ARE_INFRACTIONS)
 - [CIDRAM có thể chặn tên máy chủ không?](#user-content-BLOCK_HOSTNAMES)
-- [Những gì tôi có thể sử dụng cho "default_dns"?](#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS)
+- [Tôi có thể sử dụng gì cho "default_dns"?](#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS)
 - [Tôi có thể sử dụng CIDRAM để bảo vệ những thứ khác ngoài trang web (v.d., máy chủ email, FTP, SSH, IRC, vv)?](#user-content-PROTECT_OTHER_THINGS)
 - [Sẽ xảy ra sự cố nếu tôi sử dụng CIDRAM cùng lúc với việc sử dụng các CDN hoặc các dịch vụ bộ nhớ đệm?](#user-content-CDN_CACHING_PROBLEMS)
 - [CIDRAM có bảo vệ trang web của tôi khỏi các cuộc tấn công DDoS không?](#user-content-DDOS_ATTACKS)
@@ -1792,7 +2017,7 @@ Vâng. Cách dễ nhất để làm điều này là bằng cách cài đặt m�
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>Tần suất cập nhật chữ ký là bao nhiêu?
 
-Tần suất cập nhật thay đổi tùy thuộc vào các tập tin chữ ký trong câu hỏi. Nói chung là, tất cả các người bảo trì cho các tất cả tập tin chữ ký cố gắng đảm bảo rằng chữ ký của họ được cập nhật càng nhiều càng tốt, nhưng bởi vì tất cả chúng ta đều có nhiều cam kết khác, cuộc sống của chúng ta bên ngoài dự án, và bởi vì không ai trong chúng ta được bồi thường tài chính (hay được thanh toán) cho các nỗ lực dự án của chúng tôi, Một lịch trình cập nhật chính xác không thể được đảm bảo. Nói chung là, chữ ký được cập nhật bất cứ khi nào có đủ thời gian để cập nhật chúng, và các người bảo trì cố gắng ưu tiên dựa trên sự cần thiết và dựa trên tần suất của thay đổi giữa các phạm vi. Trợ giúp luôn được đánh giá cao nếu bạn sẵn sàng cung cấp bất kỳ.
+Tần suất cập nhật thay đổi tùy thuộc vào các tập tin chữ ký trong câu hỏi. Nói chung là, tất cả những người bảo trì của tất cả các tập tin chữ ký cố gắng đảm bảo rằng chữ ký của họ được cập nhật càng nhiều càng tốt, nhưng bởi vì tất cả chúng ta đều có nhiều cam kết khác, cuộc sống của chúng ta bên ngoài dự án, và bởi vì không ai trong chúng ta được bồi thường tài chính (hay được thanh toán) cho các nỗ lực dự án của chúng tôi, một lịch trình cập nhật chính xác không thể được đảm bảo. Nói chung là, chữ ký được cập nhật bất cứ khi nào có đủ thời gian để cập nhật chúng, và các người bảo trì cố gắng ưu tiên dựa trên sự cần thiết và dựa trên tần suất của thay đổi giữa các phạm vi. Trợ giúp luôn được đánh giá cao nếu bạn sẵn sàng cung cấp bất kỳ điều gì.
 
 #### <a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>Tôi đã gặp một vấn đề trong khi sử dụng CIDRAM và tôi không biết phải làm gì về nó! Hãy giúp tôi!
 
@@ -1804,6 +2029,56 @@ Tần suất cập nhật thay đổi tùy thuộc vào các tập tin chữ ký
 #### <a name="BLOCKED_WHAT_TO_DO"></a>Tôi đã bị chặn bởi CIDRAM từ một trang web mà tôi muốn ghé thăm! Hãy giúp tôi!
 
 CIDRAM cung cấp một cách cho chủ sở hữu trang web để chặn lưu lượng không mong muốn, nhưng đó là trách nhiệm của chủ sở hữu trang web tự quyết định cách mà họ muốn sử dụng CIDRAM. Trong trường hợp của sai tích cực liên quan đến các tập tin chữ ký thường trong gói CIDRAM, đính chính có thể được thực hiện, nhưng để được bỏ chặn từ các trang web cụ thể, bạn sẽ cần phải liên hệ với chủ sở hữu của các trang web được đề cập. Trong trường hợp đính chính được thực hiện, ít nhất, họ sẽ cần phải cập nhật các tập tin chữ ký hay cài đặt của họ, và trong các trường hợp khác (chẳng hạn như, ví dụ, khi họ đã sửa đổi cài đặt của họ, đã tạo ra chữ ký riêng của họ, vv), trách nhiệm của giải quyết vấn đề của bạn hoàn toàn là của họ, và hoàn toàn nằm ngoài tầm kiểm soát của chúng tôi.
+
+#### <a name="RECOVERY"></a>Tôi đã tự chặn mình, hoặc tôi bị khóa khỏi cài đặt CIDRAM của riêng tôi! Làm thế nào để tôi khôi phục?
+
+*Mục này dành cho chủ sở hữu và quản trị viên trang web. Nếu bạn là khách truy cập đã bị chặn khỏi trang web của người khác, hãy xem [mục ở trên](#user-content-BLOCKED_WHAT_TO_DO) để thay thế.*
+
+Hãy chọn tình huống nào trong số các tình huống sau đây mô tả đúng nhất trường hợp của bạn.
+
+__Tôi bị chặn khỏi trang web của tôi, nhưng tôi vẫn có thể truy cập front-end.__ Điểm vào front-end thường không được bảo vệ (xem phần 4.1), vì vậy bạn thường vẫn có thể đăng nhập.
+- Sử dụng trang "Kiểm tra IP" để kiểm tra địa chỉ IP của bạn. Trường "Tại sao bị chặn" sẽ cho bạn biết lý do nó bị chặn.
+- Nếu địa chỉ IP của bạn đã bị cấm vì vi phạm, hãy mở trang "Giám sát IP" và xóa mục nhập của nó (xem thêm ["Vi phạm" là gì?](#user-content-WHAT_ARE_INFRACTIONS)).
+- Nếu không, hãy tạo một quy tắc tại trang "Quy tắc phụ trợ" sử dụng hành động "Đưa yêu cầu vào danh sách trắng", với một điều kiện cho địa chỉ IP của bạn.
+
+__Tôi bị chặn, và tôi không thể truy cập front-end.__
+- Hãy thử truy cập front-end từ một địa chỉ IP khác (ví dụ, qua dữ liệu di động hoặc một mạng khác), rồi tiếp tục như trên. Lưu ý rằng VPN cũng có thể bị chặn.
+- Nếu không, hãy đưa địa chỉ IP của bạn vào danh sách trắng bằng cách chỉnh sửa trực tiếp các tập tin. Tạo một tập tin chữ ký tùy chỉnh mới trong thư mục "signatures" chứa một dòng như `203.0.113.45/32 Whitelist` (sử dụng địa chỉ IP của riêng bạn; đối với IPv6, sử dụng `/128`), và trích dẫn nó trong chỉ thị `ipv4` (hoặc `ipv6`) của danh mục `components` trong tập tin cấu hình của bạn (xem phần 6.3.2).
+
+__Tôi bị khóa khỏi front-end vì quá nhiều lần đăng nhập thất bại__ ("Số lần đăng nhập tối đa đã vượt quá"). Sau `frontend➡max_login_attempts` lần đăng nhập thất bại (mặc định = 5), CIDRAM từ chối các lần đăng nhập tiếp theo từ địa chỉ IP đó trong ít nhất một ngày (lâu hơn nếu bạn đặt `max_login_attempts` cao hơn mặc định).
+- Bạn có thể chờ, hoặc đăng nhập từ một địa chỉ IP khác.
+- Nếu không, hãy xóa bộ nhớ đệm. Nếu bạn đang sử dụng bộ nhớ đệm tập tin phẳng (mặc định khi không có bộ nhớ đệm nào khác được sử dụng), hãy xóa tập tin `cache.dat` khỏi vault của bạn. Thao tác này cũng hủy các dữ liệu được lưu trong bộ nhớ đệm khác (ví dụ, số liệu thống kê và giám sát IP), điều này không ảnh hưởng đến chức năng. Nếu bạn đang sử dụng APCu, Memcached, Redis hoặc PDO, hãy xóa các mục nhập bắt đầu bằng giá trị `supplementary_cache_options➡prefix` của bạn (mặc định = `CIDRAM_`) khỏi bộ nhớ đệm có liên quan, hoặc xóa sạch bộ nhớ đệm đó, tùy theo thiết lập của bạn.
+
+__Tôi đã quên mật khẩu front-end của mình.__ Các tài khoản front-end được lưu trữ trong tập tin cấu hình của bạn, dưới dạng các mục nhập được đặt tên `user.` theo sau là tên người dùng, mỗi mục chứa một hàm băm mật khẩu và một giá trị quyền (`1` có nghĩa là quyền truy cập hoàn toàn). Để thay thế mật khẩu, hãy tạo một hàm băm mới (ví dụ, sử dụng lệnh dưới đây), và thay thế giá trị `password` trong mục nhập bằng kết quả. Hãy thay đổi nó thành một mật khẩu chỉ có bạn biết càng sớm càng tốt, và đừng để mật khẩu mặc định tồn tại.
+
+```
+php -r 'echo password_hash("your-new-password", PASSWORD_DEFAULT), "\n";'
+```
+
+__Tập tin cấu hình của tôi bị thiếu, bị hỏng hoặc đã bị xóa sạch (ví dụ, bởi một bản cập nhật).__
+- CIDRAM tiếp tục hoạt động bằng cách sử dụng các giá trị mặc định từ `defaults.yml`, nhưng các tùy chỉnh của bạn sẽ không được áp dụng, và không ai có thể đăng nhập vào front-end: vì lý do bảo mật, đăng nhập `admin`/`password` mặc định không được bao gồm trong `defaults.yml`.
+- Nếu bạn có bản sao lưu (ví dụ, một bản được xuất từ trang "Sao lưu"), hãy khôi phục nó. Nếu không, hãy tạo một tập tin `config.yml` mới trong vault chỉ chứa một mục nhập tài khoản, như sau (thay thế hàm băm bằng của riêng bạn), rồi đăng nhập và định cấu hình lại khi cần:
+
+```YAML
+user.admin:
+ password: "$2y$10$..."
+ permissions: 1
+```
+
+- Nếu bản thân `defaults.yml` bị thiếu hoặc không thể đọc được, CIDRAM ngừng hoạt động hoàn toàn, hiển thị "[CIDRAM] Can't read the defaults file! Can't continue until this is resolved." Hãy khôi phục `defaults.yml` từ một bản sao mới của cùng phiên bản của gói.
+- Để tránh tình huống này, hãy xuất một bản sao lưu cấu hình của bạn trước khi cập nhật hoặc thực hiện các thay đổi lớn.
+
+__Kiểm tra từ dòng lệnh.__ Nếu bạn không thể sử dụng front-end, bạn vẫn có thể kiểm tra xem một địa chỉ IP có bị chặn hay không bằng cách sử dụng chế độ CLI. Tạo một kịch bản chứa nội dung sau, chạy nó từ terminal của bạn (ví dụ, `php /path/to/script.php`), và nhập `test` theo sau là địa chỉ IP (chế độ CLI không thể được truy cập qua máy chủ web).
+
+```PHP
+<?php
+require_once '/path/to/the/vault/directory/loader.php';
+(new \CIDRAM\CIDRAM\FrontEnd())->cli();
+```
+
+__Như một biện pháp cuối cùng,__ bạn có thể tạm thời xóa hoặc vô hiệu hóa điểm vào bảo vệ của bạn (ví dụ, mục `auto_prepend_file`, hoặc mã gọi phương thức "protect") để ngăn CIDRAM chặn bất cứ thứ gì trong khi bạn khắc phục vấn đề. Trang web của bạn sẽ không được bảo vệ cho đến khi bạn khôi phục nó.
+
+Nếu tình huống của bạn không được đề cập ở đây, hoặc nếu bạn cần làm rõ thêm, vui lòng tạo một issue mới tại [trang issues](https://github.com/CIDRAM/CIDRAM/issues).
 
 #### <a name="MINIMUM_PHP_VERSION_V3"></a>Tôi muốn sử dụng CIDRAM v2~v4 với phiên bản PHP cũ hơn 7.2; Bạn có thể giúp?
 
@@ -1837,7 +2112,7 @@ Vâng. Đóng góp cho dự án rất được hoan nghênh. Vui lòng xem "CONT
 
 #### <a name="CRON_TO_UPDATE_AUTOMATICALLY"></a>Tôi có thể sử dụng cron để cập nhật tự động không?
 
-Vâng. API được tích hợp trong front-end để tương tác với trang cập nhật thông qua các kịch bản bên ngoài. Một kịch bản riêng biệt, "[Cronable](https://github.com/Maikuolan/Cronable)", là có sẵn, và có thể được sử dụng bởi cron manager hay cron scheduler để tự động cập nhật gói này và gói hỗ trợ khác (kịch bản này cung cấp tài liệu riêng của nó).
+Vâng. API được tích hợp trong front-end để tương tác với trang cập nhật thông qua các kịch bản bên ngoài. Một kịch bản riêng biệt, "[Cronable](https://github.com/Maikuolan/Cronable)", là có sẵn, và có thể được sử dụng bởi cron manager hay cron scheduler để tự động cập nhật gói này và các gói được hỗ trợ khác (kịch bản này cung cấp tài liệu riêng của nó).
 
 #### <a name="WHAT_ARE_INFRACTIONS"></a>"Vi phạm" là gì?
 
@@ -1851,7 +2126,7 @@ Vâng. Điều này có thể đạt được bằng cách tạo một quy tắc
 
 ![Quy tắc phụ trợ để chặn tên máy chủ](https://raw.githubusercontent.com/CIDRAM/Docs/master/assets/auxrule_block_hostname.png)
 
-#### <a name="WHAT_CAN_I_USE_FOR_DEFAULT_DNS"></a>Những gì tôi có thể sử dụng cho "default_dns"?
+#### <a name="WHAT_CAN_I_USE_FOR_DEFAULT_DNS"></a>Tôi có thể sử dụng gì cho "default_dns"?
 
 Nói chung, IP của bất kỳ máy chủ DNS đáng tin cậy nào sẽ đủ. Nếu bạn đang tìm kiếm đề xuất, [public-dns.info](https://public-dns.info/) và [OpenNIC](https://servers.opennic.org/) cung cấp danh sách rộng rãi các máy chủ DNS công cộng đã biết. Ngoài ra, xem bảng dưới đây:
 
@@ -1874,7 +2149,7 @@ IP | Nhà điều hành
 `89.233.43.71`<br />`91.239.100.100`<br />`2001:67c:28a4::`<br />`2a01:3a0:53:53::` | [UncensoredDNS](https://blog.uncensoreddns.org/)
 `208.76.50.50`<br />`208.76.51.51` | [SmartViper](https://www.markosweb.com/free-dns/)
 
-*Chú thích: Tôi không cung cấp quả quyết hoặc đảm bảo về các chính sách bảo mật, tính bảo mật, hiệu quả, và độ tin cậy của bất kỳ dịch vụ DNS nào, được liệt kê hay cách khác. Xin vui lòng làm nghiên cứu của riêng bạn khi đưa ra quyết định về họ.*
+*Chú thích: Tôi không đưa ra tuyên bố hoặc đảm bảo về các chính sách bảo mật, tính bảo mật, hiệu quả, và độ tin cậy của bất kỳ dịch vụ DNS nào, được liệt kê hay cách khác. Xin vui lòng làm nghiên cứu của riêng bạn khi đưa ra quyết định về họ.*
 
 #### <a name="PROTECT_OTHER_THINGS"></a>Tôi có thể sử dụng CIDRAM để bảo vệ những thứ khác ngoài trang web (v.d., máy chủ email, FTP, SSH, IRC, vv)?
 
@@ -1896,7 +2171,7 @@ Thứ nhất, CIDRAM là một gói PHP, và do đó hoạt động ở máy nơ
 
 #### <a name="CHANGE_COMPONENT_SORT_ORDER"></a>Khi tôi kích hoạt hoặc hủy kích hoạt các mô-đun hay các tập tin chữ ký thông qua trang cập nhật, nó sắp xếp chúng theo thứ tự chữ và số trong cấu hình. Tôi có thể thay đổi cách họ được sắp xếp không?
 
-Vâng. Nếu bạn cần buộc một số tập tin thực thi theo thứ tự cụ thể, bạn có thể thêm một số dữ liệu tùy ý trước tên của chúng trong chỉ thị cấu hình nơi chúng được liệt kê, được phân tách bằng dấu hai chấm. Khi trang cập nhật sau đó sắp xếp lại các tập tin, dữ liệu tùy ý được thêm này sẽ ảnh hưởng đến thứ tự sắp xếp, gây ra chúng do đó để thực hiện theo thứ tự mà bạn muốn, mà không cần phải đổi tên bất kỳ người nào trong số họ.
+Vâng. Nếu bạn cần buộc một số tập tin thực thi theo thứ tự cụ thể, bạn có thể thêm một số dữ liệu tùy ý trước tên của chúng trong chỉ thị cấu hình nơi chúng được liệt kê, được phân tách bằng dấu hai chấm. Khi trang cập nhật sau đó sắp xếp lại các tập tin, dữ liệu tùy ý được thêm này sẽ ảnh hưởng đến thứ tự sắp xếp, do đó khiến chúng thực hiện theo thứ tự mà bạn muốn, mà không cần phải đổi tên bất kỳ tập tin nào trong số chúng.
 
 Ví dụ, giả sử một chỉ thị cấu hình với các tập tin được liệt kê như sau:
 
@@ -1944,7 +2219,7 @@ CIDRAM cung cấp tùy chọn để sử dụng PDO cho mục đích bộ nhớ 
 
 Khi kết nối cơ sở dữ liệu thành công, nhưng bảng cần thiết không tồn tại, nó sẽ cố gắng tạo nó tự động. Tuy nhiên, hành vi này đã không được thử nghiệm rộng rãi và thành công không thể được đảm bảo.
 
-Tất nhiên, điều này chỉ áp dụng nếu bạn thực sự muốn CIDRAM sử dụng PDO. Nếu bạn đủ hạnh phúc cho CIDRAM để sử dụng bộ đệm ẩn phẳng (theo cấu hình mặc định của nó) hoặc bất kỳ tùy chọn bộ nhớ cache nào khác được cung cấp, bạn sẽ không cần phải lo lắng về việc thiết lập cơ sở dữ liệu, bảng, vv.
+Tất nhiên, điều này chỉ áp dụng nếu bạn thực sự muốn CIDRAM sử dụng PDO. Nếu bạn hài lòng để CIDRAM sử dụng bộ nhớ đệm tập tin phẳng (theo cấu hình mặc định của nó) hoặc bất kỳ tùy chọn bộ nhớ cache nào khác được cung cấp, bạn sẽ không cần phải lo lắng về việc thiết lập cơ sở dữ liệu, bảng, vv.
 
 Cấu trúc được mô tả dưới đây sử dụng "cidram" làm tên cơ sở dữ liệu của nó, nhưng bạn có thể sử dụng bất kỳ tên nào bạn muốn cho cơ sở dữ liệu của mình, miễn là cùng tên đó được sao chép trong cấu hình DSN của bạn.
 
@@ -2074,7 +2349,7 @@ Tùy thuộc vào trình điều khiển cơ sở dữ liệu nào được sử
                    └Máy chủ để kết nối với để tìm cơ sở dữ liệu.
 ```
 
-Nếu bạn không chắc chắn về việc sử dụng cái gì cho một phần cụ thể trong DSN của mình, hãy thử xem trước tiên xem nó có hoạt động như cũ không mà không thay đổi gì.
+Nếu bạn không chắc chắn về việc sử dụng cái gì cho một phần cụ thể trong DSN của mình, hãy thử trước tiên xem nó có hoạt động như hiện tại không mà không thay đổi gì.
 
 Lưu ý rằng `pdo_username` và `pdo_password` phải giống với tên người dùng và mật khẩu bạn đã chọn cho cơ sở dữ liệu của mình.
 
@@ -2103,23 +2378,23 @@ Một yêu cầu được __đánh dấu để sử dụng__ với CAPTCHA khi c
 
 Phần tài liệu này nhằm mô tả các cân nhắc pháp lý có thể có về việc sử dụng và thực hiện của gói, và cung cấp một số thông tin liên quan cơ bản. Điều này có thể quan trọng đối với một số người dùng như một phương tiện để đảm bảo tuân thủ mọi yêu cầu pháp lý có thể tồn tại ở các quốc gia mà họ hoạt động, và một số người dùng có thể cần phải điều chỉnh chính sách trang web của họ theo thông tin này.
 
-Đầu tiên và quan trọng nhất, xin vui lòng nhận ra rằng tôi (tác giả gói) không phải là luật sư, cũng không phải là một chuyên gia pháp lý đủ điều kiện. Do đó, tôi không đủ tư cách pháp lý để cung cấp tư vấn pháp lý. Ngoài ra, trong một số trường hợp, yêu cầu pháp lý chính xác có thể khác nhau giữa các quốc gia và khu vực pháp lý khác nhau, và các yêu cầu pháp lý khác nhau đôi khi có thể xung đột (chẳng hạn như, ví dụ, trong trường hợp các quốc gia mà ủng hộ [quyền riêng tư](https://vi.wikipedia.org/wiki/Quy%E1%BB%81n_%C4%91%C6%B0%E1%BB%A3c_b%E1%BA%A3o_v%E1%BB%87_%C4%91%E1%BB%9Di_t%C6%B0) và quyền bị lãng quên, so với các quốc gia mà ủng hộ luật lưu giữ dữ liệu). Cũng xem xét việc truy cập vào gói không bị giới hạn ở các quốc gia hoặc khu vực pháp lý cụ thể, và do đó, cơ sở người dùng gói có khả năng đa dạng về mặt địa lý. Những điểm này được xem xét, tôi không ở trong một vị trí để tuyên bố những gì nó có nghĩa là để "tuân thủ về mặt pháp lý" cho tất cả người dùng, trong tất cả các liên quan. Tuy nhiên, tôi hy vọng rằng thông tin trong tài liệu này sẽ giúp bạn tự quyết định về những gì bạn phải làm để duy trì tuân thủ về mặt pháp lý trong bối cảnh của gói. Nếu bạn có bất kỳ nghi ngờ hoặc quan tâm nào về thông tin ở đây, hoặc nếu bạn cần thêm trợ giúp và tư vấn từ góc độ pháp lý, tôi khuyên bạn nên tham khảo ý kiến chuyên gia pháp lý đủ điều kiện.
+Đầu tiên và quan trọng nhất, xin vui lòng nhận ra rằng tôi (tác giả gói) không phải là luật sư, cũng không phải là một chuyên gia pháp lý đủ điều kiện. Do đó, tôi không đủ tư cách pháp lý để cung cấp tư vấn pháp lý. Ngoài ra, trong một số trường hợp, yêu cầu pháp lý chính xác có thể khác nhau giữa các quốc gia và khu vực pháp lý khác nhau, và các yêu cầu pháp lý khác nhau đôi khi có thể xung đột (chẳng hạn như, ví dụ, trong trường hợp các quốc gia ủng hộ [quyền riêng tư](https://vi.wikipedia.org/wiki/Quy%E1%BB%81n_%C4%91%C6%B0%E1%BB%A3c_b%E1%BA%A3o_v%E1%BB%87_%C4%91%E1%BB%9Di_t%C6%B0) và quyền bị lãng quên, so với các quốc gia ủng hộ luật lưu giữ dữ liệu). Cũng xem xét việc truy cập vào gói không bị giới hạn ở các quốc gia hoặc khu vực pháp lý cụ thể, và do đó, cơ sở người dùng gói có khả năng đa dạng về mặt địa lý. Với những điểm này trong tâm trí, tôi không ở trong một vị trí để tuyên bố những gì nó có nghĩa là để "tuân thủ về mặt pháp lý" cho tất cả người dùng, trong tất cả các liên quan. Tuy nhiên, tôi hy vọng rằng thông tin trong tài liệu này sẽ giúp bạn tự quyết định về những gì bạn phải làm để duy trì tuân thủ về mặt pháp lý trong bối cảnh của gói. Nếu bạn có bất kỳ nghi ngờ hoặc quan tâm nào về thông tin ở đây, hoặc nếu bạn cần thêm trợ giúp và tư vấn từ góc độ pháp lý, tôi khuyên bạn nên tham khảo ý kiến chuyên gia pháp lý đủ điều kiện.
 
 #### 9.1 TRÁCH NHIỆM PHÁP LÝ
 
-Theo như đã nêu trong giấy phép gói, gói được cung cấp mà không có bất kỳ bảo hành nào. Điều này bao gồm (nhưng không giới hạn) tất cả phạm vi trách nhiệm pháp lý. Gói phần mềm được cung cấp cho bạn để thuận tiện cho bạn, với hy vọng rằng nó sẽ hữu ích, và rằng nó sẽ cung cấp một số lợi ích cho bạn. Tuy nhiên, việc sử dụng hoặc triển khai gói, là lựa chọn của riêng bạn. Bạn không bị buộc phải sử dụng hoặc triển khai gói, nhưng khi bạn làm như vậy, bạn chịu trách nhiệm về quyết định đó. Tôi và những người đóng góp gói khác, không chịu trách nhiệm pháp lý về hậu quả của các quyết định mà bạn đưa ra, bất kể trực tiếp, gián tiếp, ngụ ý, hay nói cách khác.
+Theo như đã nêu trong giấy phép gói, gói được cung cấp mà không có bất kỳ bảo hành nào. Điều này bao gồm (nhưng không giới hạn) tất cả phạm vi trách nhiệm pháp lý. Gói phần mềm được cung cấp cho bạn để thuận tiện cho bạn, với hy vọng rằng nó sẽ hữu ích, và rằng nó sẽ cung cấp một số lợi ích cho bạn. Tuy nhiên, việc sử dụng hoặc triển khai gói là lựa chọn của riêng bạn. Bạn không bị buộc phải sử dụng hoặc triển khai gói, nhưng khi bạn làm như vậy, bạn chịu trách nhiệm về quyết định đó. Tôi và những người đóng góp gói khác không chịu trách nhiệm pháp lý về hậu quả của các quyết định mà bạn đưa ra, bất kể trực tiếp, gián tiếp, ngụ ý, hay nói cách khác.
 
 #### 9.2 BÊN THỨ BA
 
 Tùy thuộc vào cấu hình và triển khai chính xác của nó, gói có thể giao tiếp và chia sẻ thông tin với bên thứ ba trong một số trường hợp. Thông tin này có thể được định nghĩa là "[thông tin nhận dạng cá nhân](https://www.pcworld.com.vn/articles/cong-nghe/an-ninh-mang/2016/05/1248000/thong-tin-ca-nhan-tai-san-rieng-cung-la-tien/)" (PII) trong một số ngữ cảnh, bởi một số khu vực pháp lý.
 
-Thông tin này có thể được các bên thứ ba này sử dụng như thế nào, là tuân theo của chính sách của các bên thứ ba, và nằm ngoài phạm vi của tài liệu này. Tuy nhiên, trong tất cả các trường hợp như vậy, việc chia sẻ thông tin với các bên thứ ba này có thể bị vô hiệu hóa. Trong tất cả các trường hợp như vậy, nếu bạn chọn kích hoạt nó, bạn có trách nhiệm nghiên cứu bất kỳ mối lo ngại nào về sự riêng tư, bảo mật, và việc sử dụng PII của các bên thứ ba này. Nếu có bất kỳ nghi ngờ nào, hoặc nếu bạn không hài lòng với hành vi của các bên thứ ba liên quan đến PII, tốt nhất là nên vô hiệu hóa tất cả việc chia sẻ thông tin với các bên thứ ba này.
+Cách thông tin này có thể được các bên thứ ba này sử dụng là tuân theo chính sách của chính các bên thứ ba, và nằm ngoài phạm vi của tài liệu này. Tuy nhiên, trong tất cả các trường hợp như vậy, việc chia sẻ thông tin với các bên thứ ba này có thể bị vô hiệu hóa. Trong tất cả các trường hợp như vậy, nếu bạn chọn kích hoạt nó, bạn có trách nhiệm nghiên cứu bất kỳ mối lo ngại nào về sự riêng tư, bảo mật, và việc sử dụng PII của các bên thứ ba này. Nếu có bất kỳ nghi ngờ nào, hoặc nếu bạn không hài lòng với hành vi của các bên thứ ba liên quan đến PII, tốt nhất là nên vô hiệu hóa tất cả việc chia sẻ thông tin với các bên thứ ba này.
 
 Với mục đích minh bạch, loại thông tin được chia sẻ, và với ai, được mô tả dưới đây.
 
 ##### 9.2.0 TRA CỨU TÊN MÁY CHỦ
 
-Nếu bạn sử dụng bất kỳ tính năng hay mô-đun nào để làm việc với tên máy chủ (chẳng hạn như "mô-đun cho chặn các host xấu", "tor project exit nodes block module", hay "xác minh máy tìm kiếm", ví dụ), CIDRAM cần để có thể có được tên máy chủ của các yêu cầu gửi đến bằng cách nào đó. Thông thường, nó thực hiện điều này bằng cách yêu cầu tên máy chủ của địa chỉ IP của các yêu cầu gửi đến từ một máy chủ DNS, hoặc bằng cách yêu cầu thông tin thông qua chức năng được cung cấp bởi hệ thống nơi CIDRAM được cài đặt (điều này thường được gọi là "tra cứu tên máy chủ"). Các máy chủ DNS được xác định theo mặc định thuộc về dịch vụ [Google DNS](https://dns.google.com/) (nhưng điều này có thể dễ dàng thay đổi thông qua cấu hình). Các dịch vụ chính xác được truyền thông phụ thuộc vào cách bạn định cấu hình gói (nó có thể được cấu hình dễ dàng). Trong trường hợp sử dụng chức năng được cung cấp bởi hệ thống nơi CIDRAM được cài đặt, bạn sẽ cần phải liên hệ với quản trị viên hệ thống của bạn để xác định các tuyến đường để sử dụng cho tra cứu tên máy chủ. Tra cứu tên máy chủ có thể được ngăn chặn trong CIDRAM bằng cách tránh các mô-đun bị ảnh hưởng hay bằng cách sửa đổi cấu hình gói để phù hợp với nhu cầu của bạn.
+Nếu bạn sử dụng bất kỳ tính năng hay mô-đun nào để làm việc với tên máy chủ (chẳng hạn như "mô-đun cho chặn các host xấu", "tor project exit nodes block module", hay "xác minh máy tìm kiếm", ví dụ), CIDRAM cần có thể có được tên máy chủ của các yêu cầu gửi đến bằng cách nào đó. Thông thường, nó thực hiện điều này bằng cách yêu cầu tên máy chủ của địa chỉ IP của các yêu cầu gửi đến từ một máy chủ DNS, hoặc bằng cách yêu cầu thông tin thông qua chức năng được cung cấp bởi hệ thống nơi CIDRAM được cài đặt (điều này thường được gọi là "tra cứu tên máy chủ"). Các máy chủ DNS được xác định theo mặc định thuộc về dịch vụ [Google DNS](https://dns.google.com/) (nhưng điều này có thể dễ dàng thay đổi thông qua cấu hình). Các dịch vụ chính xác tham gia vào việc liên lạc phụ thuộc vào cách bạn định cấu hình gói (nó có thể được cấu hình dễ dàng). Trong trường hợp sử dụng chức năng được cung cấp bởi hệ thống nơi CIDRAM được cài đặt, bạn sẽ cần phải liên hệ với quản trị viên hệ thống của bạn để xác định các tuyến đường để sử dụng cho tra cứu tên máy chủ. Tra cứu tên máy chủ có thể được vô hiệu hóa trong CIDRAM bằng cách tránh các mô-đun bị ảnh hưởng hay bằng cách sửa đổi cấu hình gói để phù hợp với nhu cầu của bạn.
 
 *Chỉ thị cấu hình có liên quan:*
 - `general` -> `allow_gethostbyaddr_lookup`
@@ -2144,25 +2419,25 @@ CIDRAM hỗ trợ CAPTCHA. Chúng yêu cầu các khóa API để hoạt động
 
 ##### 9.2.3 STOP FORUM SPAM
 
-[Stop Forum Spam](https://www.stopforumspam.com/) là một dịch vụ tuyệt vời, miễn phí có sẵn có thể giúp bảo vệ diễn đàn, blog và trang web từ chương trình thư rác. Nó thực hiện điều này bằng cách cung cấp một cơ sở dữ liệu của chương trình và những người gửi thư rác đã biết, và một API có thể được tận dụng để kiểm tra xem địa chỉ IP, tên người dùng hay địa chỉ email có được liệt kê trên cơ sở dữ liệu của nó hay không.
+[Stop Forum Spam](https://www.stopforumspam.com/) là một dịch vụ tuyệt vời, miễn phí có sẵn có thể giúp bảo vệ diễn đàn, blog và trang web khỏi chương trình thư rác. Nó thực hiện điều này bằng cách cung cấp một cơ sở dữ liệu của chương trình và những người gửi thư rác đã biết, và một API có thể được tận dụng để kiểm tra xem địa chỉ IP, tên người dùng hay địa chỉ email có được liệt kê trên cơ sở dữ liệu của nó hay không.
 
-CIDRAM cung cấp một mô-đun tùy chọn tận dụng API này để kiểm tra xem địa chỉ IP của các yêu cầu gửi đến thuộc về một chương trình và những người gửi thư rác bị nghi ngờ hay không. Khi mô-đun được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ theo hợp với cấu hình và mục đích dự kiến của mô-đun.
+CIDRAM cung cấp một mô-đun tùy chọn tận dụng API này để kiểm tra xem địa chỉ IP của các yêu cầu gửi đến thuộc về một chương trình và những người gửi thư rác bị nghi ngờ hay không. Khi mô-đun được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
 
 ##### 9.2.4 ABUSEIPDB
 
-CIDRAM cung cấp các mô-đun tùy chọn để chặn các địa chỉ IP lạm dụng bằng cách sử dụng API của [AbuseIPDB](https://www.abuseipdb.com/) và API của [IP-API](https://ip-api.com/). Khi một trong số chúng được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ theo hợp với cấu hình và mục đích dự kiến của mô-đun.
+CIDRAM cung cấp các mô-đun tùy chọn để chặn các địa chỉ IP lạm dụng bằng cách sử dụng API của [AbuseIPDB](https://www.abuseipdb.com/) và API của [IP-API](https://ip-api.com/). Khi một trong số chúng được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
 
 ##### 9.2.5 BGPVIEW, IP-API
 
-CIDRAM cung cấp một mô-đun tùy chọn để thực hiện tra cứu ASN và mã quốc gia bằng API của [BGPView](https://bgpview.io/) API. Các tra cứu này cung cấp khả năng chặn hoặc danh sách trắng yêu cầu trên cơ sở ASN hoặc quốc gia xuất xứ của họ. Khi mô-đun được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ theo hợp với cấu hình và mục đích dự kiến của mô-đun.
+CIDRAM cung cấp một mô-đun tùy chọn để thực hiện tra cứu ASN và mã quốc gia bằng API của [BGPView](https://bgpview.io/). Các tra cứu này cung cấp khả năng chặn hoặc danh sách trắng yêu cầu trên cơ sở ASN hoặc quốc gia xuất xứ của họ. Khi mô-đun được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
 
 ##### 9.2.6 PROJECT HONEYPOT
 
-CIDRAM cung cấp một mô-đun tùy chọn để chặn các địa chỉ IP lạm dụng bằng cách sử dụng API của [Project Honeypot](https://www.projecthoneypot.org/). Khi mô-đun được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ theo hợp với cấu hình và mục đích dự kiến của mô-đun.
+CIDRAM cung cấp một mô-đun tùy chọn để chặn các địa chỉ IP lạm dụng bằng cách sử dụng API của [Project Honeypot](https://www.projecthoneypot.org/). Khi mô-đun được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
 
 #### 9.3 NHẬT KÝ
 
-Nhật ký là một phần quan trọng của CIDRAM vì một số lý do. có thể khó để chẩn đoán và giải quyết các kết quả sai tích cực khi các sự kiện chặn khiến chúng không được ghi lại. Khi các sự kiện chặn không được ghi lại, có thể khó để xác định chính xác CIDRAM hoạt động tốt như thế nào trong bất kỳ ngữ cảnh cụ thể nào, và có thể khó để xác định nơi bất cập của nó, và những thay đổi nào có thể cần thiết đối với cấu hình hay chữ ký của nó, để nó có thể tiếp tục hoạt động như dự định. Bất kể, nhật ký có thể không được mong muốn cho tất cả người dùng, và vẫn hoàn toàn tùy chọn. Trong CIDRAM, ghi nhật ký bị vô hiệu hóa theo mặc định. Để kích hoạt nó, CIDRAM phải được cấu hình cho phù hợp.
+Nhật ký là một phần quan trọng của CIDRAM vì một số lý do. Có thể khó để chẩn đoán và giải quyết các kết quả sai tích cực khi các sự kiện chặn gây ra chúng không được ghi lại. Khi các sự kiện chặn không được ghi lại, có thể khó để xác định chính xác CIDRAM hoạt động tốt như thế nào trong bất kỳ ngữ cảnh cụ thể nào, và có thể khó để xác định nơi bất cập của nó, và những thay đổi nào có thể cần thiết đối với cấu hình hay chữ ký của nó, để nó có thể tiếp tục hoạt động như dự định. Bất kể, nhật ký có thể không được mong muốn cho tất cả người dùng, và vẫn hoàn toàn tùy chọn. Trong CIDRAM, ghi nhật ký bị vô hiệu hóa theo mặc định. Để kích hoạt nó, CIDRAM phải được cấu hình cho phù hợp.
 
 Ngoài ra, việc nhật ký có được cho phép hợp pháp hay không, và trong phạm vi được cho phép hợp pháp (ví dụ, các loại thông tin có thể được nhật ký, bao lâu, và trong hoàn cảnh gì), có thể thay đổi, tùy thuộc vào thẩm quyền pháp lý và trong bối cảnh CIDRAM được triển khai (ví dụ, nếu bạn đang hoạt động như một cá nhân, như một thực thể công ty, và nếu trên cơ sở thương mại hay phi thương mại). Do đó, nó có thể hữu ích cho bạn để đọc kỹ phần này.
 
@@ -2171,11 +2446,11 @@ Có nhiều kiểu ghi nhật ký mà CIDRAM có thể thực hiện. Các loạ
 ##### 9.3.0 SỰ KIỆN CHẶN
 
 Loại nhật ký chính mà CIDRAM có thể thực hiện liên quan đến "sự kiện chặn". Loại nhật ký này liên quan đến khi CIDRAM chặn một yêu cầu, và có thể được cung cấp theo ba định dạng khác nhau:
-- Tập tin nhật ký mà có thể được đọc bởi con người.
+- Tập tin nhật ký có thể được đọc bởi con người.
 - Tập tin nhật ký trong kiểu Apache.
 - Tập tin nhật ký được tuần tự hóa.
 
-Sự kiện chặn, được ghi vào tập tin nhật ký mà có thể được đọc bởi con người, thường trông giống như sau (ví dụ):
+Sự kiện chặn, được ghi vào tập tin nhật ký có thể được đọc bởi con người, thường trông giống như sau (ví dụ):
 
 ```
 ID: 1234
@@ -2197,7 +2472,7 @@ Cùng một sự kiện chặn, được ghi vào tập tin nhật ký trong ki�
 x.x.x.x - - [Day, dd Mon 20xx hh:ii:ss +0000] "GET /index.php HTTP/1.1" 200 xxxx "-" "Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.181 Safari/537.36"
 ```
 
-Sự kiện chặn đã nhật ký thường bao gồm thông tin sau:
+Sự kiện chặn được ghi lại thường bao gồm thông tin sau:
 - Một số ID tham chiếu đến sự kiện chặn.
 - Phiên bản CIDRAM hiện đang được sử dụng.
 - Ngày và giờ xảy ra sự kiện chặn.
@@ -2232,9 +2507,9 @@ Mục nhập nhật ký CAPTCHA chứa địa chỉ IP của người dùng đan
 
 ##### 9.3.2 NHẬT KÝ FRONT-END
 
-Loại nhật ký này liên quan đến cố gắng đăng nhập, và chỉ xảy ra khi người dùng cố gắng đăng nhập vào front-end (giả sử truy cập front-end được kích hoạt).
+Loại nhật ký này liên quan đến các cố gắng đăng nhập, và chỉ xảy ra khi người dùng cố gắng đăng nhập vào front-end (giả sử truy cập front-end được kích hoạt).
 
-Mục nhập nhật ký front-end chứa địa chỉ IP của người dùng đang cố gắng đăng nhập, ngày và giờ xảy ra điều này, và kết quả của cố gắng này (đăng nhập thành công, hoặc thành công không thành công). Mục nhập nhật ký front-end thường trông giống như thế này (làm ví dụ):
+Mục nhập nhật ký front-end chứa địa chỉ IP của người dùng đang cố gắng đăng nhập, ngày và giờ xảy ra điều này, và kết quả của cố gắng này (đăng nhập thành công, hoặc đăng nhập không thành công). Mục nhập nhật ký front-end thường trông giống như thế này (ví dụ):
 
 ```
 x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Đã đăng nhập.
@@ -2247,9 +2522,9 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Đã đăng nhập.
 
 Bạn có thể muốn thanh lọc nhật ký sau một khoảng thời gian, hoặc có thể được yêu cầu làm như vậy theo luật pháp (khoảng thời gian được phép giữ nhật ký hợp pháp có thể bị giới hạn bởi luật pháp). Bạn có thể đạt được điều này bằng cách đưa dấu ngày/giờ vào tên tập tin nhật ký của bạn theo quy định của cấu hình gói của bạn (ví dụ, `{yyyy}-{mm}-{dd}.log`), và sau đó kích hoạt xoay vòng nhật ký (xoay vòng nhật ký cho phép bạn thực hiện một số hành động trên tập tin nhật ký khi vượt quá giới hạn được chỉ định).
 
-Ví dụ: Nếu tôi được yêu cầu xóa nhật ký sau 30 ngày theo pháp luật, tôi có thể chỉ định `{dd}.log` trong tên của tập tin nhật ký của tôi (`{dd}` đại diện cho ngày), đặt giá trị của `log_rotation_limit` để 30, và đặt giá trị của `log_rotation_action` để `Delete`.
+Ví dụ: Nếu tôi được yêu cầu xóa nhật ký sau 30 ngày theo pháp luật, tôi có thể chỉ định `{dd}.log` trong tên của tập tin nhật ký của tôi (`{dd}` đại diện cho ngày), đặt giá trị của `log_rotation_limit` thành 30, và đặt giá trị của `log_rotation_action` thành `Delete`.
 
-Ngược lại, nếu bạn được yêu cầu giữ lại nhật ký trong một khoảng thời gian dài, bạn có thể cân nhắc không sử dụng xoay vòng nhật ký, hoặc bạn có thể đặt giá trị của `log_rotation_action` để `Archive`, để nén tập tin nhật ký, do đó làm giảm tổng dung lượng đĩa mà họ chiếm.
+Ngược lại, nếu bạn được yêu cầu giữ lại nhật ký trong một khoảng thời gian dài, bạn có thể cân nhắc không sử dụng xoay vòng nhật ký, hoặc bạn có thể đặt giá trị của `log_rotation_action` thành `Archive`, để nén tập tin nhật ký, do đó làm giảm tổng dung lượng đĩa mà họ chiếm.
 
 *Chỉ thị cấu hình có liên quan:*
 - `logging` -> `log_rotation_action`
@@ -2257,18 +2532,18 @@ Ngược lại, nếu bạn được yêu cầu giữ lại nhật ký trong m�
 
 ##### 9.3.4 CẮT NGẮN NHẬT KÝ
 
-Cũng có thể cắt ngắn các tập tin nhật ký riêng lẻ khi chúng vượt quá một kích thước nhất định, nếu đây bạn có thể cần hay muốn làm.
+Cũng có thể cắt ngắn các tập tin nhật ký riêng lẻ khi chúng vượt quá một kích thước nhất định, nếu bạn cần hoặc muốn làm điều này.
 
 *Chỉ thị cấu hình có liên quan:*
 - `logging` -> `truncate`
 
 ##### 9.3.5 PSEUDONYMISATION ĐỊA CHỈ IP
 
-Thứ nhất, nếu bạn không quen thuộc với thuật ngữ này, "pseudonymisation" đề cập đến việc xử lý dữ liệu cá nhân sao cho không thể xác định được dữ liệu cá nhân cho bất kỳ chủ đề dữ liệu cụ thể nào nữa trừ khi có thông tin bổ sung, và miễn là thông tin bổ sung đó được duy trì riêng biệt và phải chịu sự các biện pháp kỹ thuật và tổ chức để đảm bảo rằng dữ liệu cá nhân không thể được xác định cho bất kỳ người tự nhiên nào.
+Thứ nhất, nếu bạn không quen thuộc với thuật ngữ này, "pseudonymisation" đề cập đến việc xử lý dữ liệu cá nhân sao cho không thể xác định được dữ liệu cá nhân cho bất kỳ chủ đề dữ liệu cụ thể nào nữa trừ khi có thông tin bổ sung, và miễn là thông tin bổ sung đó được duy trì riêng biệt và phải chịu các biện pháp kỹ thuật và tổ chức để đảm bảo rằng dữ liệu cá nhân không thể được xác định cho bất kỳ người tự nhiên nào.
 
 Trong một số trường hợp, bạn có thể được yêu cầu về mặt pháp lý để sử dụng "anonymisation" hoặc "pseudonymisation" cho bất kỳ PII nào được thu thập, xử lý hoặc lưu trữ. Mặc dù khái niệm này đã tồn tại trong một thời gian khá lâu, GDPR/DSGVO đề cập đến, và đặc biệt khuyến khích "pseudonymisation".
 
-CIDRAM có thể sử dụng "pseudonymisation" cho các địa chỉ IP khi nhật ký chúng vào bản ghi, nếu đây bạn có thể cần hay muốn làm. Khi CIDRAM sử dụng "pseudonymisation" cho các địa chỉ IP, khi nhật ký chúng vào bản ghi, octet cuối cùng của địa chỉ IPv4, và mọi thứ sau phần thứ hai của địa chỉ IPv6 được đại diện bởi một "x" (hiệu quả làm tròn địa chỉ IPv4 đến địa chỉ đầu tiên của mạng con thứ 24 mà chúng đưa vào, và địa chỉ IPv6 đến địa chỉ đầu tiên của mạng con thứ 32 mà chúng đưa vào).
+CIDRAM có thể sử dụng "pseudonymisation" cho các địa chỉ IP khi nhật ký chúng vào bản ghi, nếu bạn cần hoặc muốn làm điều này. Khi CIDRAM sử dụng "pseudonymisation" cho các địa chỉ IP, khi nhật ký chúng vào bản ghi, octet cuối cùng của địa chỉ IPv4, và mọi thứ sau phần thứ hai của địa chỉ IPv6 được đại diện bởi một "x" (hiệu quả làm tròn địa chỉ IPv4 đến địa chỉ đầu tiên của mạng con thứ 24 mà chúng thuộc về, và địa chỉ IPv6 đến địa chỉ đầu tiên của mạng con thứ 32 mà chúng thuộc về).
 
 *Chú thích: Quá trình pseudonymisation địa chỉ IP của CIDRAM không ảnh hưởng đến tính năng giám sát IP của CIDRAM. Nếu đây là vấn đề với bạn, có thể tốt nhất là tắt giám sát IP hoàn toàn.*
 
@@ -2281,7 +2556,7 @@ Nếu bạn muốn tiến thêm một bước nữa bằng cách ngăn chặn c�
 
 ![fields](https://raw.githubusercontent.com/CIDRAM/Docs/master/assets/fields.png)
 
-*Chú thích: Không có lý do gì để bút danh các địa chỉ IP khi bỏ qua chúng hoàn toàn từ các nhật ký.*
+*Chú thích: Không có ích gì khi bút danh hóa địa chỉ IP nếu bỏ qua chúng hoàn toàn khỏi nhật ký.*
 
 *Chỉ thị cấu hình có liên quan:*
 - `general` -> `fields`
@@ -2295,7 +2570,7 @@ CIDRAM có thể tùy chọn theo dõi số liệu thống kê như tổng số 
 
 ##### 9.3.8 MÃ HÓA
 
-CIDRAM không mã hóa bộ nhớ cache của nó hoặc bất kỳ thông tin log nào. [Mã hóa](https://vi.wikipedia.org/wiki/M%C3%A3_h%C3%B3a) bộ nhớ cache và log có thể được giới thiệu trong tương lai, nhưng hiện tại không có bất kỳ kế hoạch cụ thể nào. Nếu bạn lo lắng về các bên thứ ba không được phép truy cập vào các phần của CIDRAM có thể chứa thông tin nhận dạng cá nhân hay thông tin nhạy cảm như bộ nhớ cache hoặc nhật ký của nó, tôi khuyên bạn không nên cài đặt CIDRAM tại vị trí có thể truy cập công khai (ví dụ, cài đặt CIDRAM bên ngoài thư mục `public_html` tiêu chuẩn hoặc tương đương chúng có sẵn cho hầu hết các máy chủ web tiêu chuẩn) và các quyền hạn chế thích hợp sẽ được thực thi cho thư mục nơi nó cư trú (đặc biệt, cho thư mục vault). Nếu điều đó không đủ để giải quyết mối quan ngại của bạn, hãy định cấu hình CIDRAM để các loại thông tin gây ra mối lo ngại của bạn sẽ không được thu thập hoặc nhật ký ở địa điểm đầu tiên (ví dụ, bằng cách tắt ghi nhật ký).
+CIDRAM không mã hóa bộ nhớ cache của nó hoặc bất kỳ thông tin log nào. [Mã hóa](https://vi.wikipedia.org/wiki/M%C3%A3_h%C3%B3a) bộ nhớ cache và log có thể được giới thiệu trong tương lai, nhưng hiện tại không có bất kỳ kế hoạch cụ thể nào. Nếu bạn lo lắng về các bên thứ ba không được phép truy cập vào các phần của CIDRAM có thể chứa thông tin nhận dạng cá nhân hay thông tin nhạy cảm như bộ nhớ cache hoặc nhật ký của nó, tôi khuyên bạn không nên cài đặt CIDRAM tại vị trí có thể truy cập công khai (ví dụ, cài đặt CIDRAM bên ngoài thư mục `public_html` tiêu chuẩn hoặc tương đương thường có sẵn cho hầu hết các máy chủ web tiêu chuẩn) và các quyền hạn chế thích hợp sẽ được thực thi cho thư mục nơi nó cư trú (đặc biệt, cho thư mục vault). Nếu điều đó không đủ để giải quyết mối quan ngại của bạn, hãy định cấu hình CIDRAM để các loại thông tin gây ra mối lo ngại của bạn sẽ không được thu thập hoặc ghi nhật ký ngay từ đầu (ví dụ, bằng cách tắt ghi nhật ký).
 
 #### 9.4 COOKIE
 
@@ -2311,11 +2586,11 @@ Trong cả hai trường hợp, cảnh báo cookie được hiển thị nổi b
 
 #### 9.5 TIẾP THỊ VÀ QUẢNG CÁO
 
-CIDRAM không thu thập hoặc xử lý bất kỳ thông tin nào cho mục đích tiếp thị hoặc quảng cáo, và không bán hoặc lợi nhuận từ bất kỳ thông tin được thu thập hoặc ghi lại nào. CIDRAM không phải là một doanh nghiệp thương mại, cũng không liên quan đến bất kỳ lợi ích thương mại nào, do đó, làm những việc này sẽ không có ý nghĩa gì cả. Đây là trường hợp kể từ khi bắt đầu dự án, và tiếp tục là trường hợp ngày hôm nay. Ngoài ra, làm những việc này sẽ phản tác dụng với tinh thần và mục đích dự định của toàn bộ dự án, và miễn là tôi tiếp tục duy trì dự án, sẽ không bao giờ xảy ra.
+CIDRAM không thu thập hoặc xử lý bất kỳ thông tin nào cho mục đích tiếp thị hoặc quảng cáo, và không bán hoặc thu lợi nhuận từ bất kỳ thông tin được thu thập hoặc ghi lại nào. CIDRAM không phải là một doanh nghiệp thương mại, cũng không liên quan đến bất kỳ lợi ích thương mại nào, do đó, làm những việc này sẽ không có ý nghĩa gì cả. Đây là trường hợp kể từ khi bắt đầu dự án, và tiếp tục là trường hợp ngày hôm nay. Ngoài ra, làm những việc này sẽ phản tác dụng với tinh thần và mục đích dự định của toàn bộ dự án, và miễn là tôi tiếp tục duy trì dự án, sẽ không bao giờ xảy ra.
 
 #### 9.6 CHÍNH SÁCH BẢO MẬT
 
-Trong một số trường hợp, bạn có thể được yêu cầu về mặt pháp lý để hiển thị rõ ràng liên kết đến chính sách bảo mật của bạn trên tất cả các trang và phần trong trang web của bạn. Điều này có thể quan trọng như một phương tiện để đảm bảo rằng người dùng được thông báo đầy đủ về các thực tiễn bảo mật chính xác của bạn, loại PII bạn thu thập, và cách bạn định sử dụng. Để có thể bao gồm một liên kết trên trang "Truy cập đã bị từ chối" của CIDRAM, một chỉ thị cấu hình được cung cấp để chỉ định URL cho chính sách bảo mật của bạn.
+Trong một số trường hợp, bạn có thể được yêu cầu về mặt pháp lý để hiển thị rõ ràng liên kết đến chính sách bảo mật của bạn trên tất cả các trang và phần trong trang web của bạn. Điều này có thể quan trọng như một phương tiện để đảm bảo rằng người dùng được thông báo đầy đủ về các thực tiễn bảo mật chính xác của bạn, loại PII bạn thu thập, và cách bạn định sử dụng nó. Để có thể bao gồm một liên kết trên trang "Truy cập đã bị từ chối" của CIDRAM, một chỉ thị cấu hình được cung cấp để chỉ định URL cho chính sách bảo mật của bạn.
 
 *Chú thích: Tôi khuyên bạn không nên đặt trang chính sách bảo mật của bạn sau bảo vệ của CIDRAM. Nếu CIDRAM bảo vệ trang chính sách bảo mật của bạn, và người dùng bị chặn bởi CIDRAM nhấp vào liên kết đến chính sách bảo mật của bạn, chúng sẽ chỉ bị chặn lại, và sẽ không thể xem chính sách bảo mật của bạn. Lý tưởng nhất, bạn nên liên kết đến một bản sao tĩnh của chính sách bảo mật của bạn, chẳng hạn như một trang HTML hoặc tập tin văn bản thuần mà không được bảo vệ bởi CIDRAM.*
 
@@ -2324,13 +2599,13 @@ Trong một số trường hợp, bạn có thể được yêu cầu về mặt
 
 #### 9.7 GDPR/DSGVO
 
-Quy định bảo vệ dữ liệu chung (GDPR) là một quy định của Liên minh châu Âu, có hiệu lực kể từ 25 Tháng Năm 2018. Mục tiêu chính của quy định là cung cấp quyền kiểm soát cho công dân và cư dân EU về dữ liệu cá nhân của riêng họ, và thống nhất quy định trong EU về quyền riêng tư và dữ liệu cá nhân.
+Quy định bảo vệ dữ liệu chung (GDPR) là một quy định của Liên minh châu Âu, có hiệu lực kể từ ngày 25 tháng 5 năm 2018. Mục tiêu chính của quy định là cung cấp quyền kiểm soát cho công dân và cư dân EU về dữ liệu cá nhân của riêng họ, và thống nhất quy định trong EU về quyền riêng tư và dữ liệu cá nhân.
 
-Quy định này bao gồm các điều khoản cụ thể liên quan đến việc xử lý "thông tin nhận dạng cá nhân" (PII) của bất kỳ "chủ đề dữ liệu" nào (bất kỳ người tự nhiên được xác định hoặc có thể nhận dạng được) từ hoặc trong EU. Để tuân thủ quy định, "enterprise" hoặc "doanh nghiệp" (theo quy định của quy định), và bất kỳ hệ thống và quy trình có liên quan nào phải ghi nhớ sự riêng tư ngay từ đầu, phải sử dụng cài đặt bảo mật cao nhất có thể, phải thực hiện các biện pháp bảo vệ thích hợp cho bất kỳ thông tin được lưu trữ hay xử lý nào (bao gồm nhưng không giới hạn trong việc thực hiện "pseudonymisation" hoặc "anonymisation" đầy đủ của dữ liệu), phải khai báo rõ ràng các loại dữ liệu mà họ thu thập, cách họ xử lý nó, vì lý do gì, trong bao lâu họ giữ nó, và nếu họ chia sẻ dữ liệu này với bất kỳ bên thứ ba nào, các loại dữ liệu được chia sẻ với bên thứ ba, cách, tại sao, vv.
+Quy định này bao gồm các điều khoản cụ thể liên quan đến việc xử lý "thông tin nhận dạng cá nhân" (PII) của bất kỳ "chủ đề dữ liệu" nào (bất kỳ người tự nhiên được xác định hoặc có thể nhận dạng được) từ hoặc trong EU. Để tuân thủ quy định, "enterprise" hoặc "doanh nghiệp" (theo định nghĩa của quy định), và bất kỳ hệ thống và quy trình có liên quan nào phải ghi nhớ sự riêng tư ngay từ đầu, phải sử dụng cài đặt bảo mật cao nhất có thể, phải thực hiện các biện pháp bảo vệ thích hợp cho bất kỳ thông tin được lưu trữ hay xử lý nào (bao gồm nhưng không giới hạn trong việc thực hiện "pseudonymisation" hoặc "anonymisation" đầy đủ của dữ liệu), phải khai báo rõ ràng các loại dữ liệu mà họ thu thập, cách họ xử lý nó, vì lý do gì, trong bao lâu họ giữ nó, và nếu họ chia sẻ dữ liệu này với bất kỳ bên thứ ba nào, các loại dữ liệu được chia sẻ với bên thứ ba, cách, tại sao, vv.
 
-Dữ liệu có thể không được xử lý trừ khi có cơ sở hợp pháp để làm như vậy, theo quy định của quy định. Nói chung, điều này có nghĩa là để xử lý dữ liệu của chủ đề dữ liệu trên cơ sở hợp pháp, nó phải được thực hiện theo nghĩa vụ pháp lý, hoặc chỉ được thực hiện sau khi có sự đồng ý rõ ràng và đầy đủ thông tin đã được lấy từ chủ đề dữ liệu.
+Dữ liệu có thể không được xử lý trừ khi có cơ sở hợp pháp để làm như vậy, theo định nghĩa của quy định. Nói chung, điều này có nghĩa là để xử lý dữ liệu của chủ đề dữ liệu trên cơ sở hợp pháp, nó phải được thực hiện theo một nghĩa vụ pháp lý, hoặc chỉ được thực hiện sau khi có sự đồng ý rõ ràng và đầy đủ thông tin đã được lấy từ chủ đề dữ liệu.
 
-Bởi vì các khía cạnh của quy định có thể phát triển trong thời gian, để tránh việc truyền bá thông tin lỗi thời, nó có thể là tốt hơn để tìm hiểu về các quy định từ một nguồn có thẩm quyền, trái ngược với việc chỉ bao gồm các thông tin có liên quan ở đây trong tài liệu gói (mà cuối cùng có thể trở nên lỗi thời khi quy định phát triển).
+Bởi vì các khía cạnh của quy định có thể phát triển trong thời gian, để tránh việc truyền bá thông tin lỗi thời, có thể tốt hơn nếu tìm hiểu về các quy định từ một nguồn có thẩm quyền, trái ngược với việc chỉ bao gồm các thông tin có liên quan ở đây trong tài liệu gói (mà cuối cùng có thể trở nên lỗi thời khi quy định phát triển).
 
 Một số tài nguyên được khuyến khích để tìm hiểu thêm thông tin:
 - [REGULATION (EU) 2016/679 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32016R0679)
@@ -2351,7 +2626,7 @@ Do những thay đổi về cách cấu trúc các mô-đun, các mô-đun dành
 
 Cách cấu trúc các tập tin chữ ký không thay đổi, vì vậy các tập tin chữ ký dành cho các phiên bản chính trước đó có thể được di chuyển trực tiếp vào v3 mà không gặp bất kỳ sự cố nào.
 
-Mới kể từ v3, mỗi mô-đun, tập tin chữ ký, và sự kiện đều có các thư mục chuyên dụng của riêng chúng (vì vậy, đối với v3, mỗi sẽ đi vào các thư mục chuyên dụng tương ứng của họ, thay vì thư mục gốc của vault).
+Mới kể từ v3, mỗi mô-đun, tập tin chữ ký, và sự kiện đều có các thư mục chuyên dụng của riêng chúng (vì vậy, đối với v3, mỗi thứ sẽ đi vào các thư mục chuyên dụng tương ứng của chúng, thay vì thư mục gốc của vault).
 
 Một số tập tin chữ ký, mô-đun, và danh sách chặn có sẵn công khai cho các phiên bản chính trước đó đã không còn được dùng nữa, vì vậy không phải mọi thứ sẽ có sẵn cho v3. Trong hầu hết các trường hợp, chúng sẽ không cần thiết nữa do các tính năng và chức năng mới được thêm vào kể từ v3.
 
@@ -2377,7 +2652,7 @@ Xem ở trên: Nên cài đặt mới.
 
 6. Để đảm bảo không còn bất kỳ bản cập nhật lỗi hoặc tập tin bị hỏng nào còn sót lại, và để đảm bảo mọi thứ đều ổn, hãy nhấp vào sửa chữa tất cả. Rất hiếm khi đây thực sự là vấn đề, nhưng tốt hơn hết là nên cẩn thận.
 
-7. Quay lại trang sao lưu. Chọn nhập, đánh dấu vào hộp kiểm để cấu hình, để số liệu thống kê, và để quy tắc phụ trợ, nhấp vào nút để chọn chọn tập tin, định vị và chọn bản sao lưu bạn đã tải xuống trước đó, rồi nhấn OK để nhập bản sao lưu đó. CIDRAM sẽ tự động thực hiện bất kỳ điều chỉnh nào cần thiết để thích ứng với những thay đổi.
+7. Quay lại trang sao lưu. Chọn nhập, đánh dấu vào hộp kiểm để cấu hình, để số liệu thống kê, và để quy tắc phụ trợ, nhấp vào nút để chọn tập tin, định vị và chọn bản sao lưu bạn đã tải xuống trước đó, rồi nhấn OK để nhập bản sao lưu đó. CIDRAM sẽ tự động thực hiện bất kỳ điều chỉnh nào cần thiết để thích ứng với những thay đổi.
 
 8. Bạn đã hoàn tất việc nâng cấp. Phiên bản chính mới không đưa ra bất kỳ thay đổi nào đối với tập tin chữ ký, mô-đun, hoặc sự kiện, do đó bạn không cần phải lo lắng về điều đó khi nâng cấp. Tiếp theo, bạn có thể muốn khám phá sơ qua trang cấu hình do những thay đổi được đưa ra trong phiên bản chính mới (ví dụ, đối với các tính năng mới được giới thiệu).
 
@@ -2386,4 +2661,4 @@ Xem ở trên: Nên cài đặt mới.
 ---
 
 
-Lần cuối cập nhật: 2026.12.23.
+Lần cuối cập nhật: 2026.12.25.
