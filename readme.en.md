@@ -1836,6 +1836,46 @@ Auxiliary rules fail silently: when a rule doesn't do what you expected, there's
 - **Dynamic IP addresses change.** An exact IP address that was your address yesterday may belong to someone else tomorrow. See the recipes referenced in the FAQ for how to deal with that.
 - **After changing a rule, test it.** The "IP test" page of the front-end shows what CIDRAM would do with an IP address, and the log entry of a blocked request includes a "Conditions inspection" field (intended only for debugging auxiliary rules, and not displayed to blocked users) listing which conditions were checked and whether they matched.
 
+###### 6.3.1.9 <a name="AUX_FIELDS"></a>AUXILIARY-RULE CONDITION REFERENCE
+
+This section describes what each condition represents. In auxiliary-rule data, each of these is a key placed directly under `If matches` or `But not if matches` (see section 6.3.1.1). The name shown at the auxiliary rules page differs from the key for some of them; the table lists both.
+
+| Name at the page | Key | What it contains |
+|---|---|---|
+| IP address | `IPAddr` | The IP address of the request. |
+| IP address (resolved) | `IPAddrResolved` | For IPv6 addresses that embed an IPv4 address (6to4, Teredo, and ISATAP), the IPv4 address that they resolve to. Empty for all other addresses. |
+| CIDR | `Factors` | A list of every CIDR (range) that contains the IP address, for example `203.0.113.0/24`. A condition matches when *any* item in the list matches. This is the way to match a range, including the range listed by a signature file, without needing a regular expression. |
+| Query | `Query` | The query string of the request: everything after the `?`, not including the `?`. |
+| Reconstructed URI | `rURI` | The requested URL as CIDRAM reconstructs it: scheme (`http://` or `https://`), host, the port (only when it isn't the default for the scheme), the path, and the query string. |
+| Referrer | `Referrer` | The referrer (`Referer`) header. Empty when the visitor's browser didn't send one. |
+| User agent | `UA` | The user agent, exactly as sent. |
+| User agent (lower-case) | `UALC` | The same, converted to lower-case. Useful for case-insensitive matching with methods that are normally case-sensitive. |
+| Request method | `Request_Method` | The HTTP method of the request, such as `GET` or `POST`. |
+| Protocol | `Protocol` | The protocol of the request, such as `HTTP/1.1` or `HTTP/2.0`, as reported by the web server. |
+| `SEC_CH_UA`, `SEC_CH_UA_MOBILE`, `SEC_CH_UA_PLATFORM` | the same | Browser "client hints": the browser's brand list, whether it's a mobile browser (`?1` or `?0`), and its operating system (the values are sent with their quotation marks, e.g. `"Windows"`). Only some browsers send these, and typically only over HTTPS. Empty otherwise. As with the user agent, a client can send anything it likes. |
+| Language resolution | `ClientL10NAccepted` | The language that CIDRAM resolved for the visitor, based on what their browser says it accepts. |
+| Signatures count | `SignatureCount` | The number of signatures triggered so far (see section 6.3.1.6). Since auxiliary rules run after signature files and modules, it already includes whatever they triggered, as well as the results of earlier rules. |
+| Signatures reference | `Signatures` | A comma-separated list of what triggered those signatures: the CIDR (for signature files, for example `203.0.113.0/24`), the file name and line number (for modules), or `auxiliary.yml:` followed by the rule name (for auxiliary rules). |
+| Why blocked | `WhyReason` | A comma-separated list of the short reasons for each triggered signature (see section 6.3.1.1). |
+| Why blocked (detailed) | `ReasonMessage` | The detailed message shown to the visitor. Unlike `WhyReason`, it doesn't accumulate: it holds the message from the *most recent* trigger. |
+| Infractions | `Infractions` | The number of infractions that IP tracking has recorded against the IP address, including any that the current request has added so far. Useful with numeric comparisons (such as `>=3`). |
+| ASN lookup | `ASNLookup` | The autonomous system number of the IP address. `0` if unknown. |
+| Country code lookup | `CCLookup` | The two-letter country code of the IP address. `XX` if unknown. |
+| Verified identity | `Verified` | The name of the identity that the request was verified as (for example, a search engine whose crawler passed verification). Empty if it wasn't verified as anything. |
+| Expired | `Expired` | A comma-separated list of tags of signatures that applied to the IP address but were skipped because they've expired. |
+| Ignored | `Ignored` | The same, for signatures that were skipped because their section is being ignored (see section 6.3.0). |
+| Profile | `Profiles` | The list of profile tags that have been given to the request (by signature files, modules, auxiliary rules that use the Profile action, and verification). A condition matches when *any* of them match. |
+| Hostname | `Hostname` | The hostname that the IP address reverse-resolves to. See the note below. |
+
+A few things to be aware of:
+
+- **Most conditions describe what the visitor sent**, which means that the visitor controls them. A user agent, referrer, or client-hint condition tells you what the client *claims*; it doesn't prove anything. An address (`IPAddr`, `Factors`) is the hardest for a visitor to fake. This is why whitelists should rely on an address wherever possible (see section 6.3.1.8).
+- **`ASNLookup` and `CCLookup` aren't filled in by CIDRAM by itself.** They're only populated when a module that provides them (such as BGPView, IP-API, IP2Location.io, or VPNDetection) is enabled and has run. Without one, their values are `0` and `XX` for every request, so a rule that relies on them will never behave as intended.
+- **`Hostname` is only available when CIDRAM has already looked it up** (for example, because `force_hostname_lookup` is enabled in the `general` configuration category, or because something else, such as verification, needed it). Otherwise it isn't set at all, and a condition on a field that isn't set is skipped, not failed (see section 6.3.1.8). Be aware that the IP test page always looks the hostname up, so a hostname rule can seem to work there but not for real requests, unless the lookup is forced.
+- **Matching is exact and case-sensitive** with direct string comparison and with wildcards (and with regular expressions unless the `i` flag is used). If a user agent might vary in case, use `UALC` with lower-case values, or a regular expression with the `i` flag.
+- **Fields which hold a list (`Factors`, `Profiles`)** are matched item by item. For "But not if matches", this means that the exclusion applies if *any* item in the list matches.
+- **Request-specific fields in the IP test.** The IP test page of the front-end simulates a request, so it can't reproduce the request-specific values (such as the request method and protocol, which show placeholder values there). Test rules that depend on those with real requests, and use the "Conditions inspection" field (see section 6.3.1.8) to see how the rule evaluated.
+
 ##### 6.3.2 SAVING AND ACTIVATING CUSTOM SIGNATURE FILES
 
 For CIDRAM v2 and earlier, in the vault, you'll find two files: `ipv4_custom.dat.RenameMe` and `ipv6_custom.dat.RenameMe`. You can save custom signatures in those files, or, if you'd prefer, you can create new files for your custom signatures, naming them whatever you want. For CIDRAM v2 and earlier, custom signature files must be saved in the base of the vault directory.
@@ -2740,4 +2780,4 @@ For a list of the changes introduced by v4 (e.g., features added, features remov
 ---
 
 
-Last Updated: 23 December 2026 (2026.12.23).
+Last Updated: 25 December 2026 (2026.12.25).
