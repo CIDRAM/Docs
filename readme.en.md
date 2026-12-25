@@ -2188,6 +2188,89 @@ Things to watch for:
 - If you need a more discriminating exception than the whole range, add more conditions with "All" logic (for example, a specific request path). Every added condition narrows who gets through.
 - Whitelist rules end processing; bypass rules don't. If you also have whitelist rules, put those first.
 
+#### <a name="AUX_BLOCK_PATTERN"></a>How can I block requests that use a particular user agent, or that ask for a particular URL?
+
+Use an [auxiliary rule](#user-content-AUX_ACTIONS) with the `Block` action. The first rule below blocks any user agent containing "badbot", whatever its case, and the second blocks requests for `/xmlrpc.php` at the root of the site:
+
+```yaml
+Block a bad bot:
+ Method: "WinEx"
+ Block:
+  If matches:
+   UALC: "*badbot*"
+ Reason: "Unwanted bot"
+
+Block probing of xmlrpc.php:
+ Method: "RegEx"
+ Block:
+  If matches:
+   rURI: "~^https?://[^/]+/xmlrpc[.]php(?:[?/]|$)~i"
+ Reason: "Probing of xmlrpc.php"
+```
+
+- The first rule compares against `UALC`, the *lower-case* user agent, so the value must be in lower-case too (matching is case-sensitive; see section 6.3.1.9). The `*` wildcards mean "anything before or after". The "Windows-style wildcards" method is selected for it.
+- The second rule compares against `rURI`, the reconstructed URL (including the scheme and host; see section 6.3.1.9), so the pattern starts with `^https?://[^/]+` to skip over those. The `i` flag at the end ignores case, `[.]` matches a literal dot (without needing a backslash, which can be awkward to write in YAML), and `(?:[?/]|$)` stops it matching something like `/xmlrpc.phpx`. Because it begins at the root of the site, it doesn't match `/blog/xmlrpc.php`. The "Regular expressions" method is selected for it.
+- The match method belongs to the whole rule (see section 6.3.1.8), which is why these are two rules rather than one.
+- The name of the rule is what's recorded in the logs as the reason for the block (and in the "Signatures reference"), whereas `Reason` is the detailed message that the blocked visitor sees.
+- A user agent is whatever the client says it is, so this only stops bots that don't bother to change it. Many unwanted bots don't, which is why it's still worth doing.
+
+If you aren't sure that a pattern is right, try it out first without blocking anything (see [this entry](#user-content-AUX_TRIAL)).
+
+#### <a name="AUX_EXCEPT_PAGE"></a>I've made an exception for a network or address, but I don't want it to apply to a particular page (such as the login page). How can I do that?
+
+Add a `But not if matches` condition to the rule. With the "All" logic setting, the rule only matches when every `If matches` condition matches *and* no `But not if matches` condition does. For example, to let visitors from a range through everywhere except `wp-login.php` (continuing from [this entry](#user-content-AUX_BYPASS_RANGE)):
+
+```yaml
+Let visitors from this range through (except the login page):
+ Logic: "All"
+ Method: "Auto"
+ Bypass:
+  If matches:
+   Factors: "203.0.113.0/24"
+  But not if matches:
+   rURI: "*/wp-login.php*"
+```
+
+Ordinary pages from that range are let through, but requests from it for `wp-login.php` aren't, so they're still blocked as usual. The "Detect automatically" method is selected so that the range is compared directly, and the page pattern (which contains a `*`) is treated as a wildcard. The method applies to the whole rule, not to each condition (see section 6.3.1.8).
+
+#### <a name="AUX_LET_THROUGH"></a>My host's cron job (or a monitoring service, or some other automated tool) is being blocked. How can I let it through?
+
+Identify what it has in common: the address it comes from (or range), the user agent that it sends, and what it requests. Then write a `Bypass` rule that requires *all* of those at once:
+
+```yaml
+Let my host's cron through:
+ Logic: "All"
+ Method: "Auto"
+ Bypass:
+  If matches:
+   Factors: "203.0.113.0/24"
+   UA: "MyHostCron/1.0"
+   rURI: "*/wp-cron.php*"
+```
+
+This lets the cron job through, but not other things from the same range, other user agents, or requests for other pages (and since it's a bypass, a request from it that *also* triggers something else, such as an injection attempt in its query, is still blocked).
+
+- Use the exact address or range that the requests come from (check the log entry of a blocked request, or the IP test page). The address is the part that a stranger can't easily imitate; the user agent and request are only there to narrow it.
+- A bypass cancels *one* signature. Check the log entry first, to confirm that the request is blocked by exactly one. If it isn't blocked at all (for instance, if its address isn't listed), a bypass would cancel some *other* signature for requests that match the rule instead, which isn't what you want. If it's blocked by more than one, add a second bypass rule with the same conditions, or consider a whitelist with the same narrow conditions (see section 6.3.1.6).
+- This works the same way if the requests come from an address that shouldn't normally appear on the public internet at all (a private or reserved "bogon" range, for example when a host runs the job from inside its own network): use whichever range the log shows.
+
+#### <a name="AUX_TRIAL"></a>I'd like to try a new auxiliary rule without risking blocking legitimate visitors. How can I do that?
+
+Write the rule with the `Profile` action instead of `Block`, and turn on its "Track this rule" option. A profile doesn't affect whether a request gets blocked, but each time that the rule matches, CIDRAM records it:
+
+```yaml
+Trial of blocking xmlrpc.php:
+ Method: "RegEx"
+ Track this rule: true
+ Profile:
+  If matches:
+   rURI: "~^https?://[^/]+/xmlrpc[.]php(?:[?/]|$)~i"
+```
+
+After some time, the statistics page of the front-end shows how many times the rule matched, and when it most recently did (under "Auxiliary rules triggered"). If the number is about what you expected, change the action to `Block` and give it a `Reason`. If it's much higher than expected, the rule probably matches more than you intended, so narrow it down and try again. For rules that depend on the IP address, the IP test page also shows the profile tags that a request would be given.
+
+Note that this tells you *how often* the rule matches, not *who* it matched. To find out who, take a look at the logs after switching the action to `Block`, and be ready to switch it back if you've caught someone you didn't intend to. A rule can also be given an expiry date (section 6.3.1.2), if you'd like the experiment to end by itself.
+
 #### <a name="MINIMUM_PHP_VERSION_V3"></a>I want to use CIDRAM v2~v4 with a PHP version older than 7.2; Can you help?
 
 No. PHP≥7.2 is a minimum requirement for CIDRAM v2~v4.

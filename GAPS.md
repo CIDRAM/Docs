@@ -9,8 +9,8 @@ When a task has been completed, its corresponding entry here (if it has one) sho
 [#265](https://github.com/CIDRAM/CIDRAM/issues/265) is still a useful umbrella item.
 
 *Progress:*
-- Done (English): 6.3.1.6 (actions), 6.3.1.7 (order of evaluation), 6.3.1.8 (common pitfalls), 6.3.1.9 (condition reference), and FAQ entries `AUX_WHITELIST_SELF` and `AUX_BYPASS_RANGE`. These new sections still need to be translated into the other languages.
-- To do: more FAQ recipes (blocking a user agent or URL pattern; stricter rules for the login page; letting a monitor or cronjob through; trialling a rule safely with Profile and "Track this rule"); and the "Additional instructions" feature, which should be documented only after comparing notes and examples.
+- Done (English): 6.3.1.6 (actions), 6.3.1.7 (order of evaluation), 6.3.1.8 (common pitfalls), 6.3.1.9 (condition reference), and FAQ entries `AUX_WHITELIST_SELF`, `AUX_BYPASS_RANGE`, `AUX_BLOCK_PATTERN`, `AUX_EXCEPT_PAGE`, `AUX_LET_THROUGH`, and `AUX_TRIAL`. These new sections still need to be translated into the other languages.
+- To do: the "Additional instructions" feature, which should be documented only after comparing notes and examples.
 
 ## 2. Syncing translations
 
