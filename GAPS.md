@@ -55,7 +55,6 @@ Section 9.2.5 mentions the BGPView module and the IP-API module because of their
 *Progress (line removed when done):*
 - readme.ar.md
 - readme.de.md
-- readme.en.md
 - readme.es.md
 - readme.fr.md
 - readme.id.md

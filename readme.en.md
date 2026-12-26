@@ -2619,9 +2619,9 @@ CIDRAM provides an optional module that leverages this API to check whether the 
 
 CIDRAM provides an optional module to block abusive IP addresses using the [AbuseIPDB](https://www.abuseipdb.com/) API. When the module is installed and activated, user IP addresses may be shared with the service in accordance with the configuration and the intended purpose of the module.
 
-##### 9.2.5 BGPVIEW, IP-API
+##### 9.2.5 BGPVIEW, IP2LOCATION.IO, IP-API, VPNDETECTION
 
-CIDRAM provides optional modules to perform ASN and country code lookups using the [BGPView](https://bgpview.io/) API and the [IP-API](https://ip-api.com/) API. These lookups provide the ability to block or whitelist requests on the basis of their ASN or country of origin. When one of the modules is installed and activated, user IP addresses may be shared with the service in accordance with the configuration and the intended purpose of the module.
+CIDRAM provides optional modules to perform ASN and country code lookups using the [BGPView](https://bgpview.io/) API, the [IP2Location.io](https://www.ip2location.io/) API, the [IP-API](https://ip-api.com/) API, and the [VPNDetection](https://app.vpndetection.io/) API. These lookups provide the ability to block or whitelist requests on the basis of their ASN or country of origin. When one of the modules is installed and activated, user IP addresses may be shared with the service in accordance with the configuration and the intended purpose of the module.
 
 ##### 9.2.6 PROJECT HONEYPOT
 
@@ -2863,4 +2863,4 @@ For a list of the changes introduced by v4 (e.g., features added, features remov
 ---
 
 
-Last Updated: 25 December 2026 (2026.12.25).
+Last Updated: 27 December 2026 (2026.12.27).

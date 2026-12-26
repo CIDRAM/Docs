@@ -2045,7 +2045,7 @@ foreach ($Entries as $IPAddr => $Entry) {
 ---
 
 
-### <div dir="rtl">۸. <a name="SECTION8">اکثر پوچھے گئے سوالات (FAQ)</div>
+### <div dir="rtl">۸. <a name="SECTION8"></a>اکثر پوچھے گئے سوالات (FAQ)</div>
 
 <div dir="rtl"><ul>
  <li><a href="#user-content-BLOCK_ENTIRE_COUNTRIES">کیا CIDRAM تمام ممالک کو بلاک کر سکتا ہے؟</a></li>
@@ -2445,7 +2445,7 @@ modules: |
 ---
 
 
-### <div dir="rtl">۹. <a name="SECTION9">قانونی معلومات</div>
+### <div dir="rtl">۹. <a name="SECTION9"></a>قانونی معلومات</div>
 
 #### <div dir="rtl">۹.۰ سیکشن پریامبل<br /><br /></div>
 
