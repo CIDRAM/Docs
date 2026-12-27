@@ -367,7 +367,7 @@ fields───[Trường này có nên xuất hiện trong các mục nhập nh
 
 * Chỉ dành cho việc gỡ lỗi các quy tắc phụ trợ. Không hiển thị cho người dùng bị chặn.
 
-** Yêu cầu chức năng tra cứu ASN (v.d., thông qua mô-đun IP-API hoặc BGPView).
+** Yêu cầu chức năng tra cứu ASN (v.d., thông qua mô-đun BGPView, IP-API, IP2Location.io hoặc VPNDetection).
 
 !! Đây là gợi ý khách hàng có entropy thấp. Gợi ý khách hàng là một công nghệ web thử nghiệm mới, chưa được hỗ trợ rộng rãi trên tất cả các trình duyệt và khách hàng lớn. *Nhìn thấy: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Mặc dù gợi ý khách hàng có thể hữu ích cho việc lấy dấu vân tay, vì chúng không được hỗ trợ rộng rãi, không nên giả định hay dựa vào sự hiện diện của chúng trong các yêu cầu (tức là, chặn dựa trên sự vắng mặt của họ là một ý tưởng tồi).
 
@@ -1023,7 +1023,7 @@ __"Đường tránh một cú đánh" là gì?__ Trong một số trường hợ
 
 * Tùy chọn này có một đường tránh tương ứng dưới `bypasses➡used`. Bạn nên đảm bảo rằng hộp kiểm cho đường tránh tương ứng được đánh dấu giống như hộp kiểm để cố gắng xác minh tùy chọn này.
 
-** Yêu cầu chức năng tra cứu ASN (v.d., thông qua mô-đun IP-API hoặc BGPView).
+** Yêu cầu chức năng tra cứu ASN (v.d., thông qua mô-đun BGPView, IP-API, IP2Location.io hoặc VPNDetection).
 
 *!! Khả năng cao gây ra sai tích cực do iMessage.
 
@@ -2425,15 +2425,15 @@ CIDRAM cung cấp một mô-đun tùy chọn tận dụng API này để kiểm 
 
 ##### 9.2.4 ABUSEIPDB
 
-CIDRAM cung cấp các mô-đun tùy chọn để chặn các địa chỉ IP lạm dụng bằng cách sử dụng API của [AbuseIPDB](https://www.abuseipdb.com/) và API của [IP-API](https://ip-api.com/). Khi một trong số chúng được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
+CIDRAM cung cấp một mô-đun tùy chọn để chặn các địa chỉ IP có hành vi lạm dụng thông qua việc sử dụng API của [AbuseIPDB](https://www.abuseipdb.com/). Khi một trong số chúng được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
 
-##### 9.2.5 BGPVIEW, IP-API
+##### 9.2.5 BGPVIEW, IP2LOCATION.IO, IP-API, VPNDETECTION
 
-CIDRAM cung cấp một mô-đun tùy chọn để thực hiện tra cứu ASN và mã quốc gia bằng API của [BGPView](https://bgpview.io/). Các tra cứu này cung cấp khả năng chặn hoặc danh sách trắng yêu cầu trên cơ sở ASN hoặc quốc gia xuất xứ của họ. Khi mô-đun được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
+CIDRAM cung cấp các mô-đun tùy chọn để thực hiện tra cứu mã ASN và mã quốc gia thông qua việc sử dụng các API: [BGPView](https://bgpview.io/), [IP2Location.io](https://www.ip2location.io/), [IP-API](https://ip-api.com/) và [VPNDetection](https://app.vpndetection.io/). Các tra cứu này cung cấp khả năng chặn hoặc danh sách trắng yêu cầu trên cơ sở ASN hoặc quốc gia xuất xứ của họ. Khi mô-đun được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
 
 ##### 9.2.6 PROJECT HONEYPOT
 
-CIDRAM cung cấp một mô-đun tùy chọn để chặn các địa chỉ IP lạm dụng bằng cách sử dụng API của [Project Honeypot](https://www.projecthoneypot.org/). Khi mô-đun được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
+CIDRAM cung cấp một mô-đun tùy chọn để chặn các địa chỉ IP có hành vi lạm dụng thông qua việc sử dụng API của [Project Honeypot](https://www.projecthoneypot.org/). Khi mô-đun được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
 
 #### 9.3 NHẬT KÝ
 
@@ -2661,4 +2661,4 @@ Xem ở trên: Nên cài đặt mới.
 ---
 
 
-Lần cuối cập nhật: 2026.12.25.
+Lần cuối cập nhật: 2026.12.27.

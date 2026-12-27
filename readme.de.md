@@ -367,7 +367,7 @@ fields───[Soll dieses Feld in Protokolleinträgen erscheinen?]─[Soll die
 
 * Nur zum Debuggen von Hilfsregeln vorgesehen. Wird blockierten Benutzern nicht angezeigt.
 
-** Erfordert ASN-Abfragefunktionalität (z. B. über das IP-API-Modul oder das BGPView-Modul).
+** Erfordert ASN-Abfragefunktionalität (z. B. über das BGPView-Modul, das IP-API-Modul, das IP2Location.io-Modul, oder das VPNDetection-Modul).
 
 !! Dies ist ein Client-Hinweis mit niedriger Entropie. Client-Hinweise sind eine neue, experimentelle Webtechnologie, die noch nicht von allen Browsern und wichtigen Clients allgemein unterstützt wird. *Siehe: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Client-Hinweise können für das Fingerprinting nützlich sein, aber da sie nicht allgemein unterstützt werden, sollte man weder davon ausgehen, dass sie in Anfragen vorhanden sind, noch sich darauf verlassen (d. h. eine Blockierung aufgrund ihrer Abwesenheit ist keine gute Idee).
 
@@ -1014,7 +1014,7 @@ __Was sind „Single-Hit-Bypässe“?__ In einigen Fällen kann eine positiv ver
 
 * Diese Option hat einen entsprechenden Bypass unter `bypasses➡used`. Es wird empfohlen sicherzustellen, dass das Kontrollkästchen für den entsprechenden Bypass genauso markiert ist wie das Kontrollkästchen für den Versuch, diese Option zu überprüfen.
 
-** Erfordert ASN-Abfragefunktionalität (z. B. über das IP-API-Modul oder das BGPView-Modul).
+** Erfordert ASN-Abfragefunktionalität (z. B. über das BGPView-Modul, das IP-API-Modul, das IP2Location.io-Modul, oder das VPNDetection-Modul).
 
 *!! Hohe Wahrscheinlichkeit, aufgrund von iMessage Falsch-Positive zu verursachen.
 
@@ -2423,9 +2423,9 @@ CIDRAM bietet ein optionales Modul, das diese API nutzt, um zu prüfen, ob die I
 
 CIDRAM bietet ein optionales Modul zum Blockieren missbräuchlicher IP-Adressen mithilfe der [AbuseIPDB](https://www.abuseipdb.com/)-API. Wenn das Modul installiert und aktiviert ist, können die IP-Adressen der Benutzer entsprechend der Konfiguration und dem Verwendungszweck des Moduls mit dem Dienst geteilt werden.
 
-##### 9.2.5 BGPVIEW, IP-API
+##### 9.2.5 BGPVIEW, IP2LOCATION.IO, IP-API, VPNDETECTION
 
-CIDRAM bietet optionale Module für die Suche nach ASNs und Ländercodes mithilfe der [BGPView](https://bgpview.io/)-API und der [IP-API](https://ip-api.com/)-API. Diese Abfragen bieten die Möglichkeit, Anfragen anhand ihres ASN oder ihres Herkunftslandes zu blockieren oder auf die Whitelist zu setzen. Wenn eines der Module installiert und aktiviert ist, können die IP-Adressen der Benutzer entsprechend der Konfiguration und dem Verwendungszweck des Moduls mit dem Dienst geteilt werden.
+CIDRAM bietet optionale Module für die Suche nach ASNs und Ländercodes mithilfe der [BGPView](https://bgpview.io/)-API, der [IP2Location.io](https://www.ip2location.io/)-API, der [IP-API](https://ip-api.com/)-API, und der [VPNDetection](https://app.vpndetection.io/)-API. Diese Abfragen bieten die Möglichkeit, Anfragen anhand ihres ASN oder ihres Herkunftslandes zu blockieren oder auf die Whitelist zu setzen. Wenn eines der Module installiert und aktiviert ist, können die IP-Adressen der Benutzer entsprechend der Konfiguration und dem Verwendungszweck des Moduls mit dem Dienst geteilt werden.
 
 ##### 9.2.6 PROJECT HONEYPOT
 
@@ -2667,4 +2667,4 @@ Eine Liste der mit v4 eingeführten Änderungen (z.B. hinzugefügte oder entfern
 ---
 
 
-Zuletzt aktualisiert: 25. Dezember 2026 (2026.12.25).
+Zuletzt aktualisiert: 27. Dezember 2026 (2026.12.27).

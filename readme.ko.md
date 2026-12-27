@@ -367,7 +367,7 @@ fields───[이 필드가 로그 항목에 나타나야 합니까?]─[이 �
 
 * 보조 규칙 디버깅 전용입니다. 차단된 사용자에게는 표시되지 않습니다.
 
-** ASN 조회 기능이 필요합니다 (예: IP-API 또는 BGPView 모듈을 통해).
+** ASN 조회 기능이 필요합니다 (예: BGPView, IP-API, IP2Location.io 또는 VPNDetection 모듈을 통해).
 
 !! 이는 낮은 엔트로피 클라이언트 힌트입니다. 클라이언트 힌트는 새로운 실험적 웹 기술이지만 아직 모든 브라우저와 주요 클라이언트에서 널리 지원되지는 않습니다. *참조: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* 클라이언트 힌트는 핑거프린팅에 유용할 수 있지만 광범위하게 지원되지 않으므로 요청에 클라이언트 힌트가 있다고 가정하거나 의존해서는 안 됩니다 (즉, 부재를 기준으로 차단하는 것은 나쁜 생각입니다).
 
@@ -1010,7 +1010,7 @@ __"단일 히트 바이 패스"란 무엇입니까?__ 어떤 경우에는 서명
 
 * 이 옵션은 `bypasses➡used` 아래에 해당 바이패스가 있습니다. 해당 바이패스의 확인란이 이 옵션의 확인란과 동일한 방식으로 선택되어 있는지 확인하는 것이 좋습니다.
 
-** ASN 조회 기능이 필요합니다 (예: IP-API 또는 BGPView 모듈을 통해).
+** ASN 조회 기능이 필요합니다 (예: BGPView, IP-API, IP2Location.io 또는 VPNDetection 모듈을 통해).
 
 *!! iMessage로 인해 오탐이 발생할 가능성이 높습니다.
 
@@ -2402,9 +2402,9 @@ CIDRAM은 인바운드 요청의 IP 주소가 의심되는 스팸 발송자에 �
 
 CIDRAM은 [AbuseIPDB](https://www.abuseipdb.com/) API를 사용하여 문제가 있는 IP 주소를 차단하는 모듈을 제공합니다. 모듈이 설치되고 활성화되면, 사용자 IP 주소는 모듈의 구성 및 의도된 목적에 따라 서비스와 공유될 수 있습니다.
 
-##### 9.2.5 BGPVIEW, IP-API
+##### 9.2.5 BGPVIEW, IP2LOCATION.IO, IP-API, VPNDETECTION
 
-CIDRAM은 [BGPView](https://bgpview.io/) API와 [IP-API](https://ip-api.com/) API를 사용하여 ASN 및 국가 코드 조회를 수행하는 선택적 모듈을 제공합니다. 이러한 조회는 ASN 또는 출신 국가를 기준으로 요청을 차단하거나 허용하는 기능을 제공합니다. 모듈이 설치되고 활성화되면, 사용자 IP 주소는 모듈의 구성 및 의도된 목적에 따라 서비스와 공유될 수 있습니다.
+CIDRAM은 [BGPView](https://bgpview.io/), [IP2Location.io](https://www.ip2location.io/), [IP-API](https://ip-api.com/) 및 [VPNDetection](https://app.vpndetection.io/) API를 사용하여 ASN 및 국가 코드 조회를 수행하는 선택적 모듈을 제공합니다. 이러한 조회는 ASN 또는 출신 국가를 기준으로 요청을 차단하거나 허용하는 기능을 제공합니다. 모듈이 설치되고 활성화되면, 사용자 IP 주소는 모듈의 구성 및 의도된 목적에 따라 서비스와 공유될 수 있습니다.
 
 ##### 9.2.6 PROJECT HONEYPOT
 
@@ -2641,4 +2641,4 @@ v4에서 도입된 변경 사항 목록(추가된 기능, 제거된 기능, 등�
 ---
 
 
-최종 업데이트 : 2026년 12월 25일.
+최종 업데이트 : 2026년 12월 27일.

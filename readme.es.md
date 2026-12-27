@@ -367,7 +367,7 @@ fields───[¿Debería aparecer este campo en las entradas de registro?]─[
 
 * Destinado solo para reglas auxiliares. No se muestra a los usuarios bloqueados.
 
-** Requiere la funcionalidad de búsqueda de ASN (por ejemplo, a través del módulo IP-API o BGPView).
+** Requiere la funcionalidad de búsqueda de ASN (por ejemplo, a través del módulo BGPView, IP-API, IP2Location.io o VPNDetection).
 
 !! Esta es una sugerencia de cliente de baja entropía. Las sugerencias de cliente son una tecnología web nueva y experimental que aún no es compatible de forma amplia con todos los navegadores y clientes principales. *Ver: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Aunque las sugerencias de los clientes pueden ser útiles para la elaboración de huellas digitales, como no cuentan con un amplio soporte, no se debe dar por sentada ni confiar en su presencia en las solicitudes (es decir, bloquear por su ausencia es una mala idea).
 
@@ -1012,7 +1012,7 @@ __¿Qué son los "bypasses de un solo golpe"?__ En algunos casos, una solicitud 
 
 * Esta opción tiene un bypass correspondiente en `bypasses➡used`. Se recomienda asegurarse de que la casilla de verificación del bypass correspondiente esté marcada de la misma manera que la casilla de verificación para intentar verificar esta opción.
 
-** Requiere la funcionalidad de búsqueda de ASN (por ejemplo, a través del módulo IP-API o BGPView).
+** Requiere la funcionalidad de búsqueda de ASN (por ejemplo, a través del módulo BGPView, IP-API, IP2Location.io o VPNDetection).
 
 *!! Alta probabilidad de causar falsos positivos debido a iMessage.
 
@@ -2412,9 +2412,9 @@ CIDRAM proporciona un módulo opcional que aprovecha esta API para verificar si 
 
 CIDRAM proporciona módulos opcionales para bloquear direcciones IP abusivas utilizando la API de [AbuseIPDB](https://www.abuseipdb.com/). Cuando el módulo está instalado y activado, las direcciones IP del usuario se pueden compartir con el servicio de acuerdo con la configuración y el propósito previsto del módulo.
 
-##### 9.2.5 BGPVIEW, IP-API
+##### 9.2.5 BGPVIEW, IP2LOCATION.IO, IP-API, VPNDETECTION
 
-CIDRAM proporciona un módulo opcional para realizar búsquedas de código de país y ASN utilizando la API de [BGPView](https://bgpview.io/) y la API de [IP-API](https://ip-api.com/). Estas búsquedas proporcionan la capacidad de bloquear o incluir en la lista blanca las solicitudes en función de su ASN o país de origen. Cuando uno de ellos está instalado y activado, las direcciones IP del usuario se pueden compartir con el servicio de acuerdo con la configuración y el propósito previsto del módulo.
+CIDRAM proporciona un módulo opcional para realizar búsquedas de código de país y ASN utilizando la API de [BGPView](https://bgpview.io/), la API de [IP2Location.io](https://www.ip2location.io/), la API de [IP-API](https://ip-api.com/) y la API de [VPNDetection](https://app.vpndetection.io/). Estas búsquedas proporcionan la capacidad de bloquear o incluir en la lista blanca las solicitudes en función de su ASN o país de origen. Cuando uno de ellos está instalado y activado, las direcciones IP del usuario se pueden compartir con el servicio de acuerdo con la configuración y el propósito previsto del módulo.
 
 ##### 9.2.6 PROJECT HONEYPOT
 

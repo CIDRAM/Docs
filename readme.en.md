@@ -367,7 +367,7 @@ fields───[Should this field appear in log entries?]─[Should this field a
 
 * Intended only for debugging auxiliary rules. Not displayed to blocked users.
 
-** Requires ASN lookup functionality (e.g., via the IP-API or BGPView module).
+** Requires ASN lookup functionality (e.g., via the BGPView, IP-API, IP2Location.io, or VPNDetection module).
 
 !! This is a low-entropy client hint. Client hints are a new, experimental web technology which isn't yet widely supported across all browsers and major clients. *See: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Though client hints can be useful for fingerprinting, as they aren't widely supported, their presence in requests should not be assumed nor relied upon (i.e., blocking based on their absence is a bad idea).
 
@@ -1011,7 +1011,7 @@ __What are "single-hit bypasses"?__ In some cases, a positive-verified request m
 
 * This option has a corresponding bypass under `bypasses➡used`. It's recommended to ensure that the checkbox for the corresponding bypass is marked the same way as the checkbox for attempting to verify this option.
 
-** Requires ASN lookup functionality (e.g., via the IP-API or BGPView module).
+** Requires ASN lookup functionality (e.g., via the BGPView, IP-API, IP2Location.io, or VPNDetection module).
 
 *!! High likelihood of causing false positives due to iMessage.
 

@@ -367,7 +367,7 @@ fields───[Sertakan bidang ini dalam entri log?]─[Sertakan bidang ini di 
 
 * Dimaksudkan hanya untuk men-debug aturan tambahan. Tidak ditampilkan kepada pengguna yang diblokir.
 
-** Memerlukan fungsionalitas pencarian ASN (misalnya, melalui modul IP-API atau BGPView).
+** Memerlukan fungsionalitas pencarian ASN (misalnya, melalui modul BGPView, IP-API, IP2Location.io atau VPNDetection).
 
 !! Ini adalah petunjuk klien dengan entropi rendah. Petunjuk klien adalah teknologi web eksperimental baru yang belum didukung secara luas di semua browser dan klien utama. *Lihat: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Meskipun petunjuk klien dapat berguna untuk sidik jari, karena petunjuk tersebut tidak didukung secara luas, kehadiran petunjuk klien tersebut dalam permintaan tidak boleh diasumsikan atau diandalkan (yaitu, memblokir berdasarkan ketidakhadiran mereka adalah ide yang buruk).
 
@@ -1013,7 +1013,7 @@ __Apa itu "bypass satu pelanggaran"?__ Dalam beberapa kasus, permintaan diverifi
 
 * Opsi ini memiliki bypass terkait di bawah `bypasses➡used`. Direkomendasikan untuk memastikan bahwa kotak centang untuk bypass terkait ditandai dengan cara yang sama seperti kotak centang untuk mencoba memverifikasi opsi ini.
 
-** Memerlukan fungsionalitas pencarian ASN (misalnya, melalui modul IP-API atau BGPView).
+** Memerlukan fungsionalitas pencarian ASN (misalnya, melalui modul BGPView, IP-API, IP2Location.io atau VPNDetection).
 
 *!! Kemungkinan tinggi menyebabkan positif palsu karena iMessage.
 
@@ -2415,9 +2415,9 @@ CIDRAM menyediakan modul opsional yang memanfaatkan API ini untuk memeriksa apak
 
 CIDRAM menyediakan modul opsional untuk memblokir alamat IP yang memiliki catatan penyalahgunaan dengan menggunakan API [AbuseIPDB](https://www.abuseipdb.com/). Jika dan ketika modul diinstal dan diaktifkan, alamat IP pengguna dapat dibagikan dengan layanan sesuai dengan konfigurasi dan tujuan yang dimaksudkan dari modul.
 
-##### 9.2.5 BGPVIEW, IP-API
+##### 9.2.5 BGPVIEW, IP2LOCATION.IO, IP-API, VPNDETECTION
 
-CIDRAM menyediakan modul opsional untuk melakukan pencarian ASN dan kode negara menggunakan API [BGPView](https://bgpview.io/) dan API [IP-API](https://ip-api.com/). Pencarian ini menyediakan kemampuan untuk memblokir atau memasukkan daftar putih berdasarkan ASN atau negara asal mereka. Jika dan ketika modul diinstal dan diaktifkan, alamat IP pengguna dapat dibagikan dengan layanan sesuai dengan konfigurasi dan tujuan yang dimaksudkan dari modul.
+CIDRAM menyediakan modul opsional untuk melakukan pencarian ASN dan kode negara menggunakan API [BGPView](https://bgpview.io/), API [IP2Location.io](https://www.ip2location.io/), API [IP-API](https://ip-api.com/) dan API [VPNDetection](https://app.vpndetection.io/). Pencarian ini menyediakan kemampuan untuk memblokir atau memasukkan daftar putih berdasarkan ASN atau negara asal mereka. Jika dan ketika modul diinstal dan diaktifkan, alamat IP pengguna dapat dibagikan dengan layanan sesuai dengan konfigurasi dan tujuan yang dimaksudkan dari modul.
 
 ##### 9.2.6 PROJECT HONEYPOT
 
