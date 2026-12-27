@@ -1876,6 +1876,58 @@ A few things to be aware of:
 - **Fields which hold a list (`Factors`, `Profiles`)** are matched item by item. For "But not if matches", this means that the exclusion applies if *any* item in the list matches.
 - **Request-specific fields in the IP test.** The IP test page of the front-end simulates a request, so it can't reproduce the request-specific values (such as the request method and protocol, which show placeholder values there). Test rules that depend on those with real requests, and use the "Conditions inspection" field (see section 6.3.1.8) to see how the rule evaluated.
 
+###### 6.3.1.10 <a name="AUX_INSTRUCTIONS"></a>ADDITIONAL INSTRUCTIONS (ADVANCED)
+
+Most auxiliary rules never need this feature, and it's easy to skip. It's for the cases that the other options can't cover, and its main purpose is changing CIDRAM's configuration for *specific requests only* (for example, for particular IP addresses, ranges, or user agents), without changing the configuration itself. It's more powerful than the rest of the auxiliary rules system, and so is also easier to get wrong; if you aren't sure about something, test first (see [this entry](#user-content-AUX_TRIAL)).
+
+In auxiliary-rule data, `Additional instructions` is a key of the rule itself (alongside `Logic`, `Reason`, and so on), not of an action. At the auxiliary rules page, it's the field named "Additional instructions". The instructions run when one of the rule's actions matches, immediately after that action has been carried out, and whatever the action was (including `Profile`, which has no other effect). The configuration changes last only until the end of that request; the configuration file isn't touched.
+
+```yaml
+Give an extra week of tracking to specific IP addresses:
+ Logic: "Any"
+ Additional instructions: "Configuration.signatures.default_tracktime.Days+=7"
+ Profile:
+  If matches:
+   IPAddr:
+    - "203.0.113.4"
+    - "203.0.113.5"
+```
+
+**When does a change take effect?** Only on whatever runs *after* the auxiliary rules have been evaluated; anything that has already happened has already used the original value. In order, CIDRAM's execution stages are: ban check, signature files, modules, search engine verification, social media verification, other verification, **auxiliary rules**, tracking, rate limiting, CAPTCHA, reporting, statistics, webhooks, notifications, preparing the log fields, output (the block page), and writing the logs. A change is useful for configuration used by the stages after auxiliary rules, such as those for tracking, rate limiting, and what's output or logged, and has no effect at all on the stages before (for example, changing a signature file's behaviour at this point is too late). Note that a ban check has already happened by the time that the rule runs, so a rule can change how long new infractions are remembered for, but not whether an *existing* ban is enforced for the current request.
+
+**Syntax.** Write one instruction per line (in YAML, use a block such as `|` for more than one). Each instruction has the form `path operator value`:
+
+| Operator | Meaning |
+|---|---|
+| `=` | Set to the value. |
+| `+=` `-=` `*=` `/=` `%=` | Add, subtract, multiply, divide, or take the remainder, of a number. |
+| `.=` | Append to text. |
+
+- The **path** is a series of names separated by dots, starting from CIDRAM itself. Configuration values are `Configuration.` followed by the category and directive, as named at the configuration page (for example, `Configuration.signatures.default_tracktime`). A duration (such as `default_tracktime`) has parts that can be changed individually: `Days`, `Hours`, `Minutes`, and `Seconds`.
+- There must be **no space between the path and the operator** (`Path+=7`, not `Path += 7`). Spaces within a value are fine.
+- A **value** can be a number, `true` or `false`, text *in quotation marks*, or a reference to another value in braces, such as `{BlockInfo.IPAddr}`, `{BlockInfo.SignatureCount}`, or `{BlockInfo.UA}`. Simple arithmetic can be used in a value (for example, `7*24` or `(2+3)*4`).
+- A **condition** can be added in front of an instruction: `if {BlockInfo.SignatureCount}>=2 then Configuration.signatures.default_tracktime.Days+=7`. The comparisons available are `==`, `!=`, `<`, `>`, `<=`, and `>=`, and several comparisons can be joined by `&&` (and) or `||` (or). An `else` can optionally be added, followed by another instruction to run if the condition isn't met. Chaining several (`else if`) isn't supported; use a separate line for each.
+
+```yaml
+Extend tracking in two situations:
+ Additional instructions: |
+  if {BlockInfo.SignatureCount}>=2 then Configuration.signatures.default_tracktime.Days+=7
+  if {BlockInfo.UA}==ExampleBot/1.0 then Configuration.signatures.default_tracktime.Days+=14
+ Profile:
+  If matches:
+   Factors: "203.0.113.0/24"
+```
+
+**Things that fail silently.** Instructions don't produce error messages, so check them carefully:
+
+- **Put text in quotation marks.** Without them, a value is read as arithmetic, which can silently mangle it. For example, `hello-world` becomes `hello`, `2026-12-27` becomes `1987` (as a subtraction), and `https://example.com/` becomes `https:`. Numbers, `true`, `false`, and `{...}` references don't need them. When the whole instruction is in YAML quotes, escape or alternate them: `'Path.to.value="text"'` or `"Path.to.value=\"text\""`.
+- **The first instruction that fails stops the rest.** A mistake in one line means that the lines after it won't run, and nothing says so.
+- **A misspelled configuration directive isn't an error.** It's quietly treated as a new, unused entry, so the real directive keeps its original value.
+- **Operators are picky about types.** The arithmetic operators only work on numbers, and `.=` only works on text.
+- **It can only affect later stages** (see above).
+
+**Be careful.** A mistake here can affect every request that the rule matches, including your own. If the rule could match you, make sure that you know how to get back in (see [this entry](#user-content-RECOVERY)). A reference in braces can also call the public methods of CIDRAM's own objects; this is an advanced capability, it isn't described further here, and it's used at your own risk. The instructions can't run PHP code or create new objects.
+
 ##### 6.3.2 SAVING AND ACTIVATING CUSTOM SIGNATURE FILES
 
 For CIDRAM v2 and earlier, in the vault, you'll find two files: `ipv4_custom.dat.RenameMe` and `ipv6_custom.dat.RenameMe`. You can save custom signatures in those files, or, if you'd prefer, you can create new files for your custom signatures, naming them whatever you want. For CIDRAM v2 and earlier, custom signature files must be saved in the base of the vault directory.
@@ -2270,6 +2322,29 @@ Trial of blocking xmlrpc.php:
 After some time, the statistics page of the front-end shows how many times the rule matched, and when it most recently did (under "Auxiliary rules triggered"). If the number is about what you expected, change the action to `Block` and give it a `Reason`. If it's much higher than expected, the rule probably matches more than you intended, so narrow it down and try again. For rules that depend on the IP address, the IP test page also shows the profile tags that a request would be given.
 
 Note that this tells you *how often* the rule matches, not *who* it matched. To find out who, take a look at the logs after switching the action to `Block`, and be ready to switch it back if you've caught someone you didn't intend to. A rule can also be given an expiry date (section 6.3.1.2), if you'd like the experiment to end by itself.
+
+#### <a name="AUX_EXTRA_TRACKING"></a>How can I make CIDRAM keep track of certain IP addresses for longer than usual?
+
+Use the "Additional instructions" feature (see section 6.3.1.10) to add to the tracking time, for just those addresses. Because the instructions only run when the rule matches, the rest of your configuration, and every other visitor, is unaffected:
+
+```yaml
+Give an extra week of tracking to specific IP addresses:
+ Logic: "Any"
+ Additional instructions: "Configuration.signatures.default_tracktime.Days+=7"
+ Profile:
+  If matches:
+   IPAddr:
+    - "203.0.113.4"
+    - "203.0.113.5"
+```
+
+The `Profile` action is only the carrier, since it doesn't change whether anything is blocked; the rule matches your list of addresses (you can use `Factors` instead, to cover a range), and then adds 7 days to the tracking time (which is 7 days by default), so that those addresses are tracked for 14 days instead.
+
+Be aware that:
+
+- This only changes how long infractions are *remembered* for. It matters only for requests that CIDRAM tracks at all (see the `stages` configuration directive, where the `:Tracking` option of each stage determines whether its detections are tracked), and it doesn't make anyone more likely to be blocked on the first request.
+- A tracking time that's specified for a particular signature can take precedence over the default.
+- The change lasts only for the request that matched. It has no effect on addresses that aren't matched.
 
 #### <a name="MINIMUM_PHP_VERSION_V3"></a>I want to use CIDRAM v2~v4 with a PHP version older than 7.2; Can you help?
 
