@@ -2371,25 +2371,25 @@ CIDRAM 的 `pdo_dsn` 應配置如下。
 
 ##### 9.2.2 CAPTCHA
 
-CIDRAM 支援 CAPTCHA。 這些功能需要 API 金鑰才能正常運作。 預設情況下處於停用狀態，但可以透過設定所需的 API 金鑰來啟用。 啟用後，該服務可能與 CIDRAM 或使用者的瀏覽器之間發生通訊。 這可能涉及通訊資訊，例如使用者的 IP 位址、使用者代理、作業系統，以及請求中可用的其他詳細資訊。
+CIDRAM 支援 CAPTCHA。 這些功能需要 API 金鑰才能正常運作。 預設情況下處於停用狀態，但可以透過設定所需的 API 金鑰來啟用。 啟用後，該服務可能與 CIDRAM 或瀏覽器之間發生通訊。 這可能涉及通訊資訊，例如瀏覽器的 IP 位址、使用者代理、作業系統，以及請求中可用的其他詳細資訊。
 
 ##### 9.2.3 STOP FORUM SPAM （停止論壇垃圾郵件）
 
 [Stop Forum Spam](https://www.stopforumspam.com/) 是一個出色的免費服務，可以幫助保護論壇、部落格和網站免受垃圾郵件寄件者的侵擾。 它提供已知垃圾郵件寄件者的資料庫，以及一個可用於檢查某個 IP 位址、使用者名稱或電子郵件地址是否列於其資料庫中的 API。
 
-CIDRAM 提供了一個可選模組，它使用該 API 來檢查入站請求的 IP 位址是否屬於可疑的垃圾郵件寄件者。 安裝並啟用該模組後，將根據模組的設定和預期用途與相應服務分享使用者的 IP 位址。
+CIDRAM 提供了一個可選模組，它使用該 API 來檢查入站請求的 IP 位址是否屬於可疑的垃圾郵件寄件者。 安裝並啟用該模組後，將根據模組的設定和預期用途與相應服務分享入站請求的 IP 位址。
 
 ##### 9.2.4 ABUSEIPDB
 
-CIDRAM 提供了一個可選模組，用於使用 [AbuseIPDB](https://www.abuseipdb.com/) API 阻止濫用性 IP 位址。 安裝並啟用該模組後，將根據模組的設定和預期用途與相應服務分享使用者的 IP 位址。
+CIDRAM 提供了一個可選模組，用於使用 [AbuseIPDB](https://www.abuseipdb.com/) API 阻止濫用性 IP 位址。 安裝並啟用該模組後，將根據模組的設定和預期用途與相應服務分享入站請求的 IP 位址。
 
 ##### 9.2.5 BGPVIEW, IP2LOCATION.IO, IP-API, VPNDETECTION
 
-CIDRAM 提供可選模組，用於使用 [BGPView](https://bgpview.io/)、[IP2Location.io](https://www.ip2location.io/)、[IP-API](https://ip-api.com/) 以及 [VPNDetection](https://app.vpndetection.io/) API 執行 ASN 和國家代碼查詢。 這些查詢使我們能夠根據請求的 ASN 或來源國家來阻止或將請求加入白名單。 安裝並啟用其中任一模組後，將根據模組的設定和預期用途與相應服務分享使用者的 IP 位址。
+CIDRAM 提供可選模組，用於使用 [BGPView](https://bgpview.io/)、[IP2Location.io](https://www.ip2location.io/)、[IP-API](https://ip-api.com/) 以及 [VPNDetection](https://app.vpndetection.io/) API 執行 ASN 和國家代碼查詢。 這些查詢使我們能夠根據請求的 ASN 或來源國家來阻止或將請求加入白名單。 安裝並啟用其中任一模組後，將根據模組的設定和預期用途與相應服務分享入站請求的 IP 位址。
 
 ##### 9.2.6 PROJECT HONEYPOT
 
-CIDRAM 提供了一個可選模組，用於使用 [Project Honeypot](https://www.projecthoneypot.org/) API 阻止濫用性 IP 位址。 安裝並啟用該模組後，將根據模組的設定和預期用途與相應服務分享使用者的 IP 位址。
+CIDRAM 提供了一個可選模組，用於使用 [Project Honeypot](https://www.projecthoneypot.org/) API 阻止濫用性 IP 位址。 安裝並啟用該模組後，將根據模組的設定和預期用途與相應服務分享入站請求的 IP 位址。
 
 #### 9.3 日誌記錄
 
