@@ -2400,25 +2400,25 @@ Cuando la verificación del motor de búsqueda está habilitada, CIDRAM intenta 
 
 ##### 9.2.2 CAPTCHA
 
-CIDRAM admite CAPTCHA. Estos requieren claves API para funcionar correctamente. Están deshabilitados de forma predeterminada, pero se pueden habilitar configurando las claves API necesarias. Cuando están habilitados, puede haber comunicación entre el servicio y CIDRAM o el navegador del usuario. Esto puede implicar la comunicación de información como la dirección IP del usuario, el agente de usuario, el sistema operativo y otros detalles disponibles de la solicitud.
+CIDRAM admite CAPTCHA. Estos requieren claves API para funcionar correctamente. Están deshabilitados de forma predeterminada, pero se pueden habilitar configurando las claves API necesarias. Cuando están habilitados, puede haber comunicación entre el servicio y CIDRAM o el navegador. Esto puede implicar la comunicación de información como la dirección IP del navegador, el agente de usuario, el sistema operativo y otros detalles disponibles de la solicitud.
 
 ##### 9.2.3 STOP FORUM SPAM
 
 [Stop Forum Spam](https://www.stopforumspam.com/) es un fantástico servicio gratuito que puede ayudar a proteger foros, blogs y sitios web de los spammers. Lo hace proporcionando una base de datos de spammers conocidos y una API que se puede aprovechar para comprobar si una dirección IP, un nombre de usuario o una dirección de correo electrónico figura en su base de datos.
 
-CIDRAM proporciona un módulo opcional que aprovecha esta API para verificar si la dirección IP de las solicitudes entrantes pertenece a un presunto spammer. Cuando el módulo está instalado y activado, las direcciones IP del usuario se pueden compartir con el servicio de acuerdo con la configuración y el propósito previsto del módulo.
+CIDRAM proporciona un módulo opcional que aprovecha esta API para verificar si la dirección IP de las solicitudes entrantes pertenece a un presunto spammer. Cuando el módulo está instalado y activado, las direcciones IP de las solicitudes entrantes se pueden compartir con el servicio de acuerdo con la configuración y el propósito previsto del módulo.
 
 ##### 9.2.4 ABUSEIPDB
 
-CIDRAM proporciona módulos opcionales para bloquear direcciones IP abusivas utilizando la API de [AbuseIPDB](https://www.abuseipdb.com/). Cuando el módulo está instalado y activado, las direcciones IP del usuario se pueden compartir con el servicio de acuerdo con la configuración y el propósito previsto del módulo.
+CIDRAM proporciona módulos opcionales para bloquear direcciones IP abusivas utilizando la API de [AbuseIPDB](https://www.abuseipdb.com/). Cuando el módulo está instalado y activado, las direcciones IP de las solicitudes entrantes se pueden compartir con el servicio de acuerdo con la configuración y el propósito previsto del módulo.
 
 ##### 9.2.5 BGPVIEW, IP2LOCATION.IO, IP-API, VPNDETECTION
 
-CIDRAM proporciona un módulo opcional para realizar búsquedas de código de país y ASN utilizando la API de [BGPView](https://bgpview.io/), la API de [IP2Location.io](https://www.ip2location.io/), la API de [IP-API](https://ip-api.com/) y la API de [VPNDetection](https://app.vpndetection.io/). Estas búsquedas proporcionan la capacidad de bloquear o incluir en la lista blanca las solicitudes en función de su ASN o país de origen. Cuando uno de ellos está instalado y activado, las direcciones IP del usuario se pueden compartir con el servicio de acuerdo con la configuración y el propósito previsto del módulo.
+CIDRAM proporciona un módulo opcional para realizar búsquedas de código de país y ASN utilizando la API de [BGPView](https://bgpview.io/), la API de [IP2Location.io](https://www.ip2location.io/), la API de [IP-API](https://ip-api.com/) y la API de [VPNDetection](https://app.vpndetection.io/). Estas búsquedas proporcionan la capacidad de bloquear o incluir en la lista blanca las solicitudes en función de su ASN o país de origen. Cuando uno de ellos está instalado y activado, las direcciones IP de las solicitudes entrantes se pueden compartir con el servicio de acuerdo con la configuración y el propósito previsto del módulo.
 
 ##### 9.2.6 PROJECT HONEYPOT
 
-CIDRAM proporciona un módulo opcional para bloquear direcciones IP abusivas utilizando la API de [Project Honeypot](https://www.projecthoneypot.org/). Cuando el módulo está instalado y activado, las direcciones IP del usuario se pueden compartir con el servicio de acuerdo con la configuración y el propósito previsto del módulo.
+CIDRAM proporciona un módulo opcional para bloquear direcciones IP abusivas utilizando la API de [Project Honeypot](https://www.projecthoneypot.org/). Cuando el módulo está instalado y activado, las direcciones IP de las solicitudes entrantes se pueden compartir con el servicio de acuerdo con la configuración y el propósito previsto del módulo.
 
 #### 9.3 REGISTRO DE DATOS
 

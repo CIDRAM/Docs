@@ -2390,25 +2390,25 @@ cronjobs에 특정 파일을 사용하는 경우, 일반 사용자 요청 중에
 
 ##### 9.2.2 CAPTCHA
 
-CIDRAM은 CAPTCHA를 지원합니다. 올바르게 작동하려면 API 키가 필요합니다. 기본적으로 비활성화되어 있지만 필요한 API 키를 구성하여 활성화 할 수 있습니다. 활성화되면 서비스와 CIDRAM 또는 사용자 브라우저 간에 통신이 발생할 수 있습니다. 여기에는 사용자의 IP 주소, 사용자 에이전트, 운영 체제 및 요청에 사용할 수 있는 기타 세부 정보와 같은 정보 통신이 포함될 수 있습니다.
+CIDRAM은 CAPTCHA를 지원합니다. 올바르게 작동하려면 API 키가 필요합니다. 기본적으로 비활성화되어 있지만 필요한 API 키를 구성하여 활성화 할 수 있습니다. 활성화되면 서비스와 CIDRAM 또는 브라우저 간에 통신이 발생할 수 있습니다. 여기에는 브라우저의 IP 주소, 사용자 에이전트, 운영 체제 및 요청에 사용할 수 있는 기타 세부 정보와 같은 정보 통신이 포함될 수 있습니다.
 
 ##### 9.2.3 STOP FORUM SPAM
 
 [Stop Forum Spam](https://www.stopforumspam.com/)는 무료이며 환상적인 서비스입니다. 스팸 발송자로부터 포럼, 블로그 및 웹 사이트를 보호하는 데 도움이 될 수 있습니다. 이렇게 하기 위해, IP 주소, 사용자 이름 또는 이메일 주소가 알려진 스팸 발송자 데이터베이스에 있는지 확인하는 데 사용할 수 있는 API를 제공합니다.
 
-CIDRAM은 인바운드 요청의 IP 주소가 의심되는 스팸 발송자에 속하는지 여부를 확인하는 선택적 모듈을 제공합니다. 모듈이 설치되고 활성화되면, 사용자 IP 주소는 모듈의 구성 및 의도된 목적에 따라 서비스와 공유될 수 있습니다.
+CIDRAM은 인바운드 요청의 IP 주소가 의심되는 스팸 발송자에 속하는지 여부를 확인하는 선택적 모듈을 제공합니다. 모듈이 설치되고 활성화되면, 인바운드 요청의 IP 주소는 모듈의 구성 및 의도된 목적에 따라 서비스와 공유될 수 있습니다.
 
 ##### 9.2.4 ABUSEIPDB
 
-CIDRAM은 [AbuseIPDB](https://www.abuseipdb.com/) API를 사용하여 문제가 있는 IP 주소를 차단하는 모듈을 제공합니다. 모듈이 설치되고 활성화되면, 사용자 IP 주소는 모듈의 구성 및 의도된 목적에 따라 서비스와 공유될 수 있습니다.
+CIDRAM은 [AbuseIPDB](https://www.abuseipdb.com/) API를 사용하여 문제가 있는 IP 주소를 차단하는 모듈을 제공합니다. 모듈이 설치되고 활성화되면, 인바운드 요청의 IP 주소는 모듈의 구성 및 의도된 목적에 따라 서비스와 공유될 수 있습니다.
 
 ##### 9.2.5 BGPVIEW, IP2LOCATION.IO, IP-API, VPNDETECTION
 
-CIDRAM은 [BGPView](https://bgpview.io/), [IP2Location.io](https://www.ip2location.io/), [IP-API](https://ip-api.com/) 및 [VPNDetection](https://app.vpndetection.io/) API를 사용하여 ASN 및 국가 코드 조회를 수행하는 선택적 모듈을 제공합니다. 이러한 조회는 ASN 또는 출신 국가를 기준으로 요청을 차단하거나 허용하는 기능을 제공합니다. 모듈이 설치되고 활성화되면, 사용자 IP 주소는 모듈의 구성 및 의도된 목적에 따라 서비스와 공유될 수 있습니다.
+CIDRAM은 [BGPView](https://bgpview.io/), [IP2Location.io](https://www.ip2location.io/), [IP-API](https://ip-api.com/) 및 [VPNDetection](https://app.vpndetection.io/) API를 사용하여 ASN 및 국가 코드 조회를 수행하는 선택적 모듈을 제공합니다. 이러한 조회는 ASN 또는 출신 국가를 기준으로 요청을 차단하거나 허용하는 기능을 제공합니다. 모듈이 설치되고 활성화되면, 인바운드 요청의 IP 주소는 모듈의 구성 및 의도된 목적에 따라 서비스와 공유될 수 있습니다.
 
 ##### 9.2.6 PROJECT HONEYPOT
 
-CIDRAM은 [Project Honeypot](https://www.projecthoneypot.org/) API를 사용하여 문제가 있는 IP 주소를 차단하는 모듈을 제공합니다. 모듈이 설치되고 활성화되면, 사용자 IP 주소는 모듈의 구성 및 의도된 목적에 따라 서비스와 공유될 수 있습니다.
+CIDRAM은 [Project Honeypot](https://www.projecthoneypot.org/) API를 사용하여 문제가 있는 IP 주소를 차단하는 모듈을 제공합니다. 모듈이 설치되고 활성화되면, 인바운드 요청의 IP 주소는 모듈의 구성 및 의도된 목적에 따라 서비스와 공유될 수 있습니다.
 
 #### 9.3 로깅
 

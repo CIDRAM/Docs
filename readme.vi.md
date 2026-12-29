@@ -2415,25 +2415,25 @@ Khi xác minh máy tìm kiếm được kích hoạt, CIDRAM cố gắng thực 
 
 ##### 9.2.2 CAPTCHA
 
-CIDRAM hỗ trợ CAPTCHA. Chúng yêu cầu các khóa API để hoạt động chính xác. Chúng bị vô hiệu hóa mặc định, nhưng có thể được kích hoạt bằng cách định cấu hình các khóa API. Khi được kích hoạt, giao tiếp có thể xảy ra giữa dịch vụ và CIDRAM hoặc trình duyệt của người dùng. Điều này có thể liên quan đến việc truyền đạt thông tin như địa chỉ IP của người dùng, đại lý người dùng, hệ điều hành, và các chi tiết khác có sẵn cho yêu cầu.
+CIDRAM hỗ trợ CAPTCHA. Chúng yêu cầu các khóa API để hoạt động chính xác. Chúng bị vô hiệu hóa mặc định, nhưng có thể được kích hoạt bằng cách định cấu hình các khóa API. Khi được kích hoạt, giao tiếp có thể xảy ra giữa dịch vụ và CIDRAM hoặc trình duyệt. Điều này có thể liên quan đến việc truyền đạt thông tin như địa chỉ IP của trình duyệt, đại lý người dùng, hệ điều hành, và các chi tiết khác có sẵn cho yêu cầu.
 
 ##### 9.2.3 STOP FORUM SPAM
 
 [Stop Forum Spam](https://www.stopforumspam.com/) là một dịch vụ tuyệt vời, miễn phí có sẵn có thể giúp bảo vệ diễn đàn, blog và trang web khỏi chương trình thư rác. Nó thực hiện điều này bằng cách cung cấp một cơ sở dữ liệu của chương trình và những người gửi thư rác đã biết, và một API có thể được tận dụng để kiểm tra xem địa chỉ IP, tên người dùng hay địa chỉ email có được liệt kê trên cơ sở dữ liệu của nó hay không.
 
-CIDRAM cung cấp một mô-đun tùy chọn tận dụng API này để kiểm tra xem địa chỉ IP của các yêu cầu gửi đến thuộc về một chương trình và những người gửi thư rác bị nghi ngờ hay không. Khi mô-đun được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
+CIDRAM cung cấp một mô-đun tùy chọn tận dụng API này để kiểm tra xem địa chỉ IP của các yêu cầu gửi đến thuộc về một chương trình và những người gửi thư rác bị nghi ngờ hay không. Khi mô-đun được cài đặt và kích hoạt, địa chỉ IP của các yêu cầu gửi đến có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
 
 ##### 9.2.4 ABUSEIPDB
 
-CIDRAM cung cấp một mô-đun tùy chọn để chặn các địa chỉ IP có hành vi lạm dụng thông qua việc sử dụng API của [AbuseIPDB](https://www.abuseipdb.com/). Khi một trong số chúng được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
+CIDRAM cung cấp một mô-đun tùy chọn để chặn các địa chỉ IP có hành vi lạm dụng thông qua việc sử dụng API của [AbuseIPDB](https://www.abuseipdb.com/). Khi một trong số chúng được cài đặt và kích hoạt, địa chỉ IP của các yêu cầu gửi đến có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
 
 ##### 9.2.5 BGPVIEW, IP2LOCATION.IO, IP-API, VPNDETECTION
 
-CIDRAM cung cấp các mô-đun tùy chọn để thực hiện tra cứu mã ASN và mã quốc gia thông qua việc sử dụng các API: [BGPView](https://bgpview.io/), [IP2Location.io](https://www.ip2location.io/), [IP-API](https://ip-api.com/) và [VPNDetection](https://app.vpndetection.io/). Các tra cứu này cung cấp khả năng chặn hoặc danh sách trắng yêu cầu trên cơ sở ASN hoặc quốc gia xuất xứ của họ. Khi mô-đun được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
+CIDRAM cung cấp các mô-đun tùy chọn để thực hiện tra cứu mã ASN và mã quốc gia thông qua việc sử dụng các API: [BGPView](https://bgpview.io/), [IP2Location.io](https://www.ip2location.io/), [IP-API](https://ip-api.com/) và [VPNDetection](https://app.vpndetection.io/). Các tra cứu này cung cấp khả năng chặn hoặc danh sách trắng yêu cầu trên cơ sở ASN hoặc quốc gia xuất xứ của họ. Khi mô-đun được cài đặt và kích hoạt, địa chỉ IP của các yêu cầu gửi đến có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
 
 ##### 9.2.6 PROJECT HONEYPOT
 
-CIDRAM cung cấp một mô-đun tùy chọn để chặn các địa chỉ IP có hành vi lạm dụng thông qua việc sử dụng API của [Project Honeypot](https://www.projecthoneypot.org/). Khi mô-đun được cài đặt và kích hoạt, địa chỉ IP của người dùng có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
+CIDRAM cung cấp một mô-đun tùy chọn để chặn các địa chỉ IP có hành vi lạm dụng thông qua việc sử dụng API của [Project Honeypot](https://www.projecthoneypot.org/). Khi mô-đun được cài đặt và kích hoạt, địa chỉ IP của các yêu cầu gửi đến có thể được chia sẻ với dịch vụ phù hợp với cấu hình và mục đích dự kiến của mô-đun.
 
 #### 9.3 NHẬT KÝ
 

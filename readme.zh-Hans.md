@@ -2371,25 +2371,25 @@ CIDRAM 的 `pdo_dsn` 应配置如下。
 
 ##### 9.2.2 CAPTCHA
 
-CIDRAM 支持 CAPTCHA。 这些功能需要 API 密钥才能正常工作。 默认情况下处于禁用状态，但可以通过配置所需的 API 密钥来启用。 启用后，该服务可能与 CIDRAM 或用户的浏览器之间发生通信。 这可能涉及通信信息，例如用户的 IP 地址、用户代理、操作系统，以及请求中可用的其他详细信息。
+CIDRAM 支持 CAPTCHA。 这些功能需要 API 密钥才能正常工作。 默认情况下处于禁用状态，但可以通过配置所需的 API 密钥来启用。 启用后，该服务可能与 CIDRAM 或浏览器之间发生通信。 这可能涉及通信信息，例如浏览器的 IP 地址、用户代理、操作系统，以及请求中可用的其他详细信息。
 
 ##### 9.2.3 STOP FORUM SPAM（停止论坛垃圾邮件）
 
 [Stop Forum Spam](https://www.stopforumspam.com/) 是一个出色的免费服务，可以帮助保护论坛、博客和网站免受垃圾邮件发送者的侵扰。 它提供已知垃圾邮件发送者的数据库，以及一个可用于检查某个 IP 地址、用户名或电子邮件地址是否列于其数据库中的 API。
 
-CIDRAM 提供了一个可选模块，它使用该 API 来检查入站请求的 IP 地址是否属于可疑的垃圾邮件发送者。 安装并启用该模块后，将根据模块的配置和预期用途与相应服务共享用户的 IP 地址。
+CIDRAM 提供了一个可选模块，它使用该 API 来检查入站请求的 IP 地址是否属于可疑的垃圾邮件发送者。 安装并启用该模块后，将根据模块的配置和预期用途与相应服务共享入站请求的 IP 地址。
 
 ##### 9.2.4 ABUSEIPDB
 
-CIDRAM 提供了一个可选模块，用于使用 [AbuseIPDB](https://www.abuseipdb.com/) API 阻止滥用性 IP 地址。 安装并启用该模块后，将根据模块的配置和预期用途与相应服务共享用户的 IP 地址。
+CIDRAM 提供了一个可选模块，用于使用 [AbuseIPDB](https://www.abuseipdb.com/) API 阻止滥用性 IP 地址。 安装并启用该模块后，将根据模块的配置和预期用途与相应服务共享入站请求的 IP 地址。
 
 ##### 9.2.5 BGPVIEW, IP2LOCATION.IO, IP-API, VPNDETECTION
 
-CIDRAM 提供可选模块，用于使用 [BGPView](https://bgpview.io/)、[IP2Location.io](https://www.ip2location.io/)、[IP-API](https://ip-api.com/) 以及 [VPNDetection](https://app.vpndetection.io/) API 执行 ASN 和国家代码查询。 这些查询使我们能够根据请求的 ASN 或来源国家来阻止或将请求加入白名单。 安装并启用其中任一模块后，将根据模块的配置和预期用途与相应服务共享用户的 IP 地址。
+CIDRAM 提供可选模块，用于使用 [BGPView](https://bgpview.io/)、[IP2Location.io](https://www.ip2location.io/)、[IP-API](https://ip-api.com/) 以及 [VPNDetection](https://app.vpndetection.io/) API 执行 ASN 和国家代码查询。 这些查询使我们能够根据请求的 ASN 或来源国家来阻止或将请求加入白名单。 安装并启用其中任一模块后，将根据模块的配置和预期用途与相应服务共享入站请求的 IP 地址。
 
 ##### 9.2.6 PROJECT HONEYPOT
 
-CIDRAM 提供了一个可选模块，用于使用 [Project Honeypot](https://www.projecthoneypot.org/) API 阻止滥用性 IP 地址。 安装并启用该模块后，将根据模块的配置和预期用途与相应服务共享用户的 IP 地址。
+CIDRAM 提供了一个可选模块，用于使用 [Project Honeypot](https://www.projecthoneypot.org/) API 阻止滥用性 IP 地址。 安装并启用该模块后，将根据模块的配置和预期用途与相应服务共享入站请求的 IP 地址。
 
 #### 9.3 日志记录
 
