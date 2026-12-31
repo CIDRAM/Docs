@@ -31,6 +31,8 @@ Because the documentation has been written slowly over numerous years, the taste
 
 The English version of the documentation is the original, authoritative source. The other language versions are translations. Many parts of those translations were machine translated and are anticipated to contain numerous spelling and grammar errors, so checking for and correcting those errors remains an ongoing task. The documentation is lengthy and there are multiple supported languages, so this task would be performed in small, well-targeted stages.
 
+*Note for ar/ur: Beware of "RTL traps". Beware of lexical interference: It's not unsual for words, particles, or characters exclusive to one of these languages to accidentally end up in translations for the other (this can happen both with machine translation and human translation alike). E.g., Arabic-only in Urdu, Urdu-only in Arabic, Persian-only in Urdu or Arabic, Urdu-only or Arabic-only in Persian, etc. We might be able to grep for this if a sufficiently-reliable list can be formulated. Some unclosed hyperlinks were found in the Urdu translation a few days ago, which the owner has since fixed. There may be others which weren't found before; Worth briefly checking before beginning anything else.*
+
 *Progress (line removed when done):*
 - readme.ar.md
 - readme.id.md
