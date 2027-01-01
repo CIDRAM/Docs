@@ -1979,25 +1979,25 @@ Des modules ont été mis à disposition pour garantir que les paquets et produi
 - [CIDRAM peut-il bloquer des pays entiers ?](#user-content-BLOCK_ENTIRE_COUNTRIES)
 - [À quelle fréquence les signatures sont-elles mises à jour ?](#user-content-SIGNATURE_UPDATE_FREQUENCY)
 - [J'ai rencontré un problème lors de l'utilisation de CIDRAM et je ne sais pas quoi faire à ce sujet ! Aidez-moi !](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
-- [CIDRAM m'a bloqué l'accès à un site web que je veux visiter ! Aidez-moi !](#user-content-BLOCKED_WHAT_TO_DO)
+- [CIDRAM m'a bloqué l'accès à un site web que je veux visiter ! Aidez-moi !](#user-content-BLOCKED_WHAT_TO_DO)
 - [Je me suis bloqué moi-même, ou je suis verrouillé hors de ma propre installation de CIDRAM ! Comment puis-je récupérer l'accès ?](#user-content-RECOVERY)
-- [Je veux utiliser CIDRAM v2~v4 avec une version de PHP antérieure à 7.2 ; pouvez-vous m'aider ?](#user-content-MINIMUM_PHP_VERSION_V3)
+- [Je veux utiliser CIDRAM v2~v4 avec une version de PHP antérieure à 7.2 ; pouvez-vous m'aider ?](#user-content-MINIMUM_PHP_VERSION_V3)
 - [Puis-je utiliser une seule installation de CIDRAM pour protéger plusieurs domaines ?](#user-content-PROTECT_MULTIPLE_DOMAINS)
-- [Je ne veux pas l'installer et le configurer moi-même ; puis-je vous payer pour tout faire à ma place ?](#user-content-PAY_YOU_TO_DO_IT)
-- [Puis-je vous engager, vous ou l'un des développeurs de ce projet, pour un travail privé ?](#user-content-HIRE_FOR_PRIVATE_WORK)
-- [J'ai besoin de modifications spécialisées, de personnalisations, etc. Pouvez-vous m'aider ?](#user-content-SPECIALIST_MODIFICATIONS)
-- [Je suis un développeur, un concepteur de site web ou un programmeur. Puis-je accepter ou offrir des travaux relatifs à ce projet ?](#user-content-ACCEPT_OR_OFFER_WORK)
-- [Je veux contribuer au projet. Puis-je le faire ?](#user-content-WANT_TO_CONTRIBUTE)
+- [Je ne veux pas l'installer et le configurer moi-même ; puis-je vous payer pour tout faire à ma place ?](#user-content-PAY_YOU_TO_DO_IT)
+- [Puis-je vous embaucher, ou embaucher l'un des développeurs de ce projet, pour un travail privé ?](#user-content-HIRE_FOR_PRIVATE_WORK)
+- [J'ai besoin de modifications spécialisées, de personnalisations, etc. Pouvez-vous m'aider ?](#user-content-SPECIALIST_MODIFICATIONS)
+- [Je suis développeur, concepteur de sites web ou programmeur. Puis-je accepter ou proposer des travaux liés à ce projet ?](#user-content-ACCEPT_OR_OFFER_WORK)
+- [Je veux contribuer au projet. Puis-je le faire ?](#user-content-WANT_TO_CONTRIBUTE)
 - [Puis-je utiliser cron pour mettre à jour automatiquement ?](#user-content-CRON_TO_UPDATE_AUTOMATICALLY)
 - [Quelles sont les « infractions » ?](#user-content-WHAT_ARE_INFRACTIONS)
-- [Est-ce que CIDRAM peut bloquer les noms d'hôte ?](#user-content-BLOCK_HOSTNAMES)
+- [Est-ce que CIDRAM peut bloquer les noms d'hôte ?](#user-content-BLOCK_HOSTNAMES)
 - [Que puis-je utiliser pour « default_dns » ?](#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS)
-- [Puis-je utiliser CIDRAM pour protéger des éléments autres que des sites web (par exemple, serveurs de messagerie, FTP, SSH, IRC, etc.) ?](#user-content-PROTECT_OTHER_THINGS)
+- [Puis-je utiliser CIDRAM pour protéger des éléments autres que des sites web (par exemple, serveurs de messagerie, FTP, SSH, IRC, etc.) ?](#user-content-PROTECT_OTHER_THINGS)
 - [Des problèmes surviendront-ils si j'utilise CIDRAM en même temps que des CDN ou des services de cache ?](#user-content-CDN_CACHING_PROBLEMS)
 - [Est-ce que CIDRAM va protéger mon site web contre les attaques DDoS ?](#user-content-DDOS_ATTACKS)
-- [Lorsque j'active ou désactive des modules ou des fichiers de signatures via la page des mises à jour, ils sont triés par ordre alphanumérique dans la configuration. Puis-je changer la façon dont ils sont triés ?](#user-content-CHANGE_COMPONENT_SORT_ORDER)
+- [Lorsque j'active ou désactive des modules ou des fichiers de signatures via la page des mises à jour, ils sont triés par ordre alphanumérique dans la configuration. Puis-je changer la façon dont ils sont triés ?](#user-content-CHANGE_COMPONENT_SORT_ORDER)
 - [Qu'est-ce qu'un « PDO DSN » ? Comment utiliser PDO avec CIDRAM ?](#user-content-HOW_TO_USE_PDO)
-- [CIDRAM bloque mes cronjobs ; comment y remédier ?](#user-content-BLOCK_CRON)
+- [CIDRAM bloque mes cronjobs ; comment y remédier ?](#user-content-BLOCK_CRON)
 - [Que signifient « dans la limite de signatures » et « marqué pour l'utilisation » pour les CAPTCHA ?](#user-content-SIGNATURE_LIMIT_AND_MARKED)
 
 #### <a name="BLOCK_ENTIRE_COUNTRIES"></a>CIDRAM peut-il bloquer des pays entiers ?
@@ -2080,9 +2080,9 @@ Oui. Les installations de CIDRAM ne sont pas naturellement liées à des domaine
 
 #### <a name="PAY_YOU_TO_DO_IT"></a>Je ne veux pas l'installer et le configurer moi-même ; puis-je vous payer pour tout faire à ma place ?
 
-Peut-être. Cela se décide au cas par cas. Faites-nous savoir ce dont vous avez besoin et ce que vous offrez, et nous vous dirons si nous pouvons vous aider.
+Peut-être. Ceci est examiné au cas par cas. Faites-nous savoir ce dont vous avez besoin et ce que vous proposez, et nous vous dirons si nous pouvons vous aider.
 
-#### <a name="HIRE_FOR_PRIVATE_WORK"></a>Puis-je vous engager, vous ou l'un des développeurs de ce projet, pour un travail privé ?
+#### <a name="HIRE_FOR_PRIVATE_WORK"></a>Puis-je vous embaucher, ou embaucher l'un des développeurs de ce projet, pour un travail privé ?
 
 *Voir la réponse précédente.*
 
@@ -2090,7 +2090,7 @@ Peut-être. Cela se décide au cas par cas. Faites-nous savoir ce dont vous avez
 
 *Voir la réponse précédente.*
 
-#### <a name="ACCEPT_OR_OFFER_WORK"></a>Je suis un développeur, un concepteur de site web ou un programmeur. Puis-je accepter ou offrir des travaux relatifs à ce projet ?
+#### <a name="ACCEPT_OR_OFFER_WORK"></a>Je suis développeur, concepteur de sites web ou programmeur. Puis-je accepter ou proposer des travaux liés à ce projet ?
 
 Oui. Notre licence ne l'interdit pas.
 
@@ -2199,17 +2199,17 @@ Inversement, si vous voulez qu'un fichier s'exécute en dernier, vous pouvez ajo
 
 #### <a name="HOW_TO_USE_PDO"></a>Qu'est-ce qu'un « PDO DSN » ? Comment utiliser PDO avec CIDRAM ?
 
-« PDO » est un acronyme pour « [PHP Data Objects](https://www.php.net/manual/fr/intro.pdo.php) » (objets de données PHP). Il fournit à PHP une interface permettant de se connecter à certains systèmes de bases de données couramment utilisés par diverses applications PHP.
+« PDO » est un acronyme pour « [PHP Data Objects](https://www.php.net/manual/fr/intro.pdo.php) » (objets de données PHP). Il fournit une interface permettant à PHP de se connecter à certains systèmes de base de données couramment utilisés par diverses applications PHP.
 
-« DSN » est un acronyme pour « [data source name](https://fr.wikipedia.org/wiki/Data_Source_Name) » (nom de la source de données). Le « PDO DSN » indique à PDO comment se connecter à une base de données.
+« DSN » est un acronyme pour « [data source name](https://fr.wikipedia.org/wiki/Data_Source_Name) » (nom de source de données). Le « PDO DSN » explique à PDO comment se connecter à une base de données.
 
-CIDRAM offre la possibilité d'utiliser PDO à des fins de mise en cache. Pour que cela fonctionne correctement, vous devez configurer CIDRAM en conséquence en activant PDO, créer une nouvelle base de données à utiliser par CIDRAM (si vous n'en avez pas déjà prévu une), puis créer une nouvelle table dans votre base de données conformément à la structure décrite ci-dessous.
+CIDRAM offre la possibilité d'utiliser PDO à des fins de mise en cache. Pour que cela fonctionne correctement, vous devez configurer CIDRAM en conséquence (en activant PDO), créer une nouvelle base de données à utiliser par CIDRAM (si vous n'en avez pas déjà une en tête), puis créer une nouvelle table dans votre base de données conformément à la structure décrite ci-dessous.
 
-Lorsque la connexion à la base de données réussit mais que la table nécessaire n'existe pas, CIDRAM tentera de la créer automatiquement. Cependant, ce comportement n'a pas été testé de manière approfondie et son bon fonctionnement ne peut pas être garanti.
+Lorsqu'une connexion à la base de données réussit mais que la table nécessaire n'existe pas, CIDRAM tentera de la créer automatiquement. Cependant, ce comportement n'a pas été testé de manière approfondie et le succès ne peut pas être garanti.
 
-Ceci, bien sûr, ne s'applique que si vous voulez réellement que CIDRAM utilise PDO. Si la mise en cache dans des fichiers plats (la configuration par défaut) ou l'une des autres options de mise en cache fournies vous suffit, vous n'aurez pas besoin de configurer de bases de données, de tables, etc.
+Bien sûr, cela ne s'applique que si vous souhaitez réellement que CIDRAM utilise PDO. Si vous êtes satisfait que CIDRAM utilise la mise en cache en fichiers plats (son option par défaut), ou l'une des autres options de mise en cache proposées, vous n'aurez pas besoin de configurer des bases de données, des tables, etc.
 
-La structure décrite ci-dessous utilise « cidram » comme nom de base de données, mais vous pouvez utiliser le nom de votre choix pour votre base de données, à condition que ce même nom soit répliqué dans votre configuration DSN.
+La structure décrite ci-dessous utilise « cidram » comme nom de base de données, mais vous pouvez utiliser le nom que vous souhaitez pour votre base de données, tant que ce même nom est reproduit dans votre configuration DSN.
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -2347,9 +2347,9 @@ En fonction du pilote de base de données utilisé ...
                     données.
 ```
 
-Si vous ne savez pas quoi utiliser pour une partie particulière de votre DSN, essayez d'abord de voir si cela fonctionne tel quel, sans rien changer.
+Si vous ne savez pas quoi utiliser pour une partie particulière de votre DSN, essayez d'abord la valeur telle quelle, sans rien changer, et vérifiez si cela fonctionne.
 
-Notez que `pdo_username` et `pdo_password` doivent correspondre au nom d'utilisateur et au mot de passe que vous avez choisis pour votre base de données.
+Notez que `pdo_username` et `pdo_password` doivent être identiques au nom d'utilisateur et au mot de passe que vous avez choisis pour votre base de données.
 
 #### <a name="BLOCK_CRON"></a>CIDRAM bloque mes cronjobs ; comment y remédier ?
 
@@ -2505,9 +2505,9 @@ Adresse IP : x.x.x.x - Date/Heure : Day, dd Mon 20xx hh:ii:ss +0000 - État CA
 
 ##### 9.3.2 JOURNALISATION FRONTALE
 
-Ce type de journalisation concerne les tentatives de connexion au frontal, et se produit uniquement lorsqu'un utilisateur tente de se connecter à l'accès frontal (en supposant que l'accès frontal est activé).
+Ce type de journalisation concerne les tentatives de connexion au front-end et ne se produit que lorsqu'un utilisateur tente de se connecter au front-end (en supposant que l'accès au front-end soit activé).
 
-Une entrée de journal frontal contient l'adresse IP de l'utilisateur qui tente de se connecter, la date et l'heure de la tentative, et les résultats de la tentative (connexion réussie ou échouée). Une entrée de journal frontal ressemble généralement à ceci (à titre d'exemple) :
+Une entrée de journal du front-end contient l'adresse IP de l'utilisateur qui tente de se connecter, la date et l'heure de la tentative, et les résultats de la tentative (connexion réussie ou échouée). Une entrée de journal du front-end ressemble généralement à ceci (à titre d'exemple) :
 
 ```
 x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Connecté.
@@ -2518,11 +2518,11 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Connecté.
 
 ##### 9.3.3 ROTATION DES JOURNAUX
 
-Vous voudrez peut-être purger les journaux après un certain temps, ou la loi peut vous y obliger (c'est-à-dire que la durée légale de conservation des journaux peut être limitée par la loi). Vous pouvez y parvenir en incluant des marqueurs de date/heure dans les noms de vos fichiers journaux (par exemple, `{yyyy}-{mm}-{dd}.log`), conformément à la configuration de votre paquet, puis en activant la rotation des journaux (la rotation des journaux vous permet d'effectuer des actions sur les fichiers journaux lorsque les limites spécifiées sont dépassées).
+Vous voudrez peut-être purger les journaux après un certain temps, ou la loi peut vous y obliger (c'est-à-dire que la durée pendant laquelle il est légalement permis de conserver les journaux peut être limitée par la loi). Vous pouvez y parvenir en incluant des marqueurs de date/heure dans les noms de vos fichiers journaux (par exemple, `{yyyy}-{mm}-{dd}.log`), conformément à la configuration de votre paquet, puis en activant la rotation des journaux (la rotation des journaux vous permet d'effectuer certaines actions sur les fichiers journaux lorsque les limites spécifiées sont dépassées).
 
-Par exemple : si j'étais légalement tenu de supprimer les journaux après 30 jours, je pourrais spécifier `{dd}.log` dans les noms de mes fichiers journaux (`{dd}` représente les jours), définir la valeur de `log_rotation_limit` à 30, et définir la valeur de `log_rotation_action` à `Delete`.
+Par exemple, si j'étais légalement tenu de supprimer les journaux après 30 jours, je pourrais spécifier `{dd}.log` dans les noms de mes fichiers journaux (`{dd}` représente les jours), définir la valeur de `log_rotation_limit` sur 30, et définir la valeur de `log_rotation_action` sur `Delete`.
 
-À l'inverse, si vous devez conserver les journaux pendant une période prolongée, vous pouvez ne pas utiliser la rotation des journaux, ou vous pouvez définir la valeur de `log_rotation_action` à `Archive`, pour compresser les fichiers journaux, réduisant ainsi la quantité totale d'espace disque qu'ils occupent.
+À l'inverse, si vous devez conserver les journaux pendant une période prolongée, vous pouvez soit ne pas utiliser la rotation des journaux, soit définir la valeur de `log_rotation_action` sur `Archive`, pour compresser les fichiers journaux, réduisant ainsi la quantité totale d'espace disque qu'ils occupent.
 
 *Directives de configuration pertinentes :*
 - `logging` -> `log_rotation_action`
@@ -2601,18 +2601,18 @@ Dans certaines circonstances, vous pouvez être légalement tenu d'afficher clai
 
 #### 9.7 GDPR/DSGVO
 
-Le règlement général sur la protection des données (GDPR) est un règlement de l'Union européenne qui est entré en vigueur le 25 mai 2018. L'objectif principal de la réglementation est de permettre aux citoyens et aux résidents de l'UE de contrôler leurs propres données personnelles et d'unifier la réglementation au sein de l'UE en matière de vie privée et de données personnelles.
+Le règlement général sur la protection des données (GDPR) est un règlement de l'Union européenne entré en vigueur le 25 mai 2018. L'objectif principal de ce règlement est de donner aux citoyens et aux résidents de l'UE le contrôle de leurs propres données personnelles et d'unifier la réglementation au sein de l'UE en matière de vie privée et de données personnelles.
 
-Le règlement contient des dispositions spécifiques relatives au traitement [des informations personnelles identifiables](https://fr.wikipedia.org/wiki/Donn%C3%A9es_personnelles) de toute « personne concernée » (toute personne physique identifiée ou identifiable) dans l'UE ou en provenance de l'UE. Pour être conforme à la réglementation, les « entreprises » (telles que définies par la réglementation) et tous les systèmes et processus pertinents doivent mettre en œuvre la « [protection de la vie privée dès la conception](https://fr.wikipedia.org/wiki/Protection_de_la_vie_priv%C3%A9e_d%C3%A8s_la_conception) » par défaut, doivent utiliser les paramètres de confidentialité les plus élevés possibles, doivent mettre en œuvre les garanties nécessaires pour toute information stockée ou traitée (y compris, mais sans s'y limiter, la mise en œuvre de la pseudonymisation ou l'anonymisation complète des données), doivent déclarer clairement et sans ambiguïté les types de données qu'ils collectent, comment ils les traitent, pour quelles raisons, pendant combien de temps ils les conservent, et s'ils partagent ces données avec des tiers, les types de données partagées avec des tiers, comment, pourquoi, et ainsi de suite.
+Le règlement contient des dispositions spécifiques relatives au traitement des « [informations personnelles identifiables](https://fr.wikipedia.org/wiki/Donn%C3%A9es_personnelles) » (PII) de toute « personne concernée » (toute personne physique identifiée ou identifiable) située dans l'UE ou originaire de l'UE. Pour être conforme au règlement, les « entreprises » (telles que définies par le règlement) et tous les systèmes et processus pertinents doivent mettre en œuvre la « [protection de la vie privée dès la conception](https://fr.wikipedia.org/wiki/Protection_de_la_vie_priv%C3%A9e_d%C3%A8s_la_conception) » par défaut, doivent utiliser les paramètres de confidentialité les plus élevés possibles, doivent mettre en œuvre les garanties nécessaires pour toute information stockée ou traitée (y compris, mais sans s'y limiter, la mise en œuvre de la pseudonymisation ou de l'anonymisation complète des données), et doivent déclarer clairement et sans ambiguïté les types de données qu'elles collectent, comment elles les traitent, pour quelles raisons, pendant combien de temps elles les conservent, et si elles partagent ces données avec des tiers, les types de données partagés avec des tiers, comment, pourquoi, et ainsi de suite.
 
-Les données ne peuvent pas être traitées à moins qu'il y ait une base légale pour le faire, tel que défini par le règlement. En général, cela signifie que pour traiter les données d'une personne concernée sur une base légale, cela doit être fait conformément aux obligations légales, ou seulement après qu'un consentement explicite, bien informé et sans ambiguïté a été obtenu de la personne concernée.
+Les données ne peuvent être traitées que s'il existe une base légale pour le faire, telle que définie par le règlement. En général, cela signifie que pour traiter les données d'une personne concernée sur une base légale, cela doit être fait conformément à des obligations légales, ou uniquement après avoir obtenu un consentement explicite, bien informé et sans ambiguïté de la personne concernée.
 
-Étant donné que certains aspects de la réglementation peuvent évoluer dans le temps, afin d'éviter la propagation d'informations périmées, il peut être préférable de connaître la réglementation auprès d'une source autorisée, par opposition à simplement inclure les informations pertinentes ici dans la documentation du paquet (qui peut devenir obsolète avec le temps, à mesure que la réglementation évolue).
+Étant donné que certains aspects du règlement peuvent évoluer avec le temps, afin d'éviter la diffusion d'informations obsolètes, il peut être préférable de s'informer sur le règlement auprès d'une source faisant autorité, plutôt que de simplement inclure les informations pertinentes ici dans la documentation du paquet (qui peut devenir obsolète à mesure que le règlement évolue).
 
-[EUR-Lex](https://eur-lex.europa.eu/) (une partie du site officiel de l'Union européenne qui fournit des informations sur le droit de l'UE) fournit des informations détaillées sur GDPR/DSGVO, disponible en 24 langues différentes (au moment de la rédaction de ce document), et disponible en téléchargement au format PDF. Je recommande vivement de lire les informations qu'ils fournissent, afin d'en savoir plus sur GDPR/DSGVO :
+[EUR-Lex](https://eur-lex.europa.eu/) (une partie du site officiel de l'Union européenne qui fournit des informations sur le droit de l'UE) fournit des informations détaillées sur le GDPR/DSGVO, disponibles en 24 langues différentes (au moment de la rédaction de ce document) et proposées au téléchargement au format PDF. Je recommande vivement de lire les informations qu'ils fournissent pour en savoir plus sur le GDPR/DSGVO :
 - [RÈGLEMENT (UE) 2016/679 DU PARLEMENT EUROPÉEN ET DU CONSEIL](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=celex:32016R0679)
 
-Sinon, il existe un bref aperçu (non officiel) de GDPR/DSGVO disponible sur Wikipedia :
+Sinon, un bref aperçu (non officiel) du GDPR/DSGVO est disponible sur Wikipedia :
 - [Règlement général sur la protection des données](https://fr.wikipedia.org/wiki/R%C3%A8glement_g%C3%A9n%C3%A9ral_sur_la_protection_des_donn%C3%A9es)
 
 ---
@@ -2665,4 +2665,4 @@ Pour une liste des modifications introduites par la v4 (par exemple, fonctionnal
 ---
 
 
-Dernière mise à jour : 27 Décembre 2026 (2026.12.27).
+Dernière mise à jour : 1 janvier 2027 (2027.01.01).

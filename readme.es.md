@@ -372,7 +372,7 @@ fields───[¿Debería aparecer este campo en las entradas de registro?]─[
 !! Esta es una sugerencia de cliente de baja entropía. Las sugerencias de cliente son una tecnología web nueva y experimental que aún no es compatible de forma amplia con todos los navegadores y clientes principales. *Ver: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Aunque las sugerencias de los clientes pueden ser útiles para la elaboración de huellas digitales, como no cuentan con un amplio soporte, no se debe dar por sentada ni confiar en su presencia en las solicitudes (es decir, bloquear por su ausencia es una mala idea).
 
 ##### "timezone" `[string]`
-- Esto se usa para especificar la zona horaria a usar (por ejemplo, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, etc.). Especifique "SYSTEM" para que PHP lo gestione automáticamente.
+- Esto se usa para especificar la zona horaria a usar (por ejemplo, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, etc.). Especifique «SYSTEM» para que PHP lo gestione automáticamente.
 
 ```
 timezone
@@ -382,7 +382,7 @@ timezone
 ```
 
 ##### "time_offset" `[int]`
-- Desplazamiento del huso horario en minutos.
+- Desplazamiento de la zona horaria en minutos.
 
 ##### "time_format" `[string]`
 - El formato de notación de fecha/hora usado por CIDRAM. Se pueden añadir opciones adicionales bajo petición.
@@ -1203,7 +1203,7 @@ Ver también:
 - [9.3.5 IP ADDRESS PSEUDONYMISATION](https://github.com/CIDRAM/Docs/blob/master/readme.en.md#935-ip-address-pseudonymisation)
 
 ##### "privacy_policy" `[string]`
-- La dirección de una política de privacidad relevante que se mostrará en el pie de página de cualquier página generada. Especificar una URL, o dejar en blanco para desactivar.
+- La dirección de una política de privacidad relevante que se mostrará en el pie de página de cualquier página generada. Especifique una URL, o déjelo en blanco para desactivarlo.
 
 #### "template_data" (Categoría)
 Configuración para plantillas y temas.
@@ -1336,7 +1336,7 @@ Opciones de caché suplementarias. Nota: Cambiar estos valores puede provocar el
 ##### "pdo_dsn" `[string]`
 - Valor del DSN de PDO. Predefinido = "mysql:dbname=cidram;host=localhost;port=3306".
 
-__FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.es.md#user-content-HOW_TO_USE_PDO" hreflang="es-ES">¿Qué es un "PDO DSN"? Cómo puedo usar PDO con CIDRAM?</a>*
+__FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.es.md#user-content-HOW_TO_USE_PDO" hreflang="es-ES">¿Qué es un «PDO DSN»? ¿Cómo puedo usar PDO con CIDRAM?</a>*
 
 ##### "pdo_username" `[string]`
 - Nombre de usuario de PDO.

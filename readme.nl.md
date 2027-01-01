@@ -6,7 +6,7 @@
 - 3. [HOE TE GEBRUIKEN](#user-content-SECTION3)
 - 4. [FRONT-ENDBEHEER](#user-content-SECTION4)
 - 5. [CONFIGURATIEOPTIES](#user-content-SECTION5)
-- 6. [SIGNATUREFORMAAT](#user-content-SECTION6)
+- 6. [SIGNATUURFORMAAT](#user-content-SECTION6)
 - 7. [BEKENDE COMPATIBILITEITSPROBLEMEN](#user-content-SECTION7)
 - 8. [VEELGESTELDE VRAGEN (FAQ)](#user-content-SECTION8)
 - 9. [JURIDISCHE INFORMATIE](#user-content-SECTION9)
@@ -1378,7 +1378,7 @@ used
 ---
 
 
-### 6. <a name="SECTION6"></a>SIGNATUREFORMAAT
+### 6. <a name="SECTION6"></a>SIGNATUURFORMAAT
 
 #### 6.0 BASICS (VOOR SIGNATUURBESTANDEN)
 
@@ -2504,9 +2504,9 @@ IP-adres: x.x.x.x - Datum/Tijd: Day, dd Mon 20xx hh:ii:ss +0000 - CAPTCHA-status
 
 ##### 9.3.2 FRONT-END-LOGGING
 
-Dit type logging heeft betrekking op inlogpogingen bij de front-end, en vindt alleen plaats wanneer een gebruiker probeert in te loggen bij de front-end (ervan uitgaande dat de toegang tot de front-end is ingeschakeld).
+Dit type logging heeft betrekking op inlogpogingen bij de front-end en vindt alleen plaats wanneer een gebruiker probeert in te loggen op de front-end (ervan uitgaande dat toegang tot de front-end is ingeschakeld).
 
-Een front-end-logvermelding bevat het IP-adres van de gebruiker die probeert in te loggen, de datum en tijd van de poging, en het resultaat van de poging (met succes ingelogd, of inloggen mislukt). Een front-end-logvermelding ziet er bijvoorbeeld meestal zo uit:
+Een logregel van de front-end bevat het IP-adres van de gebruiker die probeert in te loggen, de datum en tijd van de poging en het resultaat van de poging (met succes ingelogd of inloggen mislukt). Een logregel van de front-end ziet er bijvoorbeeld meestal zo uit:
 
 ```
 x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Ingelogd.
@@ -2517,11 +2517,11 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Ingelogd.
 
 ##### 9.3.3 LOGROTATIE
 
-Mogelijk wilt u logbestanden na een bepaalde periode opschonen, of bent u daartoe wettelijk verplicht (d.w.z. de tijd dat u logbestanden wettelijk mag bewaren, kan bij wet beperkt zijn). U kunt dit bereiken door datum/tijd-markeringen op te nemen in de namen van uw logbestanden, zoals gespecificeerd in uw pakketconfiguratie (bijv. `{yyyy}-{mm}-{dd}.log`), en vervolgens logrotatie in te schakelen (met logrotatie kunt u een actie op logbestanden uitvoeren wanneer opgegeven limieten worden overschreden).
+Mogelijk wilt u logs na een bepaalde periode opschonen, of bent u daartoe wettelijk verplicht (dat wil zeggen, de tijd dat u logs wettelijk mag bewaren, kan bij wet beperkt zijn). U kunt dit bereiken door datum-/tijdmarkeringen in de namen van uw logbestanden op te nemen zoals opgegeven in uw pakketconfiguratie (bijvoorbeeld `{yyyy}-{mm}-{dd}.log`) en vervolgens logrotatie in te schakelen (met logrotatie kunt u een actie op logbestanden uitvoeren wanneer opgegeven limieten worden overschreden).
 
-Bijvoorbeeld: Als ik wettelijk verplicht was om logbestanden na 30 dagen te verwijderen, zou ik `{dd}.log` in de namen van mijn logbestanden kunnen opgeven (`{dd}` staat voor dagen), de waarde van `log_rotation_limit` op 30 kunnen zetten, en de waarde van `log_rotation_action` op `Delete` kunnen zetten.
+Bijvoorbeeld: als ik wettelijk verplicht was om logs na 30 dagen te verwijderen, zou ik `{dd}.log` in de namen van mijn logbestanden kunnen opgeven (`{dd}` staat voor dagen), de waarde van `log_rotation_limit` op 30 kunnen zetten en de waarde van `log_rotation_action` op `Delete` kunnen zetten.
 
-Omgekeerd, als u verplicht bent om logbestanden gedurende lange tijd te bewaren, kunt u ofwel helemaal geen logrotatie gebruiken, ofwel de waarde van `log_rotation_action` op `Archive` zetten om logbestanden te comprimeren, waardoor ze in totaal minder schijfruimte innemen.
+Omgekeerd, als u verplicht bent om logs gedurende lange tijd te bewaren, kunt u helemaal geen logrotatie gebruiken, ofwel de waarde van `log_rotation_action` op `Archive` zetten om logbestanden te comprimeren, waardoor ze in totaal minder schijfruimte innemen.
 
 *Relevante configuratierichtlijnen:*
 - `logging` -> `log_rotation_action`
@@ -2529,7 +2529,7 @@ Omgekeerd, als u verplicht bent om logbestanden gedurende lange tijd te bewaren,
 
 ##### 9.3.4 LOGTRUNCATIE
 
-Het is ook mogelijk om afzonderlijke logbestanden af te kappen wanneer ze een bepaalde grootte overschrijden, als dit iets is dat u misschien nodig hebt of zou willen doen.
+Het is ook mogelijk om afzonderlijke logbestanden af te kappen wanneer ze een bepaalde grootte overschrijden, als u dat nodig hebt of wilt doen.
 
 *Relevante configuratierichtlijnen:*
 - `logging` -> `truncate`
@@ -2544,7 +2544,7 @@ De volgende bronnen kunnen helpen om dit in meer detail uit te leggen:
 - [[considerati.com] Anonimiseren en pseudonimiseren: wat is het verschil en wat is het belang ervan?](https://www.considerati.com/nl/publicaties/blog/anonimiseren-en-pseudonimiseren-wat-is-het-verschil-en-wat-is-het-belang-ervan/)
 - [[Wikipedia] Pseudonimiseren](https://nl.wikipedia.org/wiki/Pseudonimiseren)
 
-In sommige omstandigheden kunt u wettelijk verplicht zijn om PII die is verzameld, verwerkt of opgeslagen, te anonimiseren of te pseudonimiseren. Hoewel dit concept al geruime tijd bestaat, wordt "pseudonimisering" met name in de GDPR/DSGVO/AVG genoemd en specifiek aangemoedigd.
+In sommige omstandigheden kunt u wettelijk verplicht zijn om persoonsgegevens die zijn verzameld, verwerkt of opgeslagen, te anonimiseren of te pseudonimiseren. Hoewel dit concept al geruime tijd bestaat, wordt "pseudonimisering" met name in de GDPR/DSGVO/AVG genoemd en specifiek aangemoedigd.
 
 CIDRAM kan IP-adressen pseudonimiseren wanneer ze worden gelogd, als dit iets is dat u misschien nodig hebt of zou willen doen. Wanneer CIDRAM IP-adressen bij het loggen pseudonimiseert, worden het laatste octet van IPv4-adressen, en alles na het tweede deel van IPv6-adressen, weergegeven als een "x" (waarmee IPv4-adressen in feite worden afgerond naar het beginadres van het 24e subnet waarvan ze deel uitmaken, en IPv6-adressen naar het beginadres van het 32e subnet waarvan ze deel uitmaken).
 
@@ -2571,9 +2571,9 @@ CIDRAM kan optioneel statistieken bijhouden, zoals het totale aantal blokgebeurt
 *Relevante configuratierichtlijnen:*
 - `general` -> `statistics`
 
-##### 9.3.8 ENCRYPTIE
+##### 9.3.7 VERSLEUTELING
 
-CIDRAM versleutelt de cache of logboekinformatie niet. [Encryptie](https://nl.wikipedia.org/wiki/Encryptie) van de cache en logbestanden wordt mogelijk in de toekomst ingevoerd, maar er zijn momenteel geen specifieke plannen voor. Als u zich zorgen maakt over onbevoegde derden die toegang krijgen tot delen van CIDRAM die PII of gevoelige informatie kunnen bevatten, zoals de cache of logbestanden, raad ik u aan CIDRAM niet op een openbaar toegankelijke locatie te installeren (installeer CIDRAM bijv. buiten de standaard map `public_html`, of het equivalent daarvan bij de meeste standaard webservers), en op de map waarin het zich bevindt (in het bijzonder de vault-map) passende, beperkende machtigingen af te dwingen. Als dat niet voldoende is om uw zorgen weg te nemen, configureer CIDRAM dan zo dat de soorten informatie die uw zorgen veroorzaken, überhaupt niet worden verzameld of gelogd (zoals door logging uit te schakelen).
+CIDRAM versleutelt zijn cache of loggegevens niet. [Versleuteling](https://nl.wikipedia.org/wiki/Encryptie) van de cache en logs kan in de toekomst worden geïntroduceerd, maar er zijn momenteel geen specifieke plannen voor. Als u zich zorgen maakt over ongeautoriseerde derden die toegang krijgen tot delen van CIDRAM die mogelijk persoonsgegevens of gevoelige informatie bevatten, zoals de cache of logbestanden, raad ik u aan CIDRAM niet op een openbare locatie te installeren (bijvoorbeeld buiten de standaardmap `public_html` of het equivalent daarvan op de meeste standaardwebservers) en passende beperkende machtigingen in te stellen voor de map waar deze zich bevindt. Als dat niet voldoende is om uw zorgen weg te nemen, configureer CIDRAM dan zo dat de soorten informatie die uw zorgen veroorzaken niet worden verzameld of gelogd (bijvoorbeeld door logging uit te schakelen).
 
 #### 9.4 COOKIES
 
@@ -2589,7 +2589,7 @@ In beide gevallen worden cookiewaarschuwingen duidelijk weergegeven (indien van 
 
 #### 9.5 MARKETING EN ADVERTEREN
 
-CIDRAM verzamelt of verwerkt geen informatie voor marketing- of advertentiedoeleinden, en verkoopt verzamelde of gelogde informatie niet en verdient er niets aan. CIDRAM is geen commerciële onderneming, en houdt geen verband met commerciële belangen, dus het zou geen zin hebben om deze dingen te doen. Dit is al sinds het begin van het project het geval, en is nog steeds het geval. Bovendien zou het doen van deze dingen indruisen tegen de geest en het beoogde doel van het project als geheel, en zolang ik het project blijf onderhouden, zal dit nooit gebeuren.
+CIDRAM verzamelt of verwerkt geen informatie voor marketing- of advertentiedoeleinden, en verkoopt niet en profiteert niet van verzamelde of gelogde informatie. CIDRAM is geen commerciële onderneming en houdt geen verband met commerciële belangen, dus het zou geen zin hebben om deze dingen te doen. Dat is sinds het begin van het project het geval geweest en is nog steeds het geval. Bovendien zou het doen van deze dingen contraproductief zijn voor de geest en het beoogde doel van het project als geheel, en zolang ik het project blijf onderhouden, zal het nooit gebeuren.
 
 #### 9.6 PRIVACYBELEID
 
@@ -2602,15 +2602,15 @@ In sommige omstandigheden kunt u wettelijk verplicht zijn om op alle pagina's en
 
 #### 9.7 GDPR/DSGVO/AVG
 
-De Algemene Verordening Gegevensbescherming (AVG, of GDPR/DSGVO) is een verordening van de Europese Unie, die op 25 mei 2018 van toepassing is geworden. Het primaire doel van de verordening is om burgers en inwoners van de EU controle te geven over hun eigen persoonsgegevens, en om de regelgeving binnen de EU met betrekking tot privacy en persoonsgegevens te harmoniseren.
+De Algemene Verordening Gegevensbescherming (AVG, of GDPR/DSGVO) is een verordening van de Europese Unie die op 25 mei 2018 van toepassing is geworden. Het primaire doel van de verordening is om burgers en inwoners van de EU controle te geven over hun eigen persoonsgegevens en om de regelgeving binnen de EU over privacy en persoonsgegevens te harmoniseren.
 
-De verordening bevat specifieke bepalingen over de verwerking van "[persoonsgegevens](https://nl.wikipedia.org/wiki/Persoonsgegevens)" (PII) van "betrokkenen" (elke geïdentificeerde of identificeerbare natuurlijke persoon) vanuit of binnen de EU. Om aan de verordening te voldoen, moeten "ondernemingen" (zoals gedefinieerd door de verordening), en alle relevante systemen en processen, standaard "[privacy by design](https://autoriteitpersoonsgegevens.nl/nl/zelf-doen/privacycheck/privacy-design)" implementeren, de hoogst mogelijke privacy-instellingen gebruiken, de nodige waarborgen implementeren voor alle opgeslagen of verwerkte informatie (inclusief, maar niet beperkt tot, pseudonimisering of volledige anonimisering van gegevens), en duidelijk en ondubbelzinnig verklaren welke soorten gegevens zij verzamelen, hoe zij deze verwerken, om welke redenen, hoe lang zij deze bewaren, en of zij deze gegevens met derden delen, welke soorten gegevens met derden worden gedeeld, hoe, waarom, enzovoort.
+De verordening bevat specifieke bepalingen over de verwerking van "[persoonsgegevens](https://nl.wikipedia.org/wiki/Persoonsgegevens)" van "betrokkenen" (elke geïdentificeerde of identificeerbare natuurlijke persoon) vanuit of binnen de EU. Om aan de verordening te voldoen, moeten "ondernemingen" (zoals gedefinieerd door de verordening) en alle relevante systemen en processen standaard "[privacy by design](https://autoriteitpersoonsgegevens.nl/nl/zelf-doen/privacycheck/privacy-design)" toepassen, de hoogst mogelijke privacy-instellingen gebruiken, de nodige waarborgen implementeren voor alle opgeslagen of verwerkte informatie (inclusief, maar niet beperkt tot, pseudonimisering of volledige anonimisering van gegevens), en duidelijk en ondubbelzinnig verklaren welke soorten gegevens zij verzamelen, hoe zij deze verwerken, om welke redenen, hoe lang zij deze bewaren, en of zij deze gegevens met derden delen, welke soorten gegevens met derden worden gedeeld, hoe, waarom, enzovoort.
 
-Gegevens mogen niet worden verwerkt, tenzij daarvoor een wettelijke grondslag bestaat, zoals gedefinieerd door de verordening. In het algemeen betekent dit dat de gegevens van een betrokkene alleen rechtmatig kunnen worden verwerkt om aan wettelijke verplichtingen te voldoen, of nadat de betrokkene uitdrukkelijke, goed geïnformeerde en ondubbelzinnige toestemming heeft gegeven.
+Gegevens mogen niet worden verwerkt tenzij daarvoor een wettelijke grondslag bestaat, zoals gedefinieerd door de verordening. In het algemeen betekent dit dat de gegevens van een betrokkene alleen op een wettige grondslag mogen worden verwerkt om aan wettelijke verplichtingen te voldoen, of pas nadat de betrokkene uitdrukkelijke, goed geïnformeerde en ondubbelzinnige toestemming heeft gegeven.
 
-Omdat aspecten van de verordening in de loop van de tijd kunnen veranderen, is het, om de verspreiding van verouderde informatie te voorkomen, wellicht beter om via een gezaghebbende bron kennis te nemen van de verordening, in plaats van de relevante informatie simpelweg hier in de documentatie van het pakket op te nemen (die uiteindelijk verouderd kan raken naarmate de verordening verandert).
+Omdat aspecten van de verordening in de loop van de tijd kunnen veranderen, is het, om de verspreiding van verouderde informatie te voorkomen, wellicht beter om via een gezaghebbende bron kennis te nemen van de verordening, in plaats van de relevante informatie simpelweg hier in de pakketdocumentatie op te nemen (die uiteindelijk verouderd kan raken naarmate de verordening verandert).
 
-[EUR-Lex](https://eur-lex.europa.eu/) (een onderdeel van de officiële website van de Europese Unie dat informatie biedt over EU-wetgeving) biedt uitgebreide informatie over GDPR/DSGVO/AVG, beschikbaar in 24 verschillende talen (op het moment van schrijven), en te downloaden in PDF-formaat. Ik raad zeker aan om de informatie die zij bieden te lezen, om meer te leren over GDPR/DSGVO/AVG:
+[EUR-Lex](https://eur-lex.europa.eu/) (een onderdeel van de officiële website van de Europese Unie dat informatie biedt over EU-wetgeving) biedt uitgebreide informatie over GDPR/DSGVO/AVG, beschikbaar in 24 verschillende talen (op het moment van schrijven) en te downloaden in PDF-formaat. Ik raad u zeker aan om de informatie die zij bieden te lezen om meer te leren over GDPR/DSGVO/AVG:
 - [VERORDENING (EU) 2016/679 VAN HET EUROPEES PARLEMENT EN DE RAAD](https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=celex:32016R0679)
 
 [Intersoft Consulting](https://www.intersoft-consulting.de/) biedt ook uitgebreide informatie over GDPR/DSGVO/AVG, beschikbaar in het Duits en Engels, die nuttig kan zijn om meer te leren over GDPR/DSGVO/AVG:
@@ -2669,4 +2669,4 @@ Raadpleeg de [v4-changelog](https://github.com/CIDRAM/CIDRAM/blob/v4/Changelog.m
 ---
 
 
-Laatst Bijgewerkt: 27 December 2026 (2026.12.27).
+Laatst bijgewerkt: 1 januari 2027 (2027.01.01).

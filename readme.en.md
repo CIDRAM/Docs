@@ -2787,11 +2787,11 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Logged in.
 
 ##### 9.3.3 LOG ROTATION
 
-You may want to purge logs after a period of time, or may be required to do so by law (i.e., the amount of time that it's legally permissible for you to retain logs may be limited by law). You can achieve this by including date/time markers in the names of your logfiles as specified by your package configuration (e.g., `{yyyy}-{mm}-{dd}.log`), and then enabling log rotation (log rotation allows you to perform some action on logfiles when specified limits are exceeded).
+You may want to purge logs after a period of time, or may be required to do so by law (i.e., the amount of time that it's legally permissible for you to retain logs may be limited by law). You can achieve this by including date/time markers in the names of your log files as specified by your package configuration (e.g., `{yyyy}-{mm}-{dd}.log`), and then enabling log rotation (log rotation allows you to perform some action on log files when specified limits are exceeded).
 
-For example: If I was legally required to delete logs after 30 days, I could specify `{dd}.log` in the names of my logfiles (`{dd}` represents days), set the value of `log_rotation_limit` to 30, and set the value of `log_rotation_action` to `Delete`.
+For example, if I were legally required to delete logs after 30 days, I could specify `{dd}.log` in the names of my log files (`{dd}` represents days), set the value of `log_rotation_limit` to 30, and set the value of `log_rotation_action` to `Delete`.
 
-Conversely, if you're required to retain logs for an extended period of time, you could either not use log rotation at all, or you could set the value of `log_rotation_action` to `Archive`, to compress logfiles, thereby reducing the total amount of disk space that they occupy.
+Conversely, if you're required to retain logs for an extended period of time, you could either not use log rotation at all, or you could set the value of `log_rotation_action` to `Archive`, to compress log files, thereby reducing the total amount of disk space that they occupy.
 
 *Relevant configuration directives:*
 - `logging` -> `log_rotation_action`
@@ -2799,14 +2799,14 @@ Conversely, if you're required to retain logs for an extended period of time, yo
 
 ##### 9.3.4 LOG TRUNCATION
 
-It's also possible to truncate individual logfiles when they exceed a certain size, if this is something you might need or want to do.
+It's also possible to truncate individual log files when they exceed a certain size, if this is something you might need or want to do.
 
 *Relevant configuration directives:*
 - `logging` -> `truncate`
 
 ##### 9.3.5 IP ADDRESS PSEUDONYMISATION
 
-Firstly, if you're not familiar with the term, "pseudonymisation" refers to the processing of personal data such that it can't be identified to any specific data subject anymore without supplementary information, and provided that such supplementary information is maintained separately and subject to technical and organisational measures to ensure that personal data can't be identified to any natural person.
+Firstly, if you're not familiar with the term, "pseudonymisation" refers to the processing of personal data such that it can no longer be attributed to any specific data subject without supplementary information, and provided that such supplementary information is maintained separately and subject to technical and organisational measures to ensure that personal data can't be attributed to any natural person.
 
 The following resources can help to explain it in more detail:
 - [[trust-hub.com] What is pseudonymisation?](https://www.trust-hub.com/news/what-is-pseudonymisation/)

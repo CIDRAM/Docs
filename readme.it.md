@@ -76,13 +76,13 @@ Oppure questo nel file `.htaccess`:
 
 In altri casi, il posto più appropriato per creare il tuo punto di ingresso sarebbe il più presto possibile all'interno della tua base di codice o CMS per essere sempre caricato ogni volta che qualcuno accede a qualsiasi pagina dell'intero sito web. Se la tua base di codice utilizza un "bootstrap", un buon esempio sarebbe proprio all'inizio del tuo file "bootstrap". Se la tua base di codice ha un file centrale responsabile della connessione al tuo database, un altro buon esempio sarebbe proprio all'inizio di quel file centrale.
 
-#### 2.1 INSTALLARE CON COMPOSER
+#### 2.1 INSTALLAZIONE CON COMPOSER
 
 [CIDRAM è registrato su Packagist](https://packagist.org/packages/cidram/cidram), e così, se si ha familiarità con Composer, è possibile utilizzare Composer per installare CIDRAM.
 
 `composer require cidram/cidram`
 
-#### 2.2 INSTALLARE PER WORDPRESS
+#### 2.2 INSTALLAZIONE CON WORDPRESS
 
 [CIDRAM è registrato come plugin nel repository dei plugin di WordPress](https://wordpress.org/plugins/cidram/), ed è possibile installarlo direttamente dalla pagina dei plugin. Puoi installarlo come qualsiasi altro plugin, senza ulteriori interventi.
 
@@ -369,7 +369,7 @@ fields───[Questo campo dovrebbe apparire nelle voci dei registri?]─[Ques
 
 ** Richiede la funzionalità di ricerca ASN (ad es., tramite il modulo BGPView, IP-API, IP2Location.io o VPNDetection).
 
-!! Questo è un suggerimento client a bassa entropia. I suggerimenti client sono una nuova tecnologia web sperimentale che non è ancora ampiamente supportata in tutti i browser e nei principali client. *Guarda anche: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Sebbene i suggerimenti client possano essere utili per il rilevamento delle impronte digitali, poiché non sono ampiamente supportati, la loro presenza nelle richieste non deve essere presupposta né considerata attendibile (cioè, bloccare in base alla loro assenza è una cattiva idea).
+!! Questo è un suggerimento client a bassa entropia. I suggerimenti client sono una nuova tecnologia web sperimentale che non è ancora ampiamente supportata in tutti i browser e nei principali client. *Vedere anche: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Sebbene i suggerimenti client possano essere utili per il rilevamento delle impronte digitali, poiché non sono ampiamente supportati, la loro presenza nelle richieste non deve essere presupposta né considerata attendibile (cioè, bloccare in base alla loro assenza è una cattiva idea).
 
 ##### "timezone" `[string]`
 - Serve a specificare il fuso orario da utilizzare (per esempio, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, ecc.). Specifica "SYSTEM" per consentire a PHP di gestirlo automaticamente.
@@ -482,7 +482,7 @@ __*Segnaposto – Spiegazione – Esempio basato sul 2024-04-30T18:27:49+08:00.*
 `{t:z}` – Il fuso orario (con i due punti) – Per esempio, +08:00.
 
 ##### "ipaddr" `[string]`
-- Dove trovare l'indirizzo IP da cui proviene la richiesta? Utile per servizi come Cloudflare. Predefinito = REMOTE_ADDR. AVVISO: non modificare questa direttiva se non ne comprendi le conseguenze.
+- Dove trovare l'indirizzo IP delle richieste in arrivo? Utile per servizi come Cloudflare. Predefinito = REMOTE_ADDR. AVVISO: non modificare questa direttiva se non ne comprendi le conseguenze.
 
 ```
 ipaddr
@@ -496,7 +496,7 @@ ipaddr
 └─…Altro
 ```
 
-Guarda anche:
+Vedere anche:
 - [NGINX Reverse Proxy](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/)
 - [Squid forwarded_for configuration directive](https://www.squid-cache.org/Doc/config/forwarded_for/)
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
@@ -743,13 +743,13 @@ disabled_channels
 ```
 
 ##### "request_proxy" `[string]`
-- Se si desidera che le richieste in uscita vengano inviate tramite un proxy, specificalo qui. In caso contrario, lascia vuoto questo campo.
+- Se si desidera che le richieste in uscita vengano inviate tramite un proxy, specificarlo qui. In caso contrario, lasciare vuoto questo campo.
 
 ##### "request_proxyauth" `[string]`
 - Se si inviano richieste in uscita tramite un proxy e se tale proxy richiede un nome utente e una password, specificare qui il nome utente e la password (per esempio, `user:pass`). In caso contrario, lascia vuoto questo campo.
 
 ##### "default_timeout" `[int]`
-- Il timeout predefinito da utilizzare per le richieste esterne? Predefinito = 12 secondi.
+- Timeout predefinito da utilizzare per le richieste esterne? Predefinito = 12 secondi.
 
 ##### "sensitive" `[string]`
 - Un elenco di percorsi da considerare come pagine sensibili. Ogni percorso elencato verrà confrontato con l'URI ricostruito quando necessario. Un percorso che inizia con una barra verrà trattato come letterale, e confrontato dal componente del percorso della richiesta in poi. In alternativa, un percorso che inizia con un carattere non alfanumerico, e termina con lo stesso carattere (o lo stesso carattere più un flag "i" facoltativo) verrà trattato come un'espressione regolare. Qualsiasi altro tipo di percorso verrà trattato come letterale, e può corrispondere a qualsiasi parte dell'URI. Il fatto che un percorso sia considerato una pagina sensibile può influire sul comportamento di alcuni moduli, ma non ha alcun effetto in altri casi.
@@ -792,32 +792,32 @@ Configurazione per l'attivazione e la disattivazione dei componenti utilizzati d
 Configurazione relativa alla registrazione (escluse le direttive applicabili alle altre categorie).
 
 ##### "standard_log" `[string]`
-- Un file leggibile da un essere umano per la registrazione di tutti i tentativi di accesso bloccati. Specifica un nome di file, o lascia vuoto per disabilitare.
+- Un file leggibile da un essere umano per la registrazione di tutti i tentativi di accesso bloccati. Specificare un nome di file, o lasciare vuoto per disabilitare.
 
 Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "apache_style_log" `[string]`
-- Un file in stile Apache per la registrazione di tutti i tentativi di accesso bloccati. Specifica un nome di file, o lascia vuoto per disabilitare.
+- Un file in stile Apache per la registrazione di tutti i tentativi di accesso bloccati. Specificare un nome di file, o lasciare vuoto per disabilitare.
 
 Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "serialised_log" `[string]`
-- Un file serializzato per la registrazione di tutti i tentativi di accesso bloccati. Specifica un nome di file, o lascia vuoto per disabilitare.
+- Un file serializzato per la registrazione di tutti i tentativi di accesso bloccati. Specificare un nome di file, o lasciare vuoto per disabilitare.
 
 Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "error_log" `[string]`
-- Un file per la registrazione di eventuali errori non fatali rilevati. Specifica un nome di file, o lascia vuoto per disabilitare.
+- Un file per la registrazione di eventuali errori non fatali rilevati. Specificare un nome di file, o lasciare vuoto per disabilitare.
 
 Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "outbound_request_log" `[string]`
-- Un file per la registrazione dei risultati di eventuali richieste in uscita. Specifica un nome di file, o lascia vuoto per disabilitare.
+- Un file per la registrazione dei risultati di eventuali richieste in uscita. Specificare un nome di file, o lasciare vuoto per disabilitare.
 
 Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "report_log" `[string]`
-- Un file per la registrazione di tutti i rapporti inviati ad API esterne. Specifica un nome di file, o lascia vuoto per disabilitare.
+- Un file per la registrazione di tutti i rapporti inviati ad API esterne. Specificare un nome di file, o lasciare vuoto per disabilitare.
 
 Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
@@ -825,10 +825,10 @@ Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file
 - Troncare i file di log quando raggiungono una determinata dimensione? Il valore è la dimensione massima in B/KB/MB/GB/TB che un file di log può crescere prima di essere troncato. Il valore predefinito di 0KB disattiva il troncamento (i file di log possono crescere indefinitamente). Nota: Si applica ai singoli file di log! La dimensione dei file di log non viene considerata collettivamente.
 
 ##### "log_rotation_limit" `[int]`
-- La rotazione dei log limita il numero di file di log che dovrebbero esistere in qualsiasi momento. Quando vengono creati nuovi file di log, se il numero totale di file di log supera il limite specificato, verrà eseguita l'azione specificata. Qui puoi specificare il limite desiderato. Un valore di 0 disabiliterà la rotazione dei log.
+- La rotazione dei log limita il numero di file di log che dovrebbero esistere in qualsiasi momento. Quando vengono creati nuovi file di log, se il numero totale di file di log supera il limite specificato, verrà eseguita l'azione specificata. Qui è possibile specificare il limite desiderato. Un valore pari a 0 disabilita la rotazione dei log.
 
 ##### "log_rotation_action" `[string]`
-- La rotazione dei log limita il numero di file di log che dovrebbero esistere in qualsiasi momento. Quando vengono creati nuovi file di log, se il numero totale di file di log supera il limite specificato, verrà eseguita l'azione specificata. Qui puoi specificare l'azione desiderata.
+- La rotazione dei log limita il numero di file di log che dovrebbero esistere in qualsiasi momento. Quando vengono creati nuovi file di log, se il numero totale di file di log supera il limite specificato, verrà eseguita l'azione specificata. Qui è possibile specificare l'azione desiderata.
 
 ```
 log_rotation_action
@@ -846,12 +846,12 @@ log_rotation_action
 Configurazione per il front-end.
 
 ##### "frontend_log" `[string]`
-- File per la registrazione di tentativi di accesso al front-end. Specifica un nome di file, o lascia vuoto per disabilitare.
+- File per la registrazione di tentativi di accesso al front-end. Specificare un nome di file, o lasciare vuoto per disabilitare.
 
 Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### "signatures_update_event_log" `[string]`
-- Un file per la registrazione degli aggiornamenti delle firme effettuati tramite il front-end. Specifica un nome di file, o lascia vuoto per disabilitare.
+- Un file per la registrazione degli aggiornamenti delle firme effettuati tramite il front-end. Specificare un nome di file, o lasciare vuoto per disabilitare.
 
 Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
@@ -890,13 +890,13 @@ theme_mode
 - Inserito come HTML all'inizio di tutte le pagine del front-end. Questo potrebbe essere utile nel caso in cui desideri includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
 
 ##### "custom_footer" `[string]`
-- Inserito come HTML alla fine di tutte le pagine del front-end. Questo potrebbe essere utile nel caso in cui desideri includere un avviso legale, un link di contatto, informazioni commerciali, o simili in tutte queste pagine.
+- Inserito come HTML alla fine di tutte le pagine del front-end. Questo potrebbe essere utile nel caso in cui desideri includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
 
 ##### "remotes" `[string]`
 - Un elenco degli indirizzi utilizzati dal sistema di aggiornamenti per recuperare i metadati dei componenti. Potrebbe essere necessario modificarlo durante l'aggiornamento a una nuova versione principale, o quando si aggiunge una nuova fonte di aggiornamenti, ma in circostanze normali dovrebbe essere lasciato invariato.
 
 ##### "enable_two_factor" `[bool]`
-- Questa direttiva determina se utilizzare 2FA per gli account del front-end.
+- Questa direttiva determina se usare 2FA per gli account del front-end.
 
 #### "signatures" (Categoria)
 Configurazione per firme, file di firme, moduli, ecc.
@@ -1141,7 +1141,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 Questo valore può essere trovato nella dashboard del tuo servizio CAPTCHA.
 
-Guarda anche:
+Vedere anche:
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
 ##### "hcaptcha_secret" `[string]`
@@ -1149,7 +1149,7 @@ Guarda anche:
 
 Questo valore può essere trovato nella dashboard del tuo servizio CAPTCHA.
 
-Guarda anche:
+Vedere anche:
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
 ##### "friendly_sitekey" `[string]`
@@ -1157,7 +1157,7 @@ Guarda anche:
 
 Questo valore può essere trovato nella dashboard del tuo servizio CAPTCHA.
 
-Guarda anche:
+Vedere anche:
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
 ##### "friendly_apikey" `[string]`
@@ -1165,7 +1165,7 @@ Guarda anche:
 
 Questo valore può essere trovato nella dashboard del tuo servizio CAPTCHA.
 
-Guarda anche:
+Vedere anche:
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
 ##### "turnstile_sitekey" `[string]`
@@ -1173,7 +1173,7 @@ Guarda anche:
 
 Questo valore può essere trovato nella dashboard del tuo servizio CAPTCHA.
 
-Guarda anche:
+Vedere anche:
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
 ##### "turnstile_secret" `[string]`
@@ -1181,7 +1181,7 @@ Guarda anche:
 
 Questo valore può essere trovato nella dashboard del tuo servizio CAPTCHA.
 
-Guarda anche:
+Vedere anche:
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
 ##### "expiry" `[float]`
@@ -1201,7 +1201,7 @@ Configurazione per requisiti legali.
 ##### "pseudonymise_ip_addresses" `[bool]`
 - Pseudonimizzare gli indirizzi IP durante la scrittura dei file di registro? True = Sì [Predefinito]; False = No.
 
-Guarda anche:
+Vedere anche:
 - [9.3.5 IP ADDRESS PSEUDONYMISATION](https://github.com/CIDRAM/Docs/blob/master/readme.en.md#935-ip-address-pseudonymisation)
 
 ##### "privacy_policy" `[string]`
@@ -1264,7 +1264,7 @@ captcha_title
 - Inserito come HTML all'inizio di tutte le pagine di "accesso negato". Questo potrebbe essere utile nel caso in cui desideri includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
 
 ##### "custom_footer" `[string]`
-- Inserito come HTML alla fine di tutte le pagine di "accesso negato". Questo potrebbe essere utile nel caso in cui desideri includere un avviso legale, un link di contatto, informazioni commerciali, o simili in tutte queste pagine.
+- Inserito come HTML alla fine di tutte le pagine di "accesso negato". Questo potrebbe essere utile nel caso in cui desideri includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
 
 #### "rate_limiting" (Categoria)
 Configurazione per la limitazione della velocità (non raccomandato per uso generale).
@@ -1303,7 +1303,7 @@ exceptions
 Opzioni di cache supplementari. Nota: La modifica di questi valori potrebbe causare la tua disconnessione.
 
 ##### "prefix" `[string]`
-- Il valore specificato qui verrà anteposto a tutte le chiavi di ingresso della cache. Predefinito = "CIDRAM_". Quando esistono più installazioni sullo stesso server, questo può essere utile per mantenere le loro cache separate l'una dall'altra.
+- Il valore specificato qui verrà anteposto a tutte le chiavi di ingresso della cache. Predefinito = "CIDRAM_". Quando esistono più installazioni sullo stesso server, questo può essere utile per mantenere separate le loro cache.
 
 ##### "enable_apcu" `[bool]`
 - Specifica se provare a utilizzare APCu per la memorizzazione nella cache. Predefinito = True.
@@ -1333,10 +1333,10 @@ Opzioni di cache supplementari. Nota: La modifica di questi valori potrebbe caus
 - Il valore del timeout per Redis. Predefinito = "2.5".
 
 ##### "redis_database_number" `[int]`
-- Il numero del database Redis. Predefinito = 0. Nota: Non è possibile utilizzare valori diversi da 0 con Redis Cluster.
+- Il numero del database Redis. Predefinito = 0. Nota: non è possibile usare valori diversi da 0 con Redis Cluster.
 
 ##### "pdo_dsn" `[string]`
-- Il valore della DSN per PDO. Predefinito = "mysql:dbname=cidram;host=localhost;port=3306".
+- Il valore del DSN per PDO. Predefinito = "mysql:dbname=cidram;host=localhost;port=3306".
 
 __FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.it.md#user-content-HOW_TO_USE_PDO" hreflang="it-IT">Che cos'è un "DSN PDO"? Come posso usare PDO con CIDRAM?</a>*
 
@@ -1965,7 +1965,7 @@ I moduli sono stati resi disponibili per garantire che i seguenti pacchetti e pr
 - __[BunnyCDN](https://github.com/CIDRAM/CIDRAM/issues/56)__
 - __[Quic cloud](https://wordpress.org/support/topic/quic-dot-cloud-requires-all-ips-allowed/)__
 
-*Guarda anche: [Grafici di Compatibilità](https://maikuolan.github.io/Compatibility-Charts/).*
+*Vedere anche: [Grafici di Compatibilità](https://maikuolan.github.io/Compatibility-Charts/).*
 
 ---
 
@@ -2068,7 +2068,7 @@ Se la tua situazione non è trattata qui, o se hai bisogno di ulteriori chiarime
 
 No. PHP≥7.2 è un requisito minimo per CIDRAM v2~v4.
 
-*Guarda anche: [Grafici di Compatibilità](https://maikuolan.github.io/Compatibility-Charts/).*
+*Vedere anche: [Grafici di Compatibilità](https://maikuolan.github.io/Compatibility-Charts/).*
 
 #### <a name="PROTECT_MULTIPLE_DOMAINS"></a>Posso utilizzare un'installazione singola di CIDRAM per proteggere più domini?
 
@@ -2256,12 +2256,12 @@ A seconda del driver del database utilizzato...
 │ │                 ╔═══════════════════╗
 │ └─firebird:dbname=/path/to/database.fdb
 │                   ╚╤══════════════════╝
-│                    ├Può essere un percorso per un file di database locale.
+│                    ├Può essere un percorso verso un file di database locale.
 │                    │
 │                    ├Può connettersi con un host e un numero di porta.
 │                    │
-│                    └Dovresti leggi la documentazione di Firebird se si
-│                     desidera utilizzare questo.
+│                    └Leggere la documentazione di Firebird per utilizzare
+│                     questa opzione.
 ├─ibm
 │ │
 │ │         ╔═════╗
@@ -2295,8 +2295,8 @@ A seconda del driver del database utilizzato...
 │               │
 │               ├Può connettersi con un host e un numero di porta.
 │               │
-│               └Dovresti leggi la documentazione di Oracle se si desidera
-│                utilizzare questo.
+│               └Leggere la documentazione di Oracle per utilizzare questa
+│                opzione.
 ├─odbc
 │ │
 │ │      ╔═════╗
@@ -2306,8 +2306,8 @@ A seconda del driver del database utilizzato...
 │         │
 │         ├Può connettersi con un host e un numero di porta.
 │         │
-│         └Dovresti leggi la documentazione di ODBC/DB2 se si desidera
-│          utilizzare questo.
+│         └Leggere la documentazione di ODBC/DB2 per utilizzare questa
+│          opzione.
 ├─pgsql
 │ │
 │ │            ╔═══════╗      ╔══╗        ╔═════╗
@@ -2337,9 +2337,9 @@ A seconda del driver del database utilizzato...
                    └L'host con cui connettersi per trovare il database.
 ```
 
-Se non sei sicuro di cosa utilizzare per una parte particolare del tuo DSN, prova innanzitutto a vedere se funziona così com'è, senza cambiare nulla.
+Se non si è sicuri di cosa utilizzare per una parte particolare del DSN, provare prima così com'è, senza modificare nulla, e verificare se funziona.
 
-Nota che `pdo_username` e `pdo_password` devono corrispondere al nome utente e alla password che hai scelto per il tuo database.
+Notare che `pdo_username` e `pdo_password` devono essere uguali al nome utente e alla password scelti per il database.
 
 #### <a name="BLOCK_CRON"></a>CIDRAM sta bloccando i miei cronjob; come posso risolvere il problema?
 
@@ -2493,11 +2493,11 @@ Indirizzo IP: x.x.x.x - Date/Time: Day, dd Mon 20xx hh:ii:ss +0000 - Stato CAPTC
 *La direttiva di configurazione responsabile dei registri di CAPTCHA è:*
 - `captcha` -> `log`
 
-##### 9.3.2 REGISTRI DEL FRONT-END
+##### 9.3.2 REGISTRAZIONE DEL FRONT-END
 
-Questo tipo di registrazione riguarda i tentativi di accesso al front-end e avviene solo quando un utente tenta di accedervi (supponendo che l'accesso al front-end sia abilitato).
+Questo tipo di registrazione riguarda i tentativi di accesso al front-end e si verifica solo quando un utente tenta di accedere al front-end (supponendo che l'accesso al front-end sia abilitato).
 
-Una voce di registro front-end contiene l'indirizzo IP dell'utente che tenta di accedere, la data e l'ora in cui si è verificato il tentativo, e i risultati del tentativo (se il tentativo è fallito o è riuscito). Una voce di registro front-end in genere ha un aspetto simile a questo (ad esempio):
+Una voce del registro del front-end contiene l'indirizzo IP dell'utente che tenta di accedere, la data e l'ora del tentativo e l'esito del tentativo (accesso riuscito o accesso non riuscito). Una voce del registro del front-end di norma ha un aspetto simile a questo (ad esempio):
 
 ```
 x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Connesso.
@@ -2506,30 +2506,30 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Connesso.
 *La direttiva di configurazione responsabile dei registri del front-end è:*
 - `frontend` -> `frontend_log`
 
-##### 9.3.3 ROTAZIONE DEL REGISTRO
+##### 9.3.3 ROTAZIONE DEI REGISTRI
 
-Potresti voler eliminare i log dopo un certo periodo di tempo, oppure potresti essere obbligato a farlo per legge (cioè, il periodo per cui è legalmente ammesso conservare i log può essere limitato dalla legge). Puoi ottenere ciò includendo indicatori di data/ora nei nomi dei file di log, come specificato dalla configurazione del pacchetto (ad esempio, `{yyyy}-{mm}-{dd}.log`), e abilitando poi la rotazione dei log (la rotazione dei log consente di eseguire alcune azioni sui file di log quando vengono superati i limiti specificati).
+Potrebbe essere necessario eliminare i registri dopo un certo periodo di tempo, o potrebbe essere richiesto dalla legge (cioè, il periodo per cui è legalmente ammesso conservare i registri può essere limitato dalla legge). È possibile ottenere ciò includendo indicatori di data/ora nei nomi dei file di registro, come specificato dalla configurazione del pacchetto (ad esempio, `{yyyy}-{mm}-{dd}.log`), e abilitando la rotazione dei registri (la rotazione dei registri consente di eseguire un'azione sui file di registro quando vengono superati i limiti specificati).
 
-Ad esempio: se fossi legalmente tenuto a eliminare i log dopo 30 giorni, potrei specificare `{dd}.log` nei nomi dei miei file di log (`{dd}` rappresenta i giorni), impostare il valore di `log_rotation_limit` su 30, e impostare il valore di `log_rotation_action` su `Delete`.
+Ad esempio, se fossi legalmente tenuto a eliminare i registri dopo 30 giorni, potrei specificare `{dd}.log` nei nomi dei miei file di registro (`{dd}` rappresenta i giorni), impostare il valore di `log_rotation_limit` su 30 e impostare il valore di `log_rotation_action` su `Delete`.
 
-Al contrario, se hai bisogno di conservare i log per un lungo periodo, potresti scegliere di non usare affatto la rotazione dei log, oppure puoi impostare il valore di `log_rotation_action` su `Archive`, per comprimere i file di log, riducendo in tal modo la quantità totale di spazio su disco che occupano.
+Al contrario, se è necessario conservare i registri per un periodo prolungato, è possibile non utilizzare affatto la rotazione dei registri, oppure impostare il valore di `log_rotation_action` su `Archive` per comprimere i file di registro, riducendo così lo spazio su disco totale che occupano.
 
 *Direttive di configurazione rilevanti:*
 - `logging` -> `log_rotation_action`
 - `logging` -> `log_rotation_limit`
 
-##### 9.3.4 TRONCAMENTO DEL REGISTRO
+##### 9.3.4 TRONCAMENTO DEI REGISTRI
 
-È anche possibile troncare i singoli file di registro quando superano una dimensione predeterminata, se è necessario o desiderato.
+È anche possibile troncare singoli file di registro quando superano una determinata dimensione, se necessario o desiderato.
 
 *Direttive di configurazione rilevanti:*
 - `logging` -> `truncate`
 
-##### 9.3.5 PSEUDONIMIZZAZIONE DELL'INDIRIZZO IP
+##### 9.3.5 PSEUDONIMIZZAZIONE DEGLI INDIRIZZI IP
 
-Innanzitutto, se non hai familiarità con il termine, la "pseudonimizzazione" indica il trattamento dei dati personali in modo tale che questi non possano più essere attribuiti a un interessato specifico senza l'utilizzo di informazioni aggiuntive, a condizione che tali informazioni aggiuntive siano conservate separatamente e soggette a misure tecniche e organizzative intese a garantire che i dati personali non siano attribuiti a una persona fisica identificata o identificabile.
+Innanzitutto, se il termine non è noto, la "pseudonimizzazione" indica il trattamento dei dati personali in modo tale che non possano più essere attribuiti a un interessato specifico senza informazioni aggiuntive, a condizione che tali informazioni aggiuntive siano conservate separatamente e soggette a misure tecniche e organizzative atte a garantire che i dati personali non siano attribuiti a una persona fisica identificata o identificabile.
 
-In alcune circostanze, potresti essere legalmente tenuto ad anonimizzare o pseudonimizzare qualsiasi PII raccolta, elaborata o memorizzata. Sebbene questo concetto esista da tempo, il GDPR/DSGVO menziona espressamente la "pseudonimizzazione" e la incoraggia in modo particolare.
+In alcune circostanze, potrebbe essere legalmente necessario anonimizzare o pseudonimizzare qualsiasi PII raccolta, elaborata o memorizzata. Sebbene questo concetto esista da molto tempo, il GDPR/DSGVO menziona in particolare e incoraggia specificamente la "pseudonimizzazione".
 
 CIDRAM è in grado di pseudonimizzare gli indirizzi IP durante la registrazione, se ne hai bisogno o lo desideri. Quando CIDRAM pseudonimizza gli indirizzi IP durante la registrazione, l'ultimo ottetto degli indirizzi IPv4 e tutto ciò che segue la seconda parte degli indirizzi IPv6 vengono rappresentati da una "x" (di fatto arrotondando gli indirizzi IPv4 all'indirizzo iniziale della sottorete /24 in cui si trovano e gli indirizzi IPv6 all'indirizzo iniziale della sottorete /32 in cui si trovano).
 
@@ -2651,4 +2651,4 @@ Per un elenco delle modifiche introdotte dalla v4 (ad esempio, funzionalità agg
 ---
 
 
-Ultimo Aggiornamento: 27 Dicembre 2026 (2026.12.27).
+Ultimo aggiornamento: 1 gennaio 2027 (2027.01.01).
