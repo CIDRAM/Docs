@@ -2477,17 +2477,17 @@ Same situation when a file is deactivated. Conversely, if you wanted the file to
 
 #### <a name="HOW_TO_USE_PDO"></a>What is a "PDO DSN"? How can I use PDO with CIDRAM?
 
-"PDO" is an acronym for "[PHP Data Objects](https://www.php.net/manual/en/intro.pdo.php)". It provides an interface for PHP to be able to connect to some database systems commonly utilised by various PHP applications.
+"PDO" is an acronym for "[PHP Data Objects](https://www.php.net/manual/en/intro.pdo.php)". It provides an interface for PHP to be able to connect to some database systems commonly used by various PHP applications.
 
 "DSN" is an acronym for "[data source name](https://en.wikipedia.org/wiki/Data_source_name)". The "PDO DSN" describes to PDO how it should connect to a database.
 
-CIDRAM provides the option to utilise PDO for caching purposes. In order for this to work properly, you'll need to configure CIDRAM accordingly (enabling PDO), create a new database for CIDRAM to use (if you don't already have in mind a database for CIDRAM to use), and create a new table in your database in accordance with the structure described below.
+CIDRAM provides the option to use PDO for caching purposes. In order for this to work properly, you'll need to configure CIDRAM accordingly (enabling PDO), create a new database for CIDRAM to use (if you don't already have one in mind), and create a new table in your database in accordance with the structure described below.
 
 When a database connection is successful, but the necessary table doesn't exist, CIDRAM will attempt to create it automatically. However, this behaviour hasn't been extensively tested and success can't be guaranteed.
 
-This, of course, only applies if you actually want CIDRAM to use PDO. If you're content for CIDRAM to use flatfile caching (per its default configuration), or any of the other caching options provided, you don't need to set up any databases or tables.
+This, of course, only applies if you actually want CIDRAM to use PDO. If you're satisfied with CIDRAM using flatfile caching (its default), or any of the other caching options provided, you won't need to set up databases, tables and so on.
 
-The structure described below uses "cidram" as its database name, but you can use whichever name you want for your database, so long as that same name is replicated at your DSN configuration.
+The structure described below uses "cidram" as its database name, but you can use any name for your database, so long as that same name is replicated in your DSN configuration.
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -2879,7 +2879,7 @@ Data may not be processed unless there's a lawful basis for doing so, as defined
 
 Because aspects of the regulation may evolve in time, in order to avoid the propagation of outdated information, it may be better to learn about the regulation from an authoritative source, as opposed to simply including the relevant information here in the package documentation (which may eventually become outdated as the regulation evolves).
 
-[EUR-Lex](https://eur-lex.europa.eu/) (a part of the official website of the European Union that provides information about EU law) provides extensive information about GDPR/DSGVO, available in 24 different languages (at the time of writing this), and available for download in PDF format. I would definitely recommend reading the information that they provide, in order to learn more about GDPR/DSGVO:
+[EUR-Lex](https://eur-lex.europa.eu/) (a part of the official website of the European Union that provides information about EU law) provides extensive information about GDPR/DSGVO, available in 24 different languages (at the time of writing), and available for download in PDF format. I recommend reading the information that they provide, in order to learn more about GDPR/DSGVO:
 - [REGULATION (EU) 2016/679 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32016R0679)
 
 [Intersoft Consulting](https://www.intersoft-consulting.de/) also provides extensive information about GDPR/DSGVO, available in German and English, which could be useful to learn more about GDPR/DSGVO:
@@ -2938,4 +2938,4 @@ For a list of the changes introduced by v4 (e.g., features added, features remov
 ---
 
 
-Last Updated: 29 December 2026 (2026.12.29).
+Last Updated: 1 January 2027 (2027.01.01).

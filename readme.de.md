@@ -2264,7 +2264,7 @@ Abhängig davon, welcher Datenbanktreiber verwendet wird...
 │                    ├Kann eine Verbindung mit einem Host und einer Portnummer
 │                    │herstellen.
 │                    │
-│                    └Sie sollten auf die Firebird-Dokumentation lesen wenn Sie
+│                    └Sie sollten die Firebird-Dokumentation lesen, wenn Sie
 │                     diese verwenden möchten.
 ├─ibm
 │ │
@@ -2302,7 +2302,7 @@ Abhängig davon, welcher Datenbanktreiber verwendet wird...
 │               ├Kann eine Verbindung mit einem Host und einer Portnummer
 │               │herstellen.
 │               │
-│               └Sie sollten auf die Oracle-Dokumentation lesen wenn Sie diese
+│               └Sie sollten die Oracle-Dokumentation lesen, wenn Sie diese
 │                verwenden möchten.
 ├─odbc
 │ │
@@ -2313,7 +2313,7 @@ Abhängig davon, welcher Datenbanktreiber verwendet wird...
 │         │
 │         ├Kann eine Verbindung mit einem Host und einer Portnummer herstellen.
 │         │
-│         └Sie sollten auf die ODBC/DB2-Dokumentation lesen wenn Sie diese
+│         └Sie sollten die ODBC/DB2-Dokumentation lesen, wenn Sie diese
 │          verwenden möchten.
 ├─pgsql
 │ │
@@ -2345,7 +2345,7 @@ Abhängig davon, welcher Datenbanktreiber verwendet wird...
                    └Der Host, auf dem sich die Datenbank befindet.
 ```
 
-Wenn Sie sich nicht sicher sind, was Sie für einen bestimmten Teil Ihres DSN verwenden sollen, prüfen Sie zunächst, ob es unverändert funktioniert, ohne etwas zu ändern.
+Wenn Sie sich nicht sicher sind, was Sie für einen bestimmten Teil Ihres DSN verwenden sollen, prüfen Sie zunächst, ob der DSN so funktioniert, wie er ist, ohne etwas zu ändern.
 
 Beachten Sie, dass `pdo_username` und `pdo_password` mit dem Benutzernamen und dem Passwort übereinstimmen sollten, die Sie für Ihre Datenbank ausgewählt haben.
 
@@ -2608,7 +2608,7 @@ Daten dürfen nur verarbeitet werden, wenn dafür eine Rechtsgrundlage im Sinne 
 
 Da sich Aspekte der Verordnung im Laufe der Zeit weiterentwickeln können, ist es, um die Verbreitung veralteter Informationen zu vermeiden, möglicherweise besser, sich über die Verordnung aus einer maßgeblichen Quelle zu informieren, anstatt die relevanten Informationen einfach hier in die Paketdokumentation aufzunehmen (die mit der Weiterentwicklung der Verordnung irgendwann veralten könnte).
 
-[EUR-Lex](https://eur-lex.europa.eu/) (ein Teil der offiziellen Website der Europäischen Union, der Informationen zum EU-Recht bietet) stellt umfangreiche Informationen zur GDPR/DSGVO bereit, die (zum Zeitpunkt der Erstellung dieses Textes) in 24 Sprachen verfügbar sind und im PDF-Format heruntergeladen werden können. Ich würde auf jeden Fall empfehlen, die dort bereitgestellten Informationen zu lesen, um mehr über die GDPR/DSGVO zu erfahren:
+[EUR-Lex](https://eur-lex.europa.eu/) (ein Teil der offiziellen Website der Europäischen Union, der Informationen zum EU-Recht bietet) stellt umfangreiche Informationen zur GDPR/DSGVO bereit, die (zum Zeitpunkt der Erstellung dieses Textes) in 24 Sprachen verfügbar sind und im PDF-Format heruntergeladen werden können. Ich empfehle auf jeden Fall, die dort bereitgestellten Informationen zu lesen, um mehr über die GDPR/DSGVO zu erfahren:
 - [VERORDNUNG (EU) 2016/679 DES EUROPÄISCHEN PARLAMENTS UND DES RATES](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=celex:32016R0679)
 
 [Intersoft Consulting](https://www.intersoft-consulting.de/) bietet ebenfalls umfangreiche Informationen zur DSGVO, die auf Deutsch und Englisch verfügbar sind und nützlich sein könnten, um mehr über die GDPR/DSGVO zu erfahren:
@@ -2667,4 +2667,4 @@ Eine Liste der mit v4 eingeführten Änderungen (z.B. hinzugefügte oder entfern
 ---
 
 
-Zuletzt aktualisiert: 27. Dezember 2026 (2026.12.27).
+Zuletzt aktualisiert: 1. Januar 2027 (2027.01.01).
