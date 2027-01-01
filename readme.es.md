@@ -2078,11 +2078,11 @@ Quizá. Se valora caso por caso. Háganos saber lo que necesita y lo que ofrece,
 
 #### <a name="HIRE_FOR_PRIVATE_WORK"></a>¿Puedo contratarlo a usted o a cualquiera de los desarrolladores de este proyecto para trabajos privados?
 
-*Ver la respuesta anterior.*
+*Véase la respuesta anterior.*
 
 #### <a name="SPECIALIST_MODIFICATIONS"></a>Necesito modificaciones especializadas, personalizaciones, etc. ¿Puede ayudarme?
 
-*Ver la respuesta anterior.*
+*Véase la respuesta anterior.*
 
 #### <a name="ACCEPT_OR_OFFER_WORK"></a>Soy desarrollador, diseñador de sitios web o programador. ¿Puedo aceptar u ofrecer trabajos relacionados con este proyecto?
 
@@ -2193,17 +2193,17 @@ Lo mismo ocurre cuando se desactiva un archivo. Por el contrario, si quiere que 
 
 #### <a name="HOW_TO_USE_PDO"></a>¿Qué es un "PDO DSN"? ¿Cómo puedo usar PDO con CIDRAM?
 
-"PDO" es un acrónimo de "[PHP Data Objects](https://www.php.net/manual/es/intro.pdo.php)" (objetos de datos PHP). Proporciona a PHP una interfaz para conectarse a algunos de los sistemas de bases de datos que utilizan habitualmente diversas aplicaciones PHP.
+«PDO» es un acrónimo de «[PHP Data Objects](https://www.php.net/manual/es/intro.pdo.php)» (objetos de datos PHP). Proporciona una interfaz para PHP para poder conectarse a algunos sistemas de bases de datos comúnmente utilizados por varias aplicaciones PHP.
 
-"DSN" es un acrónimo de "[data source name](https://es.wikipedia.org/wiki/Data_Source_Name)" (nombre de fuente de datos). El "PDO DSN" indica a PDO cómo debe conectarse a una base de datos.
+«DSN» es un acrónimo de «[data source name](https://es.wikipedia.org/wiki/Data_Source_Name)» (nombre de fuente de datos). El «PDO DSN» describe a PDO cómo debe conectarse a una base de datos.
 
-CIDRAM ofrece la opción de utilizar PDO para fines de almacenamiento en caché. Para que esto funcione correctamente, deberá configurar CIDRAM en consecuencia habilitando PDO, crear una nueva base de datos para que CIDRAM la use (si aún no tiene una prevista para ello) y crear una nueva tabla en su base de datos según la estructura que se describe a continuación.
+CIDRAM ofrece la opción de utilizar PDO para fines de almacenamiento en caché. Para que esto funcione correctamente, deberá configurar CIDRAM en consecuencia, habilitando PDO, crear una nueva base de datos para que CIDRAM la use (si aún no tiene en mente una base de datos para que CIDRAM la use) y crear una nueva tabla en su base de datos de acuerdo con la estructura que se describe a continuación.
 
-Cuando la conexión con la base de datos se realiza correctamente pero la tabla necesaria no existe, CIDRAM intentará crearla automáticamente. Sin embargo, este comportamiento no se ha probado exhaustivamente y no se puede garantizar que funcione.
+Cuando una conexión de base de datos se realiza correctamente, pero la tabla necesaria no existe, intentará crearla automáticamente. Pero, este comportamiento no se ha probado exhaustivamente y no se puede garantizar el éxito.
 
-Esto, por supuesto, solo se aplica si realmente desea que CIDRAM use PDO. Si el almacenamiento en caché en archivos planos (la configuración predeterminada) o cualquiera de las otras opciones de almacenamiento en caché proporcionadas le resulta suficiente, no necesitará configurar bases de datos, tablas, etc.
+Esto, por supuesto, solo se aplica si realmente desea que CIDRAM use PDO. Si está lo suficientemente contento de que CIDRAM use el almacenamiento en caché de archivos planos (según su configuración predeterminada), o cualquiera de las otras opciones de almacenamiento en caché proporcionadas, no tendrá que preocuparse de configurar bases de datos, tablas, etc.
 
-La estructura que se describe a continuación usa "cidram" como nombre de la base de datos, pero puede usar el nombre que desee para su base de datos, siempre que ese mismo nombre se replique en su configuración DSN.
+La estructura que se describe a continuación usa «cidram» como nombre de la base de datos, pero puede usar el nombre que desee para su base de datos, siempre que ese mismo nombre se replique en su configuración DSN.
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -2217,7 +2217,7 @@ La estructura que se describe a continuación usa "cidram" como nombre de la bas
    ╚═════════════════════════════════════════════════╝
 ```
 
-La directiva de configuración `pdo_dsn` de CIDRAM debe establecerse como se describe a continuación.
+La directiva de configuración `pdo_dsn` de CIDRAM debe configurarse como se describe a continuación.
 
 ```
 Dependiendo de qué controlador de base de datos se use...
@@ -2334,7 +2334,7 @@ Dependiendo de qué controlador de base de datos se use...
                    └El host con el que conectarse para encontrar la base de datos.
 ```
 
-Si no está seguro de qué usar para una parte particular de su DSN, pruebe primero si funciona tal cual, sin cambiar nada.
+Si no está seguro de qué usar para una parte determinada de su DSN, intente primero comprobar si funciona tal como está, sin cambiar nada.
 
 Tenga en cuenta que `pdo_username` y `pdo_password` deben coincidir con el nombre de usuario y la contraseña que eligió para su base de datos.
 
@@ -2576,7 +2576,7 @@ En ambos casos, las advertencias de cookies se muestran de forma destacada (cuan
 
 #### 9.5 MARKETING Y PUBLICIDAD
 
-CIDRAM no recopila ni procesa ninguna información con fines comerciales o publicitarios, ni vende ni obtiene beneficios de ninguna información recopilada o registrada. CIDRAM no es una empresa comercial, ni está relacionada con ningún interés comercial, por lo que hacer estas cosas no tendría ningún sentido. Este ha sido el caso desde el comienzo del proyecto, y sigue siendo el caso hoy en día. Además, hacer estas cosas sería contrario al espíritu y al propósito del proyecto en su conjunto y, mientras yo siga manteniéndolo, nunca sucederá.
+CIDRAM no recopila ni procesa ninguna información con fines comerciales o publicitarios, y tampoco vende ni obtiene ganancias de información recopilada o registrada. CIDRAM no es una empresa comercial, ni está relacionada con ningún interés comercial, por lo que hacer estas cosas no tendría ningún sentido. Esto ha sido así desde el comienzo del proyecto y sigue siendo así hoy en día. Además, hacer estas cosas sería contraproducente para el espíritu y el propósito previsto del proyecto en su conjunto y, mientras yo siga manteniendo el proyecto, nunca sucederá.
 
 #### 9.6 POLÍTICA DE PRIVACIDAD
 
@@ -2591,7 +2591,7 @@ En algunas circunstancias, se le puede exigir legalmente que muestre claramente 
 
 El Reglamento General de Protección de Datos (GDPR) es un reglamento de la Unión Europea, que entró en vigor el 25 de mayo de 2018. El objetivo principal de la regulación es dar control a los ciudadanos y residentes de la UE con respecto a sus propios datos personales, y unificar la regulación dentro de la UE con respecto a la privacidad y los datos personales.
 
-El reglamento contiene disposiciones específicas relativas al procesamiento de [información de identificación personal](https://es.wikipedia.org/wiki/Informaci%C3%B3n_personal) de cualquier "sujeto de datos" (cualquier persona física identificada o identificable) de la UE o dentro de ella. Para cumplir con la regulación, las "empresas" (según lo definido por la regulación) y cualquier sistema y proceso relevante deben implementar "privacidad por diseño" como estándar, deben usar la configuración de privacidad más alta posible, deben implementar las salvaguardas necesarias para cualquier información almacenada o procesada (incluyendo, pero no limitado a, la implementación de seudonimización o anonimización completa de datos), deben declarar clara e inequívocamente los tipos de datos que recopilan, cómo los procesan, por qué motivos, por cuánto tiempo los conservan y si comparten estos datos con terceros, los tipos de datos compartidos con terceros, cómo, por qué, y así sucesivamente.
+El reglamento contiene disposiciones específicas relativas al procesamiento de [información de identificación personal](https://es.wikipedia.org/wiki/Informaci%C3%B3n_personal) de cualquier «sujeto de datos» (cualquier persona física identificada o identificable) de la UE o dentro de ella. Para cumplir con la regulación, las «empresas» (según lo definido por la regulación) y cualquier sistema y proceso relevante deben implementar «privacidad por diseño» como estándar, deben usar la configuración de privacidad más alta posible, deben implementar las salvaguardas necesarias para cualquier información almacenada o procesada (incluyendo, pero no limitado a, la implementación de seudonimización o anonimización completa de datos), deben declarar clara e inequívocamente los tipos de datos que recopilan, cómo los procesan, por qué motivos, por cuánto tiempo los conservan y si comparten estos datos con terceros, los tipos de datos compartidos con terceros, cómo, por qué, y así sucesivamente.
 
 Los datos no pueden procesarse a menos que haya una base legal para hacerlo, según lo definido por la regulación. Generalmente, esto significa que para procesar los datos de un sujeto de datos de manera legal, debe hacerse de conformidad con las obligaciones legales, o solo después de que se haya obtenido el consentimiento explícito, bien informado e inequívoco del sujeto de los datos.
 
@@ -2599,6 +2599,9 @@ Debido a que algunos aspectos de la regulación pueden evolucionar en el tiempo,
 
 [EUR-Lex](https://eur-lex.europa.eu/) (una parte del sitio web oficial de la Unión Europea que proporciona información sobre la legislación de la UE) proporciona amplia información sobre GDPR/DSGVO, disponible en 24 idiomas diferentes (al momento de escribir esto), y disponible para su descarga en formato PDF. Recomiendo encarecidamente leer la información que proporcionan, para aprender más sobre GDPR/DSGVO:
 - [REGLAMENTO (UE) 2016/679 DEL PARLAMENTO EUROPEO Y DEL CONSEJO](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=celex:32016R0679)
+
+[Intersoft Consulting](https://www.intersoft-consulting.de/) también proporciona amplia información sobre GDPR/DSGVO, disponible en alemán e inglés, que podría ser útil para aprender más sobre GDPR/DSGVO:
+- [General Data Protection Regulation (GDPR) – Final text neatly arranged](https://gdpr-info.eu/)
 
 Alternativamente, hay una breve descripción (no oficial) de GDPR/DSGVO disponible en Wikipedia:
 - [Reglamento General de Protección de Datos](https://es.wikipedia.org/wiki/Reglamento_General_de_Protecci%C3%B3n_de_Datos)
@@ -2653,4 +2656,4 @@ Para obtener una lista de los cambios introducidos por la v4 (por ejemplo, carac
 ---
 
 
-Última Actualización: 23 de Diciembre de 2026 (2026.12.23).
+Última Actualización: 1 de Enero de 2027 (2027.01.01).

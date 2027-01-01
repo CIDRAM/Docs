@@ -46,6 +46,28 @@ The English version of the documentation is the original, authoritative source. 
 
 Based on [#455](https://github.com/CIDRAM/CIDRAM/issues/455), it's possible that the current level of intelligibility for the installation and usage instructions might be insufficient for less-experienced users to fully comprehend, or that the phrasing currently used might feel somewhat cryptic. Working to extend the instructions or to otherwise improve on intelligibility to help such users could be beneficial.
 
-## 5. Check UI label references against the l10n data
+## 5. Check UI label references against the l10n data (GATED)
 
-In the translated readmes, instructions that tell users to click a particular button or select a particular option (e.g., "Click Update to save the configuration") quote the label by name. Those quoted labels should match the labels actually shown by the corresponding l10n data (`vault/l10n/frontend/<language>.yml` and `vault/l10n/core/<language>.yml`), but spelling and grammar corrections, tone changes, and original machine translations might have caused mismatches. Once all the spelling and grammar checks (section 3) and tone audits (section 2) are complete, all the translated readmes (and the English one) should be checked for such mismatches, correcting either the readme or the l10n data, whichever is most correct.
+In the translated readmes, instructions that tell users to click a particular button or select a particular option (e.g., "Click Update to save the configuration") quote the label by name. Those quoted labels should match the labels actually shown by the corresponding l10n data (`vault/l10n/frontend/<language>.yml` and `vault/l10n/core/<language>.yml`), but spelling and grammar corrections, tone changes, and original machine translations might have caused mismatches. Once all the spelling and grammar checks (task 3) and tone audits (task 2) are complete, all the translated readmes (and the English one) should be checked for such mismatches, correcting either the readme or the l10n data, whichever is most correct.
+
+## 4. Check quotation marks against language (GATED)
+
+The translated readmes may use quotation marks which do not match the typographic conventions of their respective languages (e.g., straight quotes instead of «…» in Spanish, „…“ in German, or other language-specific quotation marks), as the original machine translations and later edits may have used mixed styles. Once all other tasks (including task 5) are complete, all documentation files should be checked to ensure that the quotation marks used in prose are the correct ones for the language represented by each file respectively, while leaving code blocks, inline code, HTML attributes, and other non-prose contexts unchanged. Upstream configuration l10n (i.e., the section 5 strings) should also be correctly wherever applicable.
+
+*Progress (line removed when done):*
+- readme.ar.md
+- readme.de.md
+- readme.en.md
+- readme.es.md
+- readme.fr.md
+- readme.id.md
+- readme.it.md
+- readme.ja.md
+- readme.ko.md
+- readme.nl.md
+- readme.pt.md
+- readme.ru.md
+- readme.ur.md
+- readme.vi.md
+- readme.zh-Hans.md
+- readme.zh-Hant.md
