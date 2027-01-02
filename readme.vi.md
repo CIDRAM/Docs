@@ -482,7 +482,7 @@ __*Phần giữ chỗ – Giải trình – Ví dụ dựa trên 2024-04-30T18:2
 `{t:z}` – Múi giờ (có dấu hai chấm) – Ví dụ, +08:00.
 
 ##### "ipaddr" `[string]`
-- Nơi để tìm địa chỉ IP của các yêu cầu kết nối? Hữu ích cho các dịch vụ như Cloudflare. Mặc định = REMOTE_ADDR. CẢNH BÁO: Không thay đổi điều này, trừ khi bạn biết mình đang làm gì!
+- Nơi để tìm địa chỉ IP của các yêu cầu kết nối? Hữu ích cho các dịch vụ như Cloudflare. Mặc định = REMOTE_ADDR. CẢNH BÁO: Không thay đổi điều này, trừ khi bạn hiểu hậu quả.
 
 ```
 ipaddr
@@ -691,7 +691,7 @@ emailaddr_display_style
 ```
 
 ##### "default_dns" `[string]`
-- Danh sách các máy chủ DNS để sử dụng cho tra cứu tên máy. CẢNH BÁO: Không thay đổi điều này, trừ khi bạn biết mình đang làm gì!
+- Danh sách các máy chủ DNS để sử dụng cho tra cứu tên máy. CẢNH BÁO: Không thay đổi điều này, trừ khi bạn hiểu hậu quả.
 
 __Câu hỏi thường gặp.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.vi.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="vi-VN">Tôi có thể sử dụng gì cho "default_dns"?</a>*
 
@@ -2661,4 +2661,4 @@ Xem ở trên: Nên cài đặt mới.
 ---
 
 
-Lần cuối cập nhật: 2026.12.27.
+Lần cuối cập nhật: 2027.01.02.

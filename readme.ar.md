@@ -491,7 +491,7 @@ time_format
 <strong><code dir="ltr">{t:z}</code></strong> – المنطقة الزمنية (مع النقطتين) – على سبيل المثال، <span dir="ltr">+08:00</span>.
 
 ##### <div dir="rtl">"ipaddr" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>أين يمكن العثور على عنوان IP لربط الطلبات؟ مفيدة للخدمات مثل Cloudflare. الافتراضي = REMOTE_ADDR. تحذير: لا تغير هذا إلا إذا كنت تعرف ما تفعله!</li></ul></div>
+<div dir="rtl"><ul><li>أين يمكن العثور على عنوان IP لربط الطلبات؟ مفيدة للخدمات مثل Cloudflare. الافتراضي = REMOTE_ADDR. تحذير: لا تغير هذا إلا إذا كنت تفهم العواقب.</li></ul></div>
 
 ```
 ipaddr
@@ -702,7 +702,7 @@ emailaddr_display_style
 ```
 
 ##### <div dir="rtl">"default_dns" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>قائمة من خوادم DNS لاستخدامها في عمليات البحث عن اسم المضيف. تحذير: لا تغير هذا إلا إذا كنت تعرف ما تفعله!</li></ul></div>
+<div dir="rtl"><ul><li>قائمة من خوادم DNS لاستخدامها في عمليات البحث عن اسم المضيف. تحذير: لا تغير هذا إلا إذا كنت تفهم العواقب.</li></ul></div>
 
 __FAQ.__ <em><a href="https://github.com/CIDRAM/Docs/blob/master/readme.ar.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="ar">ما الذي يمكنني استخدامه لـ "default_dns"؟</a></em>
 
@@ -2760,4 +2760,4 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - تم تسجيل الدخو
 ---
 
 
-<div dir="rtl">آخر تحديث: ٢٧ ديسمبر ٢٠٢٦ (٢٠٢٦.١٢.٢٧).</div>
+<div dir="rtl">آخر تحديث: ٢ يناير ٢٠٢٧ (٢٠٢٧.٠١.٠٢).</div>

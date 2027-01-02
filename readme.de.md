@@ -892,7 +892,7 @@ theme_mode
 - Wird als HTML ganz am Anfang aller Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
 
 ##### „custom_footer“ `[string]`
-- Wird als HTML ganz unten in alle Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
+- Wird als HTML ganz unten in alle Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten einen rechtlichen Hinweis, einen Kontaktlink, Geschäftsinformationen, oder Ähnliches einfügen möchten.
 
 ##### „remotes“ `[string]`
 - Eine Liste der Adressen, von denen der Updater Komponentenmetadaten abruft. Dies muss möglicherweise beim Upgrade auf eine neue Hauptversion oder beim Erwerb einer neuen Quelle für Aktualisierungen angepasst werden, sollte aber unter normalen Umständen unverändert bleiben.
@@ -1266,7 +1266,7 @@ captcha_title
 - Wird als HTML ganz am Anfang aller „Zugriff verweigert“-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
 
 ##### „custom_footer“ `[string]`
-- Wird als HTML ganz unten in alle „Zugriff verweigert“-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
+- Wird als HTML ganz unten in alle „Zugriff verweigert“-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten einen rechtlichen Hinweis, einen Kontaktlink, Geschäftsinformationen, oder Ähnliches einfügen möchten.
 
 #### „rate_limiting“ (Kategorie)
 Konfiguration für Ratenbegrenzung (nicht für den allgemeinen Gebrauch empfohlen).

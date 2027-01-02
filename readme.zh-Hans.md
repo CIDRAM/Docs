@@ -482,7 +482,7 @@ __*占位符 – 解释 – 基于 2024-04-30T18:27:49+08:00 的示例。*__<br 
 `{t:z}` – 时区（带冒号） – 例如，+08:00。
 
 ##### “ipaddr” `[string]`
-- 应从哪里获取连接请求的 IP 地址？对 Cloudflare 等服务有用。 默认值 = REMOTE_ADDR。 警告：除非您了解这样做的后果，否则请勿更改此项！
+- 应从哪里获取连接请求的 IP 地址？对 Cloudflare 等服务有用。 默认值 = REMOTE_ADDR。 警告：除非您了解这样做的后果，否则请勿更改此项。
 
 ```
 ipaddr
@@ -672,7 +672,7 @@ emailaddr_display_style
 ```
 
 ##### “default_dns” `[string]`
-- 用于主机名查询的 DNS 服务器列表。 警告：除非您了解这样做的后果，否则请勿更改此项！
+- 用于主机名查询的 DNS 服务器列表。 警告：除非您了解这样做的后果，否则请勿更改此项。
 
 __常见问题。__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.zh-Hans.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="zh-Hans">在“default_dns”中我可以使用什么？</a>*
 
@@ -2623,4 +2623,4 @@ v3 与之前的主要版本之间存在显著差异。 特别是，入口点、�
 ---
 
 
-最后更新：2027 年 1 月 1 日。
+最后更新：2027 年 1 月 2 日。

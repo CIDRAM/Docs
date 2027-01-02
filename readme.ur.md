@@ -491,7 +491,7 @@ time_format
 <strong><code dir="ltr">{t:z}</code></strong> – ٹائم زون (رابطہ کے ساتھ) – جیسے، <span dir="ltr">+08:00</span>.
 
 ##### <div dir="rtl">"ipaddr" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>درخواستوں سے منسلک کرنے کے لیے IP پتہ کہاں تلاش کریں؟ Cloudflare جیسی خدمات کے لیے مفید ہے. پہلے سے طے شدہ = REMOTE_ADDR. انتباہ: جب تک کہ آپ کو معلوم ہو کہ آپ کیا کر رہے ہیں اسے تبدیل نہ کریں!</li></ul></div>
+<div dir="rtl"><ul><li>درخواستوں سے منسلک کرنے کے لیے IP پتہ کہاں تلاش کریں؟ Cloudflare جیسی خدمات کے لیے مفید ہے. پہلے سے طے شدہ = REMOTE_ADDR. انتباہ: جب تک کہ آپ نتائج کو نہ سمجھیں اسے تبدیل نہ کریں.</li></ul></div>
 
 ```
 ipaddr
@@ -708,7 +708,7 @@ emailaddr_display_style
 ```
 
 ##### <div dir="rtl">"default_dns" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>میزبان نام تلاش کرنے کے لیے استعمال ہونے والے DNS سرورز کی فہرست. انتباہ: جب تک کہ آپ کو معلوم ہو کہ آپ کیا کر رہے ہیں اسے تبدیل نہ کریں!</li></ul></div>
+<div dir="rtl"><ul><li>میزبان نام تلاش کرنے کے لیے استعمال ہونے والے DNS سرورز کی فہرست. انتباہ: جب تک کہ آپ نتائج کو نہ سمجھیں اسے تبدیل نہ کریں.</li></ul></div>
 
 __FAQ.__ <em><a href="https://github.com/CIDRAM/Docs/blob/master/readme.ur.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="ur-PK">میں "default_dns" کے لیے کیا استعمال کر سکتا ہوں؟</a></em>
 
@@ -2771,4 +2771,4 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - لاگ ان.
 ---
 
 
-<div dir="rtl">آخری تازہ کاری: ۲۷ دسمبر ۲۰۲۶ (۲۰۲۶.۱۲.۲۷).</div>
+<div dir="rtl">آخری تازہ کاری: ۲ جنوری ۲۰۲۷ (۲۰۲۷.۰۱.۰۲).</div>

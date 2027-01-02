@@ -482,7 +482,7 @@ __*Placeholder – Penjelasan – Contoh berdasarkan 2024-04-30T18:27:49+08:00.*
 `{t:z}` – Zona waktu (dengan titik dua) – Misalnya, +08:00.
 
 ##### "ipaddr" `[string]`
-- Di mana menemukan alamat IP dari permintaan yang terhubung? Berguna untuk layanan seperti Cloudflare. Default = REMOTE_ADDR. PERINGATAN: Jangan ganti ini kecuali Anda tahu apa yang Anda lakukan!
+- Di mana menemukan alamat IP dari permintaan yang terhubung? Berguna untuk layanan seperti Cloudflare. Default = REMOTE_ADDR. PERINGATAN: Jangan ganti ini kecuali Anda memahami konsekuensinya.
 
 ```
 ipaddr
@@ -684,7 +684,7 @@ emailaddr_display_style
 ```
 
 ##### "default_dns" `[string]`
-- Daftar server DNS yang digunakan untuk pencarian nama host. PERINGATAN: Jangan ganti ini kecuali Anda tahu apa yang Anda lakukan!
+- Daftar server DNS yang digunakan untuk pencarian nama host. PERINGATAN: Jangan ganti ini kecuali Anda memahami konsekuensinya.
 
 __FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.id.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="id-ID">Apa yang bisa saya gunakan untuk "default_dns"?</a>*
 
@@ -2649,4 +2649,4 @@ Untuk daftar perubahan yang diperkenalkan oleh v4 (misalnya, fitur yang ditambah
 ---
 
 
-Terakhir Diperbarui: 24 Desember 2026 (2026.12.24).
+Terakhir Diperbarui: 2 Januari 2027 (2027.01.02).

@@ -482,7 +482,7 @@ __*佔位符 – 解釋 – 基於 2024-04-30T18:27:49+08:00 的範例。*__<br 
 `{t:z}` – 時區（附冒號） – 例如，+08:00。
 
 ##### 「ipaddr」 `[string]`
-- 應從哪裡取得連線請求的 IP 位址？對 Cloudflare 等服務有用。 預設值 = REMOTE_ADDR。 警告：除非您了解這樣做的後果，否則請勿變更此項！
+- 應從哪裡取得連線請求的 IP 位址？對 Cloudflare 等服務有用。 預設值 = REMOTE_ADDR。 警告：除非您了解這樣做的後果，否則請勿變更此項。
 
 ```
 ipaddr
@@ -672,7 +672,7 @@ emailaddr_display_style
 ```
 
 ##### 「default_dns」 `[string]`
-- 用於主機名稱查詢的 DNS 伺服器列表。 警告：除非您了解這樣做的後果，否則請勿變更此項！
+- 用於主機名稱查詢的 DNS 伺服器列表。 警告：除非您了解這樣做的後果，否則請勿變更此項。
 
 __常見問題。__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.zh-Hant.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="zh-Hant">在「default_dns」中我可以使用什麼？</a>*
 
@@ -2621,4 +2621,4 @@ v3 與先前的主要版本之間存在顯著差異。 特別是，入口點、�
 ---
 
 
-最後更新：2027 年 1 月 1 日。
+最後更新：2027 年 1 月 2 日。
