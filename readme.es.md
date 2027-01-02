@@ -496,7 +496,7 @@ ipaddr
 └─…Otro
 ```
 
-Ver también:
+Véase también:
 - [NGINX Reverse Proxy](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/)
 - [Squid forwarded_for configuration directive](https://www.squid-cache.org/Doc/config/forwarded_for/)
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
@@ -1139,7 +1139,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
 
-Ver también:
+Véase también:
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
 ##### "hcaptcha_secret" `[string]`
@@ -1147,7 +1147,7 @@ Ver también:
 
 Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
 
-Ver también:
+Véase también:
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
 ##### "friendly_sitekey" `[string]`
@@ -1155,7 +1155,7 @@ Ver también:
 
 Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
 
-Ver también:
+Véase también:
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
 ##### "friendly_apikey" `[string]`
@@ -1163,7 +1163,7 @@ Ver también:
 
 Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
 
-Ver también:
+Véase también:
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
 ##### "turnstile_sitekey" `[string]`
@@ -1171,7 +1171,7 @@ Ver también:
 
 Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
 
-Ver también:
+Véase también:
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
 ##### "turnstile_secret" `[string]`
@@ -1179,7 +1179,7 @@ Ver también:
 
 Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
 
-Ver también:
+Véase también:
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
 ##### "expiry" `[float]`
@@ -1199,7 +1199,7 @@ Configuración para requisitos legales.
 ##### "pseudonymise_ip_addresses" `[bool]`
 - ¿Seudonimizar las direcciones IP al escribir en los archivos de registro? True = Sí [Predefinido]; False = No.
 
-Ver también:
+Véase también:
 - [9.3.5 IP ADDRESS PSEUDONYMISATION](https://github.com/CIDRAM/Docs/blob/master/readme.en.md#935-ip-address-pseudonymisation)
 
 ##### "privacy_policy" `[string]`
@@ -2656,4 +2656,4 @@ Para obtener una lista de los cambios introducidos por la v4 (por ejemplo, carac
 ---
 
 
-Última Actualización: 1 de Enero de 2027 (2027.01.01).
+Última Actualización: 2 de Enero de 2027 (2027.01.02).

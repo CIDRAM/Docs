@@ -378,7 +378,7 @@ fields───[Inclure ce champ dans les journaux ?]─[Inclure ce champ sur l
 timezone
 ├─SYSTEM ("Utilisez le fuseau horaire par défaut du système.")
 ├─UTC ("UTC")
-└─…Autres
+└─…Autre
 ```
 
 ##### « time_offset » `[int]`
@@ -460,7 +460,7 @@ time_format
 ├─{yy}년 {m}월 {d}일 ("{yy}년 {m}월 {d}일")
 ├─{yyyy}-{mm}-{dd}T{hh}:{ii}:{ss}{t:z} ("{yyyy}-{mm}-{dd}T{hh}:{ii}:{ss}{t:z}")
 ├─{d}. {m}. {yyyy} ("{d}. {m}. {yyyy}")
-└─…Autres
+└─…Autre
 ```
 
 __*Espace réservé – Explication – Exemple basé sur 2024-04-30T18:27:49+08:00.*__<br />
@@ -482,7 +482,7 @@ __*Espace réservé – Explication – Exemple basé sur 2024-04-30T18:27:49+08
 `{t:z}` – Le fuseau horaire (avec deux points) – Par exemple, +08:00.
 
 ##### « ipaddr » `[string]`
-- Où trouver l'adresse IP des requêtes ? Utile pour des services tels que Cloudflare. Défaut = REMOTE_ADDR. AVERTISSEMENT : Ne modifiez pas ceci si vous ne comprenez pas les conséquences !
+- Où trouver l'adresse IP des requêtes ? Utile pour des services tels que Cloudflare. Défaut = REMOTE_ADDR. AVERTISSEMENT : Ne modifiez pas ceci si vous ne comprenez pas les conséquences.
 
 ```
 ipaddr
@@ -493,7 +493,7 @@ ipaddr
 ├─X-Forwarded-For ("X-Forwarded-For (Squid)")
 ├─Forwarded ("Forwarded")
 ├─REMOTE_ADDR ("REMOTE_ADDR (Défaut)")
-└─…Autres
+└─…Autre
 ```
 
 Voir également :
@@ -683,7 +683,7 @@ emailaddr_display_style
 ```
 
 ##### « default_dns » `[string]`
-- Une liste de serveurs DNS à utiliser pour les recherches de noms d'hôte. AVERTISSEMENT : Ne modifiez pas ceci si vous ne comprenez pas les conséquences !
+- Une liste de serveurs DNS à utiliser pour les recherches de noms d'hôte. AVERTISSEMENT : Ne modifiez pas ceci si vous ne comprenez pas les conséquences.
 
 __FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.fr.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="fr-FR">Que puis-je utiliser pour « default_dns » ?</a>*
 
@@ -702,7 +702,7 @@ default_algo
 - Contrôle les informations statistiques à suivre.
 
 ```
-statistics───[IPv4]─[IPv6]─[Autres]
+statistics───[IPv4]─[IPv6]─[Autre]
 ├─Blocked ("Requêtes bloquées")
 ├─Banned ("Requêtes interdites")
 ├─Passed ("Requêtes passées")
@@ -795,32 +795,32 @@ Configuration liée à la journalisation (à l'exclusion de ce qui est applicabl
 ##### « standard_log » `[string]`
 - Un fichier lisible par un humain pour l'enregistrement de toutes les tentatives d'accès bloquées. Spécifiez un fichier, ou laissez vide pour désactiver.
 
-Conseil utile : Vous pouvez joindre des informations de date/heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Conseil utile : vous pouvez joindre des informations de date et d'heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés dans <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### « apache_style_log » `[string]`
 - Un fichier dans le style d'Apache pour l'enregistrement de toutes les tentatives d'accès bloquées. Spécifiez un fichier, ou laissez vide pour désactiver.
 
-Conseil utile : Vous pouvez joindre des informations de date/heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Conseil utile : vous pouvez joindre des informations de date et d'heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés dans <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### « serialised_log » `[string]`
 - Un fichier sérialisé pour l'enregistrement de toutes les tentatives d'accès bloquées. Spécifiez un fichier, ou laissez vide pour désactiver.
 
-Conseil utile : Vous pouvez joindre des informations de date/heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Conseil utile : vous pouvez joindre des informations de date et d'heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés dans <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### « error_log » `[string]`
 - Un fichier pour l'enregistrement des erreurs non fatales détectées. Spécifiez un fichier, ou laissez vide pour désactiver.
 
-Conseil utile : Vous pouvez joindre des informations de date/heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Conseil utile : vous pouvez joindre des informations de date et d'heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés dans <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### « outbound_request_log » `[string]`
 - Un fichier pour l'enregistrement des résultats de toutes les requêtes sortantes. Spécifiez un fichier, ou laissez vide pour désactiver.
 
-Conseil utile : Vous pouvez joindre des informations de date/heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Conseil utile : vous pouvez joindre des informations de date et d'heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés dans <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### « report_log » `[string]`
 - Un fichier pour l'enregistrement des rapports envoyés aux API externes. Spécifiez un fichier, ou laissez vide pour désactiver.
 
-Conseil utile : Vous pouvez joindre des informations de date/heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Conseil utile : vous pouvez joindre des informations de date et d'heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés dans <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### « truncate » `[string]`
 - Tronquer les fichiers journaux lorsqu'ils atteignent une certaine taille ? La valeur est la taille maximale en o/Ko/Mo/Go/To que peut atteindre un fichier journal avant d'être tronqué. La valeur par défaut de 0Ko désactive la troncature (les fichiers journaux peuvent croître indéfiniment). Remarque : S'applique aux fichiers journaux individuels ! La taille des fichiers journaux n'est pas considérée collectivement.
@@ -849,12 +849,12 @@ Configuration pour l'accès frontal.
 ##### « frontend_log » `[string]`
 - Fichier pour l'enregistrement des tentatives de connexion à l'accès frontal. Spécifiez un fichier, ou laissez vide pour désactiver.
 
-Conseil utile : Vous pouvez joindre des informations de date/heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Conseil utile : vous pouvez joindre des informations de date et d'heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés dans <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### « signatures_update_event_log » `[string]`
 - Un fichier pour la journalisation lorsque les signatures sont mises à jour via la page des mises à jour. Spécifiez un fichier, ou laissez vide pour désactiver.
 
-Conseil utile : Vous pouvez joindre des informations de date/heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Conseil utile : vous pouvez joindre des informations de date et d'heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés dans <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 ##### « max_login_attempts » `[int]`
 - Nombre maximal de tentatives de connexion (l'accès frontal). Défaut = 5.
@@ -872,7 +872,7 @@ theme
 ├─primerdark ("Primer Dark")
 ├─rbi ("Red-Blue Inverted")
 ├─slate ("Slate")
-└─…Autres
+└─…Autre
 ```
 
 ##### « theme_mode » `[string]`
@@ -880,7 +880,7 @@ theme
 
 ```
 theme_mode
-├─normal ("Normale")
+├─normal ("Normal")
 └─inverted ("Inversé")
 ```
 
@@ -919,7 +919,7 @@ shorthand───[Bloquez-le.]─[Profilez-le.]─[Lorsqu'il est bloqué, suppr
 ├─BadIP ("³ IP invalide")
 ├─RL ("³ Débit limité")
 ├─Conflict ("³ Conflit")
-└─Other ("⁴ Autres")
+└─Other ("⁴ Autre")
 ```
 
 __0.__ Si votre site web a besoin d'accès via LAN ou localhost, ne bloquez pas cela. Sinon, vous pouvez bloquer cela.
@@ -1197,7 +1197,7 @@ Voir également :
 ##### « log » `[string]`
 - Enregistrez toutes les tentatives du CAPTCHA ? Si oui, indiquez le nom à utiliser pour le fichier d'enregistrement. Sinon, laissez cette variable vide.
 
-Conseil utile : Vous pouvez joindre des informations de date/heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Conseil utile : vous pouvez joindre des informations de date et d'heure aux noms des fichiers journaux à l'aide d'espaces réservés du format horaire. Les espaces réservés du format horaire disponibles sont affichés dans <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
 #### « legal » (Catégorie)
 Configuration pour les exigences légales.
@@ -1227,7 +1227,7 @@ theme
 ├─primerdark ("Primer Dark")
 ├─rbi ("Red-Blue Inverted")
 ├─slate ("Slate")
-└─…Autres
+└─…Autre
 ```
 
 ##### « theme_mode » `[string]`
@@ -1235,7 +1235,7 @@ theme
 
 ```
 theme_mode
-├─normal ("Normale")
+├─normal ("Normal")
 └─inverted ("Inversé")
 ```
 
@@ -1252,7 +1252,7 @@ theme_mode
 block_event_title
 ├─CIDRAM ("CIDRAM")
 ├─denied ("Accès refusé !")
-└─…Autres
+└─…Autre
 ```
 
 ##### « captcha_title » `[string]`
@@ -1261,7 +1261,7 @@ block_event_title
 ```
 captcha_title
 ├─CIDRAM ("CIDRAM")
-└─…Autres
+└─…Autre
 ```
 
 ##### « custom_header » `[string]`
@@ -1307,7 +1307,7 @@ exceptions
 Options de cache supplémentaires. Remarque : La modification de ces valeurs peut potentiellement vous déconnecter.
 
 ##### « prefix » `[string]`
-- La valeur spécifiée ici sera ajoutée à toutes les clés d'entrée du cache. Défaut = « CIDRAM_ ». Lorsque plusieurs installations existent sur le même serveur, cela peut être utile pour séparer leurs caches les uns des autres.
+- La valeur spécifiée ici sera ajoutée au début de toutes les clés d'entrée du cache. Défaut = « CIDRAM_ ». Lorsque plusieurs installations existent sur le même serveur, cela peut être utile pour séparer leurs caches les uns des autres.
 
 ##### « enable_apcu » `[bool]`
 - Spécifie s'il faut essayer d'utiliser APCu pour la mise en cache. Défaut = True.
@@ -2665,4 +2665,4 @@ Pour une liste des modifications introduites par la v4 (par exemple, fonctionnal
 ---
 
 
-Dernière mise à jour : 1 janvier 2027 (2027.01.01).
+Dernière mise à jour : 2 janvier 2027 (2027.01.02).

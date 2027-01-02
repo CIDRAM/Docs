@@ -372,7 +372,7 @@ fields───[Soll dieses Feld in Protokolleinträgen erscheinen?]─[Soll die
 !! Dies ist ein Client-Hinweis mit niedriger Entropie. Client-Hinweise sind eine neue, experimentelle Webtechnologie, die noch nicht von allen Browsern und wichtigen Clients allgemein unterstützt wird. *Siehe: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Client-Hinweise können für das Fingerprinting nützlich sein, aber da sie nicht allgemein unterstützt werden, sollte man weder davon ausgehen, dass sie in Anfragen vorhanden sind, noch sich darauf verlassen (d. h. eine Blockierung aufgrund ihrer Abwesenheit ist keine gute Idee).
 
 ##### „timezone“ `[string]`
-- Gibt an, welche Zeitzone verwendet werden soll (z. B. Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam usw.). Damit PHP dies automatisch für Sie erledigt, geben Sie „SYSTEM“ an.
+- Gibt an, welche Zeitzone verwendet werden soll (z. B. Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam). Damit PHP dies automatisch für Sie erledigt, geben Sie „SYSTEM“ an.
 
 ```
 timezone
@@ -889,10 +889,10 @@ theme_mode
 - Schriftvergrößerung. Standardeinstellung = 1.
 
 ##### „custom_header“ `[string]`
-- Wird als HTML ganz am Anfang aller Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte oder Ähnliches einfügen möchten.
+- Wird als HTML ganz am Anfang aller Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
 
 ##### „custom_footer“ `[string]`
-- Wird als HTML ganz unten in alle Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten einen rechtlichen Hinweis, einen Kontaktlink, Geschäftsinformationen oder Ähnliches einfügen möchten.
+- Wird als HTML ganz unten in alle Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
 
 ##### „remotes“ `[string]`
 - Eine Liste der Adressen, von denen der Updater Komponentenmetadaten abruft. Dies muss möglicherweise beim Upgrade auf eine neue Hauptversion oder beim Erwerb einer neuen Quelle für Aktualisierungen angepasst werden, sollte aber unter normalen Umständen unverändert bleiben.
@@ -1263,10 +1263,10 @@ captcha_title
 ```
 
 ##### „custom_header“ `[string]`
-- Wird als HTML ganz am Anfang aller „Zugriff verweigert“-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte oder Ähnliches einfügen möchten.
+- Wird als HTML ganz am Anfang aller „Zugriff verweigert“-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
 
 ##### „custom_footer“ `[string]`
-- Wird als HTML ganz unten in alle „Zugriff verweigert“-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten einen rechtlichen Hinweis, einen Kontaktlink, Geschäftsinformationen oder Ähnliches einfügen möchten.
+- Wird als HTML ganz unten in alle „Zugriff verweigert“-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
 
 #### „rate_limiting“ (Kategorie)
 Konfiguration für Ratenbegrenzung (nicht für den allgemeinen Gebrauch empfohlen).
@@ -2667,4 +2667,4 @@ Eine Liste der mit v4 eingeführten Änderungen (z.B. hinzugefügte oder entfern
 ---
 
 
-Zuletzt aktualisiert: 1. Januar 2027 (2027.01.01).
+Zuletzt aktualisiert: 2. Januar 2027 (2027.01.02).

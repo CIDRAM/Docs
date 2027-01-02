@@ -372,7 +372,7 @@ fields───[이 필드가 로그 항목에 나타나야 합니까?]─[이 �
 !! 이는 낮은 엔트로피 클라이언트 힌트입니다. 클라이언트 힌트는 새로운 실험적 웹 기술이지만 아직 모든 브라우저와 주요 클라이언트에서 널리 지원되지는 않습니다. *참조: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* 클라이언트 힌트는 핑거프린팅에 유용할 수 있지만 광범위하게 지원되지 않으므로 요청에 클라이언트 힌트가 있다고 가정하거나 의존해서는 안 됩니다 (즉, 부재를 기준으로 차단하는 것은 나쁜 생각입니다).
 
 ##### "timezone" `[string]`
-- 사용할 시간대를 지정하는 데 사용됩니다 (예: Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam 등). PHP가 이를 자동으로 처리하도록 하려면 "SYSTEM"을 지정하세요.
+- 사용할 시간대를 지정하는 데 사용됩니다 (예: Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam 등). PHP가 이를 자동으로 처리하도록 하려면 "SYSTEM"을 지정하십시오.
 
 ```
 timezone
@@ -482,7 +482,7 @@ __*Placeholder – 설명 – 2024-04-30T18:27:49+08:00 기준 예시.*__<br />
 `{t:z}` – 시간대 (콜론 있음) – 예: +08:00.
 
 ##### "ipaddr" `[string]`
-- 연결 요청의 IP 주소를 어디에서 찾을 것인가에 대해 (Cloudflare와 같은 서비스에 유용합니다). Default (기본 설정) = REMOTE_ADDR. 주의: 당신이 무엇을 하고 있는지 모르는 한 이를 변경하지 마십시오.
+- 연결 요청의 IP 주소를 찾을 위치? Cloudflare와 같은 서비스에 유용합니다. Default (기본 설정) = REMOTE_ADDR. 주의: 결과를 이해하지 않는 한 이를 변경하지 마십시오.
 
 ```
 ipaddr
@@ -614,10 +614,10 @@ lang
 ```
 
 ##### "lang_override" `[bool]`
-- 가능할 때마다 HTTP_ACCEPT_LANGUAGE에 따라 현지화하시겠습니까? True = 예 (Default / 기본값); False = 아니오.
+- 가능할 때마다 HTTP_ACCEPT_LANGUAGE에 따라 현지화하시겠습니까? True = 예 (Default / 기본 설정); False = 아니오.
 
 ##### "numbers" `[string]`
-- 어떻게 숫자를 표시하는 것을 선호합니까? 가장 정확한 것으로 보이는 예제를 선택하십시오.
+- 숫자를 어떻게 표시하는 것을 선호합니까? 가장 정확해 보이는 예를 선택하십시오.
 
 ```
 numbers
@@ -680,7 +680,7 @@ emailaddr_display_style
 ```
 
 ##### "default_dns" `[string]`
-- 호스트 이름 검색에 사용하는 DNS (도메인 이름 시스템) 서버의 목록입니다. 주의: 당신이 무엇을 하고 있는지 모르는 한 이를 변경하지 마십시오.
+- 호스트 이름 검색에 사용하는 DNS (도메인 이름 시스템) 서버의 목록입니다. 주의: 결과를 이해하지 않는 한 이를 변경하지 마십시오.
 
 __자주하는 질문.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.ko.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="ko-KR">"default_dns"에 사용할 수 있는 항목은 무엇입니까?</a>*
 
@@ -741,13 +741,13 @@ disabled_channels
 ```
 
 ##### "request_proxy" `[string]`
-- 아웃바운드 요청을 프록시를 통해 보내려면, 여기에 해당 프록시를 지정하세요. 그렇지 않은 경우, 이 항목을 비워 두십시오.
+- 아웃바운드 요청을 프록시를 통해 보내려면, 여기에 해당 프록시를 지정하십시오. 그렇지 않은 경우, 이 항목을 비워 두십시오.
 
 ##### "request_proxyauth" `[string]`
 - 프록시를 통해 아웃바운드 요청을 보내고 해당 프록시에 사용자 이름과 비밀번호가 필요한 경우, 여기에 해당 사용자 이름과 비밀번호를 지정하십시오 (예를 들어, `user:pass`). 그렇지 않은 경우, 이 항목을 비워 두십시오.
 
 ##### "default_timeout" `[int]`
-- 외부 요청에 사용할 기본 제한 시간? Default (기본 설정) = 12 초.
+- 외부 요청에 사용할 기본 제한 시간? Default (기본 설정) = 12초.
 
 ##### "sensitive" `[string]`
 - 민감한 페이지로 간주할 경로 목록입니다. 나열된 각 경로는 필요할 때 재구성된 URI에 관해 확인됩니다. 슬래시로 시작하는 경로는 리터럴로 처리되며 요청의 경로 구성 요소부터 일치합니다. 영숫자가 아닌 문자로 시작하고 동일한 문자(또는 동일한 문자와 선택적 "i" 플래그)로 끝나는 경로는 정규식으로 처리됩니다. 다른 종류의 경로는 리터럴로 취급되며 URI의 모든 부분에서 일치할 수 있습니다. 경로가 민감한 페이지로 간주하는지 여부는 일부 모듈의 작동 방식에 영향을 미칠 수 있지만 다른 것에는 영향을 미치지 않습니다.
@@ -810,7 +810,7 @@ CIDRAM에서 사용하는 구성 요소를 활성화 및 비활성화하기 위�
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
 
 ##### "outbound_request_log" `[string]`
-- 아웃바운드 요청의 결과를 기록할 파일. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
+- 아웃바운드 요청의 결과를 기록할 파일. 파일 이름을 지정하거나, 비활성화하려면 비워 두십시오.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
 
@@ -820,22 +820,22 @@ CIDRAM에서 사용하는 구성 요소를 활성화 및 비활성화하기 위�
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
 
 ##### "truncate" `[string]`
-- 로그 파일이 특정 크기에 도달하면 truncate할까요? 값은 로그 파일이 truncate되기 전에 커질 수 있는 B/KB/MB/GB/TB 단위의 최대 크기입니다. 기본값인 0KB는 truncation을 비활성화합니다 (로그 파일이 무한정 커질 수 있음). 참고: 개별 로그 파일에 적용됩니다! 로그 파일의 크기는 전체적으로 고려되지 않습니다.
+- 로그 파일이 특정 크기에 도달하면 로그 파일을 자르시겠습니까? 값은 로그 파일이 잘리기 전에 커질 수 있는 최대 크기(B/KB/MB/GB/TB 단위)입니다. 기본값인 0KB는 잘라내기를 비활성화합니다 (로그 파일이 무한정 커질 수 있음). 참고: 개별 로그 파일에 적용됩니다! 로그 파일의 크기는 전체적으로 고려되지 않습니다.
 
 ##### "log_rotation_limit" `[int]`
-- Log rotation은 한 번에 존재하는 로그 파일 개수를 제한합니다. 새 로그 파일이 만들어질 때 총 로그 파일 개수가 지정된 제한을 초과하면 지정된 동작이 수행됩니다. 여기에서 원하는 제한을 지정할 수 있습니다. 값을 0으로 설정하면 log rotation이 비활성화됩니다.
+- 로그 회전은 한 번에 존재할 수 있는 로그 파일 수를 제한합니다. 새 로그 파일이 만들어질 때 로그 파일 총 개수가 지정된 제한을 초과하면 지정된 동작이 수행됩니다. 여기에서 원하는 제한을 지정할 수 있습니다. 값을 0으로 설정하면 로그 회전이 비활성화됩니다.
 
 ##### "log_rotation_action" `[string]`
-- Log rotation은 한 번에 존재하는 로그 파일 개수를 제한합니다. 새 로그 파일이 만들어질 때 총 로그 파일 개수가 지정된 제한을 초과하면 지정된 동작이 수행됩니다. 여기에서 원하는 동작을 지정할 수 있습니다.
+- 로그 회전은 한 번에 존재할 수 있는 로그 파일 수를 제한합니다. 새 로그 파일이 만들어질 때 로그 파일 총 개수가 지정된 제한을 초과하면 지정된 동작이 수행됩니다. 여기에서 원하는 동작을 지정할 수 있습니다.
 
 ```
 log_rotation_action
-├─Delete ("제한이 더 이상 초과되지 않을 때까지 가장 오래된 로그 파일 삭제.")
-└─Archive ("제한이 더 이상 초과되지 않을 때까지 가장 오래된 로그 파일을 보관한 후 삭제.")
+├─Delete ("제한을 더 이상 초과하지 않을 때까지 가장 오래된 로그 파일을 삭제합니다.")
+└─Archive ("먼저 보관한 후, 제한을 더 이상 초과하지 않을 때까지 가장 오래된 로그 파일을 삭제합니다.")
 ```
 
 ##### "log_banned_ips" `[bool]`
-- 금지된 IP에서 차단된 요청을 로그 파일에 포함됩니까? True = 예 (Default / 기본값); False = 아니오.
+- 금지된 IP에서 차단된 요청을 로그 파일에 포함됩니까? True = 예 (Default / 기본 설정); False = 아니오.
 
 ##### "log_sanitisation" `[bool]`
 - 프런트 엔드 로그 페이지를 사용하여 로그 데이터를 볼 때, XSS 공격 및 기타 잠재적인 위협으로부터 사용자를 보호하기 위해 CIDRAM은 로그 데이터를 표시하기 전에 데이터를 안전하게 처리합니다. 그러나 기본적으로, 로깅 중에는 데이터가 삭제되지 않습니다. 이렇게 하면 로그 데이터가 정확하게 보존됩니다 (앞으로 필요할 수도 있는 경험적 또는 법의학 분석에 유용합니다). 그러나, 사용자가 외부 도구를 사용하여 로그 데이터를 읽으려고 하면, 외부 도구가 자체적으로 데이터를 안전하게 처리하지 않는 경우, 사용자가 XSS 공격에 노출될 수 있습니다. 필요한 경우, 이 구성 지시문을 사용하여 기본 작동을 변경할 수 있습니다. True = 로그 데이터를 기록할 때 데이터를 안전하게 처리합니다 (기록된 데이터 정확도는 낮지만 XSS 위험은 낮습니다). False = 로그 데이터를 기록할 때 데이터를 안전하게 처리하지 않습니다 (기록된 데이터 정확도는 높지만 XSS 위험이 높습니다) (Default / 기본 설정).
@@ -844,7 +844,7 @@ log_rotation_action
 프런트 엔드에 대한 구성입니다.
 
 ##### "frontend_log" `[string]`
-- 프론트 엔드 로그인 시도를 기록하는 파일. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
+- 프론트엔드 로그인 시도를 기록하는 파일. 파일 이름을 지정하거나, 비활성화하려면 비워 두십시오.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
 
@@ -854,10 +854,10 @@ log_rotation_action
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
 
 ##### "max_login_attempts" `[int]`
-- 로그인 시도 최대 횟수입니다 (프론트 엔드). Default (기본 설정) = 5.
+- 프론트엔드 최대 로그인 시도 횟수. Default / 기본 설정 = 5.
 
 ##### "theme" `[string]`
-- 프런트 엔드에 사용할 테마입니다.
+- 프론트엔드에 사용할 테마입니다.
 
 ```
 theme
@@ -873,7 +873,7 @@ theme
 ```
 
 ##### "theme_mode" `[string]`
-- 프런트 엔드에 사용할 테마의 모드입니다.
+- 프론트엔드에 사용할 테마의 모드입니다.
 
 ```
 theme_mode
@@ -894,7 +894,7 @@ theme_mode
 - 구성 요소 메타데이터를 가져오기 위해 업데이터에서 사용하는 주소 목록입니다. 이것은 새로운 주 버전으로 업그레이드하거나 업데이트를 위한 새로운 소스를 얻을 때 조정해야 할 수 있지만 일반적인 상황에서는 그대로 두어야 합니다.
 
 ##### "enable_two_factor" `[bool]`
-- 이 지시문은 프런트 엔드 계정에 2FA를 사용할지 여부를 결정합니다.
+- 이 지시문은 프론트엔드 계정에 2FA를 사용할지 여부를 결정합니다.
 
 #### "signatures" (카테고리)
 서명, 서명 파일, 모듈, 등의 설정.
@@ -2641,4 +2641,4 @@ v4에서 도입된 변경 사항 목록(추가된 기능, 제거된 기능, 등�
 ---
 
 
-최종 업데이트 : 2027년 1월 1일.
+최종 업데이트 : 2027년 1월 2일.

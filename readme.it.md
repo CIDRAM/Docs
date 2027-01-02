@@ -706,7 +706,7 @@ statistics───[IPv4]─[IPv6]─[Altro]
 ├─Banned ("Richieste vietate")
 ├─Passed ("Richieste accettate")
 ├─ReportOK ("Richieste segnalate ad API esterne – OK")
-└─ReportFailed ("Richieste segnalate ad API esterne – Fallito")
+└─ReportFailed ("Richieste segnalate ad API esterne – Non riuscito")
 ```
 
 Nota: È possibile controllare se tenere traccia delle statistiche per le regole ausiliarie dalla pagina delle regole ausiliarie.
@@ -715,7 +715,7 @@ Nota: È possibile controllare se tenere traccia delle statistiche per le regole
 - Controlla quali informazioni statistiche tracciare per i CAPTCHA.
 
 ```
-statistics_captchas───[Fallito]─[Superato]─[Servito]
+statistics_captchas───[Non riuscito]─[Superato]─[Servito]
 ├─HCaptcha ("hCaptcha")
 ├─FriendlyCaptcha ("Friendly Captcha")
 └─CloudflareTurnstile ("Cloudflare Turnstile")
@@ -746,7 +746,7 @@ disabled_channels
 - Se si desidera che le richieste in uscita vengano inviate tramite un proxy, specificarlo qui. In caso contrario, lasciare vuoto questo campo.
 
 ##### "request_proxyauth" `[string]`
-- Se si inviano richieste in uscita tramite un proxy e se tale proxy richiede un nome utente e una password, specificare qui il nome utente e la password (per esempio, `user:pass`). In caso contrario, lascia vuoto questo campo.
+- Se si inviano richieste in uscita tramite un proxy e se tale proxy richiede un nome utente e una password, specificare qui il nome utente e la password (per esempio, `user:pass`). In caso contrario, lasciare vuoto questo campo.
 
 ##### "default_timeout" `[int]`
 - Timeout predefinito da utilizzare per le richieste esterne? Predefinito = 12 secondi.
@@ -887,10 +887,10 @@ theme_mode
 - Ingrandimento del carattere. Predefinito = 1.
 
 ##### "custom_header" `[string]`
-- Inserito come HTML all'inizio di tutte le pagine del front-end. Questo potrebbe essere utile nel caso in cui desideri includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
+- Inserito come HTML all'inizio di tutte le pagine del front-end. Questo può essere utile se si desidera includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
 
 ##### "custom_footer" `[string]`
-- Inserito come HTML alla fine di tutte le pagine del front-end. Questo potrebbe essere utile nel caso in cui desideri includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
+- Inserito come HTML alla fine di tutte le pagine del front-end. Questo può essere utile se si desidera includere un avviso legale, un link di contatto, informazioni commerciali, o simili in tutte queste pagine.
 
 ##### "remotes" `[string]`
 - Un elenco degli indirizzi utilizzati dal sistema di aggiornamenti per recuperare i metadati dei componenti. Potrebbe essere necessario modificarlo durante l'aggiornamento a una nuova versione principale, o quando si aggiunge una nuova fonte di aggiornamenti, ma in circostanze normali dovrebbe essere lasciato invariato.
@@ -1261,10 +1261,10 @@ captcha_title
 ```
 
 ##### "custom_header" `[string]`
-- Inserito come HTML all'inizio di tutte le pagine di "accesso negato". Questo potrebbe essere utile nel caso in cui desideri includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
+- Inserito come HTML all'inizio di tutte le pagine di "accesso negato". Questo può essere utile se si desidera includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
 
 ##### "custom_footer" `[string]`
-- Inserito come HTML alla fine di tutte le pagine di "accesso negato". Questo potrebbe essere utile nel caso in cui desideri includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
+- Inserito come HTML alla fine di tutte le pagine di "accesso negato". Questo può essere utile se si desidera includere un avviso legale, un link di contatto, informazioni commerciali, o simili in tutte queste pagine.
 
 #### "rate_limiting" (Categoria)
 Configurazione per la limitazione della velocità (non raccomandato per uso generale).
@@ -2651,4 +2651,4 @@ Per un elenco delle modifiche introdotte dalla v4 (ad esempio, funzionalità agg
 ---
 
 
-Ultimo aggiornamento: 1 gennaio 2027 (2027.01.01).
+Ultimo aggiornamento: 2 gennaio 2027 (2027.01.02).
