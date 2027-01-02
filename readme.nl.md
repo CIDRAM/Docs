@@ -299,10 +299,10 @@ Configuratie (v4)
         used [string]
 ```
 
-#### "general" (Categorie)
+#### “general” (Categorie)
 Algemene configuratie (alle kernconfiguratie die niet tot andere categorieën behoort).
 
-##### "stages" `[string]`
+##### “stages” `[string]`
 - Controles voor de fasen van de uitvoeringsketen (of ze zijn ingeschakeld, of fouten worden geregistreerd, enz.).
 
 ```
@@ -329,7 +329,7 @@ stages───[Deze fase inschakelen?]─[Moeten fouten die tijdens deze fase w
 └─NonBlockedCAPTCHA ("CAPTCHA's inzetten (niet-geblokkeerde verzoeken)")
 ```
 
-##### "fields" `[string]`
+##### “fields” `[string]`
 - Controles voor de velden tijdens blokgebeurtenissen (wanneer een verzoek wordt geblokkeerd).
 
 ```
@@ -371,7 +371,7 @@ fields───[Moet dit veld in logs verschijnen?]─[Moet dit veld verschijnen
 
 !! Dit is een clienthint met een lage entropie. Clienthints zijn een nieuwe, experimentele webtechnologie die nog niet breed wordt ondersteund door alle browsers en grote clients. *Zie: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Clienthints kunnen nuttig zijn voor het nemen van vingerafdrukken, maar omdat ze niet breed worden ondersteund, mag er niet van worden uitgegaan of op worden vertrouwd dat ze in verzoeken aanwezig zullen zijn (d.w.z. blokkeren op basis van hun afwezigheid is een slecht idee).
 
-##### "timezone" `[string]`
+##### “timezone” `[string]`
 - Hiermee geeft u de te gebruiken tijdzone op (bijv. Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, enz.). Geef "SYSTEM" op om PHP dit automatisch voor u te laten afhandelen.
 
 ```
@@ -381,10 +381,10 @@ timezone
 └─…Anders
 ```
 
-##### "time_offset" `[int]`
+##### “time_offset” `[int]`
 - Tijdzone-offset in minuten.
 
-##### "time_format" `[string]`
+##### “time_format” `[string]`
 - De datumnotatie die door CIDRAM wordt gebruikt. Extra opties kunnen op aanvraag worden toegevoegd.
 
 ```
@@ -481,7 +481,7 @@ __*Tijdelijke aanduiding – Uitleg – Voorbeeld gebaseerd op 2024-04-30T18:27:
 `{tz}` – De tijdzone (zonder dubbele punt) – Bijv., +0800.<br />
 `{t:z}` – De tijdzone (met dubbele punt) – Bijv., +08:00.
 
-##### "ipaddr" `[string]`
+##### “ipaddr” `[string]`
 - Waar is het IP-adres van inkomende verzoeken te vinden? Handig voor diensten zoals Cloudflare. Standaard = REMOTE_ADDR. WAARSCHUWING: Verander dit niet tenzij u de gevolgen begrijpt.
 
 ```
@@ -501,7 +501,7 @@ Zie ook:
 - [Squid forwarded_for configuration directive](https://www.squid-cache.org/Doc/config/forwarded_for/)
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 
-##### "http_response_header_code" `[int]`
+##### “http_response_header_code” `[int]`
 - Welk HTTP-statusbericht moet CIDRAM verzenden bij het blokkeren van verzoeken?
 
 ```
@@ -540,10 +540,10 @@ __5.__ Wanneer geblokkeerd vanwege juridische redenen (d.w.z. wanneer geblokkeer
 
 __6.__ Voor alle andere geblokkeerde verzoeken wordt het HTTP-statusbericht voor "standaard" gebruikt (dit heeft de laagste prioriteit).
 
-##### "silent_mode" `[string]`
+##### “silent_mode” `[string]`
 - Moet CIDRAM geblokkeerde toegangspogingen stilzwijgend omleiden in plaats van de pagina "Toegang Geweigerd" weer te geven? Zo ja, geef de locatie op waarnaar geblokkeerde toegangspogingen moeten worden omgeleid. Zo nee, laat deze variabele leeg.
 
-##### "silent_mode_response_header_code" `[int]`
+##### “silent_mode_response_header_code” `[int]`
 - Welk HTTP-statusbericht moet CIDRAM verzenden bij het stilzwijgend omleiden van geblokkeerde toegangspogingen?
 
 ```
@@ -564,7 +564,7 @@ silent_mode_response_header_code
 
 Ongeacht hoe we de client instrueren, is het belangrijk om te onthouden dat we uiteindelijk geen controle hebben over wat de client verkiest te doen, en dat er geen enkele garantie is dat de client onze instructies zal opvolgen.
 
-##### "lang" `[string]`
+##### “lang” `[string]`
 - Geef de standaardtaal voor CIDRAM op.
 
 ```
@@ -617,10 +617,10 @@ lang
 └─zh-Hant ("中文（傳統）")
 ```
 
-##### "lang_override" `[bool]`
+##### “lang_override” `[bool]`
 - Waar mogelijk lokaliseren op basis van HTTP_ACCEPT_LANGUAGE? True = Ja [standaard]; False = Nee.
 
-##### "numbers" `[string]`
+##### “numbers” `[string]`
 - Hoe wilt u dat getallen worden weergegeven? Selecteer het voorbeeld dat u het meest correct lijkt.
 
 ```
@@ -671,10 +671,10 @@ numbers
 └─Tibetan ("༡༢༣༤༥༦༧.༨༩")
 ```
 
-##### "emailaddr" `[string]`
+##### “emailaddr” `[string]`
 - Als u wilt, kunt u hier een e-mailadres opgeven dat aan gebruikers wordt getoond wanneer ze worden geblokkeerd, zodat ze contact kunnen opnemen voor ondersteuning wanneer ze ten onrechte worden geblokkeerd. WAARSCHUWING: Elk e-mailadres dat u hier opgeeft, zal vrijwel zeker door spambots en scrapers worden verzameld. Als u een adres opgeeft, wordt ten zeerste aanbevolen een wegwerpadres te gebruiken, of een adres waarbij het ontvangen van spam geen probleem is (d.w.z. niet uw primaire persoonlijke of zakelijke adres).
 
-##### "emailaddr_display_style" `[string]`
+##### “emailaddr_display_style” `[string]`
 - Hoe zou u het e-mailadres voor gebruikers willen aanbieden?
 
 ```
@@ -683,12 +683,12 @@ emailaddr_display_style
 └─noclick ("Niet-klikbare tekst")
 ```
 
-##### "default_dns" `[string]`
+##### “default_dns” `[string]`
 - Een lijst met DNS-servers die worden gebruikt voor hostnaamlookups. WAARSCHUWING: Verander dit niet tenzij u de gevolgen begrijpt.
 
 __FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.nl.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="nl-NL">Wat kan ik gebruiken voor "default_dns"?</a>*
 
-##### "default_algo" `[string]`
+##### “default_algo” `[string]`
 - Bepaalt welk algoritme wordt gebruikt voor alle toekomstige wachtwoorden en sessies.
 
 ```
@@ -699,7 +699,7 @@ default_algo
 └─PASSWORD_ARGON2ID ("PASSWORD_ARGON2ID (PHP >= 7.3.0)")
 ```
 
-##### "statistics" `[string]`
+##### “statistics” `[string]`
 - Bepaalt welke statistische informatie moet worden bijgehouden.
 
 ```
@@ -713,7 +713,7 @@ statistics───[IPv4]─[IPv6]─[Anders]
 
 Opmerking: Het bijhouden van statistieken voor aanvullende regels kan worden beheerd vanaf de pagina met aanvullende regels.
 
-##### "statistics_captchas" `[string]`
+##### “statistics_captchas” `[string]`
 - Bepaalt welke statistische informatie moet worden bijgehouden voor CAPTCHA's.
 
 ```
@@ -725,15 +725,15 @@ statistics_captchas───[Mislukt]─[Geslaagd]─[Geserveerd]
 
 Opmerking: Het bijhouden van statistieken voor aanvullende regels kan worden beheerd vanaf de pagina met aanvullende regels.
 
-##### "force_hostname_lookup" `[bool]`
+##### “force_hostname_lookup” `[bool]`
 - Hostnaamlookups afdwingen? True = Ja; False = Nee [standaard]. Hostnaamlookups worden normaal gesproken alleen uitgevoerd wanneer dat nodig is, maar kunnen voor alle verzoeken worden afgedwongen. Dit kan nuttig zijn om meer gedetailleerde informatie in de logbestanden te verstrekken, maar kan ook een licht negatief effect hebben op de prestaties.
 
-##### "allow_gethostbyaddr_lookup" `[bool]`
+##### “allow_gethostbyaddr_lookup” `[bool]`
 - Lookups met gethostbyaddr toestaan als UDP niet beschikbaar is? True = Ja [standaard]; False = Nee.
 
 Opmerking: IPv6-lookups werken mogelijk niet correct op sommige 32-bits systemen.
 
-##### "disabled_channels" `[string]`
+##### “disabled_channels” `[string]`
 - Dit kan worden gebruikt om te voorkomen dat CIDRAM bepaalde kanalen gebruikt bij het verzenden van verzoeken (bijv. bij het bijwerken, bij het ophalen van metagegevens van componenten, enzovoort).
 
 ```
@@ -744,25 +744,25 @@ disabled_channels
 └─GoogleDNS ("<span class="origin bgHRdBl">US</span> GoogleDNS")
 ```
 
-##### "request_proxy" `[string]`
+##### “request_proxy” `[string]`
 - Als u wilt dat uitgaande verzoeken via een proxy worden verzonden, geeft u die proxy hier op. Indien dit niet het geval is, laat u dit veld leeg.
 
-##### "request_proxyauth" `[string]`
+##### “request_proxyauth” `[string]`
 - Als u uitgaande verzoeken via een proxy verzendt en als die proxy een gebruikersnaam en wachtwoord vereist, geeft u die gebruikersnaam en dat wachtwoord hier op (bijv. `user:pass`). Indien dit niet het geval is, laat u dit veld leeg.
 
-##### "default_timeout" `[int]`
+##### “default_timeout” `[int]`
 - Standaard time-out voor externe verzoeken? Standaard = 12 seconden.
 
-##### "sensitive" `[string]`
+##### “sensitive” `[string]`
 - Een lijst met paden die als gevoelige pagina's moeten worden beschouwd. Elk vermeld pad wordt indien nodig gecontroleerd aan de hand van de gereconstrueerde URI. Een pad dat begint met een schuine streep naar voren wordt behandeld als een letterlijke waarde en wordt gematcht vanaf de padcomponent van het verzoek. Anders wordt een pad dat begint met een niet-alfanumeriek teken en eindigt met datzelfde teken (of datzelfde teken plus een optionele "i"-vlag) behandeld als een reguliere expressie. Elk ander pad wordt behandeld als een letterlijk pad en kan overeenkomen met elk deel van de URI. Of een pad als een gevoelige pagina wordt beschouwd, kan van invloed zijn op het gedrag van sommige modules, maar heeft verder geen effect.
 
-##### "email_notification_address" `[string]`
+##### “email_notification_address” `[string]`
 - Als u ervoor heeft gekozen om meldingen van CIDRAM via e-mail te ontvangen, bijv. wanneer specifieke aanvullende regels worden geactiveerd, kunt u hier het adres van de ontvanger voor deze meldingen opgeven.
 
-##### "email_notification_name" `[string]`
+##### “email_notification_name” `[string]`
 - Als u ervoor heeft gekozen om meldingen van CIDRAM via e-mail te ontvangen, bijv. wanneer specifieke aanvullende regels worden geactiveerd, kunt u hier de naam van de ontvanger voor die meldingen opgeven.
 
-##### "email_notification_when" `[string]`
+##### “email_notification_when” `[string]`
 - Wanneer meldingen na het genereren ervan moeten worden verzonden.
 
 ```
@@ -772,64 +772,64 @@ email_notification_when
 └─ManuallyOnly ("Alleen wanneer handmatig getriggerd (bijv. via cron).")
 ```
 
-#### "components" (Categorie)
+#### “components” (Categorie)
 Configuratie voor het activeren en het deactiveren van de door CIDRAM gebruikte componenten. Meestal gevuld door de updates-pagina, maar kan ook vanaf hier worden beheerd voor fijnere controle en voor aangepaste componenten die niet worden herkend door de updates-pagina.
 
-##### "ipv4" `[string]`
+##### “ipv4” `[string]`
 - IPv4-signatuurbestanden.
 
-##### "ipv6" `[string]`
+##### “ipv6” `[string]`
 - IPv6-signatuurbestanden.
 
-##### "modules" `[string]`
+##### “modules” `[string]`
 - Modules.
 
-##### "imports" `[string]`
+##### “imports” `[string]`
 - Import. Meestal gebruikt om de configuratie-informatie van een component aan CIDRAM te leveren.
 
-##### "events" `[string]`
+##### “events” `[string]`
 - Gebeurtenisafhandelaars. Meestal gebruikt om de manier waarop CIDRAM zich intern gedraagt te wijzigen of om extra functionaliteit te bieden.
 
-#### "logging" (Categorie)
+#### “logging” (Categorie)
 Configuratie gerelateerd aan logging (met uitzondering van wat onder andere categorieën valt).
 
-##### "standard_log" `[string]`
+##### “standard_log” `[string]`
 - Een voor mensen leesbaar bestand om alle geblokkeerde toegangspogingen te loggen. Geef een bestandsnaam op of laat het leeg om dit uit te schakelen.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "apache_style_log" `[string]`
+##### “apache_style_log” `[string]`
 - Een bestand in Apache-stijl om alle geblokkeerde toegangspogingen te loggen. Geef een bestandsnaam op of laat het leeg om dit uit te schakelen.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "serialised_log" `[string]`
+##### “serialised_log” `[string]`
 - Een geserialiseerd bestand om alle geblokkeerde toegangspogingen te loggen. Geef een bestandsnaam op of laat het leeg om dit uit te schakelen.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "error_log" `[string]`
+##### “error_log” `[string]`
 - Een bestand voor het vastleggen van gedetecteerde niet-fatale fouten. Geef een bestandsnaam op of laat het leeg om dit uit te schakelen.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "outbound_request_log" `[string]`
+##### “outbound_request_log” `[string]`
 - Een bestand voor het vastleggen van de resultaten van uitgaande verzoeken. Geef een bestandsnaam op of laat het leeg om dit uit te schakelen.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "report_log" `[string]`
+##### “report_log” `[string]`
 - Een bestand voor het loggen van rapporten die naar externe API's zijn verzonden. Geef een bestandsnaam op of laat het leeg om dit uit te schakelen.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "truncate" `[string]`
+##### “truncate” `[string]`
 - Logbestanden afkappen wanneer ze een bepaalde grootte bereiken? De waarde is de maximale grootte in B/KB/MB/GB/TB waartoe een logbestand kan groeien voordat het wordt afgekapt. De standaardwaarde 0KB schakelt afkappen uit (logbestanden kunnen onbeperkt groeien). Let op: dit geldt voor individuele logbestanden! De groottes van logbestanden worden niet bij elkaar opgeteld.
 
-##### "log_rotation_limit" `[int]`
+##### “log_rotation_limit” `[int]`
 - Logrotatie beperkt het aantal logbestanden dat op elk moment mag bestaan. Wanneer nieuwe logbestanden worden aangemaakt en het totale aantal logbestanden de opgegeven limiet overschrijdt, wordt de opgegeven actie uitgevoerd. U kunt hier de gewenste limiet opgeven. Een waarde van 0 schakelt logrotatie uit.
 
-##### "log_rotation_action" `[string]`
+##### “log_rotation_action” `[string]`
 - Logrotatie beperkt het aantal logbestanden dat op elk moment mag bestaan. Wanneer nieuwe logbestanden worden aangemaakt en het totale aantal logbestanden de opgegeven limiet overschrijdt, wordt de opgegeven actie uitgevoerd. U kunt hier de gewenste actie opgeven.
 
 ```
@@ -838,34 +838,34 @@ log_rotation_action
 └─Archive ("Eerst de oudste logbestanden archiveren en vervolgens verwijderen, totdat de limiet niet langer wordt overschreden.")
 ```
 
-##### "log_banned_ips" `[bool]`
+##### “log_banned_ips” `[bool]`
 - Geblokkeerde verzoeken van verbannen IP-adressen opnemen in de logbestanden? True = Ja [standaard]; False = Nee.
 
-##### "log_sanitisation" `[bool]`
+##### “log_sanitisation” `[bool]`
 - Bij gebruik van de logs-pagina van de front-end om loggegevens te bekijken, sanitiseert CIDRAM de loggegevens voordat deze worden weergegeven, om gebruikers te beschermen tegen XSS-aanvallen en andere potentiële bedreigingen die logboekgegevens kunnen bevatten. Standaard worden gegevens echter niet gesanitiseerd wanneer ze worden opgenomen. Dit is om ervoor te zorgen dat loggegevens nauwkeurig worden bewaard, om eventuele heuristische of forensische analyses te ondersteunen die in de toekomst nodig kunnen zijn. Als een gebruiker echter loggegevens leest met externe hulpmiddelen die hun eigen sanitatieproces niet uitvoeren, kan de gebruiker worden blootgesteld aan XSS-aanvallen. Indien nodig kunt u het standaardgedrag wijzigen met behulp van deze configuratierichtlijn. True = Gegevens sanitiseren bij het opnemen (gegevens worden minder nauwkeurig bewaard, maar het XSS-risico is lager). False = Gegevens niet sanitiseren bij het opnemen (gegevens worden nauwkeuriger bewaard, maar het XSS-risico is hoger) [Standaard].
 
-#### "frontend" (Categorie)
+#### “frontend” (Categorie)
 Configuratie voor de front-end.
 
-##### "frontend_log" `[string]`
+##### “frontend_log” `[string]`
 - Bestand voor het vastleggen van inlogpogingen bij de front-end. Geef een bestandsnaam op of laat het leeg om dit uit te schakelen.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "signatures_update_event_log" `[string]`
+##### “signatures_update_event_log” `[string]`
 - Een bestand om te loggen wanneer signatures worden bijgewerkt via de front-end. Geef een bestandsnaam op of laat het leeg om dit uit te schakelen.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "max_login_attempts" `[int]`
+##### “max_login_attempts” `[int]`
 - Maximaal aantal inlogpogingen bij de front-end. Standaard = 5.
 
-##### "theme" `[string]`
+##### “theme” `[string]`
 - Het thema dat voor de front-end moet worden gebruikt.
 
 ```
 theme
-├─default ("Default")
+├─default ("Standaard")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -876,7 +876,7 @@ theme
 └─…Anders
 ```
 
-##### "theme_mode" `[string]`
+##### “theme_mode” `[string]`
 - De modus voor het thema dat voor de front-end moet worden gebruikt.
 
 ```
@@ -885,25 +885,25 @@ theme_mode
 └─inverted ("Omgekeerd")
 ```
 
-##### "magnification" `[float]`
+##### “magnification” `[float]`
 - Vergroting van de lettergrootte. Standaard = 1.
 
-##### "custom_header" `[string]`
+##### “custom_header” `[string]`
 - Ingevoegd als HTML aan het begin van alle pagina's van de front-end. Dit kan handig zijn als u op al zulke pagina's een websitelogo, aangepaste koptekst, scripts of iets dergelijks wilt opnemen.
 
-##### "custom_footer" `[string]`
+##### “custom_footer” `[string]`
 - Ingevoegd als HTML onderaan alle pagina's van de front-end. Dit kan handig zijn als u op al zulke pagina's een juridische kennisgeving, een contactlink, bedrijfsinformatie of iets dergelijks wilt opnemen.
 
-##### "remotes" `[string]`
+##### “remotes” `[string]`
 - Een lijst met de adressen die door de updater worden gebruikt om metagegevens van componenten op te halen. Dit moet mogelijk worden aangepast bij het upgraden naar een nieuwe hoofdversie, of bij het verkrijgen van een nieuwe bron voor updates, maar onder normale omstandigheden moet dit met rust worden gelaten.
 
-##### "enable_two_factor" `[bool]`
+##### “enable_two_factor” `[bool]`
 - Deze richtlijn bepaalt of 2FA wordt gebruikt voor accounts van de front-end.
 
-#### "signatures" (Categorie)
+#### “signatures” (Categorie)
 Configuratie voor signatures, signatuurbestanden, modules, enz.
 
-##### "shorthand" `[string]`
+##### “shorthand” `[string]`
 - Controles voor wat te doen met een verzoek wanneer er een positieve overeenkomst is met een signature die de gegeven stenowoorden gebruikt.
 
 ```
@@ -939,16 +939,16 @@ __Prioriteit.__ Een geselecteerde optie heeft altijd voorrang op een niet gesele
 
 __Menselijke eindpunten en cloud services.__ Cloudservice kan verwijzen naar webhosting providers, serverfarms, datacenters of vergelijkbare aanbieders. Menselijk eindpunt verwijst naar de manier waarop een mens toegang krijgt tot internet, bijvoorbeeld via een internetprovider. Een netwerk biedt meestal slechts een of het ander, maar kan soms beide bieden. We streven ernaar om potentiële menselijke eindpunten nooit als cloudservices te identificeren. Daarom kan een cloudservice als iets anders worden geïdentificeerd als het bereik ervan wordt gedeeld door bekende menselijke eindpunten. Omgekeerd streven we ernaar om cloudservices waarvan het bereik niet wordt gedeeld door bekende menselijke eindpunten, altijd als cloudservices te identificeren. Daarom deelt een verzoek dat expliciet als cloudservice wordt geïdentificeerd, zijn bereik waarschijnlijk niet met bekende menselijke eindpunten. Evenzo doet een verzoek dat expliciet als aanvallen of spam wordt geïdentificeerd, dit waarschijnlijk wel. Het internet verandert echter voortdurend, de doeleinden van netwerken veranderen in de loop van de tijd, en bereiken worden regelmatig gekocht en verkocht, dus blijf waakzaam met betrekking tot valse positieven.
 
-##### "default_tracktime" `[string]`
+##### “default_tracktime” `[string]`
 - Hoe lang IP-adressen moeten worden gevolgd. Standaard = 7d0°0′0″ (1 week).
 
-##### "infraction_limit" `[int]`
+##### “infraction_limit” `[int]`
 - Maximaal aantal overtredingen dat een IP-adres mag begaan voordat het door IP-tracking wordt verbannen. Standaard = 10.
 
-##### "tracking_override" `[bool]`
+##### “tracking_override” `[bool]`
 - Mogen modules opties voor tracking overschrijven? True = Ja [standaard]; False = Nee.
 
-##### "conflict_response" `[int]`
+##### “conflict_response” `[int]`
 - Wanneer er te veel gelijktijdige pogingen worden gedaan om toegang te krijgen tot dezelfde bronnen (bijv. gelijktijdige verzoeken aan meerdere PHP-processen op dezelfde machine voor dezelfde bronnen), kunnen sommige van die pogingen mislukken. In het zeldzame en onwaarschijnlijke geval dat dit gevolgen heeft voor signatuurbestanden of modules, kan CIDRAM mogelijk geen effectieve beslissing nemen over het verzoek. Als dit gebeurt, moet het verzoek dan worden geblokkeerd, en welk HTTP-statusbericht moet CIDRAM verzenden?
 
 ```
@@ -966,10 +966,10 @@ conflict_response
   het voorkomen van overstromingen. Niet aanbevolen in andere contexten.
 ```
 
-#### "verification" (Categorie)
+#### “verification” (Categorie)
 Configuratie om te verifiëren waar verzoeken vandaan komen.
 
-##### "search_engines" `[string]`
+##### “search_engines” `[string]`
 - Controles voor het verifiëren van verzoeken van zoekmachines.
 
 ```
@@ -996,7 +996,7 @@ __Wat zijn "enkele-treffer bypasses"?__ In sommige gevallen kan een positief-gev
 
 * Deze optie heeft een bijbehorende bypass onder `bypasses➡used`. Ongeacht of het selectievakje om te proberen deze optie te verifiëren is ingeschakeld, het wordt aanbevolen om ervoor te zorgen dat het selectievakje voor de corresponderende bypass hetzelfde is.
 
-##### "social_media" `[string]`
+##### “social_media” `[string]`
 - Controles voor het verifiëren van verzoeken van sociale mediaplatforms.
 
 ```
@@ -1018,7 +1018,7 @@ __Wat zijn "enkele-treffer bypasses"?__ In sommige gevallen kan een positief-gev
 
 *!! Grote kans op het veroorzaken van valse positieven vanwege iMessage.
 
-##### "other" `[string]`
+##### “other” `[string]`
 - Controles voor het verifiëren van andere soorten verzoeken waar mogelijk.
 
 ```
@@ -1039,7 +1039,7 @@ __Wat zijn "enkele-treffer bypasses"?__ In sommige gevallen kan een positief-gev
 
 !! De meeste gebruikers zullen waarschijnlijk willen dat dit wordt geblokkeerd, ongeacht of het echt of vervalst is. Laat daarvoor "proberen te verifiëren" niet geselecteerd en selecteer "niet-geverifieerde verzoeken blokkeren". Omdat sommige gebruikers dergelijke verzoeken echter willen kunnen verifiëren (om negatieven te blokkeren en positieven toe te staan), in plaats van dergelijke verzoeken via modules te blokkeren, worden hier opties geboden voor het afhandelen van dergelijke verzoeken.
 
-##### "adjust" `[string]`
+##### “adjust” `[string]`
 - Controles om andere functionaliteit aan te passen in de context van verificatie.
 
 ```
@@ -1048,10 +1048,10 @@ adjust───[hCaptcha onderdrukken]─[Friendly Captcha onderdrukken]─[Clou
 └─NonVerified ("Geblokkeerde niet-geverifieerde")
 ```
 
-#### "captcha" (Categorie)
+#### “captcha” (Categorie)
 Configuratie voor CAPTCHA (biedt een manier voor mensen om toegang te krijgen wanneer ze worden geblokkeerd).
 
-##### "usemode" `[int]`
+##### “usemode” `[int]`
 - Wanneer moeten CAPTCHA's worden aangeboden? Hier kunt u het gewenste gedrag voor elke ondersteunde provider opgeven.
 
 ```
@@ -1075,7 +1075,7 @@ Of een verzoek als "gevoelig" wordt beschouwd, wordt bepaald door <a onclick="ja
 
 De "signaturelimiet" wordt bepaald door <a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit">`captcha➡signature_limit`</a>.
 
-##### "nonblocked_status_code" `[int]`
+##### “nonblocked_status_code” `[int]`
 - Welke statuscode moet worden gebruikt bij het weergeven van CAPTCHA's voor niet-geblokkeerde verzoeken?
 
 ```
@@ -1096,7 +1096,7 @@ nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Tur
   aanbevolen in andere contexten.
 ```
 
-##### "api" `[string]`
+##### “api” `[string]`
 - Welke API gebruiken?
 
 ```
@@ -1107,7 +1107,7 @@ api───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 └─v2 ("v2")
 ```
 
-##### "messages" `[string]`
+##### “messages” `[string]`
 - Berichten die naast CAPTCHA's worden weergegeven.
 
 ```
@@ -1119,7 +1119,7 @@ messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
   tot het invullen van de CAPTCHA.
 ```
 
-##### "lockto" `[string]`
+##### “lockto” `[string]`
 - Waaraan CAPTCHA's gekoppeld moeten worden.
 
 ```
@@ -1137,7 +1137,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
   zijn/haar IP-adres verandert.
 ```
 
-##### "hcaptcha_sitekey" `[string]`
+##### “hcaptcha_sitekey” `[string]`
 - Als u hCaptcha met CIDRAM wilt gebruiken, moet u hier een waarde invoeren. Zo niet, dan kunt u deze negeren.
 
 Deze waarde is te vinden in het dashboard voor uw CAPTCHA-service.
@@ -1145,7 +1145,7 @@ Deze waarde is te vinden in het dashboard voor uw CAPTCHA-service.
 Zie ook:
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
-##### "hcaptcha_secret" `[string]`
+##### “hcaptcha_secret” `[string]`
 - Als u hCaptcha met CIDRAM wilt gebruiken, moet u hier een waarde invoeren. Zo niet, dan kunt u deze negeren.
 
 Deze waarde is te vinden in het dashboard voor uw CAPTCHA-service.
@@ -1153,7 +1153,7 @@ Deze waarde is te vinden in het dashboard voor uw CAPTCHA-service.
 Zie ook:
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
-##### "friendly_sitekey" `[string]`
+##### “friendly_sitekey” `[string]`
 - Als u Friendly Captcha met CIDRAM wilt gebruiken, moet u hier een waarde invoeren. Zo niet, dan kunt u deze negeren.
 
 Deze waarde is te vinden in het dashboard voor uw CAPTCHA-service.
@@ -1161,7 +1161,7 @@ Deze waarde is te vinden in het dashboard voor uw CAPTCHA-service.
 Zie ook:
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
-##### "friendly_apikey" `[string]`
+##### “friendly_apikey” `[string]`
 - Als u Friendly Captcha met CIDRAM wilt gebruiken, moet u hier een waarde invoeren. Zo niet, dan kunt u deze negeren.
 
 Deze waarde is te vinden in het dashboard voor uw CAPTCHA-service.
@@ -1169,7 +1169,7 @@ Deze waarde is te vinden in het dashboard voor uw CAPTCHA-service.
 Zie ook:
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
-##### "turnstile_sitekey" `[string]`
+##### “turnstile_sitekey” `[string]`
 - Als u Cloudflare Turnstile met CIDRAM wilt gebruiken, moet u hier een waarde invoeren. Zo niet, dan kunt u deze negeren.
 
 Deze waarde is te vinden in het dashboard voor uw CAPTCHA-service.
@@ -1177,7 +1177,7 @@ Deze waarde is te vinden in het dashboard voor uw CAPTCHA-service.
 Zie ook:
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
-##### "turnstile_secret" `[string]`
+##### “turnstile_secret” `[string]`
 - Als u Cloudflare Turnstile met CIDRAM wilt gebruiken, moet u hier een waarde invoeren. Zo niet, dan kunt u deze negeren.
 
 Deze waarde is te vinden in het dashboard voor uw CAPTCHA-service.
@@ -1185,38 +1185,38 @@ Deze waarde is te vinden in het dashboard voor uw CAPTCHA-service.
 Zie ook:
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
-##### "expiry" `[float]`
+##### “expiry” `[float]`
 - Aantal uren dat CAPTCHA-instanties moeten worden onthouden. Standaard = 720 (1 maand).
 
-##### "signature_limit" `[int]`
+##### “signature_limit” `[int]`
 - Maximaal aantal toegestane signatures voordat een CAPTCHA-aanbieding wordt ingetrokken. Standaard = 1.
 
-##### "log" `[string]`
+##### “log” `[string]`
 - Alle CAPTCHA-pogingen loggen? Zo ja, geef de naam op die voor het logbestand moet worden gebruikt. Zo nee, laat u deze variabele leeg.
 
 Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-#### "legal" (Categorie)
+#### “legal” (Categorie)
 Configuratie voor wettelijke vereisten.
 
-##### "pseudonymise_ip_addresses" `[bool]`
+##### “pseudonymise_ip_addresses” `[bool]`
 - IP-adressen pseudonimiseren bij het schrijven van logbestanden? True = Ja [standaard]; False = Nee.
 
 Zie ook:
 - [9.3.5 IP ADDRESS PSEUDONYMISATION](https://github.com/CIDRAM/Docs/blob/master/readme.en.md#935-ip-address-pseudonymisation)
 
-##### "privacy_policy" `[string]`
+##### “privacy_policy” `[string]`
 - Het adres van een relevant privacybeleid dat in de voettekst van gegenereerde pagina's moet worden weergegeven. Geef een URL op of laat het leeg om dit uit te schakelen.
 
-#### "template_data" (Categorie)
+#### “template_data” (Categorie)
 Configuratie voor sjablonen en thema's.
 
-##### "theme" `[string]`
+##### “theme” `[string]`
 - Het thema dat gebruikt moet worden voor blokgebeurtenissen en CAPTCHA-verzoeken.
 
 ```
 theme
-├─default ("Default")
+├─default ("Standaard")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1227,7 +1227,7 @@ theme
 └─…Anders
 ```
 
-##### "theme_mode" `[string]`
+##### “theme_mode” `[string]`
 - De modus voor het thema dat gebruikt moet worden voor blokgebeurtenissen en CAPTCHA-verzoeken.
 
 ```
@@ -1236,13 +1236,13 @@ theme_mode
 └─inverted ("Omgekeerd")
 ```
 
-##### "magnification" `[float]`
+##### “magnification” `[float]`
 - Vergroting van de lettergrootte. Standaard = 1.
 
-##### "css_url" `[string]`
+##### “css_url” `[string]`
 - URL van het CSS-bestand voor aangepaste thema's.
 
-##### "block_event_title" `[string]`
+##### “block_event_title” `[string]`
 - De paginatitel die moet worden weergegeven voor blokgebeurtenissen.
 
 ```
@@ -1252,7 +1252,7 @@ block_event_title
 └─…Anders
 ```
 
-##### "captcha_title" `[string]`
+##### “captcha_title” `[string]`
 - De paginatitel die moet worden weergegeven voor CAPTCHA-verzoeken.
 
 ```
@@ -1261,33 +1261,33 @@ captcha_title
 └─…Anders
 ```
 
-##### "custom_header" `[string]`
+##### “custom_header” `[string]`
 - Ingevoegd als HTML aan het begin van alle "toegang geweigerd" pagina's. Dit kan handig zijn als u op al dergelijke pagina's een websitelogo, gepersonaliseerde koptekst, scripts, of iets dergelijks wilt opnemen.
 
-##### "custom_footer" `[string]`
+##### “custom_footer” `[string]`
 - Ingevoegd als HTML onderaan alle "toegang geweigerd" pagina's. Dit kan handig zijn als u op al dergelijke pagina's een juridische kennisgeving, een contactlink, bedrijfsinformatie, of iets dergelijks wilt opnemen.
 
-#### "rate_limiting" (Categorie)
+#### “rate_limiting” (Categorie)
 Configuratie voor rate limiting (niet aanbevolen voor algemeen gebruik).
 
 Houd er rekening mee dat de rate-limitingfunctionaliteit van CIDRAM, net als alle andere CIDRAM-functies, alleen kan worden toegepast op de pagina's en bronnen waarmee CIDRAM is verbonden. Dat betekent over het algemeen dat niet-PHP-bronnen niet worden gedekt, tenzij ze expliciet worden bediend door aangesloten PHP-bronnen. Als u een servermodule, cPanel, of een ander netwerkhulpmiddel kunt gebruiken om rate limiting af te dwingen, zou het beter zijn om dat te gebruiken in plaats van de rate-limitingfunctionaliteit van CIDRAM. Houd er ook rekening mee dat een vastberaden gebruiker de rate-limitingfunctionaliteit gemakkelijk kan omzeilen door zijn IP-adres te roteren of door over te schakelen naar een proxy of VPN-provider waarvan CIDRAM nog niet op de hoogte is, en dat rate limiting erg frustrerend kan zijn voor legitieme eindgebruikers. Soms kan het nodig zijn, maar zelden is het wenselijk.
 
-##### "max_bandwidth" `[string]`
+##### “max_bandwidth” `[string]`
 - De maximale hoeveelheid toegestane bandbreedte binnen de toegestane periode voordat rate limiting op toekomstige verzoeken wordt toegepast. Een waarde van 0 schakelt dit type rate limiting uit. Standaard = 0KB.
 
-##### "max_requests" `[int]`
+##### “max_requests” `[int]`
 - Het maximale aantal toegestane verzoeken binnen de toegestane periode voordat rate limiting op toekomstige verzoeken wordt toegepast. Een waarde van 0 schakelt dit type rate limiting uit. Standaard = 0.
 
-##### "precision_ipv4" `[int]`
+##### “precision_ipv4” `[int]`
 - De precisie om te gebruiken bij het monitoren van het gebruik van IPv4. Waarde weerspiegelt de CIDR-blokgrootte. Stel in op 32 voor de beste precisie. Standaard = 32.
 
-##### "precision_ipv6" `[int]`
+##### “precision_ipv6” `[int]`
 - De precisie om te gebruiken bij het monitoren van het gebruik van IPv6. Waarde weerspiegelt de CIDR-blokgrootte. Stel in op 128 voor de beste precisie. Standaard = 128.
 
-##### "allowance_period" `[string]`
+##### “allowance_period” `[string]`
 - De periode waarover het gebruik wordt gemonitord. Standaard = 0°0′0″.
 
-##### "exceptions" `[string]`
+##### “exceptions” `[string]`
 - Uitzonderingen (d.w.z. verzoeken die niet moeten worden beperkt). Alleen relevant wanneer rate limiting is ingeschakeld.
 
 ```
@@ -1297,60 +1297,60 @@ exceptions
 └─FE ("Verzoeken aan de front-end van CIDRAM")
 ```
 
-##### "segregate" `[bool]`
+##### “segregate” `[bool]`
 - Moeten quota voor verschillende domeinen en hosts worden gescheiden of gedeeld? True = Quota zullen worden gescheiden. False = Quota zullen worden gedeeld [Standaard].
 
-#### "supplementary_cache_options" (Categorie)
+#### “supplementary_cache_options” (Categorie)
 Aanvullende cache-opties. Let op: als u deze waarden wijzigt, kan het zijn dat u wordt uitgelogd.
 
-##### "prefix" `[string]`
+##### “prefix” `[string]`
 - De waarde die hier wordt opgegeven, wordt voor alle cachesleutels geplaatst. Standaard = "CIDRAM_". Als er meerdere installaties op dezelfde server staan, kan dit handig zijn om hun caches gescheiden te houden.
 
-##### "enable_apcu" `[bool]`
+##### “enable_apcu” `[bool]`
 - Geeft aan of APCu moet worden gebruikt voor caching. Standaard = True.
 
-##### "enable_memcached" `[bool]`
+##### “enable_memcached” `[bool]`
 - Geeft aan of Memcached moet worden gebruikt voor caching. Standaard = False.
 
-##### "enable_redis" `[bool]`
+##### “enable_redis” `[bool]`
 - Geeft aan of Redis moet worden gebruikt voor caching. Standaard = False.
 
-##### "enable_pdo" `[bool]`
+##### “enable_pdo” `[bool]`
 - Geeft aan of PDO moet worden gebruikt voor caching. Standaard = False.
 
-##### "memcached_host" `[string]`
+##### “memcached_host” `[string]`
 - Memcached-hostwaarde. Standaard = localhost.
 
-##### "memcached_port" `[int]`
+##### “memcached_port” `[int]`
 - Memcached-poortwaarde. Standaard = "11211".
 
-##### "redis_host" `[string]`
+##### “redis_host” `[string]`
 - Redis-hostwaarde. Standaard = localhost.
 
-##### "redis_port" `[int]`
+##### “redis_port” `[int]`
 - Redis-poortwaarde. Standaard = "6379".
 
-##### "redis_timeout" `[float]`
+##### “redis_timeout” `[float]`
 - Redis-time-outwaarde. Standaard = "2.5".
 
-##### "redis_database_number" `[int]`
+##### “redis_database_number” `[int]`
 - Redis-databasenummer. Standaard = 0. Let op: bij Redis Cluster kunnen geen andere waarden dan 0 worden gebruikt.
 
-##### "pdo_dsn" `[string]`
+##### “pdo_dsn” `[string]`
 - PDO DSN-waarde. Standaard = "mysql:dbname=cidram;host=localhost;port=3306".
 
 __FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.nl.md#user-content-HOW_TO_USE_PDO" hreflang="nl-NL">Wat is een "PDO DSN"? Hoe kan ik PDO gebruiken met CIDRAM?</a>*
 
-##### "pdo_username" `[string]`
+##### “pdo_username” `[string]`
 - PDO-gebruikersnaam.
 
-##### "pdo_password" `[string]`
+##### “pdo_password” `[string]`
 - PDO-wachtwoord.
 
-#### "bypasses" (Categorie)
+#### “bypasses” (Categorie)
 Configuratie voor de standaard bypasses voor signatures.
 
-##### "used" `[string]`
+##### “used” `[string]`
 - Welke bypasses moeten worden gebruikt?
 
 ```

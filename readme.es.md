@@ -299,10 +299,10 @@ Configuración (v4)
         used [string]
 ```
 
-#### "general" (Categoría)
+#### «general» (Categoría)
 Configuración general (cualquier configuración que no pertenezca a otras categorías).
 
-##### "stages" `[string]`
+##### «stages» `[string]`
 - Controles para las etapas de la cadena de ejecución (si está habilitado, si se registran errores, etc.).
 
 ```
@@ -329,7 +329,7 @@ stages───[¿Habilitar esta etapa?]─[¿Registrar los errores generados du
 └─NonBlockedCAPTCHA ("Desplegar CAPTCHA (solicitudes no bloqueadas)")
 ```
 
-##### "fields" `[string]`
+##### «fields» `[string]`
 - Controles para los campos durante eventos de bloqueo (cuando se bloquea una solicitud).
 
 ```
@@ -371,7 +371,7 @@ fields───[¿Debería aparecer este campo en las entradas de registro?]─[
 
 !! Esta es una sugerencia de cliente de baja entropía. Las sugerencias de cliente son una tecnología web nueva y experimental que aún no es compatible de forma amplia con todos los navegadores y clientes principales. *Ver: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Aunque las sugerencias de los clientes pueden ser útiles para la elaboración de huellas digitales, como no cuentan con un amplio soporte, no se debe dar por sentada ni confiar en su presencia en las solicitudes (es decir, bloquear por su ausencia es una mala idea).
 
-##### "timezone" `[string]`
+##### «timezone» `[string]`
 - Esto se usa para especificar la zona horaria a usar (por ejemplo, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, etc.). Especifique «SYSTEM» para que PHP lo gestione automáticamente.
 
 ```
@@ -381,10 +381,10 @@ timezone
 └─…Otro
 ```
 
-##### "time_offset" `[int]`
+##### «time_offset» `[int]`
 - Desplazamiento de la zona horaria en minutos.
 
-##### "time_format" `[string]`
+##### «time_format» `[string]`
 - El formato de notación de fecha/hora usado por CIDRAM. Se pueden añadir opciones adicionales bajo petición.
 
 ```
@@ -481,7 +481,7 @@ __*Marcador de posición – Explicación – Ejemplo basado en 2024-04-30T18:27
 `{tz}` – La zona horaria (sin dos puntos) – P.ej. +0800.<br />
 `{t:z}` – La zona horaria (con dos puntos) – P.ej. +08:00.
 
-##### "ipaddr" `[string]`
+##### «ipaddr» `[string]`
 - ¿Dónde puedo encontrar la dirección IP de las solicitudes entrantes? Útil para servicios como Cloudflare. Predefinido = REMOTE_ADDR. ¡AVISO: No cambie esto a menos que comprenda las consecuencias!
 
 ```
@@ -501,7 +501,7 @@ Véase también:
 - [Squid forwarded_for configuration directive](https://www.squid-cache.org/Doc/config/forwarded_for/)
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 
-##### "http_response_header_code" `[int]`
+##### «http_response_header_code» `[int]`
 - ¿Qué mensaje de estado HTTP debe enviar CIDRAM cuando se bloquean las solicitudes?
 
 ```
@@ -539,10 +539,10 @@ __5.__ Cuando se bloquea debido a razones legales (es decir, cuando se bloquea d
 
 __6.__ Para todas las demás solicitudes bloqueadas, se utilizará el mensaje de estado HTTP "predefinido" (este tiene la precedencia más baja).
 
-##### "silent_mode" `[string]`
+##### «silent_mode» `[string]`
 - ¿Debe CIDRAM redirigir silenciosamente los intentos de acceso bloqueados en lugar de mostrar la página "acceso denegado"? En caso afirmativo, especifique la ubicación a la que redirigirlos. En caso contrario, deje esta variable en blanco.
 
-##### "silent_mode_response_header_code" `[int]`
+##### «silent_mode_response_header_code» `[int]`
 - ¿Qué mensaje de estado HTTP debe enviar CIDRAM al redirigir silenciosamente los intentos de acceso bloqueados?
 
 ```
@@ -563,7 +563,7 @@ silent_mode_response_header_code
 
 Independientemente de cómo instruyamos al cliente, es importante recordar que no tenemos control sobre lo que el cliente decide hacer, y no hay garantía de que el cliente cumpla nuestras instrucciones.
 
-##### "lang" `[string]`
+##### «lang» `[string]`
 - Especifique el idioma predefinido para CIDRAM.
 
 ```
@@ -616,10 +616,10 @@ lang
 └─zh-Hant ("中文（傳統）")
 ```
 
-##### "lang_override" `[bool]`
+##### «lang_override» `[bool]`
 - ¿Localizar según HTTP_ACCEPT_LANGUAGE siempre que sea posible? True = Sí [Predefinido]; False = No.
 
-##### "numbers" `[string]`
+##### «numbers» `[string]`
 - ¿Cómo prefiere que se muestren los números? Seleccione el ejemplo que le parezca más correcto.
 
 ```
@@ -670,10 +670,10 @@ numbers
 └─Tibetan ("༡༢༣༤༥༦༧.༨༩")
 ```
 
-##### "emailaddr" `[string]`
+##### «emailaddr» `[string]`
 - Si lo desea, puede suministrar aquí una dirección de correo electrónico que se mostrará a los usuarios cuando sean bloqueados, para que la utilicen como punto de contacto para soporte en caso de que hayan sido bloqueados por error. ADVERTENCIA: Cualquier dirección de correo electrónico que suministre aquí será casi con seguridad recopilada por spambots y scrapers. Si decide suministrar una, se recomienda encarecidamente usar una dirección desechable o una dirección para la que recibir correo no deseado no sea un problema (es decir, no use su dirección personal o comercial principal).
 
-##### "emailaddr_display_style" `[string]`
+##### «emailaddr_display_style» `[string]`
 - ¿Cómo prefiere que se presente la dirección de correo electrónico a los usuarios?
 
 ```
@@ -682,12 +682,12 @@ emailaddr_display_style
 └─noclick ("Texto en el que no se puede hacer clic")
 ```
 
-##### "default_dns" `[string]`
+##### «default_dns» `[string]`
 - Una lista de los servidores DNS que se utilizarán para las búsquedas de nombres de host. ¡AVISO: No cambie esto a menos que comprenda las consecuencias!
 
 __FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.es.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="es-ES">¿Qué puedo usar para "default_dns"?</a>*
 
-##### "default_algo" `[string]`
+##### «default_algo» `[string]`
 - Define qué algoritmo utilizar para todas las contraseñas y sesiones en el futuro.
 
 ```
@@ -698,7 +698,7 @@ default_algo
 └─PASSWORD_ARGON2ID ("PASSWORD_ARGON2ID (PHP >= 7.3.0)")
 ```
 
-##### "statistics" `[string]`
+##### «statistics» `[string]`
 - Controla qué información estadística rastrear.
 
 ```
@@ -712,7 +712,7 @@ statistics───[IPv4]─[IPv6]─[Otro]
 
 Nota: Desde la página de reglas auxiliares se puede controlar si realizar un rastreo de las estadísticas de las reglas auxiliares.
 
-##### "statistics_captchas" `[string]`
+##### «statistics_captchas» `[string]`
 - Controla qué información estadística rastrear para los CAPTCHA.
 
 ```
@@ -724,15 +724,15 @@ statistics_captchas───[Fallido]─[Superado]─[Servido]
 
 Nota: Desde la página de reglas auxiliares se puede controlar si realizar un rastreo de las estadísticas de las reglas auxiliares.
 
-##### "force_hostname_lookup" `[bool]`
+##### «force_hostname_lookup» `[bool]`
 - ¿Forzar búsquedas de nombres de host? True = Sí; False = No [Predefinido]. Las búsquedas de nombres de host normalmente se realizan según sea necesario, pero se pueden forzar para todas las solicitudes. Hacerlo puede ser útil como un medio para proporcionar información más detallada en los archivos de registro, pero también puede tener un efecto ligeramente negativo en el rendimiento.
 
-##### "allow_gethostbyaddr_lookup" `[bool]`
+##### «allow_gethostbyaddr_lookup» `[bool]`
 - ¿Permitir búsquedas gethostbyaddr cuando UDP no está disponible? True = Sí [Predefinido]; False = No.
 
 Nota: Es posible que las búsquedas de IPv6 no funcionen correctamente en algunos sistemas de 32 bits.
 
-##### "disabled_channels" `[string]`
+##### «disabled_channels» `[string]`
 - Esto se puede usar para evitar que CIDRAM use canales particulares al enviar solicitudes (por ejemplo, al actualizar, al obtener metadatos de componentes, etc.).
 
 ```
@@ -743,25 +743,25 @@ disabled_channels
 └─GoogleDNS ("<span class="origin bgHRdBl">US</span> GoogleDNS")
 ```
 
-##### "request_proxy" `[string]`
+##### «request_proxy» `[string]`
 - Si desea que las solicitudes salientes se envíen a través de un proxy, especifique ese proxy aquí. En caso contrario, deje esto en blanco.
 
-##### "request_proxyauth" `[string]`
+##### «request_proxyauth» `[string]`
 - Si envía solicitudes salientes a través de un proxy y ese proxy requiere un nombre de usuario y una contraseña, especifique ese nombre de usuario y contraseña aquí (p. ej., `user:pass`). En caso contrario, deje esto en blanco.
 
-##### "default_timeout" `[int]`
+##### «default_timeout» `[int]`
 - ¿Tiempo de espera predefinido para usar en solicitudes externas? Predefinido = 12 segundos.
 
-##### "sensitive" `[string]`
+##### «sensitive» `[string]`
 - Una lista de rutas para considerar como páginas confidenciales. Cada ruta listada se comparará con el URI reconstruido cuando sea necesario. Una ruta que comienza con una barra inclinada se tratará como un literal, y se comparará desde el componente de ruta de la solicitud en adelante. Alternativamente, una ruta que comienza con un carácter no alfanumérico, y termina con ese mismo carácter (o ese mismo carácter más un indicador "i" opcional) se tratará como una expresión regular. Cualquier otro tipo de ruta se tratará como un literal, y puede coincidir con cualquier parte del URI. Si una ruta se considera una página confidencial puede afectar el comportamiento de algunos módulos, pero no tiene ningún efecto en otros casos.
 
-##### "email_notification_address" `[string]`
+##### «email_notification_address» `[string]`
 - Si ha optado por recibir notificaciones de CIDRAM por correo electrónico, por ejemplo, cuando se activan reglas auxiliares específicas, puede especificar la dirección del destinatario de esas notificaciones aquí.
 
-##### "email_notification_name" `[string]`
+##### «email_notification_name» `[string]`
 - Si ha optado por recibir notificaciones de CIDRAM por correo electrónico, por ejemplo, cuando se activan reglas auxiliares específicas, puede especificar el nombre del destinatario de esas notificaciones aquí.
 
-##### "email_notification_when" `[string]`
+##### «email_notification_when» `[string]`
 - Cuándo enviar las notificaciones una vez generadas.
 
 ```
@@ -771,64 +771,64 @@ email_notification_when
 └─ManuallyOnly ("Solo cuando se desencadenen manualmente (por ejemplo, a través de cron).")
 ```
 
-#### "components" (Categoría)
+#### «components» (Categoría)
 Configuración para la activación y la desactivación de los componentes utilizados por CIDRAM. Normalmente se administra desde la página de actualizaciones, pero también se puede administrar desde aquí para un control más preciso y para los componentes personalizados que la página de actualizaciones no reconoce.
 
-##### "ipv4" `[string]`
+##### «ipv4» `[string]`
 - Archivos de firmas IPv4.
 
-##### "ipv6" `[string]`
+##### «ipv6» `[string]`
 - Archivos de firmas IPv6.
 
-##### "modules" `[string]`
+##### «modules» `[string]`
 - Módulos.
 
-##### "imports" `[string]`
+##### «imports» `[string]`
 - Importaciones. Normalmente se utiliza para proporcionar información de configuración de un componente a CIDRAM.
 
-##### "events" `[string]`
+##### «events» `[string]`
 - Manejadores de eventos. Normalmente se usa para modificar la forma en que CIDRAM se comporta internamente o para proporcionar funcionalidad adicional.
 
-#### "logging" (Categoría)
+#### «logging» (Categoría)
 Configuración relacionada con el registro (excluyendo lo que es aplicable a otras categorías).
 
-##### "standard_log" `[string]`
+##### «standard_log» `[string]`
 - Un archivo legible por humanos para el registro de todos los intentos de acceso bloqueados. Especifique el nombre del archivo, o déjelo en blanco para desactivarlo.
 
 Consejo útil: Puede adjuntar información de fecha/hora a los nombres de los archivos de registro utilizando marcadores de posición de formato de hora. Los marcadores de posición de formato de hora disponibles se muestran en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "apache_style_log" `[string]`
+##### «apache_style_log» `[string]`
 - Un archivo al estilo de Apache para el registro de todos los intentos de acceso bloqueados. Especifique el nombre del archivo, o déjelo en blanco para desactivarlo.
 
 Consejo útil: Puede adjuntar información de fecha/hora a los nombres de los archivos de registro utilizando marcadores de posición de formato de hora. Los marcadores de posición de formato de hora disponibles se muestran en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "serialised_log" `[string]`
+##### «serialised_log» `[string]`
 - Un archivo serializado para el registro de todos los intentos de acceso bloqueados. Especifique el nombre del archivo, o déjelo en blanco para desactivarlo.
 
 Consejo útil: Puede adjuntar información de fecha/hora a los nombres de los archivos de registro utilizando marcadores de posición de formato de hora. Los marcadores de posición de formato de hora disponibles se muestran en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "error_log" `[string]`
+##### «error_log» `[string]`
 - Un archivo para registrar cualquier error detectado que no sea fatal. Especifique el nombre del archivo, o déjelo en blanco para desactivarlo.
 
 Consejo útil: Puede adjuntar información de fecha/hora a los nombres de los archivos de registro utilizando marcadores de posición de formato de hora. Los marcadores de posición de formato de hora disponibles se muestran en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "outbound_request_log" `[string]`
+##### «outbound_request_log» `[string]`
 - Un archivo para registrar los resultados de cualquier solicitud saliente. Especifique el nombre del archivo, o déjelo en blanco para desactivarlo.
 
 Consejo útil: Puede adjuntar información de fecha/hora a los nombres de los archivos de registro utilizando marcadores de posición de formato de hora. Los marcadores de posición de formato de hora disponibles se muestran en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "report_log" `[string]`
+##### «report_log» `[string]`
 - Un archivo para registrar cualquier informe enviado a las API externas. Especifique el nombre del archivo, o déjelo en blanco para desactivarlo.
 
 Consejo útil: Puede adjuntar información de fecha/hora a los nombres de los archivos de registro utilizando marcadores de posición de formato de hora. Los marcadores de posición de formato de hora disponibles se muestran en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "truncate" `[string]`
+##### «truncate» `[string]`
 - ¿Truncar archivos de registro cuando alcanzan cierto tamaño? El valor es el tamaño máximo, en B/KB/MB/GB/TB, que puede alcanzar un archivo de registro antes de ser truncado. El valor predefinido de 0KB deshabilita el truncamiento (los archivos de registro pueden crecer indefinidamente). Nota: ¡Se aplica a los archivos de registro individuales! El tamaño de los archivos de registro no se considera de forma colectiva.
 
-##### "log_rotation_limit" `[int]`
+##### «log_rotation_limit» `[int]`
 - La rotación de registros limita la cantidad de archivos de registro que deberían existir al mismo tiempo. Cuando se crean nuevos archivos de registro, si la cantidad total de archivos de registro excede el límite especificado, se realizará la acción especificada. Puede especificar el límite deseado aquí. Un valor de 0 deshabilitará la rotación de registros.
 
-##### "log_rotation_action" `[string]`
+##### «log_rotation_action» `[string]`
 - La rotación de registros limita la cantidad de archivos de registro que deberían existir al mismo tiempo. Cuando se crean nuevos archivos de registro, si la cantidad total de archivos de registro excede el límite especificado, se realizará la acción especificada. Puede especificar la acción deseada aquí.
 
 ```
@@ -837,34 +837,34 @@ log_rotation_action
 └─Archive ("Primero archivar y luego eliminar los archivos de registro más antiguos, hasta que ya no se supere el límite.")
 ```
 
-##### "log_banned_ips" `[bool]`
+##### «log_banned_ips» `[bool]`
 - ¿Incluir las solicitudes bloqueadas de IP prohibidas en los archivos de registro? True = Sí [Predefinido]; False = No.
 
-##### "log_sanitisation" `[bool]`
+##### «log_sanitisation» `[bool]`
 - Cuando se utiliza la página de archivos de registro del front-end para ver los datos de registro, CIDRAM sanea los datos de registro antes de mostrarlos, para proteger a los usuarios de los ataques XSS y otras amenazas potenciales que podrían estar contenidas en ellos. Sin embargo, de forma predefinida, los datos no se sanean durante el registro. Esto es para asegurar que los datos de registro se conserven con precisión, para ayudar a cualquier análisis heurístico o forense que pueda ser necesario en el futuro. Si un usuario lee los datos de registro con herramientas externas que no realizan su propio saneamiento, podría quedar expuesto a ataques XSS. Si es necesario, puede cambiar el comportamiento predefinido con esta directiva de configuración. True = Sanear los datos al registrarlos (los datos se conservan con menos precisión, pero el riesgo de XSS es menor). False = No sanear los datos al registrarlos (los datos se conservan con mayor precisión, pero el riesgo de XSS es mayor) [Predefinido].
 
-#### "frontend" (Categoría)
+#### «frontend» (Categoría)
 Configuración para el front-end.
 
-##### "frontend_log" `[string]`
+##### «frontend_log» `[string]`
 - Archivo para registrar los intentos de inicio de sesión en el front-end. Especifique el nombre del archivo, o déjelo en blanco para desactivarlo.
 
 Consejo útil: Puede adjuntar información de fecha/hora a los nombres de los archivos de registro utilizando marcadores de posición de formato de hora. Los marcadores de posición de formato de hora disponibles se muestran en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "signatures_update_event_log" `[string]`
+##### «signatures_update_event_log» `[string]`
 - Un archivo para registrar las actualizaciones de firmas realizadas a través del front-end. Especifique el nombre del archivo, o déjelo en blanco para desactivarlo.
 
 Consejo útil: Puede adjuntar información de fecha/hora a los nombres de los archivos de registro utilizando marcadores de posición de formato de hora. Los marcadores de posición de formato de hora disponibles se muestran en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "max_login_attempts" `[int]`
+##### «max_login_attempts» `[int]`
 - Número máximo de intentos de inicio de sesión en el front-end. Predefinido = 5.
 
-##### "theme" `[string]`
+##### «theme» `[string]`
 - El tema a utilizar para el front-end.
 
 ```
 theme
-├─default ("Default")
+├─default ("Predefinido")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -875,7 +875,7 @@ theme
 └─…Otro
 ```
 
-##### "theme_mode" `[string]`
+##### «theme_mode» `[string]`
 - El modo para el tema a utilizar para el front-end.
 
 ```
@@ -884,25 +884,25 @@ theme_mode
 └─inverted ("Invertido")
 ```
 
-##### "magnification" `[float]`
+##### «magnification» `[float]`
 - Ampliación de fuente. Predefinido = 1.
 
-##### "custom_header" `[string]`
+##### «custom_header» `[string]`
 - Se inserta como HTML al principio de todas las páginas del front-end. Esto puede ser útil si desea incluir en todas ellas un logotipo del sitio web, un encabezado personalizado, scripts o similares.
 
-##### "custom_footer" `[string]`
+##### «custom_footer» `[string]`
 - Se inserta como HTML al final de todas las páginas del front-end. Esto puede ser útil si desea incluir en todas ellas un aviso legal, un enlace de contacto, información comercial o similares.
 
-##### "remotes" `[string]`
+##### «remotes» `[string]`
 - Una lista de las direcciones utilizadas por el actualizador para obtener los metadatos de los componentes. Es posible que esto deba ajustarse al actualizar a una nueva versión principal, o al adquirir una nueva fuente de actualizaciones, pero en circunstancias normales debe dejarse tal cual.
 
-##### "enable_two_factor" `[bool]`
+##### «enable_two_factor» `[bool]`
 - Esta directiva determina si se debe usar 2FA para las cuentas del front-end.
 
-#### "signatures" (Categoría)
+#### «signatures» (Categoría)
 Configuración para firmas, archivos de firmas, módulos, etc.
 
-##### "shorthand" `[string]`
+##### «shorthand» `[string]`
 - Controla qué hacer con una solicitud cuando hay una coincidencia positiva con una firma que utiliza las palabras abreviadas dadas.
 
 ```
@@ -938,16 +938,16 @@ __Prioridad.__ Una opción seleccionada siempre tiene prioridad sobre una opció
 
 __Puntos finales humanos y servicios en la nube.__ Un servicio en la nube puede referirse a proveedores de alojamiento web, granjas de servidores, centros de datos u otros proveedores similares. Un punto final humano se refiere a los medios por los cuales una persona accede a Internet, por ejemplo, a través de un proveedor de servicios de Internet. Una red generalmente proporciona solo uno u otro, pero a veces puede proporcionar ambos. Procuramos no identificar nunca como servicios en la nube los posibles puntos finales humanos. Por lo tanto, un servicio en la nube puede identificarse como algo distinto si su rango es compartido por puntos finales humanos conocidos. Del mismo modo, procuramos identificar siempre como servicios en la nube aquellos cuyos rangos no son compartidos por ningún punto final humano conocido. Por lo tanto, una solicitud identificada explícitamente como un servicio en la nube probablemente no comparta su rango con ningún punto final humano conocido. Asimismo, una solicitud identificada explícitamente por ataques o riesgo de spam probablemente sí lo comparta. Sin embargo, Internet siempre está cambiando, los propósitos de las redes varían con el tiempo y los rangos se compran y venden constantemente, así que esté atento a los falsos positivos.
 
-##### "default_tracktime" `[string]`
+##### «default_tracktime» `[string]`
 - La duración durante la cual se deben rastrear las direcciones IP. Predefinido = 7d0°0′0″ (1 semana).
 
-##### "infraction_limit" `[int]`
+##### «infraction_limit» `[int]`
 - Número máximo de infracciones en las que puede incurrir una IP antes de ser prohibida por el rastreo de IP. Predefinido = 10.
 
-##### "tracking_override" `[bool]`
+##### «tracking_override» `[bool]`
 - ¿Permitir que los módulos reemplacen las opciones de seguimiento? True = Sí [Predefinido]; False = No.
 
-##### "conflict_response" `[int]`
+##### «conflict_response» `[int]`
 - Cuando hay demasiados intentos simultáneos de acceder a los mismos recursos (por ejemplo, solicitudes simultáneas a múltiples procesos PHP en la misma máquina para los mismos recursos), algunos de esos intentos pueden fallar. En el caso poco común y poco probable de que esto afecte a los archivos de firmas o a los módulos, es posible que CIDRAM no pueda tomar una decisión efectiva sobre la solicitud. Si esto sucede, ¿debe bloquearse la solicitud y qué mensaje de estado HTTP debe enviar CIDRAM?
 
 ```
@@ -964,10 +964,10 @@ conflict_response
   para la prevención de inundaciones. No recomendado en otros contextos.
 ```
 
-#### "verification" (Categoría)
+#### «verification» (Categoría)
 Configuración para verificar de dónde se originan las solicitudes.
 
-##### "search_engines" `[string]`
+##### «search_engines» `[string]`
 - Controles para verificar las solicitudes de los motores de búsqueda.
 
 ```
@@ -994,7 +994,7 @@ __¿Qué son los "bypasses de un solo golpe"?__ En algunos casos, una solicitud 
 
 * Esta opción tiene un bypass correspondiente en `bypasses➡used`. Se recomienda asegurarse de que la casilla de verificación del bypass correspondiente esté marcada de la misma manera que la casilla de verificación para intentar verificar esta opción.
 
-##### "social_media" `[string]`
+##### «social_media» `[string]`
 - Controles para verificar las solicitudes de las plataformas de redes sociales.
 
 ```
@@ -1016,7 +1016,7 @@ __¿Qué son los "bypasses de un solo golpe"?__ En algunos casos, una solicitud 
 
 *!! Alta probabilidad de causar falsos positivos debido a iMessage.
 
-##### "other" `[string]`
+##### «other» `[string]`
 - Controles para verificar otros tipos de solicitudes cuando sea posible.
 
 ```
@@ -1037,7 +1037,7 @@ __¿Qué son los "bypasses de un solo golpe"?__ En algunos casos, una solicitud 
 
 !! La mayoría de los usuarios probablemente querrán que esto se bloquee, independientemente de si es real o falso. Eso se puede lograr si no se selecciona "intentar verificar" y se selecciona "bloquear solicitudes no verificadas". Sin embargo, como algunos usuarios pueden querer poder verificar dichas solicitudes (para bloquear las negativas y permitir las positivas), en lugar de bloquearlas a través de módulos, aquí se proporcionan opciones para gestionarlas.
 
-##### "adjust" `[string]`
+##### «adjust» `[string]`
 - Controles para ajustar otras funciones en el contexto de la verificación.
 
 ```
@@ -1046,10 +1046,10 @@ adjust───[Suprimir hCaptcha]─[Suprimir Friendly Captcha]─[Suprimir Clo
 └─NonVerified ("No verificados que están bloqueados")
 ```
 
-#### "captcha" (Categoría)
+#### «captcha» (Categoría)
 Configuración para CAPTCHA (proporciona una forma para que los humanos recuperen el acceso cuando están bloqueados).
 
-##### "usemode" `[int]`
+##### «usemode» `[int]`
 - ¿Cuándo se deben ofrecer CAPTCHA? Puede especificar aquí el comportamiento preferido para cada proveedor compatible.
 
 ```
@@ -1073,7 +1073,7 @@ Que una solicitud se considere "sensible" lo determina <a onclick="javascript:to
 
 El "límite de firmas" lo determina <a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit">`captcha➡signature_limit`</a>.
 
-##### "nonblocked_status_code" `[int]`
+##### «nonblocked_status_code» `[int]`
 - ¿Qué código de estado se debe usar al mostrar un CAPTCHA en solicitudes no bloqueadas?
 
 ```
@@ -1094,7 +1094,7 @@ nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Tur
   recomendado en otros contextos.
 ```
 
-##### "api" `[string]`
+##### «api» `[string]`
 - ¿Qué API se debe usar?
 
 ```
@@ -1105,7 +1105,7 @@ api───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 └─v2 ("v2")
 ```
 
-##### "messages" `[string]`
+##### «messages» `[string]`
 - Mensajes que se mostrarán junto a los CAPTCHA.
 
 ```
@@ -1117,7 +1117,7 @@ messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
   cumplimentación del CAPTCHA.
 ```
 
-##### "lockto" `[string]`
+##### «lockto» `[string]`
 - A qué se deben vincular los CAPTCHA.
 
 ```
@@ -1134,7 +1134,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
   que completó el CAPTCHA y no persistirá si su dirección IP cambia.
 ```
 
-##### "hcaptcha_sitekey" `[string]`
+##### «hcaptcha_sitekey» `[string]`
 - Si desea usar hCaptcha con CIDRAM, deberá ingresar un valor aquí. De lo contrario, puede ignorarlo.
 
 Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
@@ -1142,7 +1142,7 @@ Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
 Véase también:
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
-##### "hcaptcha_secret" `[string]`
+##### «hcaptcha_secret» `[string]`
 - Si desea usar hCaptcha con CIDRAM, deberá ingresar un valor aquí. De lo contrario, puede ignorarlo.
 
 Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
@@ -1150,7 +1150,7 @@ Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
 Véase también:
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
-##### "friendly_sitekey" `[string]`
+##### «friendly_sitekey» `[string]`
 - Si desea usar Friendly Captcha con CIDRAM, deberá ingresar un valor aquí. De lo contrario, puede ignorarlo.
 
 Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
@@ -1158,7 +1158,7 @@ Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
 Véase también:
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
-##### "friendly_apikey" `[string]`
+##### «friendly_apikey» `[string]`
 - Si desea usar Friendly Captcha con CIDRAM, deberá ingresar un valor aquí. De lo contrario, puede ignorarlo.
 
 Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
@@ -1166,7 +1166,7 @@ Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
 Véase también:
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
-##### "turnstile_sitekey" `[string]`
+##### «turnstile_sitekey» `[string]`
 - Si desea usar Cloudflare Turnstile con CIDRAM, deberá ingresar un valor aquí. De lo contrario, puede ignorarlo.
 
 Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
@@ -1174,7 +1174,7 @@ Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
 Véase también:
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
-##### "turnstile_secret" `[string]`
+##### «turnstile_secret» `[string]`
 - Si desea usar Cloudflare Turnstile con CIDRAM, deberá ingresar un valor aquí. De lo contrario, puede ignorarlo.
 
 Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
@@ -1182,38 +1182,38 @@ Este valor se puede encontrar en el panel de control de su servicio de CAPTCHA.
 Véase también:
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
-##### "expiry" `[float]`
+##### «expiry» `[float]`
 - Número de horas para recordar instancias de CAPTCHA. Predefinido = 720 (1 mes).
 
-##### "signature_limit" `[int]`
+##### «signature_limit» `[int]`
 - Número máximo de firmas permitidas antes de que se retire la oferta de CAPTCHA. Predefinido = 1.
 
-##### "log" `[string]`
+##### «log» `[string]`
 - ¿Registrar todos los intentos de CAPTCHA? En caso afirmativo, especifique el nombre que se utilizará para el archivo de registro. En caso contrario, deje esta variable en blanco.
 
 Consejo útil: Puede adjuntar información de fecha/hora a los nombres de los archivos de registro utilizando marcadores de posición de formato de hora. Los marcadores de posición de formato de hora disponibles se muestran en <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-#### "legal" (Categoría)
+#### «legal» (Categoría)
 Configuración para requisitos legales.
 
-##### "pseudonymise_ip_addresses" `[bool]`
+##### «pseudonymise_ip_addresses» `[bool]`
 - ¿Seudonimizar las direcciones IP al escribir en los archivos de registro? True = Sí [Predefinido]; False = No.
 
 Véase también:
 - [9.3.5 IP ADDRESS PSEUDONYMISATION](https://github.com/CIDRAM/Docs/blob/master/readme.en.md#935-ip-address-pseudonymisation)
 
-##### "privacy_policy" `[string]`
+##### «privacy_policy» `[string]`
 - La dirección de una política de privacidad relevante que se mostrará en el pie de página de cualquier página generada. Especifique una URL, o déjelo en blanco para desactivarlo.
 
-#### "template_data" (Categoría)
+#### «template_data» (Categoría)
 Configuración para plantillas y temas.
 
-##### "theme" `[string]`
+##### «theme» `[string]`
 - El tema a utilizar para los eventos de bloqueo y las solicitudes de CAPTCHA.
 
 ```
 theme
-├─default ("Default")
+├─default ("Predefinido")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1224,7 +1224,7 @@ theme
 └─…Otro
 ```
 
-##### "theme_mode" `[string]`
+##### «theme_mode» `[string]`
 - El modo para el tema a utilizar para los eventos de bloqueo y las solicitudes de CAPTCHA.
 
 ```
@@ -1233,13 +1233,13 @@ theme_mode
 └─inverted ("Invertido")
 ```
 
-##### "magnification" `[float]`
+##### «magnification» `[float]`
 - Ampliación de fuente. Predefinido = 1.
 
-##### "css_url" `[string]`
+##### «css_url» `[string]`
 - URL del archivo CSS para temas personalizados.
 
-##### "block_event_title" `[string]`
+##### «block_event_title» `[string]`
 - El título de la página que se mostrará para los eventos de bloqueo.
 
 ```
@@ -1249,7 +1249,7 @@ block_event_title
 └─…Otro
 ```
 
-##### "captcha_title" `[string]`
+##### «captcha_title» `[string]`
 - El título de la página que se mostrará para las solicitudes de CAPTCHA.
 
 ```
@@ -1258,33 +1258,33 @@ captcha_title
 └─…Otro
 ```
 
-##### "custom_header" `[string]`
+##### «custom_header» `[string]`
 - Se inserta como HTML al principio de todas las páginas de "acceso denegado". Esto puede ser útil si desea incluir en todas ellas un logotipo del sitio web, un encabezado personalizado, scripts o similares.
 
-##### "custom_footer" `[string]`
+##### «custom_footer» `[string]`
 - Se inserta como HTML al final de todas las páginas de "acceso denegado". Esto puede ser útil si desea incluir en todas ellas un aviso legal, un enlace de contacto, información comercial o similares.
 
-#### "rate_limiting" (Categoría)
+#### «rate_limiting» (Categoría)
 Configuración para limitar la tasa de acceso (no recomendado para uso general).
 
 Tenga en cuenta que, al igual que con todas las demás funciones de CIDRAM, la función de limitación de tasa de CIDRAM solo se puede aplicar a aquellas páginas y recursos a los que CIDRAM está conectado. Por lo general, eso significaría que los recursos que no sean PHP no estarían cubiertos, excepto cuando fueran atendidos explícitamente por recursos PHP conectados. Si puede usar un módulo de servidor, cPanel, o alguna otra herramienta de red para aplicar la limitación de tasa, sería mejor usar eso en lugar de la función de limitación de tasa de CIDRAM. También tenga en cuenta que un usuario decidido podría fácilmente eludir la limitación de tasa rotando su dirección IP o cambiando a un proveedor proxy o VPN que CIDRAM aún no conoce, y que la limitación de tasa puede ser muy frustrante para los usuarios legítimos. A veces puede ser necesario, pero rara vez es deseable.
 
-##### "max_bandwidth" `[string]`
+##### «max_bandwidth» `[string]`
 - La cantidad máxima de ancho de banda permitida dentro del período de asignación antes de habilitar los límites de tasa para solicitudes futuras. Un valor de 0 desactiva este tipo de limitación de tasa. Predefinido = 0KB.
 
-##### "max_requests" `[int]`
+##### «max_requests» `[int]`
 - El número máximo de solicitudes permitido dentro del período de asignación antes de habilitar los límites de tasa para solicitudes futuras. Un valor de 0 desactiva este tipo de limitación de tasa. Predefinido = 0.
 
-##### "precision_ipv4" `[int]`
+##### «precision_ipv4» `[int]`
 - La precisión a utilizar cuando se monitorea el uso de IPv4. El valor refleja el tamaño del bloque CIDR. Establezca en 32 para obtener la mayor precisión. Predefinido = 32.
 
-##### "precision_ipv6" `[int]`
+##### «precision_ipv6» `[int]`
 - La precisión a utilizar cuando se monitorea el uso de IPv6. El valor refleja el tamaño del bloque CIDR. Establezca en 128 para obtener la mayor precisión. Predefinido = 128.
 
-##### "allowance_period" `[string]`
+##### «allowance_period» `[string]`
 - La duración para monitorear el uso. Predefinido = 0°0′0″.
 
-##### "exceptions" `[string]`
+##### «exceptions» `[string]`
 - Excepciones (es decir, solicitudes que no deben limitarse). Relevante solo cuando la limitación de tasa está habilitada.
 
 ```
@@ -1294,60 +1294,60 @@ exceptions
 └─FE ("Solicitudes al front-end de CIDRAM")
 ```
 
-##### "segregate" `[bool]`
+##### «segregate» `[bool]`
 - ¿Deberían segregarse o compartirse las cuotas para diferentes dominios y hosts? True = Las cuotas serán segregadas. False = Las cuotas serán compartidas [Predefinido].
 
-#### "supplementary_cache_options" (Categoría)
+#### «supplementary_cache_options» (Categoría)
 Opciones de caché suplementarias. Nota: Cambiar estos valores puede provocar el cierre de sesiones.
 
-##### "prefix" `[string]`
+##### «prefix» `[string]`
 - El valor especificado aquí se antepondrá a las claves de todas las entradas de la caché. Predefinido = "CIDRAM_". Cuando existen varias instalaciones en el mismo servidor, esto puede ser útil para mantener sus cachés separados entre sí.
 
-##### "enable_apcu" `[bool]`
+##### «enable_apcu» `[bool]`
 - Especifica si se intenta utilizar APCu para el almacenamiento en caché. Predefinido = True.
 
-##### "enable_memcached" `[bool]`
+##### «enable_memcached» `[bool]`
 - Especifica si se intenta utilizar Memcached para el almacenamiento en caché. Predefinido = False.
 
-##### "enable_redis" `[bool]`
+##### «enable_redis» `[bool]`
 - Especifica si se intenta utilizar Redis para el almacenamiento en caché. Predefinido = False.
 
-##### "enable_pdo" `[bool]`
+##### «enable_pdo» `[bool]`
 - Especifica si se intenta utilizar PDO para el almacenamiento en caché. Predefinido = False.
 
-##### "memcached_host" `[string]`
+##### «memcached_host» `[string]`
 - Valor del host de Memcached. Predefinido = localhost.
 
-##### "memcached_port" `[int]`
+##### «memcached_port» `[int]`
 - Valor del puerto de Memcached. Predefinido = "11211".
 
-##### "redis_host" `[string]`
+##### «redis_host» `[string]`
 - Valor del host de Redis. Predefinido = localhost.
 
-##### "redis_port" `[int]`
+##### «redis_port» `[int]`
 - Valor del puerto de Redis. Predefinido = "6379".
 
-##### "redis_timeout" `[float]`
+##### «redis_timeout» `[float]`
 - Valor del tiempo de espera de Redis. Predefinido = "2.5".
 
-##### "redis_database_number" `[int]`
+##### «redis_database_number» `[int]`
 - Número de base de datos de Redis. Predefinido = 0. Nota: No se pueden utilizar valores distintos de 0 con Redis Cluster.
 
-##### "pdo_dsn" `[string]`
+##### «pdo_dsn» `[string]`
 - Valor del DSN de PDO. Predefinido = "mysql:dbname=cidram;host=localhost;port=3306".
 
 __FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.es.md#user-content-HOW_TO_USE_PDO" hreflang="es-ES">¿Qué es un «PDO DSN»? ¿Cómo puedo usar PDO con CIDRAM?</a>*
 
-##### "pdo_username" `[string]`
+##### «pdo_username» `[string]`
 - Nombre de usuario de PDO.
 
-##### "pdo_password" `[string]`
+##### «pdo_password» `[string]`
 - Contraseña de PDO.
 
-#### "bypasses" (Categoría)
+#### «bypasses» (Categoría)
 La configuración de los bypasses de firmas estándar.
 
-##### "used" `[string]`
+##### «used» `[string]`
 - ¿Qué bypasses se deben utilizar?
 
 ```

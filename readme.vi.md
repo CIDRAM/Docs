@@ -299,10 +299,10 @@ Cấu hình (v4)
         used [string]
 ```
 
-#### "general" (Thể loại)
-Cấu hình chung (bất kỳ cấu hình cốt lõi nào không thuộc về các loại khác).
+#### “general” (Thể loại)
+Cấu hình chung (bất kỳ tùy chọn cấu hình lõi nào không thuộc về các loại khác).
 
-##### "stages" `[string]`
+##### “stages” `[string]`
 - Điều khiển cho các giai đoạn của chuỗi thực thi (có được bật hay không, có lỗi được ghi lại hay không, vv).
 
 ```
@@ -329,7 +329,7 @@ stages───[Bật giai đoạn này?]─[Ghi lại bất kỳ lỗi nào đ�
 └─NonBlockedCAPTCHA ("Triển khai CAPTCHA (yêu cầu không bị chặn)")
 ```
 
-##### "fields" `[string]`
+##### “fields” `[string]`
 - Điều khiển cho các trường trong các sự kiện chặn (khi một yêu cầu bị chặn).
 
 ```
@@ -371,8 +371,8 @@ fields───[Trường này có nên xuất hiện trong các mục nhập nh
 
 !! Đây là gợi ý khách hàng có entropy thấp. Gợi ý khách hàng là một công nghệ web thử nghiệm mới, chưa được hỗ trợ rộng rãi trên tất cả các trình duyệt và khách hàng lớn. *Nhìn thấy: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Mặc dù gợi ý khách hàng có thể hữu ích cho việc lấy dấu vân tay, vì chúng không được hỗ trợ rộng rãi, không nên giả định hay dựa vào sự hiện diện của chúng trong các yêu cầu (tức là, chặn dựa trên sự vắng mặt của họ là một ý tưởng tồi).
 
-##### "timezone" `[string]`
-- Điều này được sử dụng để chỉ định múi giờ sử dụng (ví dụ, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, vv). Chỉ định "SYSTEM" để cho phép PHP tự động xử lý việc này cho bạn.
+##### “timezone” `[string]`
+- Dùng để chỉ định múi giờ sử dụng (ví dụ, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, v.v.). Chỉ định "SYSTEM" để cho phép PHP tự động xử lý việc này cho bạn.
 
 ```
 timezone
@@ -381,10 +381,10 @@ timezone
 └─…Khác
 ```
 
-##### "time_offset" `[int]`
-- Múi giờ bù đắp trong phút.
+##### “time_offset” `[int]`
+- Độ lệch múi giờ, tính bằng phút.
 
-##### "time_format" `[string]`
+##### “time_format” `[string]`
 - Định dạng ngày/giờ được sử dụng bởi CIDRAM. Tùy chọn bổ sung có thể được thêm vào theo yêu cầu.
 
 ```
@@ -481,8 +481,8 @@ __*Phần giữ chỗ – Giải trình – Ví dụ dựa trên 2024-04-30T18:2
 `{tz}` – Múi giờ (không có dấu hai chấm) – Ví dụ, +0800.<br />
 `{t:z}` – Múi giờ (có dấu hai chấm) – Ví dụ, +08:00.
 
-##### "ipaddr" `[string]`
-- Nơi để tìm địa chỉ IP của các yêu cầu kết nối? Hữu ích cho các dịch vụ như Cloudflare. Mặc định = REMOTE_ADDR. CẢNH BÁO: Không thay đổi điều này, trừ khi bạn hiểu hậu quả.
+##### “ipaddr” `[string]`
+- Nơi tìm địa chỉ IP của các yêu cầu kết nối? Hữu ích cho các dịch vụ như Cloudflare. Mặc định = REMOTE_ADDR. CẢNH BÁO: Không thay đổi mục này trừ khi bạn hiểu hậu quả.
 
 ```
 ipaddr
@@ -501,7 +501,7 @@ Xem thêm:
 - [Squid forwarded_for configuration directive](https://www.squid-cache.org/Doc/config/forwarded_for/)
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 
-##### "http_response_header_code" `[int]`
+##### “http_response_header_code” `[int]`
 - CIDRAM nên gửi thông báo trạng thái HTTP nào khi một yêu cầu bị chặn?
 
 ```
@@ -543,10 +543,10 @@ __5.__ Khi bị chặn do nghĩa vụ pháp lý (tức là, khi bị chặn do c
 
 __6.__ Đối với tất cả các yêu cầu bị chặn khác, thông báo trạng thái HTTP cho "mặc định" sẽ được sử dụng (thông báo này có mức độ ưu tiên thấp nhất).
 
-##### "silent_mode" `[string]`
+##### “silent_mode” `[string]`
 - CIDRAM nên âm thầm chuyển hướng cố gắng truy cập bị chặn thay vì hiển thị trang "Truy cập đã bị từ chối"?  Nếu vâng, hãy chỉ định vị trí để chuyển hướng các nỗ lực truy cập bị chặn đến. Nếu không, hãy để trống biến này.
 
-##### "silent_mode_response_header_code" `[int]`
+##### “silent_mode_response_header_code” `[int]`
 - CIDRAM nên gửi thông báo trạng thái HTTP nào khi âm thầm chuyển hướng các nỗ lực truy cập bị chặn?
 
 ```
@@ -571,8 +571,8 @@ silent_mode_response_header_code
 
 Bất kể chúng tôi hướng dẫn khách hàng như thế nào, điều quan trọng cần nhớ là cuối cùng chúng tôi không kiểm soát được những gì khách hàng chọn làm, và không có gì đảm bảo rằng khách hàng sẽ tôn trọng hướng dẫn của chúng tôi.
 
-##### "lang" `[string]`
-- Xác định tiếng mặc định cho CIDRAM.
+##### “lang” `[string]`
+- Xác định ngôn ngữ mặc định cho CIDRAM.
 
 ```
 lang
@@ -624,10 +624,10 @@ lang
 └─zh-Hant ("中文（傳統）")
 ```
 
-##### "lang_override" `[bool]`
-- Bản địa hóa theo HTTP_ACCEPT_LANGUAGE bất cứ khi nào có thể? True = Vâng [Mặc định]; False = Không.
+##### “lang_override” `[bool]`
+- Bản địa hóa theo HTTP_ACCEPT_LANGUAGE bất cứ khi nào có thể? True = Có [Mặc định]; False = Không.
 
-##### "numbers" `[string]`
+##### “numbers” `[string]`
 - Bạn muốn số được hiển thị như thế nào? Hãy chọn ví dụ có vẻ chính xác nhất đối với bạn.
 
 ```
@@ -678,10 +678,10 @@ numbers
 └─Tibetan ("༡༢༣༤༥༦༧.༨༩")
 ```
 
-##### "emailaddr" `[string]`
+##### “emailaddr” `[string]`
 - Nếu bạn muốn, bạn có thể cung cấp một địa chỉ email ở đây để được trao cho người dùng khi họ đang bị chặn, cho họ để sử dụng như một điểm tiếp xúc cho hỗ trợ hay giúp đở trong trường hợp họ bị chặn do nhầm hay lỗi. CẢNH BÁO: Bất kỳ địa chỉ email mà bạn cung cấp ở đây sẽ gần như chắc chắn bị thu thập bởi các bot thư rác và các trình thu thập dữ liệu trong quá trình nó được sử dụng ở đây, và như vậy, nó khuyên rằng nếu bạn chọn để cung cấp một địa chỉ email ở đây, mà bạn đảm bảo rằng địa chỉ email bạn cung cấp ở đây là một địa chỉ dùng một lần hay một địa chỉ mà bạn không nhớ được thư rác (nói cách khác, có thể bạn không muốn sử dụng một cá nhân chính hay kinh doanh chính địa chỉ email).
 
-##### "emailaddr_display_style" `[string]`
+##### “emailaddr_display_style” `[string]`
 - Bạn muốn địa chỉ email được trình bày như thế nào với người dùng?
 
 ```
@@ -690,12 +690,12 @@ emailaddr_display_style
 └─noclick ("Văn bản không thể nhấp")
 ```
 
-##### "default_dns" `[string]`
-- Danh sách các máy chủ DNS để sử dụng cho tra cứu tên máy. CẢNH BÁO: Không thay đổi điều này, trừ khi bạn hiểu hậu quả.
+##### “default_dns” `[string]`
+- Danh sách các máy chủ DNS để sử dụng cho tra cứu tên máy. CẢNH BÁO: Không thay đổi mục này trừ khi bạn hiểu hậu quả.
 
 __Câu hỏi thường gặp.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.vi.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="vi-VN">Tôi có thể sử dụng gì cho "default_dns"?</a>*
 
-##### "default_algo" `[string]`
+##### “default_algo” `[string]`
 - Xác định thuật toán nào sẽ sử dụng cho tất cả các mật khẩu và phiên trong tương lai.
 
 ```
@@ -706,7 +706,7 @@ default_algo
 └─PASSWORD_ARGON2ID ("PASSWORD_ARGON2ID (PHP >= 7.3.0)")
 ```
 
-##### "statistics" `[string]`
+##### “statistics” `[string]`
 - Kiểm soát thông tin thống kê cần giám sát.
 
 ```
@@ -720,7 +720,7 @@ statistics───[IPv4]─[IPv6]─[Khác]
 
 Lưu ý: Giám sát thống kê cho các quy tắc phụ trợ có thể được kiểm soát từ trang quy tắc phụ trợ.
 
-##### "statistics_captchas" `[string]`
+##### “statistics_captchas” `[string]`
 - Kiểm soát thông tin thống kê cần giám sát cho CAPTCHA.
 
 ```
@@ -732,15 +732,15 @@ statistics_captchas───[Thất bại]─[Thành công]─[Đã phục vụ]
 
 Lưu ý: Giám sát thống kê cho các quy tắc phụ trợ có thể được kiểm soát từ trang quy tắc phụ trợ.
 
-##### "force_hostname_lookup" `[bool]`
+##### “force_hostname_lookup” `[bool]`
 - Thực hiện tìm kiếm tên máy chủ cho tất cả các yêu cầu? True = Vâng; False = Không [Mặc định]. Tìm kiếm tên máy chủ thường được thực hiện trên cơ sở cần thiết, nhưng có thể được thực hiện cho tất cả các yêu cầu. Điều này có thể hữu ích như một phương tiện cung cấp thông tin chi tiết hơn trong các tập tin đăng nhập, nhưng cũng có thể có tác động tiêu cực đến hiệu suất.
 
-##### "allow_gethostbyaddr_lookup" `[bool]`
+##### “allow_gethostbyaddr_lookup” `[bool]`
 - Cho phép tra cứu gethostbyaddr khi UDP không khả dụng? True = Vâng [Mặc định]; False = Không.
 
 Lưu ý: Tra cứu IPv6 có thể không hoạt động chính xác trên một số hệ thống 32 bit.
 
-##### "disabled_channels" `[string]`
+##### “disabled_channels” `[string]`
 - Điều này có thể được sử dụng để ngăn CIDRAM sử dụng các kênh cụ thể khi gửi yêu cầu (ví dụ, khi cập nhật, khi lấy siêu dữ liệu thành phần, vv).
 
 ```
@@ -751,25 +751,25 @@ disabled_channels
 └─GoogleDNS ("<span class="origin bgHRdBl">US</span> GoogleDNS")
 ```
 
-##### "request_proxy" `[string]`
-- Nếu bạn muốn yêu cầu được gửi thông qua proxy, hãy chỉ định proxy đó tại đây. Nếu không, hãy để trống mục này.
+##### “request_proxy” `[string]`
+- Nếu bạn muốn gửi yêu cầu qua proxy, hãy chỉ định proxy đó tại đây. Nếu không, hãy để trống mục này.
 
-##### "request_proxyauth" `[string]`
-- Nếu gửi yêu cầu thông qua proxy và nếu proxy đó yêu cầu tên người dùng và mật khẩu, hãy chỉ định tên người dùng và mật khẩu đó tại đây (ví dụ, `user:pass`). Nếu không, hãy để trống mục này.
+##### “request_proxyauth” `[string]`
+- Nếu gửi yêu cầu qua proxy và proxy đó yêu cầu tên người dùng và mật khẩu, hãy chỉ định tên người dùng và mật khẩu đó tại đây (ví dụ, `user:pass`). Nếu không, hãy để trống mục này.
 
-##### "default_timeout" `[int]`
-- Thời gian chờ mặc định để sử dụng cho các yêu cầu bên ngoài? Mặc định = 12 giây.
+##### “default_timeout” `[int]`
+- Thời gian chờ mặc định cho các yêu cầu bên ngoài? Mặc định = 12 giây.
 
-##### "sensitive" `[string]`
+##### “sensitive” `[string]`
 - Một danh sách các đường dẫn được coi là các trang nhạy cảm. Mỗi đường dẫn được liệt kê sẽ, khi cần, được kiểm tra dựa trên URI được xây dựng lại. Một đường dẫn bắt đầu bằng dấu gạch chéo lên phía trước sẽ được coi là một nghĩa đen, và được so khớp từ thành phần đường dẫn của yêu cầu trở đi. Mặt khác, một đường dẫn bắt đầu bằng một ký tự không phải chữ và số, và kết thúc bằng cùng ký tự đó (hoặc cùng ký tự đó cộng với "i") sẽ được coi là biểu thức chính quy. Bất kỳ loại đường dẫn nào khác sẽ được coi là theo nghĩa đen, và có thể khớp từ bất kỳ phần nào của URI. Việc một đường dẫn có được coi là một trang nhạy cảm hay không có thể ảnh hưởng đến cách một số mô-đun hoạt động, nhưng không có bất kỳ ảnh hưởng nào khác.
 
-##### "email_notification_address" `[string]`
+##### “email_notification_address” `[string]`
 - Nếu bạn đã chọn nhận thông báo từ CIDRAM qua email, ví dụ, khi các quy tắc phụ trợ cụ thể được kích hoạt, bạn có thể chỉ định địa chỉ người nhận cho những thông báo đó tại đây.
 
-##### "email_notification_name" `[string]`
+##### “email_notification_name” `[string]`
 - Nếu bạn đã chọn nhận thông báo từ CIDRAM qua email, ví dụ, khi các quy tắc phụ trợ cụ thể được kích hoạt, bạn có thể chỉ định tên người nhận cho những thông báo đó tại đây.
 
-##### "email_notification_when" `[string]`
+##### “email_notification_when” `[string]`
 - Khi nào gửi thông báo sau khi được tạo.
 
 ```
@@ -779,65 +779,65 @@ email_notification_when
 └─ManuallyOnly ("Chỉ khi được kích hoạt thủ công (ví dụ, thông qua cron).")
 ```
 
-#### "components" (Thể loại)
+#### “components” (Thể loại)
 Cấu hình để kích hoạt và vô hiệu hóa các thành phần được sử dụng bởi CIDRAM. Thường được điền bởi trang cập nhật, nhưng cũng có thể được quản lý từ đây để kiểm soát tốt hơn và cho các thành phần tùy chỉnh không được công nhận bởi trang cập nhật.
 
-##### "ipv4" `[string]`
+##### “ipv4” `[string]`
 - Tập tin chữ ký IPv4.
 
-##### "ipv6" `[string]`
+##### “ipv6” `[string]`
 - Tập tin chữ ký IPv6.
 
-##### "modules" `[string]`
+##### “modules” `[string]`
 - Mô-đun.
 
-##### "imports" `[string]`
+##### “imports” `[string]`
 - Nhập. Thường được sử dụng để cung cấp thông tin cấu hình của một thành phần cho CIDRAM.
 
-##### "events" `[string]`
+##### “events” `[string]`
 - Trình xử lý sự kiện. Thường được sử dụng để sửa đổi cách CIDRAM hoạt động trong nội bộ hoặc để cung cấp chức năng bổ sung.
 
-#### "logging" (Thể loại)
+#### “logging” (Thể loại)
 Cấu hình liên quan đến ghi nhật ký (không bao gồm phần áp dụng cho các danh mục khác).
 
-##### "standard_log" `[string]`
+##### “standard_log” `[string]`
 - Tập tin có thể đọc được bởi con người để ghi tất cả các nỗ lực truy cập bị chặn. Chỉ định một tên tập tin, hoặc để trống để vô hiệu hóa.
 
-Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên của tập tin nhật ký bằng cách sử dụng phần giữ chỗ định dạng thời gian. Phần giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên tập tin nhật ký bằng cách sử dụng dấu giữ chỗ định dạng thời gian. Các dấu giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "apache_style_log" `[string]`
+##### “apache_style_log” `[string]`
 - Tập tin theo kiểu Apache để ghi tất cả các nỗ lực truy cập bị chặn. Chỉ định một tên tập tin, hoặc để trống để vô hiệu hóa.
 
-Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên của tập tin nhật ký bằng cách sử dụng phần giữ chỗ định dạng thời gian. Phần giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên tập tin nhật ký bằng cách sử dụng dấu giữ chỗ định dạng thời gian. Các dấu giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "serialised_log" `[string]`
+##### “serialised_log” `[string]`
 - Tập tin tuần tự cho ghi tất cả các nỗ lực truy cập bị chặn. Chỉ định một tên tập tin, hoặc để trống để vô hiệu hóa.
 
-Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên của tập tin nhật ký bằng cách sử dụng phần giữ chỗ định dạng thời gian. Phần giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên tập tin nhật ký bằng cách sử dụng dấu giữ chỗ định dạng thời gian. Các dấu giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "error_log" `[string]`
-- Một tập tin để ghi lại bất kỳ lỗi không nghiêm trọng được phát hiện. Chỉ định một tên tập tin, hoặc để trống để vô hiệu hóa.
+##### “error_log” `[string]`
+- Tập tin để ghi bất kỳ lỗi không nghiêm trọng nào được phát hiện. Chỉ định tên tập tin, hoặc để trống để vô hiệu hóa.
 
-Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên của tập tin nhật ký bằng cách sử dụng phần giữ chỗ định dạng thời gian. Phần giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên tập tin nhật ký bằng cách sử dụng dấu giữ chỗ định dạng thời gian. Các dấu giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "outbound_request_log" `[string]`
-- Một tập tin để ghi nhật ký kết quả của bất kỳ yêu cầu gửi đi nào. Chỉ định một tên tập tin, hoặc để trống để vô hiệu hóa.
+##### “outbound_request_log” `[string]`
+- Tập tin để ghi nhật ký kết quả của bất kỳ yêu cầu gửi đi nào. Chỉ định tên tập tin, hoặc để trống để vô hiệu hóa.
 
-Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên của tập tin nhật ký bằng cách sử dụng phần giữ chỗ định dạng thời gian. Phần giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên tập tin nhật ký bằng cách sử dụng dấu giữ chỗ định dạng thời gian. Các dấu giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "report_log" `[string]`
+##### “report_log” `[string]`
 - Một tập tin để ghi lại bất kỳ báo cáo nào được gửi đến các API bên ngoài. Chỉ định một tên tập tin, hoặc để trống để vô hiệu hóa.
 
-Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên của tập tin nhật ký bằng cách sử dụng phần giữ chỗ định dạng thời gian. Phần giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên tập tin nhật ký bằng cách sử dụng dấu giữ chỗ định dạng thời gian. Các dấu giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "truncate" `[string]`
-- Dọn dẹp các bản ghi khi chúng đạt đến một kích thước nhất định? Giá trị là kích thước tối đa bằng B/KB/MB/GB/TB mà một tập tin bản ghi có thể tăng lên trước khi bị dọn dẹp. Giá trị mặc định 0KB sẽ vô hiệu hoá dọn dẹp (các bản ghi có thể tăng lên vô hạn). Lưu ý: Áp dụng cho tập tin riêng biệt! Kích thước tập tin bản ghi không được tính gộp.
+##### “truncate” `[string]`
+- Dọn dẹp nhật ký khi chúng đạt đến kích thước nhất định? Giá trị là kích thước tối đa bằng B/KB/MB/GB/TB mà một tập tin nhật ký có thể tăng lên trước khi bị dọn dẹp. Giá trị mặc định 0KB sẽ vô hiệu hóa dọn dẹp (nhật ký có thể tăng lên vô hạn). Lưu ý: Áp dụng cho từng tập tin riêng biệt! Kích thước tập tin nhật ký không được tính gộp.
 
-##### "log_rotation_limit" `[int]`
-- Xoay vòng nhật ký giới hạn số lượng tập tin nhật ký cần tồn tại cùng một lúc. Khi các tập tin nhật ký mới được tạo, nếu tổng số lượng tập tin nhật ký vượt quá giới hạn được chỉ định, hành động được chỉ định sẽ được thực hiện. Bạn có thể chỉ định giới hạn mong muốn tại đây. Giá trị 0 sẽ vô hiệu hóa xoay vòng nhật ký.
+##### “log_rotation_limit” `[int]`
+- Xoay vòng nhật ký giới hạn số lượng tập tin nhật ký tồn tại cùng một lúc. Khi tạo tập tin nhật ký mới, nếu tổng số tập tin nhật ký vượt quá giới hạn được chỉ định, hành động được chỉ định sẽ được thực hiện. Bạn có thể chỉ định giới hạn mong muốn tại đây. Giá trị 0 sẽ vô hiệu hóa xoay vòng nhật ký.
 
-##### "log_rotation_action" `[string]`
-- Xoay vòng nhật ký giới hạn số lượng tập tin nhật ký cần tồn tại cùng một lúc. Khi các tập tin nhật ký mới được tạo, nếu tổng số lượng tập tin nhật ký vượt quá giới hạn được chỉ định, hành động được chỉ định sẽ được thực hiện. Bạn có thể chỉ định hành động mong muốn tại đây.
+##### “log_rotation_action” `[string]`
+- Xoay vòng nhật ký giới hạn số lượng tập tin nhật ký tồn tại cùng một lúc. Khi tạo tập tin nhật ký mới, nếu tổng số tập tin nhật ký vượt quá giới hạn được chỉ định, hành động được chỉ định sẽ được thực hiện. Bạn có thể chỉ định hành động mong muốn tại đây.
 
 ```
 log_rotation_action
@@ -845,34 +845,34 @@ log_rotation_action
 └─Archive ("Trước tiên lưu trữ, và sau đó xóa các tập tin nhật ký cũ nhất, cho đến khi giới hạn không còn vượt quá.")
 ```
 
-##### "log_banned_ips" `[bool]`
+##### “log_banned_ips” `[bool]`
 - Bao gồm các yêu cầu bị chặn từ các IP bị cấm trong các tập tin đăng nhập? True = Vâng [Mặc định]; False = Không.
 
-##### "log_sanitisation" `[bool]`
+##### “log_sanitisation” `[bool]`
 - Khi sử dụng trang bản ghi để xem dữ liệu bản ghi, CIDRAM vệ sinh dữ liệu bản ghi trước khi hiển thị nó, để bảo vệ người dùng khỏi các cuộc tấn công XSS và các mối đe dọa tiềm năng khác. Tuy nhiên, theo mặc định, dữ liệu không được vệ sinh trong quá trình ghi bản ghi. Điều này là để đảm bảo dữ liệu bản ghi được bảo quản chính xác, để hỗ trợ bất kỳ phân tích heuristic hoặc pháp y có thể cần thiết trong tương lai. Tuy nhiên, nếu người dùng cố gắng đọc dữ liệu bản ghi bằng các công cụ bên ngoài, và nếu những công cụ bên ngoài đó không thực hiện quy trình vệ sinh riêng của họ, người dùng có thể tiếp xúc với các cuộc tấn công XSS. Nếu cần, bạn có thể thay đổi hành vi mặc định bằng cách sử dụng chỉ thị cấu hình này. True = Vệ sinh dữ liệu khi ghi nó (dữ liệu được bảo quản ít chính xác hơn, nhưng rủi ro XSS thấp hơn). False = Không vệ sinh dữ liệu khi ghi nó (dữ liệu được bảo quản chính xác hơn, nhưng rủi ro XSS cao hơn) [Mặc định].
 
-#### "frontend" (Thể loại)
+#### “frontend” (Thể loại)
 Cấu hình cho front-end.
 
-##### "frontend_log" `[string]`
+##### “frontend_log” `[string]`
 - Tập tin cho ghi cố gắng đăng nhập front-end. Chỉ định một tên tập tin, hoặc để trống để vô hiệu hóa.
 
-Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên của tập tin nhật ký bằng cách sử dụng phần giữ chỗ định dạng thời gian. Phần giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên tập tin nhật ký bằng cách sử dụng dấu giữ chỗ định dạng thời gian. Các dấu giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "signatures_update_event_log" `[string]`
+##### “signatures_update_event_log” `[string]`
 - Một tập tin để ghi nhật ký khi chữ ký được cập nhật qua front-end. Chỉ định một tên tập tin, hoặc để trống để vô hiệu hóa.
 
-Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên của tập tin nhật ký bằng cách sử dụng phần giữ chỗ định dạng thời gian. Phần giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên tập tin nhật ký bằng cách sử dụng dấu giữ chỗ định dạng thời gian. Các dấu giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "max_login_attempts" `[int]`
+##### “max_login_attempts” `[int]`
 - Số lượng tối đa cố gắng đăng nhập front-end. Mặc định = 5.
 
-##### "theme" `[string]`
+##### “theme” `[string]`
 - Chủ đề sẽ được sử dụng cho front-end.
 
 ```
 theme
-├─default ("Default")
+├─default ("Mặc định")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -883,7 +883,7 @@ theme
 └─…Khác
 ```
 
-##### "theme_mode" `[string]`
+##### “theme_mode” `[string]`
 - Chế độ cho chủ đề sẽ được sử dụng cho front-end.
 
 ```
@@ -892,25 +892,25 @@ theme_mode
 └─inverted ("Nghịch đảo")
 ```
 
-##### "magnification" `[float]`
+##### “magnification” `[float]`
 - Phóng to phông chữ. Mặc định = 1.
 
-##### "custom_header" `[string]`
+##### “custom_header” `[string]`
 - Được chèn dưới dạng HTML ở đầu tất cả các trang front-end. Điều này có thể hữu ích trong trường hợp bạn muốn bao gồm biểu trưng trang web, tiêu đề được cá nhân hóa, tập lệnh, hoặc tương tự ở tất cả các trang như vậy.
 
-##### "custom_footer" `[string]`
+##### “custom_footer” `[string]`
 - Được chèn dưới dạng HTML ở cuối tất cả các trang front-end. Điều này có thể hữu ích trong trường hợp bạn muốn bao gồm thông báo pháp lý, liên kết liên hệ, thông tin doanh nghiệp, hoặc tương tự ở tất cả các trang như vậy.
 
-##### "remotes" `[string]`
+##### “remotes” `[string]`
 - Danh sách các địa chỉ được trình cập nhật sử dụng để tìm nạp siêu dữ liệu thành phần. Điều này có thể cần được điều chỉnh khi nâng cấp lên phiên bản chính mới, hoặc khi tìm một nguồn mới để cập nhật, nhưng trong các trường hợp bình thường thì nên để nguyên.
 
-##### "enable_two_factor" `[bool]`
+##### “enable_two_factor” `[bool]`
 - Chỉ thị này xác định có nên sử dụng 2FA cho tài khoản front-end hay không.
 
-#### "signatures" (Thể loại)
+#### “signatures” (Thể loại)
 Cấu hình cho chữ ký, tập tin chữ ký, mô-đun, vv.
 
-##### "shorthand" `[string]`
+##### “shorthand” `[string]`
 - Kiểm soát những việc cần làm với một yêu cầu khi có sự trùng khớp tích cực với một chữ ký sử dụng các từ viết tắt đã cho.
 
 ```
@@ -946,16 +946,16 @@ __Ưu tiên.__ Một tùy chọn được chọn luôn được ưu tiên hơn m
 
 __Điểm cuối của con người và dịch vụ điện toán đám mây.__ Dịch vụ điện toán đám mây có thể đề cập đến các nhà cung cấp dịch vụ lưu trữ web, trang trại máy chủ, trung tâm dữ liệu, hoặc một số thứ khác. Điểm cuối của con người đề cập đến phương tiện mà con người truy cập internet, chẳng hạn như thông qua một nhà cung cấp dịch vụ internet. Một mạng thường chỉ cung cấp cái này hoặc cái kia, nhưng đôi khi có thể cung cấp cả hai. Chúng tôi mong muốn không bao giờ xác định các điểm cuối tiềm năng của con người là các dịch vụ điện toán đám mây. Do đó, một dịch vụ điện toán đám mây có thể được xác định là một thứ khác nếu phạm vi của nó được chia sẻ bởi các điểm cuối của con người đã biết. Tương tự như vậy, chúng tôi luôn hướng tới xác định các dịch vụ điện toán đám mây, có phạm vi không được chia sẻ bởi bất kỳ điểm cuối của con người nào đã biết, là dịch vụ điện toán đám mây. Do đó, một yêu cầu được xác định rõ ràng là một dịch vụ điện toán đám mây rất có lẽ không chia sẻ phạm vi của nó với bất kỳ điểm cuối của con người nào đã biết. Tương tự như vậy, một yêu cầu được xác định rõ ràng là một cuộc tấn công hoặc thư rác có lẽ chia sẻ phạm vi đó. Tuy nhiên, internet luôn ở trạng thái thay đổi, mục đích của các mạng thay đổi theo thời gian, và các phạm vi luôn được mua hay bán, vì vậy hãy luôn nhận thức và cảnh giác về nguy cơ sai tích cực.
 
-##### "default_tracktime" `[string]`
+##### “default_tracktime” `[string]`
 - Khoảng thời gian mà địa chỉ IP sẽ được giám sát. Mặc định = 7d0°0′0″ (1 tuần).
 
-##### "infraction_limit" `[int]`
+##### “infraction_limit” `[int]`
 - Số lượng tối đa các vi phạm một IP được phép chịu trước khi nó bị cấm bởi các giám sát IP. Mặc định = 10.
 
-##### "tracking_override" `[bool]`
+##### “tracking_override” `[bool]`
 - Cho phép các mô-đun ghi đè các tùy chọn giám sát? True = Vâng [Mặc định]; False = Không.
 
-##### "conflict_response" `[int]`
+##### “conflict_response” `[int]`
 - Khi có quá nhiều lần thử truy cập cùng một tài nguyên cùng lúc (v.d., yêu cầu đồng thời tới nhiều quy trình PHP trên cùng một máy cho cùng một tài nguyên), một số lần thử đó có thể không thành công. Trong trường hợp hiếm hoi và không chắc xảy ra khi điều này ảnh hưởng đến các tập tin chữ ký hay mô-đun, CIDRAM có thể không đưa ra được quyết định hiệu quả về yêu cầu. Nếu điều này xảy ra, yêu cầu có nên bị chặn không, và CIDRAM nên gửi tin nhắn trạng thái HTTP nào?
 
 ```
@@ -975,10 +975,10 @@ conflict_response
   làm ngập. Không được khuyến khích trong các ngữ cảnh khác.
 ```
 
-#### "verification" (Thể loại)
+#### “verification” (Thể loại)
 Cấu hình để xác minh yêu cầu bắt nguồn từ đâu.
 
-##### "search_engines" `[string]`
+##### “search_engines” `[string]`
 - Điều khiển cho xác minh các yêu cầu từ các máy tìm kiếm.
 
 ```
@@ -1005,7 +1005,7 @@ __"Đường tránh một cú đánh" là gì?__ Trong một số trường hợ
 
 * Tùy chọn này có một đường tránh tương ứng dưới `bypasses➡used`. Bạn nên đảm bảo rằng hộp kiểm cho đường tránh tương ứng được đánh dấu giống như hộp kiểm để cố gắng xác minh tùy chọn này.
 
-##### "social_media" `[string]`
+##### “social_media” `[string]`
 - Điều khiển cho xác minh các yêu cầu từ các nền tảng truyền thông xã hội.
 
 ```
@@ -1027,7 +1027,7 @@ __"Đường tránh một cú đánh" là gì?__ Trong một số trường hợ
 
 *!! Khả năng cao gây ra sai tích cực do iMessage.
 
-##### "other" `[string]`
+##### “other” `[string]`
 - Điều khiển cho xác minh các loại yêu cầu khác nếu có thể.
 
 ```
@@ -1048,7 +1048,7 @@ __"Đường tránh một cú đánh" là gì?__ Trong một số trường hợ
 
 !! Hầu hết người dùng có thể sẽ muốn điều này bị chặn, bất kể đó là thật hay giả mạo. Điều đó có thể đạt được bằng cách không chọn "cố gắng xác minh" và chọn "chặn các yêu cầu chưa được xác minh". Tuy nhiên, vì một số người dùng có thể muốn xác minh các yêu cầu đó (để chặn các yêu cầu tiêu cực trong khi cho phép các yêu cầu tích cực), thay vì chặn các yêu cầu đó thông qua các mô-đun, các tùy chọn để xử lý các yêu cầu đó được cung cấp tại đây.
 
-##### "adjust" `[string]`
+##### “adjust” `[string]`
 - Điều khiển cho các điều chỉnh các tính năng khác trong bối cảnh xác minh.
 
 ```
@@ -1057,10 +1057,10 @@ adjust───[Đàn áp hCaptcha]─[Đàn áp Friendly Captcha]─[Đàn áp 
 └─NonVerified ("Chưa được xác minh bị chặn")
 ```
 
-#### "captcha" (Thể loại)
+#### “captcha” (Thể loại)
 Cấu hình cho CAPTCHA (cung cấp một cách để con người lấy lại quyền truy cập khi bị chặn).
 
-##### "usemode" `[int]`
+##### “usemode” `[int]`
 - Khi nào nên cung cấp CAPTCHA? Bạn có thể chỉ định hành vi ưu tiên cho từng nhà cung cấp được hỗ trợ tại đây.
 
 ```
@@ -1084,7 +1084,7 @@ Việc một yêu cầu có được coi là "nhạy cảm" hay không được 
 
 "Giới hạn chữ ký" được xác định bởi <a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit">`captcha➡signature_limit`</a>.
 
-##### "nonblocked_status_code" `[int]`
+##### “nonblocked_status_code” `[int]`
 - Mã trạng thái nào nên được sử dụng khi hiển thị CAPTCHA cho các yêu cầu không bị chặn?
 
 ```
@@ -1108,7 +1108,7 @@ nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Tur
   được khuyến khích trong các ngữ cảnh khác.
 ```
 
-##### "api" `[string]`
+##### “api” `[string]`
 - API nào để sử dụng?
 
 ```
@@ -1119,7 +1119,7 @@ api───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 └─v2 ("v2")
 ```
 
-##### "messages" `[string]`
+##### “messages” `[string]`
 - Tin nhắn sẽ được hiển thị cùng với CAPTCHA.
 
 ```
@@ -1131,7 +1131,7 @@ messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
   dụng, về cách hoàn thành CAPTCHA.
 ```
 
-##### "lockto" `[string]`
+##### “lockto” `[string]`
 - Khóa CAPTCHA.
 
 ```
@@ -1151,7 +1151,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
   sẽ không còn hiệu lực nếu địa chỉ IP của họ thay đổi.
 ```
 
-##### "hcaptcha_sitekey" `[string]`
+##### “hcaptcha_sitekey” `[string]`
 - Nếu bạn muốn sử dụng hCaptcha với CIDRAM, bạn sẽ cần nhập giá trị vào đây. Nếu không, bạn có thể bỏ qua điều này.
 
 Giá trị này có thể được tìm thấy trong bảng điều khiển cho dịch vụ CAPTCHA của bạn.
@@ -1159,7 +1159,7 @@ Giá trị này có thể được tìm thấy trong bảng điều khiển cho 
 Xem thêm:
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
-##### "hcaptcha_secret" `[string]`
+##### “hcaptcha_secret” `[string]`
 - Nếu bạn muốn sử dụng hCaptcha với CIDRAM, bạn sẽ cần nhập giá trị vào đây. Nếu không, bạn có thể bỏ qua điều này.
 
 Giá trị này có thể được tìm thấy trong bảng điều khiển cho dịch vụ CAPTCHA của bạn.
@@ -1167,7 +1167,7 @@ Giá trị này có thể được tìm thấy trong bảng điều khiển cho 
 Xem thêm:
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
-##### "friendly_sitekey" `[string]`
+##### “friendly_sitekey” `[string]`
 - Nếu bạn muốn sử dụng Friendly Captcha với CIDRAM, bạn sẽ cần nhập giá trị vào đây. Nếu không, bạn có thể bỏ qua điều này.
 
 Giá trị này có thể được tìm thấy trong bảng điều khiển cho dịch vụ CAPTCHA của bạn.
@@ -1175,7 +1175,7 @@ Giá trị này có thể được tìm thấy trong bảng điều khiển cho 
 Xem thêm:
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
-##### "friendly_apikey" `[string]`
+##### “friendly_apikey” `[string]`
 - Nếu bạn muốn sử dụng Friendly Captcha với CIDRAM, bạn sẽ cần nhập giá trị vào đây. Nếu không, bạn có thể bỏ qua điều này.
 
 Giá trị này có thể được tìm thấy trong bảng điều khiển cho dịch vụ CAPTCHA của bạn.
@@ -1183,7 +1183,7 @@ Giá trị này có thể được tìm thấy trong bảng điều khiển cho 
 Xem thêm:
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
-##### "turnstile_sitekey" `[string]`
+##### “turnstile_sitekey” `[string]`
 - Nếu bạn muốn sử dụng Cloudflare Turnstile với CIDRAM, bạn sẽ cần nhập giá trị vào đây. Nếu không, bạn có thể bỏ qua điều này.
 
 Giá trị này có thể được tìm thấy trong bảng điều khiển cho dịch vụ CAPTCHA của bạn.
@@ -1191,7 +1191,7 @@ Giá trị này có thể được tìm thấy trong bảng điều khiển cho 
 Xem thêm:
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
-##### "turnstile_secret" `[string]`
+##### “turnstile_secret” `[string]`
 - Nếu bạn muốn sử dụng Cloudflare Turnstile với CIDRAM, bạn sẽ cần nhập giá trị vào đây. Nếu không, bạn có thể bỏ qua điều này.
 
 Giá trị này có thể được tìm thấy trong bảng điều khiển cho dịch vụ CAPTCHA của bạn.
@@ -1199,38 +1199,38 @@ Giá trị này có thể được tìm thấy trong bảng điều khiển cho 
 Xem thêm:
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
-##### "expiry" `[float]`
+##### “expiry” `[float]`
 - Số giờ để nhớ CAPTCHA. Mặc định = 720 (1 tháng).
 
-##### "signature_limit" `[int]`
+##### “signature_limit” `[int]`
 - Số lượng chữ ký tối đa được phép trước khi đề nghị CAPTCHA bị rút lại. Mặc định = 1.
 
-##### "log" `[string]`
+##### “log” `[string]`
 - Ghi lại tất cả các nỗ lực CAPTCHA? Nếu có, chỉ rõ tên để sử dụng cho tập tin nhật ký. Nếu không, để trống biến này.
 
-Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên của tập tin nhật ký bằng cách sử dụng phần giữ chỗ định dạng thời gian. Phần giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
+Lời khuyên hữu ích: Bạn có thể đính kèm thông tin ngày/giờ vào tên tập tin nhật ký bằng cách sử dụng dấu giữ chỗ định dạng thời gian. Các dấu giữ chỗ định dạng thời gian có sẵn được hiển thị tại <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-#### "legal" (Thể loại)
+#### “legal” (Thể loại)
 Cấu hình cho các yêu cầu pháp lý.
 
-##### "pseudonymise_ip_addresses" `[bool]`
-- Pseudonymise địa chỉ IP khi viết các tập tin nhật ký? True = Vâng [Mặc định]; False = Không.
+##### “pseudonymise_ip_addresses” `[bool]`
+- Giả danh hóa địa chỉ IP khi ghi vào tập tin nhật ký? True = Có [Mặc định]; False = Không.
 
 Xem thêm:
 - [9.3.5 IP ADDRESS PSEUDONYMISATION](https://github.com/CIDRAM/Docs/blob/master/readme.en.md#935-ip-address-pseudonymisation)
 
-##### "privacy_policy" `[string]`
+##### “privacy_policy” `[string]`
 - Địa chỉ của chính sách bảo mật liên quan được hiển thị ở chân trang của bất kỳ trang nào được tạo. Chỉ định URL, hoặc để trống để vô hiệu hóa.
 
-#### "template_data" (Thể loại)
+#### “template_data” (Thể loại)
 Cấu hình cho mẫu và chủ đề.
 
-##### "theme" `[string]`
+##### “theme” `[string]`
 - Chủ đề sẽ được sử dụng cho các sự kiện chặn và yêu cầu CAPTCHA.
 
 ```
 theme
-├─default ("Default")
+├─default ("Mặc định")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1241,7 +1241,7 @@ theme
 └─…Khác
 ```
 
-##### "theme_mode" `[string]`
+##### “theme_mode” `[string]`
 - Chế độ cho chủ đề sẽ được sử dụng cho các sự kiện chặn và yêu cầu CAPTCHA.
 
 ```
@@ -1250,13 +1250,13 @@ theme_mode
 └─inverted ("Nghịch đảo")
 ```
 
-##### "magnification" `[float]`
+##### “magnification” `[float]`
 - Phóng to phông chữ. Mặc định = 1.
 
-##### "css_url" `[string]`
+##### “css_url” `[string]`
 - URL của tập tin CSS cho các chủ đề tùy chỉnh.
 
-##### "block_event_title" `[string]`
+##### “block_event_title” `[string]`
 - Tiêu đề trang để hiển thị cho các sự kiện chặn.
 
 ```
@@ -1266,7 +1266,7 @@ block_event_title
 └─…Khác
 ```
 
-##### "captcha_title" `[string]`
+##### “captcha_title” `[string]`
 - Tiêu đề trang để hiển thị cho các yêu cầu CAPTCHA.
 
 ```
@@ -1275,33 +1275,33 @@ captcha_title
 └─…Khác
 ```
 
-##### "custom_header" `[string]`
+##### “custom_header” `[string]`
 - Được chèn dưới dạng HTML ở đầu tất cả các trang "truy cập đã bị từ chối". Điều này có thể hữu ích trong trường hợp bạn muốn bao gồm biểu trưng trang web, tiêu đề được cá nhân hóa, tập lệnh, hoặc tương tự ở tất cả các trang như vậy.
 
-##### "custom_footer" `[string]`
+##### “custom_footer” `[string]`
 - Được chèn dưới dạng HTML ở cuối tất cả các trang "truy cập đã bị từ chối". Điều này có thể hữu ích trong trường hợp bạn muốn bao gồm thông báo pháp lý, liên kết liên hệ, thông tin doanh nghiệp, hoặc tương tự ở tất cả các trang như vậy.
 
-#### "rate_limiting" (Thể loại)
+#### “rate_limiting” (Thể loại)
 Cấu hình cho giới hạn tốc độ (không khuyến khích sử dụng chung).
 
 Hãy nhớ rằng giống như mọi tính năng khác của CIDRAM, tính năng giới hạn tốc độ của CIDRAM chỉ có thể được áp dụng cho những trang và tài nguyên mà CIDRAM được kết nối. Điều đó thường có nghĩa là các tài nguyên không phải PHP sẽ không được bảo vệ, ngoại trừ trường hợp được cung cấp rõ ràng bởi các tài nguyên PHP được kết nối. Nếu bạn có thể sử dụng mô-đun máy chủ, cPanel, hoặc một số công cụ mạng khác để áp dụng giới hạn tốc độ, thì tốt hơn nên sử dụng chúng thay vì tính năng giới hạn tốc độ của CIDRAM. Ngoài ra, hãy nhớ rằng người dùng đặc biệt quyết tâm có thể dễ dàng vượt qua giới hạn tốc độ bằng cách thay đổi địa chỉ IP của họ hoặc chuyển sang nhà cung cấp proxy hoặc VPN mà CIDRAM chưa biết, và hãy nhớ rằng việc giới hạn tốc độ có thể gây rất nhiều khó chịu cho người dùng thực sự. Đôi khi điều này là cần thiết, nhưng hiếm khi là mong muốn.
 
-##### "max_bandwidth" `[string]`
+##### “max_bandwidth” `[string]`
 - Số lượng băng thông tối đa được phép trong khoảng thời gian cho phép trước khi cho phép giới hạn tốc độ cho các yêu cầu trong tương lai. Giá trị 0 sẽ vô hiệu hóa loại giới hạn tốc độ này. Mặc định = 0KB.
 
-##### "max_requests" `[int]`
+##### “max_requests” `[int]`
 - Số lượng yêu cầu tối đa được phép trong khoảng thời gian cho phép trước khi cho phép giới hạn tốc độ cho các yêu cầu trong tương lai. Giá trị 0 sẽ vô hiệu hóa loại giới hạn tốc độ này. Mặc định = 0.
 
-##### "precision_ipv4" `[int]`
+##### “precision_ipv4” `[int]`
 - Độ chính xác để sử dụng khi giám sát việc sử dụng IPv4. Giá trị phản ánh kích thước khối CIDR. Đặt thành 32 để có độ chính xác cao nhất. Mặc định = 32.
 
-##### "precision_ipv6" `[int]`
+##### “precision_ipv6” `[int]`
 - Độ chính xác để sử dụng khi giám sát việc sử dụng IPv6. Giá trị phản ánh kích thước khối CIDR. Đặt thành 128 để có độ chính xác cao nhất. Mặc định = 128.
 
-##### "allowance_period" `[string]`
+##### “allowance_period” `[string]`
 - Thời lượng để giám sát việc sử dụng. Mặc định = 0°0′0″.
 
-##### "exceptions" `[string]`
+##### “exceptions” `[string]`
 - Ngoại lệ (tức là, các yêu cầu không nên giới hạn). Chỉ có hiệu lực khi giới hạn tốc độ được kích hoạt.
 
 ```
@@ -1311,60 +1311,60 @@ exceptions
 └─FE ("Yêu cầu đối với front-end CIDRAM")
 ```
 
-##### "segregate" `[bool]`
+##### “segregate” `[bool]`
 - Hạn ngạch cho miền và máy chủ lưu trữ nên được tách biệt hoặc chia sẻ? True = Hạn ngạch sẽ được tách biệt. False = Hạn ngạch sẽ được chia sẻ [Mặc định].
 
-#### "supplementary_cache_options" (Thể loại)
+#### “supplementary_cache_options” (Thể loại)
 Tùy chọn bộ nhớ cache bổ sung. Lưu ý: Việc thay đổi các giá trị này có thể khiến bạn bị đăng xuất.
 
-##### "prefix" `[string]`
-- Giá trị được chỉ định ở đây sẽ được thêm vào trước tất cả các khóa mục nhập bộ nhớ cache. Mặc định = "CIDRAM_". Khi nhiều bản cài đặt tồn tại trên cùng một máy chủ, điều này có thể hữu ích để giữ các bộ nhớ cache của chúng tách biệt với nhau.
+##### “prefix” `[string]`
+- Giá trị được chỉ định ở đây sẽ được thêm vào trước tất cả các khóa mục nhập bộ nhớ cache. Mặc định = "CIDRAM_". Khi có nhiều bản cài đặt trên cùng một máy chủ, điều này có thể hữu ích để giữ bộ nhớ cache của chúng tách biệt.
 
-##### "enable_apcu" `[bool]`
-- Điều này xác định có nên thử sử dụng APCu để lưu trữ không. Mặc định = True.
+##### “enable_apcu” `[bool]`
+- Xác định có nên thử sử dụng APCu để lưu trữ hay không. Mặc định = True.
 
-##### "enable_memcached" `[bool]`
-- Điều này xác định có nên thử sử dụng Memcached để lưu trữ không. Mặc định = False.
+##### “enable_memcached” `[bool]`
+- Xác định có nên thử sử dụng Memcached để lưu trữ hay không. Mặc định = False.
 
-##### "enable_redis" `[bool]`
-- Điều này xác định có nên thử sử dụng Redis để lưu trữ không. Mặc định = False.
+##### “enable_redis” `[bool]`
+- Xác định có nên thử sử dụng Redis để lưu trữ hay không. Mặc định = False.
 
-##### "enable_pdo" `[bool]`
-- Điều này xác định có nên thử sử dụng PDO để lưu trữ không. Mặc định = False.
+##### “enable_pdo” `[bool]`
+- Xác định có nên thử sử dụng PDO để lưu trữ hay không. Mặc định = False.
 
-##### "memcached_host" `[string]`
+##### “memcached_host” `[string]`
 - Giá trị máy chủ Memcached. Mặc định = localhost.
 
-##### "memcached_port" `[int]`
+##### “memcached_port” `[int]`
 - Giá trị cổng Memcached. Mặc định = "11211".
 
-##### "redis_host" `[string]`
+##### “redis_host” `[string]`
 - Giá trị máy chủ Redis. Mặc định = localhost.
 
-##### "redis_port" `[int]`
+##### “redis_port” `[int]`
 - Giá trị cổng Redis. Mặc định = "6379".
 
-##### "redis_timeout" `[float]`
+##### “redis_timeout” `[float]`
 - Giá trị thời gian chờ Redis. Mặc định = "2.5".
 
-##### "redis_database_number" `[int]`
+##### “redis_database_number” `[int]`
 - Số cơ sở dữ liệu Redis. Mặc định = 0. Lưu ý: Không thể sử dụng các giá trị khác 0 với Redis Cluster.
 
-##### "pdo_dsn" `[string]`
+##### “pdo_dsn” `[string]`
 - Giá trị DSN PDO. Mặc định = "mysql:dbname=cidram;host=localhost;port=3306".
 
 __Câu hỏi thường gặp.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.vi.md#user-content-HOW_TO_USE_PDO" hreflang="vi-VN">"PDO DSN" là gì? Làm cách nào tôi có thể sử dụng PDO với CIDRAM?</a>*
 
-##### "pdo_username" `[string]`
+##### “pdo_username” `[string]`
 - Tên người dùng PDO.
 
-##### "pdo_password" `[string]`
+##### “pdo_password” `[string]`
 - Mật khẩu PDO.
 
-#### "bypasses" (Thể loại)
+#### “bypasses” (Thể loại)
 Cấu hình cho các đường tránh chữ ký mặc định.
 
-##### "used" `[string]`
+##### “used” `[string]`
 - Những đường tránh nào nên được sử dụng?
 
 ```
@@ -2211,17 +2211,17 @@ Tình huống tương tự khi một tập tin bị hủy kích hoạt. Ngược
 
 #### <a name="HOW_TO_USE_PDO"></a>"PDO DSN" là gì? Làm cách nào tôi có thể sử dụng PDO với CIDRAM?
 
-"PDO" là từ viết tắt của "[PHP Data Objects](https://www.php.net/manual/en/intro.pdo.php)" (đối tượng dữ liệu PHP). Nó cung cấp một giao diện cho PHP để có thể kết nối với một số hệ thống cơ sở dữ liệu thường được sử dụng bởi các ứng dụng PHP khác nhau.
+"PDO" là từ viết tắt của "[PHP Data Objects](https://www.php.net/manual/en/intro.pdo.php)" (đối tượng dữ liệu PHP). Nó cung cấp một giao diện cho PHP để kết nối với một số hệ thống cơ sở dữ liệu thường được sử dụng bởi các ứng dụng PHP khác nhau.
 
-"DSN" là từ viết tắt của "[data source name](https://en.wikipedia.org/wiki/Data_source_name)" (tên nguồn dữ liệu). "PDO DSN" mô tả với PDO cách nó sẽ kết nối với cơ sở dữ liệu.
+"DSN" là từ viết tắt của "[data source name](https://en.wikipedia.org/wiki/Data_source_name)" (tên nguồn dữ liệu). "PDO DSN" cho PDO biết cách kết nối với cơ sở dữ liệu.
 
-CIDRAM cung cấp tùy chọn để sử dụng PDO cho mục đích bộ nhớ cache. Để điều này hoạt động chính xác, bạn sẽ cần định cấu hình CIDRAM phù hợp, do đó cho phép PDO, tạo cơ sở dữ liệu mới cho CIDRAM để sử dụng (nếu bạn chưa có cơ sở dữ liệu cho CIDRAM để sử dụng), và tạo một bảng mới trong cơ sở dữ liệu của bạn theo cấu trúc được mô tả dưới đây.
+CIDRAM cung cấp tùy chọn sử dụng PDO cho bộ nhớ cache. Để tính năng này hoạt động đúng, bạn cần cấu hình CIDRAM cho phù hợp, do đó cho phép PDO, tạo một cơ sở dữ liệu mới cho CIDRAM sử dụng (nếu bạn chưa có cơ sở dữ liệu cho CIDRAM sử dụng), và tạo một bảng mới trong cơ sở dữ liệu của bạn theo cấu trúc được mô tả dưới đây.
 
-Khi kết nối cơ sở dữ liệu thành công, nhưng bảng cần thiết không tồn tại, nó sẽ cố gắng tạo nó tự động. Tuy nhiên, hành vi này đã không được thử nghiệm rộng rãi và thành công không thể được đảm bảo.
+Khi kết nối cơ sở dữ liệu thành công nhưng bảng cần thiết không tồn tại, nó sẽ cố gắng tự động tạo bảng đó. Tuy nhiên, hành vi này chưa được thử nghiệm rộng rãi và không thể đảm bảo thành công.
 
-Tất nhiên, điều này chỉ áp dụng nếu bạn thực sự muốn CIDRAM sử dụng PDO. Nếu bạn hài lòng để CIDRAM sử dụng bộ nhớ đệm tập tin phẳng (theo cấu hình mặc định của nó) hoặc bất kỳ tùy chọn bộ nhớ cache nào khác được cung cấp, bạn sẽ không cần phải lo lắng về việc thiết lập cơ sở dữ liệu, bảng, vv.
+Tất nhiên, điều này chỉ áp dụng nếu bạn thực sự muốn CIDRAM sử dụng PDO. Nếu bạn hài lòng để CIDRAM sử dụng bộ nhớ cache dạng tệp phẳng (theo cấu hình mặc định) hoặc bất kỳ tùy chọn bộ nhớ cache nào khác được cung cấp, bạn không cần lo lắng về việc thiết lập cơ sở dữ liệu, bảng, v.v.
 
-Cấu trúc được mô tả dưới đây sử dụng "cidram" làm tên cơ sở dữ liệu của nó, nhưng bạn có thể sử dụng bất kỳ tên nào bạn muốn cho cơ sở dữ liệu của mình, miễn là cùng tên đó được sao chép trong cấu hình DSN của bạn.
+Cấu trúc được mô tả dưới đây sử dụng "cidram" làm tên cơ sở dữ liệu, nhưng bạn có thể sử dụng bất kỳ tên nào bạn muốn cho cơ sở dữ liệu của mình, miễn là tên đó được sao chép trong cấu hình DSN của bạn.
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -2304,7 +2304,7 @@ Tùy thuộc vào trình điều khiển cơ sở dữ liệu nào được sử
 │ │            ╔═════╗
 │ └─oci:dbname=example
 │              ╚╤════╝
-│               ├Can refer to the specific catalogued database.
+│               ├Có thể tham chiếu đến cơ sở dữ liệu danh mục cụ thể.
 │               │
 │               ├Có thể kết nối với một máy chủ và số cổng.
 │               │
@@ -2349,7 +2349,7 @@ Tùy thuộc vào trình điều khiển cơ sở dữ liệu nào được sử
                    └Máy chủ để kết nối với để tìm cơ sở dữ liệu.
 ```
 
-Nếu bạn không chắc chắn về việc sử dụng cái gì cho một phần cụ thể trong DSN của mình, hãy thử trước tiên xem nó có hoạt động như hiện tại không mà không thay đổi gì.
+Nếu bạn không chắc nên dùng gì cho một phần cụ thể trong DSN của mình, trước tiên hãy thử giữ nguyên không thay đổi gì và xem nó có hoạt động không.
 
 Lưu ý rằng `pdo_username` và `pdo_password` phải giống với tên người dùng và mật khẩu bạn đã chọn cho cơ sở dữ liệu của mình.
 
@@ -2532,14 +2532,14 @@ Ngược lại, nếu bạn được yêu cầu giữ lại nhật ký trong m�
 
 ##### 9.3.4 CẮT NGẮN NHẬT KÝ
 
-Cũng có thể cắt ngắn các tập tin nhật ký riêng lẻ khi chúng vượt quá một kích thước nhất định, nếu bạn cần hoặc muốn làm điều này.
+Cũng có thể cắt ngắn từng tập tin nhật ký riêng lẻ khi chúng vượt quá một kích thước nhất định, nếu bạn cần hoặc muốn làm điều này.
 
 *Chỉ thị cấu hình có liên quan:*
 - `logging` -> `truncate`
 
 ##### 9.3.5 PSEUDONYMISATION ĐỊA CHỈ IP
 
-Thứ nhất, nếu bạn không quen thuộc với thuật ngữ này, "pseudonymisation" đề cập đến việc xử lý dữ liệu cá nhân sao cho không thể xác định được dữ liệu cá nhân cho bất kỳ chủ đề dữ liệu cụ thể nào nữa trừ khi có thông tin bổ sung, và miễn là thông tin bổ sung đó được duy trì riêng biệt và phải chịu các biện pháp kỹ thuật và tổ chức để đảm bảo rằng dữ liệu cá nhân không thể được xác định cho bất kỳ người tự nhiên nào.
+Thứ nhất, nếu bạn chưa quen với thuật ngữ này, "pseudonymisation" đề cập đến việc xử lý dữ liệu cá nhân sao cho dữ liệu đó không thể còn được gán cho bất kỳ chủ thể dữ liệu cụ thể nào nếu không có thông tin bổ sung, và với điều kiện thông tin bổ sung đó được duy trì riêng biệt và chịu các biện pháp kỹ thuật và tổ chức để đảm bảo dữ liệu cá nhân không thể được gán cho bất kỳ người tự nhiên nào.
 
 Trong một số trường hợp, bạn có thể được yêu cầu về mặt pháp lý để sử dụng "anonymisation" hoặc "pseudonymisation" cho bất kỳ PII nào được thu thập, xử lý hoặc lưu trữ. Mặc dù khái niệm này đã tồn tại trong một thời gian khá lâu, GDPR/DSGVO đề cập đến, và đặc biệt khuyến khích "pseudonymisation".
 
@@ -2599,17 +2599,22 @@ Trong một số trường hợp, bạn có thể được yêu cầu về mặt
 
 #### 9.7 GDPR/DSGVO
 
-Quy định bảo vệ dữ liệu chung (GDPR) là một quy định của Liên minh châu Âu, có hiệu lực kể từ ngày 25 tháng 5 năm 2018. Mục tiêu chính của quy định là cung cấp quyền kiểm soát cho công dân và cư dân EU về dữ liệu cá nhân của riêng họ, và thống nhất quy định trong EU về quyền riêng tư và dữ liệu cá nhân.
+Quy định Bảo vệ Dữ liệu Chung (GDPR) là một quy định của Liên minh châu Âu, có hiệu lực từ ngày 25 tháng 5 năm 2018. Mục tiêu chính của quy định là trao quyền kiểm soát cho công dân và cư dân EU đối với dữ liệu cá nhân của chính họ, và thống nhất quy định trong EU về quyền riêng tư và dữ liệu cá nhân.
 
-Quy định này bao gồm các điều khoản cụ thể liên quan đến việc xử lý "thông tin nhận dạng cá nhân" (PII) của bất kỳ "chủ đề dữ liệu" nào (bất kỳ người tự nhiên được xác định hoặc có thể nhận dạng được) từ hoặc trong EU. Để tuân thủ quy định, "enterprise" hoặc "doanh nghiệp" (theo định nghĩa của quy định), và bất kỳ hệ thống và quy trình có liên quan nào phải ghi nhớ sự riêng tư ngay từ đầu, phải sử dụng cài đặt bảo mật cao nhất có thể, phải thực hiện các biện pháp bảo vệ thích hợp cho bất kỳ thông tin được lưu trữ hay xử lý nào (bao gồm nhưng không giới hạn trong việc thực hiện "pseudonymisation" hoặc "anonymisation" đầy đủ của dữ liệu), phải khai báo rõ ràng các loại dữ liệu mà họ thu thập, cách họ xử lý nó, vì lý do gì, trong bao lâu họ giữ nó, và nếu họ chia sẻ dữ liệu này với bất kỳ bên thứ ba nào, các loại dữ liệu được chia sẻ với bên thứ ba, cách, tại sao, vv.
+Quy định bao gồm các điều khoản cụ thể liên quan đến việc xử lý "[thông tin nhận dạng cá nhân](https://en.wikipedia.org/wiki/Personal_data)" (PII) của bất kỳ "chủ thể dữ liệu" nào (bất kỳ người tự nhiên được xác định hoặc có thể nhận dạng được) từ hoặc trong EU. Để tuân thủ quy định, "doanh nghiệp" (theo định nghĩa của quy định), và bất kỳ hệ thống và quy trình liên quan nào, phải thực hiện "[quyền riêng tư ngay từ thiết kế](https://en.wikipedia.org/wiki/Privacy_by_design)" theo mặc định, phải sử dụng cài đặt bảo mật cao nhất có thể, phải thực hiện các biện pháp bảo vệ cần thiết cho bất kỳ thông tin nào được lưu trữ hoặc xử lý (bao gồm nhưng không giới hạn ở việc thực hiện giả danh hóa hoặc ẩn danh hóa hoàn toàn dữ liệu), phải khai báo rõ ràng và không mơ hồ các loại dữ liệu mà họ thu thập, cách họ xử lý dữ liệu đó, vì lý do gì, trong bao lâu họ lưu giữ nó, và liệu họ có chia sẻ dữ liệu này với bất kỳ bên thứ ba nào hay không, các loại dữ liệu được chia sẻ với bên thứ ba, cách thức, lý do, v.v.
 
-Dữ liệu có thể không được xử lý trừ khi có cơ sở hợp pháp để làm như vậy, theo định nghĩa của quy định. Nói chung, điều này có nghĩa là để xử lý dữ liệu của chủ đề dữ liệu trên cơ sở hợp pháp, nó phải được thực hiện theo một nghĩa vụ pháp lý, hoặc chỉ được thực hiện sau khi có sự đồng ý rõ ràng và đầy đủ thông tin đã được lấy từ chủ đề dữ liệu.
+Dữ liệu không được xử lý trừ khi có cơ sở hợp pháp để làm như vậy, theo định nghĩa của quy định. Nói chung, điều này có nghĩa là để xử lý dữ liệu của một chủ thể dữ liệu trên cơ sở hợp pháp, việc đó phải được thực hiện theo các nghĩa vụ pháp lý, hoặc chỉ được thực hiện sau khi đã có sự đồng ý rõ ràng, đầy đủ thông tin và không mơ hồ từ chủ thể dữ liệu.
 
-Bởi vì các khía cạnh của quy định có thể phát triển trong thời gian, để tránh việc truyền bá thông tin lỗi thời, có thể tốt hơn nếu tìm hiểu về các quy định từ một nguồn có thẩm quyền, trái ngược với việc chỉ bao gồm các thông tin có liên quan ở đây trong tài liệu gói (mà cuối cùng có thể trở nên lỗi thời khi quy định phát triển).
+Vì các khía cạnh của quy định có thể phát triển theo thời gian, để tránh truyền bá thông tin lỗi thời, có thể tốt hơn nếu tìm hiểu về quy định từ một nguồn có thẩm quyền, thay vì chỉ bao gồm thông tin liên quan ở đây trong tài liệu gói (có thể cuối cùng trở nên lỗi thời khi quy định phát triển).
 
-Một số tài nguyên được khuyến khích để tìm hiểu thêm thông tin:
-- [REGULATION (EU) 2016/679 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32016R0679)
-- [Quy định bảo vệ dữ liệu chung](https://vi.wikipedia.org/wiki/Quy_%C4%91%E1%BB%8Bnh_b%E1%BA%A3o_v%E1%BB%87_d%E1%BB%AF_li%E1%BB%87u_chung)
+[EUR-Lex](https://eur-lex.europa.eu/) (một phần của trang web chính thức của Liên minh châu Âu cung cấp thông tin về luật EU) cung cấp thông tin phong phú về GDPR/DSGVO, có sẵn bằng 24 ngôn ngữ khác nhau (tại thời điểm viết), và có thể tải xuống ở định dạng PDF. Tôi khuyên bạn nên đọc thông tin họ cung cấp để tìm hiểu thêm về GDPR/DSGVO:
+- [QUY ĐỊNH (EU) 2016/679 CỦA NGHỊ VIỆN CHÂU ÂU VÀ HỘI ĐỒNG](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32016R0679)
+
+[Intersoft Consulting](https://www.intersoft-consulting.de/) cũng cung cấp thông tin phong phú về GDPR/DSGVO, có sẵn bằng tiếng Đức và tiếng Anh, có thể hữu ích để tìm hiểu thêm về GDPR/DSGVO:
+- [General Data Protection Regulation (GDPR) – Final text neatly arranged](https://gdpr-info.eu/)
+
+Ngoài ra, có một tổng quan ngắn (không có thẩm quyền) về GDPR/DSGVO trên Wikipedia:
+- [Quy định Bảo vệ Dữ liệu Chung](https://vi.wikipedia.org/wiki/Quy_%C4%91%E1%BB%8Bnh_b%E1%BA%A3o_v%E1%BB%87_d%E1%BB%AF_li%E1%BB%87u_chung)
 
 ---
 

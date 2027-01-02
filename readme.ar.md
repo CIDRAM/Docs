@@ -308,10 +308,10 @@ $CIDRAM->view();
         used [string]
 ```
 
-#### <div dir="rtl">"general" (التصنيف)<br /></div>
-<div dir="rtl">التكوين العام (أي التكوين الأساسي لا ينتمي إلى فئات أخرى).<br /><br /></div>
+#### <div dir="rtl">«general» (التصنيف)<br /></div>
+<div dir="rtl">التكوين العام (أي توجيهات النواة التي لا تنتمي إلى فئات أخرى).<br /><br /></div>
 
-##### <div dir="rtl">"stages" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«stages» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ضوابط لمراحل سلسلة التنفيذ (سواء تم التمكين، أو تسجيل الأخطاء، وما إلى ذلك).</li></ul></div>
 
 ```
@@ -338,7 +338,7 @@ stages───[تمكين هذه المرحلة؟]─[سجل أي أخطاء و
 └─NonBlockedCAPTCHA ("انشر الCAPTCHA (الطلبات غير المحظورة)")
 ```
 
-##### <div dir="rtl">"fields" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«fields» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ضوابط الحقول أثناء أحداث الحظر (عندما يتم حظر طلب).</li></ul></div>
 
 ```
@@ -380,8 +380,8 @@ fields───[هل يجب أن يظهر هذا الحقل في إدخالات 
 
 !! هذا تلميح عميل منخفض الإنتروبيا. تلميحات العميل تعمل بمثابة تقنية ويب تجريبية جديدة، وهي غير مدعومة على نطاق واسع حتى الآن عبر جميع المتصفحات والعملاء الرئيسيين. <em>انظر: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.</em> يمكن أن تكون تلميحات العميل مفيدة في أخذ البصمات، ولكن بما أنها غير مدعومة على نطاق واسع، فلا ينبغي افتراض وجودها في الطلبات أو الاعتماد عليها (أي أن الحظر بناءً على غيابها فكرة سيئة).
 
-##### <div dir="rtl">"timezone" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>يتم استخدام هذا لتحديد المنطقة الزمنية للاستخدام (على سبيل المثال، Africa/Cairo، America/New_York، Asia/Tokyo، Australia/Perth، Europe/Berlin، Pacific/Guam، إلخ). حدد "SYSTEM" للسماح لـ PHP بمعالجة هذا الأمر تلقائيًا.</li></ul></div>
+##### <div dir="rtl">«timezone» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>يُستخدم هذا لتحديد المنطقة الزمنية المطلوبة (على سبيل المثال، Africa/Cairo، America/New_York، Asia/Tokyo، Australia/Perth، Europe/Berlin، Pacific/Guam). حدّد "SYSTEM" لتدع PHP يتعامل مع هذا تلقائيًا.</li></ul></div>
 
 ```
 timezone
@@ -390,10 +390,10 @@ timezone
 └─…آخر
 ```
 
-##### <div dir="rtl">"time_offset" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«time_offset» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>إزاحة المنطقة الزمنية بالدقائق.</li></ul></div>
 
-##### <div dir="rtl">"time_format" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«time_format» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>شكل التواريخ المستخدم من قبل CIDRAM. ويمكن إضافة خيارات إضافية عند الطلب.</li></ul></div>
 
 ```
@@ -472,26 +472,26 @@ time_format
 └─…آخر
 ```
 
-<strong><em>العنصر النائب – تفسير – مثال يعتمد على <span dir="ltr">2024-04-30T18:27:49+08:00</span>.</em></strong><br />
-<strong><code dir="ltr">{yyyy}</code></strong> – السنة – على سبيل المثال، 2024.<br />
-<strong><code dir="ltr">{yy}</code></strong> – السنة المختصرة – على سبيل المثال، 24.<br />
-<strong><code dir="ltr">{Mon}</code></strong> – اسم الشهر المختصر (باللغة الإنجليزية) – على سبيل المثال، Apr.<br />
-<strong><code dir="ltr">{mm}</code></strong> – الشهر مع الأصفار البادئة – على سبيل المثال، 04.<br />
-<strong><code dir="ltr">{m}</code></strong> – الشهر – على سبيل المثال، 4.<br />
-<strong><code dir="ltr">{Day}</code></strong> – اسم اليوم المختصر (باللغة الإنجليزية) – على سبيل المثال، Tue.<br />
-<strong><code dir="ltr">{dd}</code></strong> – اليوم مع الأصفار البادئة – على سبيل المثال، 30.<br />
-<strong><code dir="ltr">{d}</code></strong> – اليوم – على سبيل المثال، 30.<br />
-<strong><code dir="ltr">{hh}</code></strong> – الساعة مع الأصفار البادئة (تستخدم نظام 24 ساعة) – على سبيل المثال، 18.<br />
-<strong><code dir="ltr">{h}</code></strong> – الساعة (تستخدم نظام 24 ساعة) – على سبيل المثال، 18.<br />
-<strong><code dir="ltr">{ii}</code></strong> – الدقيقة مع الأصفار البادئة – على سبيل المثال، 27.<br />
-<strong><code dir="ltr">{i}</code></strong> – الدقيقة – على سبيل المثال، 27.<br />
-<strong><code dir="ltr">{ss}</code></strong> – الثواني مع الأصفار البادئة – على سبيل المثال، 49.<br />
-<strong><code dir="ltr">{s}</code></strong> – الثواني – على سبيل المثال، 49.<br />
-<strong><code dir="ltr">{tz}</code></strong> – المنطقة الزمنية (بدون النقطتين) – على سبيل المثال، <span dir="ltr">+0800</span>.<br />
-<strong><code dir="ltr">{t:z}</code></strong> – المنطقة الزمنية (مع النقطتين) – على سبيل المثال، <span dir="ltr">+08:00</span>.
+<strong><em>العنصر النائب – الشرح – مثال يستند إلى <span dir="ltr">2024-04-30T18:27:49+08:00</span>.</em></strong><br />
+<strong><code dir="ltr">{yyyy}</code></strong> – السنة – مثال: 2024.<br />
+<strong><code dir="ltr">{yy}</code></strong> – السنة المختصرة – مثال: 24.<br />
+<strong><code dir="ltr">{Mon}</code></strong> – اسم الشهر المختصر (بالإنجليزية) – مثال: Apr.<br />
+<strong><code dir="ltr">{mm}</code></strong> – الشهر مع أصفار بادئة – مثال: 04.<br />
+<strong><code dir="ltr">{m}</code></strong> – الشهر – مثال: 4.<br />
+<strong><code dir="ltr">{Day}</code></strong> – اسم اليوم المختصر (بالإنجليزية) – مثال: Tue.<br />
+<strong><code dir="ltr">{dd}</code></strong> – اليوم مع أصفار بادئة – مثال: 30.<br />
+<strong><code dir="ltr">{d}</code></strong> – اليوم – مثال: 30.<br />
+<strong><code dir="ltr">{hh}</code></strong> – الساعة مع أصفار بادئة (بتوقيت 24 ساعة) – مثال: 18.<br />
+<strong><code dir="ltr">{h}</code></strong> – الساعة (بتوقيت 24 ساعة) – مثال: 18.<br />
+<strong><code dir="ltr">{ii}</code></strong> – الدقيقة مع أصفار بادئة – مثال: 27.<br />
+<strong><code dir="ltr">{i}</code></strong> – الدقيقة – مثال: 27.<br />
+<strong><code dir="ltr">{ss}</code></strong> – الثانية مع أصفار بادئة – مثال: 49.<br />
+<strong><code dir="ltr">{s}</code></strong> – الثانية – مثال: 49.<br />
+<strong><code dir="ltr">{tz}</code></strong> – المنطقة الزمنية (بدون نقطتين) – مثال: <span dir="ltr">+0800</span>.<br />
+<strong><code dir="ltr">{t:z}</code></strong> – المنطقة الزمنية (مع نقطتين) – مثال: <span dir="ltr">+08:00</span>.
 
-##### <div dir="rtl">"ipaddr" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>أين يمكن العثور على عنوان IP لربط الطلبات؟ مفيدة للخدمات مثل Cloudflare. الافتراضي = REMOTE_ADDR. تحذير: لا تغير هذا إلا إذا كنت تفهم العواقب.</li></ul></div>
+##### <div dir="rtl">«ipaddr» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>أين يمكن العثور على عنوان IP للطلبات الواردة؟ مفيد للخدمات مثل Cloudflare. الافتراضي = REMOTE_ADDR. تحذير: لا تغيّر هذا إلا إذا كنت تفهم العواقب.</li></ul></div>
 
 ```
 ipaddr
@@ -505,13 +505,13 @@ ipaddr
 └─…آخر
 ```
 
-<div dir="rtl">أنظر أيضا:<ul dir="rtl">
+<div dir="rtl">انظر أيضًا:<ul dir="rtl">
 <li><a dir="ltr" href="https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/">NGINX Reverse Proxy</a></li>
 <li><a dir="ltr" href="https://www.squid-cache.org/Doc/config/forwarded_for/">Squid forwarded_for configuration directive</a></li>
 <li><a dir="ltr" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded">Forwarded - HTTP \| MDN</a></li>
 </ul></div>
 
-##### <div dir="rtl">"http_response_header_code" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«http_response_header_code» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>ما هي رسالة حالة HTTP التي يجب أن يرسلها CIDRAM عند حظر الطلبات؟</li></ul></div>
 
 ```
@@ -554,10 +554,10 @@ __٥.__ عند الحظر لأسباب قانونية (أي عند الحظر ب
 
 __٦.__ بالنسبة لجميع الطلبات المحظورة الأخرى، سيتم استخدام رسالة حالة HTTP لـ "الافتراضي" (هذا له أدنى أولوية).
 
-##### <div dir="rtl">"silent_mode" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«silent_mode» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>هل يجب على CIDRAM إعادة توجيه محاولات الوصول المرفوضة بصمت بدلاً من عرض صفحة "تم رفض الوصول"؟ إذا نعم، حدد الموقع لإعادة توجيه محاولات الوصول المرفوضة. إن لم، اترك هذا الحقل فارغًا.</li></ul></div>
 
-##### <div dir="rtl">"silent_mode_response_header_code" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«silent_mode_response_header_code» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>ما رسالة حالة HTTP التي يجب على CIDRAM إرسالها عند إعادة توجيه محاولات الوصول المحظورة بصمت؟</li></ul></div>
 
 ```
@@ -582,8 +582,8 @@ silent_mode_response_header_code
 
 بغض النظر عن الطريقة التي نوجه بها العميل، من المهم أن نتذكر أننا في النهاية ليس لدينا أي سيطرة على ما يختاره العميل، وليس هناك ما يضمن أن العميل سوف يحترم تعليماتنا.
 
-##### <div dir="rtl">"lang" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>تحديد اللغة الافتراضية الخاصة بـ CIDRAM.</li></ul></div>
+##### <div dir="rtl">«lang» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>حدّد اللغة الافتراضية لـ CIDRAM.</li></ul></div>
 
 ```
 lang
@@ -635,10 +635,10 @@ lang
 └─zh-Hant ("中文（傳統）")
 ```
 
-##### <div dir="rtl">"lang_override" <code dir="ltr">[bool]</code><br /></div>
-<div dir="rtl"><ul><li>الترجمة وفقًا لـ HTTP_ACCEPT_LANGUAGE كلما أمكن ذلك؟ صحيح/True = نعم [افتراضي]؛ زائفة/False = لا.</li></ul></div>
+##### <div dir="rtl">«lang_override» <code dir="ltr">[bool]</code><br /></div>
+<div dir="rtl"><ul><li>التوطين وفقًا لـ HTTP_ACCEPT_LANGUAGE كلما أمكن؟ صحيح/True = نعم [افتراضي]؛ زائفة/False = لا.</li></ul></div>
 
-##### <div dir="rtl">"numbers" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«numbers» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>كيف تفضل الأرقام ليتم عرضها؟ حدد المثال الذي يبدو الأكثر صحة لك.</li></ul></div>
 
 ```
@@ -689,10 +689,10 @@ numbers
 └─Tibetan ("༡༢༣༤༥༦༧.༨༩")
 ```
 
-##### <div dir="rtl">"emailaddr" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«emailaddr» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>لو كنت تريد، يمكنك توفير عنوان بريد إلكتروني هنا لعرضه على المستخدمين عند حظرهم، ليستخدموه كنقطة اتصال للحصول على الدعم والمساعدة إذا حُظروا عن طريق الخطأ. تحذير: أي عنوان بريد إلكتروني توفره هنا سيتم بالتأكيد جمعه من قبل المتطفلين وبرامج التطفل والكاشطات. إذا اخترت توفير عنوان بريد إلكتروني هنا، يُوصى بشدة باستخدام عنوان يمكن التخلص منه، أو عنوان لا يهمك تلقّي البريد المزعج عليه (أي ليس عنوانك الشخصي أو التجاري الرئيسي).</li></ul></div>
 
-##### <div dir="rtl">"emailaddr_display_style" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«emailaddr_display_style» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>كيف تفضل أن يتم تقديم عنوان البريد الإلكتروني إلى المستخدمين؟</li></ul></div>
 
 ```
@@ -701,12 +701,12 @@ emailaddr_display_style
 └─noclick ("نص غير قابل للنقر")
 ```
 
-##### <div dir="rtl">"default_dns" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«default_dns» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>قائمة من خوادم DNS لاستخدامها في عمليات البحث عن اسم المضيف. تحذير: لا تغير هذا إلا إذا كنت تفهم العواقب.</li></ul></div>
 
 __FAQ.__ <em><a href="https://github.com/CIDRAM/Docs/blob/master/readme.ar.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="ar">ما الذي يمكنني استخدامه لـ "default_dns"؟</a></em>
 
-##### <div dir="rtl">"default_algo" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«default_algo» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>يحدد الخوارزمية التي سيتم استخدامها لجميع كلمات المرور والجلسات المستقبلية.</li></ul></div>
 
 ```
@@ -717,7 +717,7 @@ default_algo
 └─PASSWORD_ARGON2ID ("PASSWORD_ARGON2ID (PHP >= 7.3.0)")
 ```
 
-##### <div dir="rtl">"statistics" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«statistics» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>يتحكم في المعلومات الإحصائية التي يجب تتبعها.</li></ul></div>
 
 ```
@@ -731,7 +731,7 @@ statistics───[IPv4]─[IPv6]─[آخر]
 
 ملاحظة: يمكن التحكم في تتبع الإحصائيات للقواعد المساعدة من صفحة القواعد المساعدة.
 
-##### <div dir="rtl">"statistics_captchas" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«statistics_captchas» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>يتحكم في المعلومات الإحصائية التي يجب تعقبها من أجل اختبارات CAPTCHA.</li></ul></div>
 
 ```
@@ -743,15 +743,15 @@ statistics_captchas───[فشل]─[اجتاز]─[تم تقديمه]
 
 ملاحظة: يمكن التحكم في تتبع الإحصائيات للقواعد المساعدة من صفحة القواعد المساعدة.
 
-##### <div dir="rtl">"force_hostname_lookup" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«force_hostname_lookup» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>فرض بحث اسم المضيف؟ صحيح/True = نعم؛ زائفة/False = لا [افتراضي]. يتم إجراء عمليات البحث عن اسم المضيف عادة على أساس "حسب الحاجة"، ولكن يمكن إجبارها على جميع الطلبات. وقد يكون القيام بذلك مفيدا كوسيلة لتوفير معلومات أكثر تفصيلا في السجلات، ولكن قد يكون له أيضا أثر سلبي طفيف على الأداء.</li></ul></div>
 
-##### <div dir="rtl">"allow_gethostbyaddr_lookup" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«allow_gethostbyaddr_lookup» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>السماح بعمليات البحث gethostbyaddr عندما يكون UDP غير متوفر؟ صحيح/True = نعم [افتراضي]؛ زائفة/False = لا.</li></ul></div>
 
 ملاحظة: قد لا تعمل عمليات بحث IPv6 بشكل صحيح على بعض أنظمة 32 بت.
 
-##### <div dir="rtl">"disabled_channels" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«disabled_channels» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>يمكن استخدام هذا لمنع CIDRAM من استخدام قنوات معينة عند إرسال الطلبات (على سبيل المثال، عند التحديث، عند جلب بيانات تعريف المكون، إلخ).</li></ul></div>
 
 ```
@@ -762,25 +762,25 @@ disabled_channels
 └─GoogleDNS ("<span class="origin bgHRdBl">US</span> GoogleDNS")
 ```
 
-##### <div dir="rtl">"request_proxy" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>إذا كنت تريد إرسال الطلبات الصادرة عبر وكيل، حدد هذا الوكيل هنا. إذا لم يكن الأمر كذلك، اترك هذا فارغًا.</li></ul></div>
+##### <div dir="rtl">«request_proxy» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>إذا أردت إرسال الطلبات الصادرة عبر وكيل (proxy)، فحدّد ذلك الوكيل هنا. وإلا، فاترك هذا فارغًا.</li></ul></div>
 
-##### <div dir="rtl">"request_proxyauth" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>إذا كنت ترسل طلبات صادرة من خلال وكيل وإذا كان هذا الوكيل يتطلب اسم مستخدم وكلمة مرور، فحدد اسم المستخدم وكلمة المرور هنا (على سبيل المثال، <code dir="ltr">user:pass</code>). إذا لم يكن الأمر كذلك، اترك هذا فارغًا.</li></ul></div>
+##### <div dir="rtl">«request_proxyauth» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>إذا كنت ترسل طلبات صادرة عبر وكيل يتطلب اسم مستخدم وكلمة مرور، فحدّد اسم المستخدم وكلمة المرور هنا (على سبيل المثال، <code dir="ltr">user:pass</code>). وإلا، فاترك هذا فارغًا.</li></ul></div>
 
-##### <div dir="rtl">"default_timeout" <code dir="ltr">[int]</code><br /></div>
-<div dir="rtl"><ul><li>المهلة الافتراضية لاستخدامها للطلبات الخارجية؟ الافتراضي = 12 ثانية.</li></ul></div>
+##### <div dir="rtl">«default_timeout» <code dir="ltr">[int]</code><br /></div>
+<div dir="rtl"><ul><li>المهلة الافتراضية المستخدمة للطلبات الخارجية؟ الافتراضي = 12 ثانية.</li></ul></div>
 
-##### <div dir="rtl">"sensitive" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«sensitive» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>قائمة المسارات التي يجب اعتبارها صفحات حساسة. ستتم مقارنة كل مسار مدرج مع URI المعاد بناؤه عند الحاجة. سيتم التعامل مع المسار الذي يبدأ بشرطة مائلة للأمام على أنه حرفي، ويتم مطابقته من مكون المسار للطلب فصاعدًا. سيتم التعامل مع المسار الذي يبدأ بحرف غير أبجدي رقمي وينتهي بنفس الحرف (أو نفس الحرف بالإضافة إلى علامة اختيارية "i") كتعبير عادي. سيتم التعامل مع أي نوع آخر من المسارات على أنه حرفي، ويمكن أن يتطابق مع أي جزء من URI. قد يؤثر المسار الذي يتم اعتباره صفحة حساسة على كيفية تصرف بعض الوحدات، ولكن ليس له أي تأثير آخر.</li></ul></div>
 
-##### <div dir="rtl">"email_notification_address" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«email_notification_address» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>إذا اخترت تلقي الإشعارات من CIDRAM عبر البريد الإلكتروني، على سبيل المثال، عند تفعيل قواعد مساعدة محددة، يمكنك تحديد عنوان المستلم لهذه الإشعارات هنا.</li></ul></div>
 
-##### <div dir="rtl">"email_notification_name" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«email_notification_name» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>إذا اخترت تلقي الإشعارات من CIDRAM عبر البريد الإلكتروني، على سبيل المثال، عند تفعيل قواعد مساعدة محددة، يمكنك تحديد اسم المستلم لتلك الإشعارات هنا.</li></ul></div>
 
-##### <div dir="rtl">"email_notification_when" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«email_notification_when» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>متى يتم إرسال الإشعارات بعد إنشائها.</li></ul></div>
 
 ```
@@ -790,100 +790,100 @@ email_notification_when
 └─ManuallyOnly ("فقط عند تشغيله يدويًا (على سبيل المثال، عبر cron).")
 ```
 
-#### <div dir="rtl">"components" (التصنيف)<br /></div>
+#### <div dir="rtl">«components» (التصنيف)<br /></div>
 <div dir="rtl">التكوين لتنشيط وتعطيل المكونات المستخدمة من قبل CIDRAM. عادةً ما يتم ملؤها بواسطة صفحة التحديثات، ولكن يمكن أيضًا إدارتها من هنا لتحكم أفضل وللمكونات المخصصة التي لا تتعرف عليها صفحة التحديثات.<br /><br /></div>
 
-##### <div dir="rtl">"ipv4" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«ipv4» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ملفات توقيع IPv4.</li></ul></div>
 
-##### <div dir="rtl">"ipv6" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«ipv6» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ملفات توقيع IPv6.</li></ul></div>
 
-##### <div dir="rtl">"modules" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«modules» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>الوحدات.</li></ul></div>
 
-##### <div dir="rtl">"imports" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«imports» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>الواردات. تُستخدم عادةً لتزويد معلومات تكوين المكون إلى CIDRAM.</li></ul></div>
 
-##### <div dir="rtl">"events" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«events» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>معالجات الأحداث. تُستخدم عادةً لتعديل الطريقة التي يتصرف بها CIDRAM داخليًا أو لتوفير وظائف إضافية.</li></ul></div>
 
-#### <div dir="rtl">"logging" (التصنيف)<br /></div>
+#### <div dir="rtl">«logging» (التصنيف)<br /></div>
 <div dir="rtl">التكوين المتعلق بالتسجيل (باستثناء ما ينطبق على الفئات الأخرى).<br /><br /></div>
 
-##### <div dir="rtl">"standard_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«standard_log» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ملف يمكن قراءته بالعين لتسجيل كل محاولات الوصول المحظورة. تحديد اسم الملف، أو اتركه فارغا لتعطيل.</li></ul></div>
 
-نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام العناصر النائبة لتنسيق الوقت. يتم عرض العناصر النائبة لتنسيق الوقت المتوفرة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
+نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام عناصر تنسيق الوقت النائبة. تُعرض عناصر تنسيق الوقت النائبة المتاحة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
 
-##### <div dir="rtl">"apache_style_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«apache_style_log» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ملف على غرار أباتشي لتسجيل كل محاولات الوصول المحظورة. تحديد اسم الملف، أو اتركه فارغا لتعطيل.</li></ul></div>
 
-نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام العناصر النائبة لتنسيق الوقت. يتم عرض العناصر النائبة لتنسيق الوقت المتوفرة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
+نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام عناصر تنسيق الوقت النائبة. تُعرض عناصر تنسيق الوقت النائبة المتاحة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
 
-##### <div dir="rtl">"serialised_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«serialised_log» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ملف تسلسل لتسجيل كل محاولات الوصول المحظورة. تحديد اسم الملف، أو اتركه فارغا لتعطيل.</li></ul></div>
 
-نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام العناصر النائبة لتنسيق الوقت. يتم عرض العناصر النائبة لتنسيق الوقت المتوفرة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
+نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام عناصر تنسيق الوقت النائبة. تُعرض عناصر تنسيق الوقت النائبة المتاحة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
 
-##### <div dir="rtl">"error_log" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>ملف لتسجيل أي أخطاء غير مميتة يتم اكتشافها. تحديد اسم الملف، أو اتركه فارغا لتعطيل.</li></ul></div>
+##### <div dir="rtl">«error_log» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>ملف لتسجيل أي أخطاء غير فادحة يتم اكتشافها. حدّد اسم ملف، أو اتركه فارغًا للتعطيل.</li></ul></div>
 
-نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام العناصر النائبة لتنسيق الوقت. يتم عرض العناصر النائبة لتنسيق الوقت المتوفرة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
+نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام عناصر تنسيق الوقت النائبة. تُعرض عناصر تنسيق الوقت النائبة المتاحة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
 
-##### <div dir="rtl">"outbound_request_log" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>ملف لتسجيل نتائج أي طلبات صادرة. تحديد اسم الملف، أو اتركه فارغا لتعطيل.</li></ul></div>
+##### <div dir="rtl">«outbound_request_log» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>ملف لتسجيل نتائج أي طلبات صادرة. حدّد اسم ملف، أو اتركه فارغًا للتعطيل.</li></ul></div>
 
-نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام العناصر النائبة لتنسيق الوقت. يتم عرض العناصر النائبة لتنسيق الوقت المتوفرة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
+نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام عناصر تنسيق الوقت النائبة. تُعرض عناصر تنسيق الوقت النائبة المتاحة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
 
-##### <div dir="rtl">"report_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«report_log» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ملف لتسجيل أي تقارير يتم إرسالها إلى واجهات برمجة التطبيقات الخارجية. تحديد اسم الملف، أو اتركه فارغا لتعطيل.</li></ul></div>
 
-نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام العناصر النائبة لتنسيق الوقت. يتم عرض العناصر النائبة لتنسيق الوقت المتوفرة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
+نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام عناصر تنسيق الوقت النائبة. تُعرض عناصر تنسيق الوقت النائبة المتاحة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
 
-##### <div dir="rtl">"truncate" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>اقتطاع ملفات السجل عندما تصل إلى حجم معين؟ القيمة هي الحجم الأقصى في بايت/كيلوبايت/ميغابايت/غيغابايت/تيرابايت الذي قد تنمو إليه ملفات السجل قبل اقتطاعها. القيمة الافتراضية 0KB تعطل الاقتطاع (ملفات السجل يمكن أن تنمو إلى أجل غير مسمى). ملاحظة: ينطبق على ملفات السجل الفردية! ولا يُعتبر حجمها جماعيًا.</li></ul></div>
+##### <div dir="rtl">«truncate» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>اقتطاع ملفات السجل عند بلوغها حجمًا معينًا؟ القيمة هي الحجم الأقصى بالبايت/كيلوبايت/ميغابايت/غيغابايت/تيرابايت الذي قد ينمو إليه ملف السجل قبل اقتطاعه. القيمة الافتراضية 0KB تعطّل الاقتطاع (يمكن لملفات السجل أن تنمو بلا حدود). ملاحظة: ينطبق على ملفات السجل الفردية! لا يُعتبر حجمها جماعيًا.</li></ul></div>
 
-##### <div dir="rtl">"log_rotation_limit" <code dir="ltr">[int]</code><br /></div>
-<div dir="rtl"><ul><li>يحدد تدوير السجل عدد ملفات السجل التي يجب أن تكون موجودة في أي وقت. عند إنشاء ملفات السجل الجديدة، إذا تجاوز العدد الإجمالي لبيانات السجل الحد المحدد، فسيتم تنفيذ الإجراء المحدد. يمكنك تحديد الحد المرغوب هنا. ستعمل القيمة 0 على تعطيل تدوير السجل.</li></ul></div>
+##### <div dir="rtl">«log_rotation_limit» <code dir="ltr">[int]</code><br /></div>
+<div dir="rtl"><ul><li>يحدّد تدوير السجل عدد ملفات السجل التي يجب أن توجد في أي وقت. عند إنشاء ملفات سجل جديدة، إذا تجاوز العدد الإجمالي لملفات السجل الحد المحدد، فسيتم تنفيذ الإجراء المحدد. يمكنك تحديد الحد المرغوب هنا. القيمة 0 ستعطّل تدوير السجل.</li></ul></div>
 
-##### <div dir="rtl">"log_rotation_action" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>يحدد تدوير السجل عدد ملفات السجل التي يجب أن تكون موجودة في أي وقت. عند إنشاء ملفات السجل الجديدة، إذا تجاوز العدد الإجمالي لبيانات السجل الحد المحدد، فسيتم تنفيذ الإجراء المحدد. يمكنك تحديد الإجراء المطلوب هنا.</li></ul></div>
+##### <div dir="rtl">«log_rotation_action» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>يحدّد تدوير السجل عدد ملفات السجل التي يجب أن توجد في أي وقت. عند إنشاء ملفات سجل جديدة، إذا تجاوز العدد الإجمالي لملفات السجل الحد المحدد، فسيتم تنفيذ الإجراء المحدد. يمكنك تحديد الإجراء المطلوب هنا.</li></ul></div>
 
 ```
 log_rotation_action
-├─Delete ("احذف أقدم السجلات، حتى لا يتم تجاوز الحد.")
-└─Archive ("أرشفة أولاً، ثم احذف أقدم السجلات، حتى لا يتم تجاوز الحد.")
+├─Delete ("احذف أقدم ملفات السجل، حتى لا يُتجاوز الحد.")
+└─Archive ("أرشِف أولًا، ثم احذف أقدم ملفات السجل، حتى لا يُتجاوز الحد.")
 ```
 
-##### <div dir="rtl">"log_banned_ips" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«log_banned_ips» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>تضمين الطلبات المحظورة من عناوين IP المحظورة في ملفات السجل؟ صحيح/True = نعم [افتراضي]؛ زائفة/False = لا.</li></ul></div>
 
-##### <div dir="rtl">"log_sanitisation" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«log_sanitisation» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>عند استخدام صفحة سجلات الواجهة الأمامية لعرض بيانات السجل، تقوم CIDRAM بتعقيم بيانات السجل قبل عرضها، لحماية المستخدمين من هجمات XSS والتهديدات المحتملة الأخرى التي قد تحتوي عليها بيانات السجل. ومع ذلك، بشكل افتراضي، لا يتم تعقيم البيانات أثناء التسجيل. هذا لضمان الحفاظ على بيانات السجل بدقة، للمساعدة في أي تحليل شرعي قد يكون ضروريًا في المستقبل. ومع ذلك، في حالة محاولة المستخدم قراءة بيانات السجل باستخدام أدوات خارجية، وإذا لم تقم تلك الأدوات الخارجية بعملية التعقيم الخاصة بها، فقد يتعرض المستخدم لهجمات XSS. إذا لزم الأمر، يمكنك تغيير السلوك الافتراضي باستخدام توجيه التكوين هذا. True = قم بتعقيم البيانات عند تسجيلها (يتم الاحتفاظ بالبيانات بدقة أقل، لكن خطر XSS أقل). False = لا تقم بتعقيم البيانات عند تسجيلها (يتم الاحتفاظ بالبيانات بشكل أكثر دقة، ولكن خطر XSS أعلى) [افتراضي].</li></ul></div>
 
-#### <div dir="rtl">"frontend" (التصنيف)<br /></div>
+#### <div dir="rtl">«frontend» (التصنيف)<br /></div>
 <div dir="rtl">التكوين للواجهة الأمامية.<br /><br /></div>
 
-##### <div dir="rtl">"frontend_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«frontend_log» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ملف لتسجيل محاولات الدخول الأمامية. تحديد اسم الملف، أو اتركه فارغا لتعطيل.</li></ul></div>
 
-نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام العناصر النائبة لتنسيق الوقت. يتم عرض العناصر النائبة لتنسيق الوقت المتوفرة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
+نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام عناصر تنسيق الوقت النائبة. تُعرض عناصر تنسيق الوقت النائبة المتاحة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
 
-##### <div dir="rtl">"signatures_update_event_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«signatures_update_event_log» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ملف للتسجيل عند تحديث التوقيعات عبر الواجهة الأمامية. تحديد اسم الملف، أو اتركه فارغا لتعطيل.</li></ul></div>
 
-نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام العناصر النائبة لتنسيق الوقت. يتم عرض العناصر النائبة لتنسيق الوقت المتوفرة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
+نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام عناصر تنسيق الوقت النائبة. تُعرض عناصر تنسيق الوقت النائبة المتاحة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
 
-##### <div dir="rtl">"max_login_attempts" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«max_login_attempts» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>الحد الأقصى لعدد محاولات تسجيل الدخول (front-end). الافتراضي = 5.</li></ul></div>
 
-##### <div dir="rtl">"theme" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«theme» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>الموضوع الذي سيتم استخدامه للواجهة الأمامية.</li></ul></div>
 
 ```
 theme
-├─default ("Default")
+├─default ("الافتراضي")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -894,7 +894,7 @@ theme
 └─…آخر
 ```
 
-##### <div dir="rtl">"theme_mode" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«theme_mode» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>الوضع الذي سيتم استخدامه للموضوع في الواجهة الأمامية.</li></ul></div>
 
 ```
@@ -903,25 +903,25 @@ theme_mode
 └─inverted ("معكوس")
 ```
 
-##### <div dir="rtl">"magnification" <code dir="ltr">[float]</code><br /></div>
+##### <div dir="rtl">«magnification» <code dir="ltr">[float]</code><br /></div>
 <div dir="rtl"><ul><li>تكبير الخط. افتراضي = 1.</li></ul></div>
 
-##### <div dir="rtl">"custom_header" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«custom_header» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>يتم إدراجها بتنسيق HTML في بداية جميع الصفحات الأمامية. قد يكون هذا مفيدًا في حالة رغبتك في تضمين شعار موقع ويب أو رأس مخصص أو نصوص أو ما شابه ذلك في جميع هذه الصفحات.</li></ul></div>
 
-##### <div dir="rtl">"custom_footer" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«custom_footer» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>يتم إدراجها بتنسيق HTML في الجزء السفلي من جميع الصفحات الأمامية. قد يكون هذا مفيدًا في حالة رغبتك في تضمين إشعار قانوني أو رابط اتصال أو معلومات تجارية أو ما شابه ذلك في كل هذه الصفحات.</li></ul></div>
 
-##### <div dir="rtl">"remotes" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«remotes» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>قائمة بالعناوين التي يستخدمها المُحدِّث لجلب البيانات الوصفية للمكون. قد يحتاج هذا إلى تعديل عند الترقية إلى إصدار رئيسي جديد، أو عند الحصول على مصدر جديد للتحديثات، ولكن في ظل الظروف العادية يجب تركه بمفرده.</li></ul></div>
 
-##### <div dir="rtl">"enable_two_factor" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«enable_two_factor» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>يحدد هذا التوجيه ما إذا كان سيتم استخدام 2FA للحسابات front-end أم لا.</li></ul></div>
 
-#### <div dir="rtl">"signatures" (التصنيف)<br /></div>
+#### <div dir="rtl">«signatures» (التصنيف)<br /></div>
 <div dir="rtl">التكوين للتوقيعات، ملفات التوقيع، الوحدات النمطية، إلخ.<br /><br /></div>
 
-##### <div dir="rtl">"shorthand" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«shorthand» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ضوابط لما يجب فعله بالطلب عندما يكون هناك تطابق إيجابي مع توقيع يستخدم الكلمات المختصرة المحددة.</li></ul></div>
 
 ```
@@ -957,16 +957,16 @@ __أولوية.__ دائمًا ما يكون للخيار المحدد الأو�
 
 __نقاط النهاية البشرية والخدمات السحابية.__ قد تشير الخدمة السحابية إلى موفري خدمات الاستضافة على الويب، أو مزارع الخوادم، أو مراكز البيانات، أو عدد من الأشياء الأخرى. تشير نقطة النهاية البشرية إلى الوسائل التي يصل بها الإنسان إلى الإنترنت، على سبيل المثال عن طريق مزود خدمة الإنترنت. عادةً ما توفر الشبكة واحدًا أو الآخر فقط، ولكنها قد توفر الاثنين معًا في بعض الأحيان. نحن نحاول عدم تحديد نقاط النهاية البشرية المحتملة على أنها خدمات سحابية. لذلك، يمكن تعريف الخدمة السحابية على أنها شيء آخر إذا كان نطاقها مشتركًا بواسطة نقاط نهاية بشرية معروفة. وبالمثل، نحاول دائمًا تحديد الخدمات السحابية، التي لا تتم مشاركة نطاقاتها بواسطة أي نقاط نهاية بشرية معروفة، على أنها خدمات سحابية. لذلك، فإن الطلب الذي تم تحديده على أنه خدمة سحابية على الأرجح لا يشارك نطاقه مع أي نقاط نهاية بشرية معروفة. وبالمثل، فإن الطلب الذي تم تحديده صراحةً من خلال الهجمات أو البريد العشوائي على الأرجح يشاركها. ومع ذلك، فإن الإنترنت دائمًا في حالة تغير مستمر، وتتغير أغراض الشبكات بمرور الوقت، وتتم دائمًا عملية شراء أو بيع النطاقات، لذلك كن مدركًا ويقظًا فيما يتعلق بالإيجابيات الخاطئة.
 
-##### <div dir="rtl">"default_tracktime" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«default_tracktime» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>المدة التي يتم خلالها تتبع عناوين IP. افتراضي = 7d0°0′0″ (1 أسبوع).</li></ul></div>
 
-##### <div dir="rtl">"infraction_limit" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«infraction_limit» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>الحد الأقصى لعدد المخالفات التي يمكن أن يتكبدها عنوان IP قبل أن يتم حظره بواسطة تتبع IP. افتراضي = 10.</li></ul></div>
 
-##### <div dir="rtl">"tracking_override" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«tracking_override» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>هل تسمح للوحدات النمطية بتجاوز خيارات التتبع؟ صحيح/True = نعم [افتراضي]؛ زائفة/False = لا.</li></ul></div>
 
-##### <div dir="rtl">"conflict_response" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«conflict_response» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>عندما يكون هناك العديد من المحاولات المتزامنة للوصول إلى نفس الموارد (على سبيل المثال، الطلبات المتزامنة لعمليات PHP متعددة على نفس الجهاز لنفس الموارد)، فقد تفشل بعض هذه المحاولات. في حالة نادرة وغير محتملة أن يؤثر هذا على ملفات التوقيع أو الوحدات النمطية، قد يتم منع CIDRAM من اتخاذ قرار فعال بشأن الطلب. إذا حدث هذا، فهل يجب حظر الطلب، وما هي رسالة حالة HTTP التي يجب أن يرسلها CIDRAM؟</li></ul></div>
 
 ```
@@ -989,10 +989,10 @@ conflict_response
   به في سياقات أخرى.
 ```
 
-#### <div dir="rtl">"verification" (التصنيف)<br /></div>
+#### <div dir="rtl">«verification» (التصنيف)<br /></div>
 <div dir="rtl">التكوين للتحقق من مصدر الطلبات.<br /><br /></div>
 
-##### <div dir="rtl">"search_engines" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«search_engines» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>آلية الرقابة للتحقق من الطلبات الواردة من محركات البحث.</li></ul></div>
 
 ```
@@ -1019,7 +1019,7 @@ __ما هي "التجاوزات بضربة واحدة"؟__ في بعض الحا�
 
 * هذا الخيار له تجاوز مقابل تحت <strong><code dir="ltr">used⬅bypasses</code></strong>. يوصى بالتأكد من وضع علامة على خانة الاختيار الخاصة بالتجاوز المقابل بنفس طريقة مربع الاختيار لمحاولة التحقق من هذا الخيار.
 
-##### <div dir="rtl">"social_media" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«social_media» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>آلية الرقابة للتحقق من الطلبات الواردة من منصات التواصل الاجتماعي.</li></ul></div>
 
 ```
@@ -1041,7 +1041,7 @@ __ما هي "التجاوزات بضربة واحدة"؟__ في بعض الحا�
 
 *!! احتمالية عالية للتسبب في نتائج إيجابية خاطئة بسبب iMessage.
 
-##### <div dir="rtl">"other" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«other» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>آلية الرقابة للتحقق من أنواع الطلبات الأخرى حيثما أمكن ذلك.</li></ul></div>
 
 ```
@@ -1062,7 +1062,7 @@ __ما هي "التجاوزات بضربة واحدة"؟__ في بعض الحا�
 
 !! من المحتمل أن يرغب معظم المستخدمين في حظر هذا، بغض النظر عما إذا كان حقيقيًا أو مزيفًا. يمكن تحقيق ذلك من خلال عدم تحديد "محاولة التحقق" واختيار "حظر الطلبات التي لم يتم التحقق منها". ومع ذلك، نظرًا لأن بعض المستخدمين قد يرغبون في التمكن من التحقق من هذه الطلبات (من أجل حظر السلبيات مع السماح بالإيجابيات)، فبدلاً من حظر مثل هذه الطلبات عبر الوحدات النمطية، يتم توفير خيارات للتعامل مع هذه الطلبات هنا.
 
-##### <div dir="rtl">"adjust" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«adjust» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>آلية لضبط الميزات الأخرى عندما تكون في سياق التحقق.</li></ul></div>
 
 ```
@@ -1071,10 +1071,10 @@ adjust───[قمع hCaptcha]─[قمع Friendly Captcha]─[قمع Cloudflar
 └─NonVerified ("المحظورة التي لم يتم التحقق منها")
 ```
 
-#### <div dir="rtl">"captcha" (التصنيف)<br /></div>
+#### <div dir="rtl">«captcha» (التصنيف)<br /></div>
 <div dir="rtl">التكوين ل CAPTCHA (يوفر وسيلة للبشر لاستعادة الوصول عند حظره).<br /><br /></div>
 
-##### <div dir="rtl">"usemode" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«usemode» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>متى يجب تقديم CAPTCHA؟ يمكنك تحديد السلوك المفضل لكل مزود مدعوم هنا.</li></ul></div>
 
 ```
@@ -1098,7 +1098,7 @@ usemode───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 يتم تحديد "حد التوقيع" بواسطة <a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit"><code dir="rtl" translate="no">signature_limit⬅captcha</code></a>.
 
-##### <div dir="rtl">"nonblocked_status_code" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«nonblocked_status_code» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>ما هو رمز الحالة الذي يجب استخدامه عند عرض CAPTCHA للطلبات غير المحظورة؟</li></ul></div>
 
 ```
@@ -1122,7 +1122,7 @@ nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Tur
   المقام الأول. لا ينصح به في سياقات أخرى.
 ```
 
-##### <div dir="rtl">"api" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«api» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>أي API لاستخدام؟</li></ul></div>
 
 ```
@@ -1133,7 +1133,7 @@ api───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 └─v2 ("v2")
 ```
 
-##### <div dir="rtl">"messages" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«messages» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>الرسائل التي سيتم عرضها بجوار رموز CAPTCHA.</li></ul></div>
 
 ```
@@ -1147,7 +1147,7 @@ messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
   اختبار CAPTCHA.
 ```
 
-##### <div dir="rtl">"lockto" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«lockto» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ما الذي يجب قفل CAPTCHA عليه.</li></ul></div>
 
 ```
@@ -1169,93 +1169,93 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
   تغير عنوان IP الخاص به.
 ```
 
-##### <div dir="rtl">"hcaptcha_sitekey" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«hcaptcha_sitekey» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>إذا كنت ترغب في استخدام hCaptcha مع CIDRAM، فستحتاج إلى إدخال قيمة هنا. إذا لم يكن الأمر كذلك، فيمكنك تجاهلها.</li></ul></div>
 
 يمكن العثور على هذه القيمة في لوحة التحكم الخاصة بخدمة CAPTCHA.
 
-<div dir="rtl">أنظر أيضا:<ul dir="rtl">
+<div dir="rtl">انظر أيضًا:<ul dir="rtl">
 <li><a dir="ltr" href="https://dashboard.hcaptcha.com/overview">HCaptcha Dashboard</a></li>
 </ul></div>
 
-##### <div dir="rtl">"hcaptcha_secret" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«hcaptcha_secret» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>إذا كنت ترغب في استخدام hCaptcha مع CIDRAM، فستحتاج إلى إدخال قيمة هنا. إذا لم يكن الأمر كذلك، فيمكنك تجاهلها.</li></ul></div>
 
 يمكن العثور على هذه القيمة في لوحة التحكم الخاصة بخدمة CAPTCHA.
 
-<div dir="rtl">أنظر أيضا:<ul dir="rtl">
+<div dir="rtl">انظر أيضًا:<ul dir="rtl">
 <li><a dir="ltr" href="https://dashboard.hcaptcha.com/overview">HCaptcha Dashboard</a></li>
 </ul></div>
 
-##### <div dir="rtl">"friendly_sitekey" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«friendly_sitekey» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>إذا كنت ترغب في استخدام Friendly Captcha مع CIDRAM، فستحتاج إلى إدخال قيمة هنا. إذا لم يكن الأمر كذلك، فيمكنك تجاهلها.</li></ul></div>
 
 يمكن العثور على هذه القيمة في لوحة التحكم الخاصة بخدمة CAPTCHA.
 
-<div dir="rtl">أنظر أيضا:<ul dir="rtl">
+<div dir="rtl">انظر أيضًا:<ul dir="rtl">
 <li><a dir="ltr" href="https://app.friendlycaptcha.eu/dashboard">Friendly Captcha Dashboard</a></li>
 </ul></div>
 
-##### <div dir="rtl">"friendly_apikey" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«friendly_apikey» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>إذا كنت ترغب في استخدام Friendly Captcha مع CIDRAM، فستحتاج إلى إدخال قيمة هنا. إذا لم يكن الأمر كذلك، فيمكنك تجاهلها.</li></ul></div>
 
 يمكن العثور على هذه القيمة في لوحة التحكم الخاصة بخدمة CAPTCHA.
 
-<div dir="rtl">أنظر أيضا:<ul dir="rtl">
+<div dir="rtl">انظر أيضًا:<ul dir="rtl">
 <li><a dir="ltr" href="https://app.friendlycaptcha.eu/dashboard">Friendly Captcha Dashboard</a></li>
 </ul></div>
 
-##### <div dir="rtl">"turnstile_sitekey" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«turnstile_sitekey» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>إذا كنت ترغب في استخدام Cloudflare Turnstile مع CIDRAM، فستحتاج إلى إدخال قيمة هنا. إذا لم يكن الأمر كذلك، فيمكنك تجاهلها.</li></ul></div>
 
 يمكن العثور على هذه القيمة في لوحة التحكم الخاصة بخدمة CAPTCHA.
 
-<div dir="rtl">أنظر أيضا:<ul dir="rtl">
+<div dir="rtl">انظر أيضًا:<ul dir="rtl">
 <li><a dir="ltr" href="https://dash.cloudflare.com/">Cloudflare Dashboard</a></li>
 </ul></div>
 
-##### <div dir="rtl">"turnstile_secret" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«turnstile_secret» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>إذا كنت ترغب في استخدام Cloudflare Turnstile مع CIDRAM، فستحتاج إلى إدخال قيمة هنا. إذا لم يكن الأمر كذلك، فيمكنك تجاهلها.</li></ul></div>
 
 يمكن العثور على هذه القيمة في لوحة التحكم الخاصة بخدمة CAPTCHA.
 
-<div dir="rtl">أنظر أيضا:<ul dir="rtl">
+<div dir="rtl">انظر أيضًا:<ul dir="rtl">
 <li><a dir="ltr" href="https://dash.cloudflare.com/">Cloudflare Dashboard</a></li>
 </ul></div>
 
-##### <div dir="rtl">"expiry" <code dir="ltr">[float]</code><br /></div>
+##### <div dir="rtl">«expiry» <code dir="ltr">[float]</code><br /></div>
 <div dir="rtl"><ul><li>عدد الساعات لنتذكر حالات اختبار CAPTCHA. الافتراضي = 720 (١ شهر).</li></ul></div>
 
-##### <div dir="rtl">"signature_limit" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«signature_limit» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>الحد الأقصى لعدد التوقيعات المسموح بها قبل سحب عرض CAPTCHA. افتراضي = 1.</li></ul></div>
 
-##### <div dir="rtl">"log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«log» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>تسجيل جميع محاولات اختبار CAPTCHA؟ إذا كانت الإجابة بنعم، حدد اسم لاستخدامه في ملف السجل. إن لم، اترك هذا الحقل فارغًا.</li></ul></div>
 
-نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام العناصر النائبة لتنسيق الوقت. يتم عرض العناصر النائبة لتنسيق الوقت المتوفرة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
+نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام عناصر تنسيق الوقت النائبة. تُعرض عناصر تنسيق الوقت النائبة المتاحة عند <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a>.
 
-#### <div dir="rtl">"legal" (التصنيف)<br /></div>
+#### <div dir="rtl">«legal» (التصنيف)<br /></div>
 <div dir="rtl">التكوين للمتطلبات القانونية.<br /><br /></div>
 
-##### <div dir="rtl">"pseudonymise_ip_addresses" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«pseudonymise_ip_addresses» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>إخفاء عناوين IP عند كتابة السجلات؟ صحيح/True = نعم [افتراضي]؛ زائفة/False = لا.</li></ul></div>
 
-<div dir="rtl">أنظر أيضا:<ul dir="rtl">
+<div dir="rtl">انظر أيضًا:<ul dir="rtl">
 <li><a dir="ltr" href="https://github.com/CIDRAM/Docs/blob/master/readme.en.md#935-ip-address-pseudonymisation">9.3.5 IP ADDRESS PSEUDONYMISATION</a></li>
 </ul></div>
 
-##### <div dir="rtl">"privacy_policy" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«privacy_policy» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>عنوان سياسة الخصوصية ذات الصلة ليتم عرضها في تذييل الصفحات التي تم إنشاؤها. حدد عنوان URL، أو اتركه فارغًا لتعطيله.</li></ul></div>
 
-#### <div dir="rtl">"template_data" (التصنيف)<br /></div>
+#### <div dir="rtl">«template_data» (التصنيف)<br /></div>
 <div dir="rtl">التكوين للقوالب والسمات.<br /><br /></div>
 
-##### <div dir="rtl">"theme" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«theme» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>الموضوع الذي سيتم استخدامه لأحداث الحظر وطلبات CAPTCHA.</li></ul></div>
 
 ```
 theme
-├─default ("Default")
+├─default ("الافتراضي")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1266,7 +1266,7 @@ theme
 └─…آخر
 ```
 
-##### <div dir="rtl">"theme_mode" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«theme_mode» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>الوضع للموضوع الذي سيتم استخدامه لأحداث الحظر وطلبات CAPTCHA.</li></ul></div>
 
 ```
@@ -1275,13 +1275,13 @@ theme_mode
 └─inverted ("معكوس")
 ```
 
-##### <div dir="rtl">"magnification" <code dir="ltr">[float]</code><br /></div>
+##### <div dir="rtl">«magnification» <code dir="ltr">[float]</code><br /></div>
 <div dir="rtl"><ul><li>تكبير الخط. افتراضي = 1.</li></ul></div>
 
-##### <div dir="rtl">"css_url" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«css_url» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>URL ملف CSS لمواضيع مخصصة.</li></ul></div>
 
-##### <div dir="rtl">"block_event_title" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«block_event_title» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>عنوان الصفحة المراد عرضه لحظر الأحداث.</li></ul></div>
 
 ```
@@ -1291,7 +1291,7 @@ block_event_title
 └─…آخر
 ```
 
-##### <div dir="rtl">"captcha_title" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«captcha_title» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>عنوان الصفحة المراد عرضه لطلبات CAPTCHA.</li></ul></div>
 
 ```
@@ -1300,33 +1300,33 @@ captcha_title
 └─…آخر
 ```
 
-##### <div dir="rtl">"custom_header" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«custom_header» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>يتم إدراجها بتنسيق HTML في بداية كافة صفحات "تم رفض الوصول". قد يكون هذا مفيدًا في حالة رغبتك في تضمين شعار موقع ويب أو رأس مخصص أو نصوص أو ما شابه ذلك في جميع هذه الصفحات.</li></ul></div>
 
-##### <div dir="rtl">"custom_footer" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«custom_footer» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>يتم إدراجها بتنسيق HTML في الجزء السفلي من كافة صفحات "تم رفض الوصول". قد يكون هذا مفيدًا في حالة رغبتك في تضمين إشعار قانوني أو رابط اتصال أو معلومات تجارية أو ما شابه ذلك في كل هذه الصفحات.</li></ul></div>
 
-#### <div dir="rtl">"rate_limiting" (التصنيف)<br /></div>
+#### <div dir="rtl">«rate_limiting» (التصنيف)<br /></div>
 <div dir="rtl">التكوين للحد من معدل (غير مستحسن للاستخدام العام).
 
 ضع في اعتبارك أنه كما هو الحال مع جميع ميزات CIDRAM الأخرى، لا يمكن تطبيق ميزة تحديد معدل CIDRAM إلا على تلك الصفحات والموارد التي يتصل بها CIDRAM. وهذا يعني عادةً أن الموارد غير المرتبطة بـ PHP لن يتم تغطيتها إلا عندما يتم تقديمها صراحةً بواسطة موارد PHP المتصلة. إذا كنت قادرًا على استخدام وحدة خادم أو cPanel أو أي أداة شبكة أخرى لفرض الحد من المعدل، فسيكون من الأفضل استخدام ذلك بدلاً من ميزة الحد من المعدل في CIDRAM. ضع في اعتبارك أيضًا أن المستخدم الحريص والمصمم يمكنه بسهولة التحايل على الحد الأقصى للمعدل عن طريق تدوير عنوان IP الخاص به، أو عن طريق التبديل إلى موفر وكيل أو VPN لا يعرفه CIDRAM بعد، وتذكر أن الحد الأقصى للمعدل يمكن أن يكون مزعجًا للغاية للمستخدمين النهائيين الفعليين. قد يكون ذلك ضروريًا في بعض الأحيان، لكنه نادرًا ما يكون مرغوبًا فيه.<br /><br /></div>
 
-##### <div dir="rtl">"max_bandwidth" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«max_bandwidth» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>أقصى قدر من عرض النطاق الترددي المسموح به خلال فترة السماح. عندما يتم تجاوزها، يتم تمكين حدود المعدل للطلبات المستقبلية. تعمل القيمة 0 على تعطيل هذا النوع من تحديد السرعة. افتراضي = 0KB.</li></ul></div>
 
-##### <div dir="rtl">"max_requests" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«max_requests» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>الحد الأقصى لعدد الطلبات المسموح بها خلال فترة السماح. عندما يتم تجاوزها، يتم تمكين حدود المعدل للطلبات المستقبلية. تعمل القيمة 0 على تعطيل هذا النوع من تحديد السرعة. افتراضي = 0.</li></ul></div>
 
-##### <div dir="rtl">"precision_ipv4" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«precision_ipv4» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>الدقة المستخدمة عند مراقبة استخدام IPv4. قيمة تعكس حجم كتلة CIDR. اضبطها على 32 للحصول على أفضل دقة. افتراضي = 32.</li></ul></div>
 
-##### <div dir="rtl">"precision_ipv6" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«precision_ipv6» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>الدقة المستخدمة عند مراقبة استخدام IPv6. قيمة تعكس حجم كتلة CIDR. اضبطها على 128 للحصول على أفضل دقة. افتراضي = 128.</li></ul></div>
 
-##### <div dir="rtl">"allowance_period" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«allowance_period» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>المدة لمراقبة الاستخدام. افتراضي = 0°0′0″.</li></ul></div>
 
-##### <div dir="rtl">"exceptions" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«exceptions» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>استثناءات (بمعنى آخر، الطلبات التي لا ينبغي أن تكون محدودة). له تأثير فقط عند تمكين الحد.</li></ul></div>
 
 ```
@@ -1336,60 +1336,60 @@ exceptions
 └─FE ("طلبات للواجهة الأمامية CIDRAM")
 ```
 
-##### <div dir="rtl">"segregate" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«segregate» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>هل يجب فصل أو مشاركة الحصص الخاصة بالمجالات والمضيفين المختلفين؟ True = سيتم فصل الحصص. False = سيتم تقاسم الحصص [افتراضي].</li></ul></div>
 
-#### <div dir="rtl">"supplementary_cache_options" (التصنيف)<br /></div>
-<div dir="rtl">خيارات ذاكرة التخزين المؤقت التكميلية. ملاحظة: قد يؤدي تغيير هذه القيم إلى تسجيل خروجك.<br /><br /></div>
+#### <div dir="rtl">«supplementary_cache_options» (التصنيف)<br /></div>
+<div dir="rtl">خيارات التخزين المؤقت التكميلية. ملاحظة: قد يؤدي تغيير هذه القيم إلى تسجيل خروجك.<br /><br /></div>
 
-##### <div dir="rtl">"prefix" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>سيتم إضافة القيمة المحددة هنا إلى جميع مفاتيح إدخال ذاكرة التخزين المؤقت. افتراضي = "CIDRAM_". عند وجود عدة عمليات تثبيت على نفس الخادم، يمكن أن يكون ذلك مفيدًا للحفاظ على ذاكرة التخزين المؤقت منفصلة عن بعضها البعض.</li></ul></div>
+##### <div dir="rtl">«prefix» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>تُضاف القيمة المحددة هنا إلى بداية جميع مفاتيح إدخالات التخزين المؤقت. الافتراضي = "CIDRAM_". عندما توجد عدة عمليات تثبيت على الخادم نفسه، يمكن أن يكون هذا مفيدًا لإبقاء ذاكراتها المؤقتة منفصلة عن بعضها.</li></ul></div>
 
-##### <div dir="rtl">"enable_apcu" <code dir="ltr">[bool]</code><br /></div>
-<div dir="rtl"><ul><li>يحدد هذا ما إذا كنت تريد استخدام APCu للتخزين المؤقت. افتراضي = True (صحيح).</li></ul></div>
+##### <div dir="rtl">«enable_apcu» <code dir="ltr">[bool]</code><br /></div>
+<div dir="rtl"><ul><li>يحدد ما إذا كنت تريد محاولة استخدام APCu للتخزين المؤقت. الافتراضي = True (صحيح).</li></ul></div>
 
-##### <div dir="rtl">"enable_memcached" <code dir="ltr">[bool]</code><br /></div>
-<div dir="rtl"><ul><li>يحدد هذا ما إذا كنت تريد استخدام Memcached للتخزين المؤقت. افتراضي = False (زائفة).</li></ul></div>
+##### <div dir="rtl">«enable_memcached» <code dir="ltr">[bool]</code><br /></div>
+<div dir="rtl"><ul><li>يحدد ما إذا كنت تريد محاولة استخدام Memcached للتخزين المؤقت. الافتراضي = False (زائفة).</li></ul></div>
 
-##### <div dir="rtl">"enable_redis" <code dir="ltr">[bool]</code><br /></div>
-<div dir="rtl"><ul><li>يحدد هذا ما إذا كنت تريد استخدام Redis للتخزين المؤقت. افتراضي = False (زائفة).</li></ul></div>
+##### <div dir="rtl">«enable_redis» <code dir="ltr">[bool]</code><br /></div>
+<div dir="rtl"><ul><li>يحدد ما إذا كنت تريد محاولة استخدام Redis للتخزين المؤقت. الافتراضي = False (زائفة).</li></ul></div>
 
-##### <div dir="rtl">"enable_pdo" <code dir="ltr">[bool]</code><br /></div>
-<div dir="rtl"><ul><li>يحدد هذا ما إذا كنت تريد استخدام PDO للتخزين المؤقت. افتراضي = False (زائفة).</li></ul></div>
+##### <div dir="rtl">«enable_pdo» <code dir="ltr">[bool]</code><br /></div>
+<div dir="rtl"><ul><li>يحدد ما إذا كنت تريد محاولة استخدام PDO للتخزين المؤقت. الافتراضي = False (زائفة).</li></ul></div>
 
-##### <div dir="rtl">"memcached_host" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>قيمة المضيف Memcached. افتراضي = localhost.</li></ul></div>
+##### <div dir="rtl">«memcached_host» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>قيمة مضيف Memcached. الافتراضي = localhost.</li></ul></div>
 
-##### <div dir="rtl">"memcached_port" <code dir="ltr">[int]</code><br /></div>
-<div dir="rtl"><ul><li>قيمة منفذ Memcached. افتراضي = "11211".</li></ul></div>
+##### <div dir="rtl">«memcached_port» <code dir="ltr">[int]</code><br /></div>
+<div dir="rtl"><ul><li>قيمة منفذ Memcached. الافتراضي = "11211".</li></ul></div>
 
-##### <div dir="rtl">"redis_host" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>قيمة المضيف Redis. افتراضي = localhost.</li></ul></div>
+##### <div dir="rtl">«redis_host» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>قيمة مضيف Redis. الافتراضي = localhost.</li></ul></div>
 
-##### <div dir="rtl">"redis_port" <code dir="ltr">[int]</code><br /></div>
-<div dir="rtl"><ul><li>قيمة منفذ Redis. افتراضي = "6379".</li></ul></div>
+##### <div dir="rtl">«redis_port» <code dir="ltr">[int]</code><br /></div>
+<div dir="rtl"><ul><li>قيمة منفذ Redis. الافتراضي = "6379".</li></ul></div>
 
-##### <div dir="rtl">"redis_timeout" <code dir="ltr">[float]</code><br /></div>
-<div dir="rtl"><ul><li>Redis قيمة المهلة. افتراضي = "2.5".</li></ul></div>
+##### <div dir="rtl">«redis_timeout» <code dir="ltr">[float]</code><br /></div>
+<div dir="rtl"><ul><li>قيمة مهلة Redis. الافتراضي = "2.5".</li></ul></div>
 
-##### <div dir="rtl">"redis_database_number" <code dir="ltr">[int]</code><br /></div>
-<div dir="rtl"><ul><li>رقم قاعدة بيانات Redis. افتراضي = 0. ملاحظة: لا يمكن استخدام قيم غير 0 مع Redis Cluster.</li></ul></div>
+##### <div dir="rtl">«redis_database_number» <code dir="ltr">[int]</code><br /></div>
+<div dir="rtl"><ul><li>رقم قاعدة بيانات Redis. الافتراضي = 0. ملاحظة: لا يمكن استخدام قيم غير 0 مع Redis Cluster.</li></ul></div>
 
-##### <div dir="rtl">"pdo_dsn" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«pdo_dsn» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>قيمة PDO DSN. افتراضي = "mysql:dbname=cidram;host=localhost;port=3306".</li></ul></div>
 
 __FAQ.__ <em><a href="https://github.com/CIDRAM/Docs/blob/master/readme.ar.md#user-content-HOW_TO_USE_PDO" hreflang="ar">ما هو "PDO DSN"؟ كيف يمكنني استخدام PDO مع CIDRAM؟</a></em>
 
-##### <div dir="rtl">"pdo_username" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«pdo_username» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اسم مستخدم PDO.</li></ul></div>
 
-##### <div dir="rtl">"pdo_password" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«pdo_password» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>كلمة مرور PDO.</li></ul></div>
 
-#### <div dir="rtl">"bypasses" (التصنيف)<br /></div>
+#### <div dir="rtl">«bypasses» (التصنيف)<br /></div>
 <div dir="rtl">التكوين لتجاوز التوقيع الافتراضي.<br /><br /></div>
 
-##### <div dir="rtl">"used" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«used» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ما هي التجاوزات التي يجب استخدامها؟</li></ul></div>
 
 ```
@@ -2278,17 +2278,17 @@ modules: |
 
 #### <div dir="rtl"><a name="HOW_TO_USE_PDO"></a>ما هو "PDO DSN"؟ كيف يمكنني استخدام PDO مع CIDRAM؟<br /><br /></div>
 
-<div dir="rtl">"PDO" هو اختصار لـ "<a dir="ltr" href="https://www.php.net/manual/en/intro.pdo.php">PHP Data Objects</a>" (كائنات بيانات PHP). يوفر واجهة لـ PHP لتكون قادرة على الاتصال ببعض أنظمة قواعد البيانات التي يشيع استخدامها في مختلف تطبيقات PHP.<br /><br /></div>
+<div dir="rtl">"PDO" هو اختصار لـ "<a dir="ltr" href="https://www.php.net/manual/en/intro.pdo.php">PHP Data Objects</a>" (كائنات بيانات PHP). وهو يوفر واجهة تتيح لـ PHP الاتصال ببعض أنظمة قواعد البيانات الشائعة الاستخدام في تطبيقات PHP المختلفة.<br /><br /></div>
 
-<div dir="rtl">"DSN" هو اختصار لـ "<a dir="ltr" href="https://en.wikipedia.org/wiki/Data_source_name">data source name</a>" (اسم مصدر البيانات). يصف "PDO DSN" لـ PDO كيف يجب أن تتصل بقاعدة بيانات.<br /><br /></div>
+<div dir="rtl">"DSN" هو اختصار لـ "<a dir="ltr" href="https://en.wikipedia.org/wiki/Data_source_name">data source name</a>" (اسم مصدر البيانات). ويصف "PDO DSN" لـ PDO كيفية الاتصال بقاعدة البيانات.<br /><br /></div>
 
-<div dir="rtl">يوفر CIDRAM خيار استخدام PDO لأغراض التخزين المؤقت. من أجل هذا للعمل بشكل صحيح، ستحتاج إلى تكوين CIDRAM وفقًا لذلك، وتمكين PDO، وإنشاء قاعدة بيانات جديدة لاستخدام لCIDRAM (إذا لم يكن لديك بالفعل قاعدة بيانات لاستخدام لCIDRAM)، وإنشاء جدول جديد في قاعدة البيانات الخاصة بك بما يتوافق مع الهيكل الموصوف أدناه.<br /><br /></div>
+<div dir="rtl">يوفر CIDRAM خيار استخدام PDO لأغراض التخزين المؤقت. ولكي يعمل هذا بشكل صحيح، ستحتاج إلى تكوين CIDRAM وفقًا لذلك (مع تمكين PDO)، وإنشاء قاعدة بيانات جديدة لاستخدامها مع CIDRAM (إذا لم تكن لديك قاعدة بيانات مخصصة لذلك بالفعل)، وإنشاء جدول جديد في قاعدة بياناتك وفقًا للبنية الموصوفة أدناه.<br /><br /></div>
 
-<div dir="rtl">عندما يكون اتصال قاعدة البيانات بنجاح، لكن الجدول الضروري غير موجود، فسيحاول إنشاؤه تلقائيًا. ومع ذلك، لم يتم اختبار هذا السلوك على نطاق واسع ولا يمكن ضمان النجاح.<br /><br /></div>
+<div dir="rtl">إذا نجح الاتصال بقاعدة البيانات لكن الجدول اللازم غير موجود، فسيحاول CIDRAM إنشاءه تلقائيًا. ومع ذلك، لم يُختبر هذا السلوك على نطاق واسع ولا يمكن ضمان نجاحه.<br /><br /></div>
 
-<div dir="rtl">هذا، بالطبع، ينطبق فقط إذا كنت تريد بالفعل أن تستخدم PDO لCIDRAM. إذا كنت سعيدًا بدرجة كافية لاستخدام التخزين المؤقت للملفات (وفقًا للتهيئة الافتراضية لـ CIDRAM)، أو أي من خيارات التخزين المؤقت الأخرى المتوفرة، فلن تحتاج إلى متاعب نفسك في إعداد قواعد البيانات والجداول.<br /><br /></div>
+<div dir="rtl">ينطبق هذا، بالطبع، فقط إذا كنت تريد فعلًا أن يستخدم CIDRAM نظام PDO. إذا كنت راضيًا عن استخدام التخزين المؤقت في الملفات (وهو الوضع الافتراضي في CIDRAM)، أو أي من خيارات التخزين المؤقت الأخرى المتوفرة، فلن تحتاج إلى عناء إعداد قواعد البيانات والجداول.<br /><br /></div>
 
-<div dir="rtl">يستخدم الهيكل الموصوف أدناه "cidram" كاسم قاعدة البيانات الخاصة به، ولكن يمكنك استخدام أي اسم تريده لقاعدة البيانات الخاصة بك، طالما يتم نسخ نفس الاسم في تكوين DSN الخاص بك.<br /><br /></div>
+<div dir="rtl">تستخدم البنية الموصوفة أدناه "cidram" اسمًا لقاعدة البيانات، ولكن يمكنك استخدام أي اسم لقاعدة بياناتك، طالما كُرِّر الاسم نفسه في تكوين DSN الخاص بك.<br /><br /></div>
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -2311,7 +2311,7 @@ modules: |
 │ │         ╔═══════╗
 │ └─4D:host=localhost;charset=UTF-8
 │           ╚╤══════╝
-│            └المضيف للاتصال مع للعثور على قاعدة البيانات
+│            └المضيف المطلوب الاتصال به للعثور على قاعدة البيانات
 ├─cubrid
 │ │
 │ │             ╔═══════╗      ╔═══╗        ╔═════╗
@@ -2319,9 +2319,9 @@ modules: |
 │               ╚╤══════╝      ╚╤══╝        ╚╤════╝
 │                │              │            └اسم قاعدة البيانات المراد استخدامها
 │                │              │
-│                │              └رقم المنفذ للاتصال بالمضيف مع
+│                │              └رقم المنفذ المطلوب الاتصال به على المضيف
 │                │
-│                └المضيف للاتصال مع للعثور على قاعدة البيانات
+│                └المضيف المطلوب الاتصال به للعثور على قاعدة البيانات
 ├─dblib
 │ │
 │ │ ╔═══╗      ╔═══════╗        ╔═════╗
@@ -2329,7 +2329,7 @@ modules: |
 │   ╚╤══╝      ╚╤══════╝        ╚╤════╝
 │    │          │                └اسم قاعدة البيانات المراد استخدامها
 │    │          │
-│    │          └المضيف للاتصال مع للعثور على قاعدة البيانات
+│    │          └المضيف المطلوب الاتصال به للعثور على قاعدة البيانات
 │    │
 │    └"mssql", "sybase", "dblib": القيم الممكنة
 ├─firebird
@@ -2337,9 +2337,9 @@ modules: |
 │ │                 ╔═══════════════════╗
 │ └─firebird:dbname=/path/to/database.fdb
 │                   ╚╤══════════════════╝
-│                    ├يمكن أن يكون الطريق إلى ملف قاعدة البيانات المحلية
+│                    ├يمكن أن يكون مسارًا إلى ملف قاعدة بيانات محلي
 │                    │
-│                    ├يمكن الاتصال مع المضيف ورقم المنفذ
+│                    ├يمكن الاتصال بمضيف ورقم منفذ
 │                    │
 │                    └يجب عليك الرجوع إلى وثائق Firebird إذا كنت تريد استخدام هذا
 ├─ibm
@@ -2347,21 +2347,21 @@ modules: |
 │ │         ╔═════╗
 │ └─ibm:DSN=example
 │           ╚╤════╝
-│            └التي فهرستها قاعدة البيانات للتواصل مع
+│            └قاعدة البيانات المفهرسة المطلوب الاتصال بها
 ├─informix
 │ │
 │ │              ╔═════╗
 │ └─informix:DSN=example
 │                ╚╤════╝
-│                 └التي فهرستها قاعدة البيانات للتواصل مع
-├─mysql (الأكثر الموصى بها)
+│                 └قاعدة البيانات المفهرسة المطلوب الاتصال بها
+├─mysql (الأكثر توصية)
 │ │
 │ │              ╔═════╗      ╔═══════╗      ╔══╗
 │ └─mysql:dbname=example;host=localhost;port=3306
 │                ╚╤════╝      ╚╤══════╝      ╚╤═╝
-│                 │            │              └رقم المنفذ للاتصال بالمضيف مع
+│                 │            │              └رقم المنفذ المطلوب الاتصال به على المضيف
 │                 │            │
-│                 │            └المضيف للاتصال مع للعثور على قاعدة البيانات
+│                 │            └المضيف المطلوب الاتصال به للعثور على قاعدة البيانات
 │                 │
 │                 └اسم قاعدة البيانات المراد استخدامها
 ├─oci
@@ -2369,9 +2369,9 @@ modules: |
 │ │            ╔═════╗
 │ └─oci:dbname=example
 │              ╚╤════╝
-│               ├يمكن الرجوع إلى قاعدة البيانات المفهرسة المحددة
+│               ├يمكن الإشارة إلى قاعدة البيانات المفهرسة المحددة
 │               │
-│               ├يمكن الاتصال مع المضيف ورقم المنفذ
+│               ├يمكن الاتصال بمضيف ورقم منفذ
 │               │
 │               └يجب عليك الرجوع إلى وثائق Oracle إذا كنت تريد استخدام هذا
 ├─odbc
@@ -2379,11 +2379,11 @@ modules: |
 │ │      ╔═════╗
 │ └─odbc:example
 │        ╚╤════╝
-│         ├يمكن الرجوع إلى قاعدة البيانات المفهرسة المحددة
+│         ├يمكن الإشارة إلى قاعدة البيانات المفهرسة المحددة
 │         │
-│         ├يمكن الاتصال مع المضيف ورقم المنفذ
+│         ├يمكن الاتصال بمضيف ورقم منفذ
 │         │
-│         └└يجب عليك الرجوع إلى وثائق ODBC/DB2 إذا كنت تريد استخدام هذا
+│         └يجب عليك الرجوع إلى وثائق ODBC/DB2 إذا كنت تريد استخدام هذا
 ├─pgsql
 │ │
 │ │            ╔═══════╗      ╔══╗        ╔═════╗
@@ -2391,15 +2391,15 @@ modules: |
 │              ╚╤══════╝      ╚╤═╝        ╚╤════╝
 │               │              │           └اسم قاعدة البيانات المراد استخدامها
 │               │              │
-│               │              └رقم المنفذ للاتصال بالمضيف مع
+│               │              └رقم المنفذ المطلوب الاتصال به على المضيف
 │               │
-│               └المضيف للاتصال مع للعثور على قاعدة البيانات
+│               └المضيف المطلوب الاتصال به للعثور على قاعدة البيانات
 ├─sqlite
 │ │
 │ │        ╔════════╗
 │ └─sqlite:example.db
 │          ╚╤═══════╝
-│           └المسار إلى ملف قاعدة البيانات المحلية للاستخدام
+│           └المسار إلى ملف قاعدة البيانات المحلية المراد استخدامه
 └─sqlsrv
   │
   │               ╔═══════╗ ╔══╗          ╔═════╗
@@ -2407,14 +2407,14 @@ modules: |
                   ╚╤══════╝ ╚╤═╝          ╚╤════╝
                    │         │             └اسم قاعدة البيانات المراد استخدامها
                    │         │
-                   │         └رقم المنفذ للاتصال بالمضيف مع
+                   │         └رقم المنفذ المطلوب الاتصال به على المضيف
                    │
-                   └المضيف للاتصال مع للعثور على قاعدة البيانات
+                   └المضيف المطلوب الاتصال به للعثور على قاعدة البيانات
 ```
 
-<div dir="rtl">إذا لم تكن متأكدًا مما يمكنك استخدامه في جزء معين من DSN، فحاول أولاً معرفة ما إذا كان يعمل كما هو، دون تغيير أي شيء.<br /><br /></div>
+<div dir="rtl">إذا لم تكن متأكدًا مما يجب استخدامه في جزء معين من DSN، فجرّبه أولًا كما هو دون تغيير أي شيء، وتحقق مما إذا كان يعمل.<br /><br /></div>
 
-<div dir="rtl">لاحظ أن <code dir="ltr">pdo_username</code> و <code dir="ltr">pdo_password</code> يجب أن يكونا نفس اسم المستخدم وكلمة المرور اللذين اخترتهما لقاعدة بياناتك.<br /><br /></div>
+<div dir="rtl">لاحظ أن <code dir="ltr">pdo_username</code> و<code dir="ltr">pdo_password</code> يجب أن يكونا مطابقين لاسم المستخدم وكلمة المرور اللذين اخترتهما لقاعدة البيانات.<br /><br /></div>
 
 #### <div dir="rtl"><a name="BLOCK_CRON"></a>CIDRAM يحظر cronjobs؛ كيف يمكن اصلاح هذا؟<br /><br /></div>
 
@@ -2696,13 +2696,13 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - تم تسجيل الدخو
 
 #### <div dir="rtl">٩.٧ GDPR/DSGVO<br /><br /></div>
 
-<div dir="rtl">تُعدّ اللائحة العامة لحماية البيانات (GDPR) لائحة خاصة بالاتحاد الأوروبي، والتي تدخل حيز التنفيذ اعتبارًا من 25 مايو 2018. الهدف الأساسي من اللائحة هو منح المواطنين والمقيمين في الاتحاد الأوروبي السيطرة على بياناتهم الشخصية، وتوحيد الأنظمة داخل الاتحاد الأوروبي فيما يتعلق بالخصوصية والبيانات الشخصية.<br /><br /></div>
+<div dir="rtl">اللائحة العامة لحماية البيانات (GDPR) هي لائحة تابعة للاتحاد الأوروبي بدأت تُطبَّق في 25 مايو 2018. والهدف الأساسي من اللائحة هو منح مواطني الاتحاد الأوروبي والمقيمين فيه السيطرة على بياناتهم الشخصية، وتوحيد الأنظمة داخل الاتحاد الأوروبي فيما يتعلق بالخصوصية والبيانات الشخصية.<br /><br /></div>
 
-<div dir="rtl">تحتوي اللائحة على أحكام محددة تتعلق بمعالجة "معلومات التعريف الشخصية" لأي "موضوعات بيانات" تابعة للاتحاد الأوروبي (أي شخص طبيعي محدد أو قابل للتحديد). من أجل الامتثال للأنظمة، "الشركات" (كما هو محدد في اللائحة)، وكذلك أي أنظمة وعمليات ذات صلة، يجب تنفيذ "الخصوصية حسب التصميم" بشكل افتراضي، يجب استخدام أعلى إعدادات الخصوصية الممكنة، يجب تنفيذ الضمانات اللازمة لأية معلومات مخزنة أو معالجتها (بما في ذلك، على سبيل المثال لا الحصر، تنفيذ "pseudonymisation" أو "anonymisation" الكامل للبيانات)، يجب أن يعلن بوضوح وبشكل لا لبس فيه أنواع البيانات التي يجمعونها، كيفية معالجتها، لأي أسباب، إلى متى تحتفظ بها، وإذا شاركوا هذه البيانات مع أطراف ثالثة، وأنواع البيانات المشتركة مع أطراف ثالثة، وكيف، ولماذا، وما إلى ذلك.<br /><br /></div>
+<div dir="rtl">تتضمن اللائحة أحكامًا محددة تتعلق بمعالجة "<a href="https://ar.wikipedia.org/wiki/%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9">معلومات التعريف الشخصية</a>" (PII) لأي "أصحاب بيانات" (أي شخص طبيعي محدد أو قابل للتحديد) من داخل الاتحاد الأوروبي أو فيه. وللامتثال للائحة، يجب على "المؤسسات" (كما تعرّفها اللائحة) وأي أنظمة وعمليات ذات صلة تنفيذ مبدأ "الخصوصية حسب التصميم" بشكل افتراضي، واستخدام أعلى إعدادات الخصوصية الممكنة، وتطبيق الضمانات اللازمة لأي معلومات مخزَّنة أو معالَجة (بما في ذلك، على سبيل المثال لا الحصر، تنفيذ إخفاء الهوية الجزئي أو الكامل للبيانات)، وأن تعلن بوضوح ودون لبس أنواع البيانات التي تجمعها، وكيفية معالجتها، ولأي أسباب، ومدة الاحتفاظ بها، وما إذا كانت تشارك هذه البيانات مع أي أطراف ثالثة، وأنواع البيانات المشتركة مع الأطراف الثالثة، وكيف، ولماذا، وما إلى ذلك.<br /><br /></div>
 
-<div dir="rtl">لا يجوز معالجة البيانات ما لم يكن هناك أساس قانوني للقيام بذلك، كما هو محدد في اللائحة. وبشكل عام، يعني هذا أنه من أجل معالجة بيانات موضوع البيانات على أساس قانوني، يجب أن يتم ذلك وفقًا لالتزامات قانونية، أو يتم فقط بعد الحصول على موافقة واضحة ومطلعة بشكل لا لبس فيه من موضوع البيانات.<br /><br /></div>
+<div dir="rtl">لا يجوز معالجة البيانات ما لم يوجد أساس قانوني للقيام بذلك، كما هو محدد في اللائحة. وبشكل عام، يعني هذا أنه لكي تُعالَج بيانات صاحب البيانات على أساس قانوني، يجب أن يتم ذلك وفقًا لالتزامات قانونية، أو ألا يتم إلا بعد الحصول على موافقة صريحة ومستنيرة وغير ملتبسة من صاحب البيانات.<br /><br /></div>
 
-<div dir="rtl">قد تتطور جوانب التنظيم في الوقت المناسب، ومن أجل تجنب نشر المعلومات القديمة، قد يكون من الأفضل معرفة التنظيم من مصدر موثوق، بدلاً من مجرد تضمين المعلومات ذات الصلة هنا في وثائق الحزمة (مثل المعلومات المضمنة قد تصبح في نهاية المطاف عفا عليها الزمن مع تطور التنظيم).<br /><br /></div>
+<div dir="rtl">قد تتطور جوانب اللائحة مع الوقت، ولتجنب نشر معلومات قديمة، قد يكون من الأفضل التعرف على اللائحة من مصدر موثوق بدلًا من الاكتفاء بتضمين المعلومات ذات الصلة هنا في وثائق الحزمة (فقد تصبح المعلومات المضمنة هنا قديمة في النهاية مع تطور اللائحة).<br /><br /></div>
 
 <div dir="rtl">بعض الموارد الموصى بها لتعلم المزيد من المعلومات:<br /></div>
 <div dir="rtl"><ul>

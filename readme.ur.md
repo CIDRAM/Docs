@@ -1,4 +1,4 @@
-## <div dir="rtl">CIDRAM v4 کے لیے دستاویزی (اردو).</div>
+## <div dir="rtl">CIDRAM v4 لیے دستاویزی (اردو)۔</div>
 
 ### <div dir="rtl">فہرست:</div>
 <div dir="rtl"><ul>
@@ -308,10 +308,10 @@ $CIDRAM->view();
         used [string]
 ```
 
-#### <div dir="rtl">"general" (قسم)<br /></div>
+#### <div dir="rtl">”general“ (قسم)<br /></div>
 <div dir="rtl">عام کنفگریشنات (کنفیگریشن جس کا تعلق دوسری قسموں سے نہیں ہے).<br /><br /></div>
 
-##### <div dir="rtl">"stages" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”stages“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>عمل درآمد کے مراحل کے لیے کنٹرول (فعال کرنے کے اقدامات، غلطی لاگنگ، وغیرہ).</li></ul></div>
 
 ```
@@ -338,7 +338,7 @@ stages───[اس مرحلے کو فعال کریں؟]─[اس مرحلے ک�
 └─NonBlockedCAPTCHA ("CAPTCHA تعینات کریں (غیر مسدود درخواستیں)")
 ```
 
-##### <div dir="rtl">"fields" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”fields“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>بلاک ہونے پر فیلڈز کے لیے کنٹرول (جب کوئی درخواست بلاک ہو جاتی ہے).</li></ul></div>
 
 ```
@@ -380,7 +380,7 @@ fields───[کیا یہ فیلڈ لاگ اندراجات میں ظاہر ہ�
 
 !! یہ کم اینٹروپی کلائنٹ کا اشارہ ہے. کلائنٹ کے اشارے ایک نئی، تجرباتی ویب ٹیکنالوجی ہے جو ابھی تک تمام براؤزرز اور بڑے کلائنٹس میں وسیع پیمانے پر تعاون یافتہ نہیں ہے. <em>دیکھیں: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.</em> اگرچہ کلائنٹ کے اشارے فنگر پرنٹنگ کے لیے کارآمد ثابت ہو سکتے ہیں، کیونکہ وہ وسیع پیمانے پر تعاون یافتہ نہیں ہیں، لیکن درخواستوں میں ان کی موجودگی کو فرض نہیں کیا جانا چاہیے اور نہ ہی ان پر انحصار کیا جانا چاہیے (یعنی، ان کی غیر موجودگی کی بنیاد پر بلاک کرنا ایک برا خیال ہے).
 
-##### <div dir="rtl">"timezone" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”timezone“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>استعمال کرنے کے لیے ٹائم زون کی وضاحت کرتا ہے (جیسے، Africa/Cairo، America/New_York، Asia/Tokyo، Australia/Perth، Europe/Berlin، Pacific/Guam، وغیرہ). SYSTEM کی وضاحت کریں تاکہ PHP کو آپ کے لیے خود بخود یہ سنبھل سکے.</li></ul></div>
 
 ```
@@ -390,10 +390,10 @@ timezone
 └─…دیگر
 ```
 
-##### <div dir="rtl">"time_offset" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”time_offset“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>ٹائم زون منٹ میں آفسیٹ.</li></ul></div>
 
-##### <div dir="rtl">"time_format" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”time_format“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>CIDRAM کی طرف سے استعمال کی تاریخوں کا فارم. اضافی اختیارات درخواست پر شامل کیا جا سکتا ہے.</li></ul></div>
 
 ```
@@ -490,7 +490,7 @@ time_format
 <strong><code dir="ltr">{tz}</code></strong> – ٹائم زون (بغیر رابطہ کے) – جیسے، <span dir="ltr">+0800</span>.<br />
 <strong><code dir="ltr">{t:z}</code></strong> – ٹائم زون (رابطہ کے ساتھ) – جیسے، <span dir="ltr">+08:00</span>.
 
-##### <div dir="rtl">"ipaddr" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”ipaddr“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>درخواستوں سے منسلک کرنے کے لیے IP پتہ کہاں تلاش کریں؟ Cloudflare جیسی خدمات کے لیے مفید ہے. پہلے سے طے شدہ = REMOTE_ADDR. انتباہ: جب تک کہ آپ نتائج کو نہ سمجھیں اسے تبدیل نہ کریں.</li></ul></div>
 
 ```
@@ -511,7 +511,7 @@ ipaddr
 <li><a dir="ltr" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded">Forwarded - HTTP \| MDN</a></li>
 </ul></div>
 
-##### <div dir="rtl">"http_response_header_code" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”http_response_header_code“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>درخواستوں کو روکنے پر بھیجنے کے لیے HTTP حیثیت کا پیغام.</li></ul></div>
 
 ```
@@ -554,10 +554,10 @@ __۵.__ جب قانونی وجوہات کی وجہ سے مسدود کیا جات
 
 __۶.__ دیگر تمام مسدود درخواستوں کے لیے، "پہلے سے طے شدہ" کے لیے HTTP حیثیت کا پیغام استعمال کیا جائے گا (یہ سب سے کم ترجیح ہے).
 
-##### <div dir="rtl">"silent_mode" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”silent_mode“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>کیا CIDRAM کو "رسائی مسترد کر دی" صفحہ دکھانے کے بجائے بلاک شدہ رسائی کی کوششوں کو خاموشی سے ری ڈائریکٹ کرنا چاہیے؟ اگر ہاں، تو بلاک شدہ رسائی کی کوششوں کو ری ڈائریکٹ کرنے کے محل وقوع کی وضاحت کریں. اگر نہیں، تو اس متغیر کو خالی چھوڑ دیں.</li></ul></div>
 
-##### <div dir="rtl">"silent_mode_response_header_code" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”silent_mode_response_header_code“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>بلاک شدہ رسائی کی کوششوں کو خاموشی سے ری ڈائریکٹ کرتے وقت CIDRAM کو کون سا HTTP حیثیت کا پیغام بھیجنا چاہیے؟</li></ul></div>
 
 ```
@@ -588,7 +588,7 @@ silent_mode_response_header_code
 
 اس بات سے کوئی فرق نہیں پڑتا ہے کہ ہم کلائنٹ کو کیسے ہدایت دیتے ہیں، یہ یاد رکھنا ضروری ہے کہ آخر کار ہمارا اس پر کوئی کنٹرول نہیں ہے کہ کلائنٹ کیا کرنا چاہتا ہے، اور اس بات کی کوئی ضمانت نہیں ہے کہ کلائنٹ ہماری ہدایات کا احترام کرے گا.
 
-##### <div dir="rtl">"lang" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”lang“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>CIDRAM کے لیے پہلے سے طے شدہ زبان کی وضاحت.</li></ul></div>
 
 ```
@@ -641,10 +641,10 @@ lang
 └─zh-Hant ("中文（傳統）")
 ```
 
-##### <div dir="rtl">"lang_override" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”lang_override“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>جب بھی ممکن ہو HTTP_ACCEPT_LANGUAGE کے مطابق لوکلائز کریں؟ True (سچ) = جی ہاں [پہلے سے طے شدہ]؛ False (جھوٹ) = نہیں.</li></ul></div>
 
-##### <div dir="rtl">"numbers" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”numbers“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>آپ کس طرح تعداد میں ظاہر کرنے کے لیے پسند کرتے ہیں؟ مثال کے طور پر منتخب کریں جو آپ کے لیے سب سے زیادہ درست نظر آتے ہیں.</li></ul></div>
 
 ```
@@ -695,10 +695,10 @@ numbers
 └─Tibetan ("༡༢༣༤༥༦༧.༨༩")
 ```
 
-##### <div dir="rtl">"emailaddr" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”emailaddr“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اگر آپ چاہتے ہیں، تو آپ صارفین کو جب انہیں بلاک کر رہے ہیں تو دینے کے لیے ای میل پتہ کی فراہمی کر سکتے ہیں. وہ اسے آپ سے رابطہ کرنے کے لیے استعمال کر سکتے ہیں اگر وہ غلطی سے بلاک ہوئے ہوں. انتباہ: آپ جو بھی ای میل پتہ فراہم کرتے ہیں، وہ یقینی طور پر اسپیم بوٹس اور اسکریپرز کے ذریعے حاصل کیے جائیں گے. اس کی وجہ سے، اس کی سختی سے سفارش کی جاتی ہے کہ آپ ایک ای میل پتہ انتخاب کرتے ہیں جو ڈسپوزایبل یا غیر اہم ہے (یعنی.، آپ کی ذاتی یا کاروباری ای میل پتہ کا استعمال نہ کریں).</li></ul></div>
 
-##### <div dir="rtl">"emailaddr_display_style" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”emailaddr_display_style“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>آپ کو ای میل پتہ کو کس طرح صارفین کو پیش کرنا پسند ہے؟</li></ul></div>
 
 ```
@@ -707,12 +707,12 @@ emailaddr_display_style
 └─noclick ("متن جو کلک نہیں کیا جا سکتا")
 ```
 
-##### <div dir="rtl">"default_dns" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”default_dns“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>میزبان نام تلاش کرنے کے لیے استعمال ہونے والے DNS سرورز کی فہرست. انتباہ: جب تک کہ آپ نتائج کو نہ سمجھیں اسے تبدیل نہ کریں.</li></ul></div>
 
 __FAQ.__ <em><a href="https://github.com/CIDRAM/Docs/blob/master/readme.ur.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="ur-PK">میں "default_dns" کے لیے کیا استعمال کر سکتا ہوں؟</a></em>
 
-##### <div dir="rtl">"default_algo" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”default_algo“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>یہ بتاتا ہے کہ تمام مستقبل کے پاس ورڈز اور سیشنز کے لیے کون سا الگورتھم استعمال کرنا ہے.</li></ul></div>
 
 ```
@@ -723,7 +723,7 @@ default_algo
 └─PASSWORD_ARGON2ID ("PASSWORD_ARGON2ID (PHP >= 7.3.0)")
 ```
 
-##### <div dir="rtl">"statistics" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”statistics“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>کنٹرول کرتا ہے کہ کون سی شماریاتی معلومات ٹریک کرنی ہیں.</li></ul></div>
 
 ```
@@ -737,7 +737,7 @@ statistics───[IPv4]─[IPv6]─[دیگر]
 
 نوٹ: معاون قواعد کے اعداد و شمار کو ٹریک کرنا ہے یا نہیں، معاون قواعد کے صفحہ سے کنٹرول کیا جا سکتا ہے.
 
-##### <div dir="rtl">"statistics_captchas" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”statistics_captchas“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>کنٹرول کرتا ہے کہ CAPTCHA کے لیے کون سی شماریاتی معلومات ٹریک کرنی ہیں.</li></ul></div>
 
 ```
@@ -749,15 +749,15 @@ statistics_captchas───[ناکامی]─[کامیابی]─[خدمت کی]
 
 نوٹ: معاون قواعد کے اعداد و شمار کو ٹریک کرنا ہے یا نہیں، معاون قواعد کے صفحہ سے کنٹرول کیا جا سکتا ہے.
 
-##### <div dir="rtl">"force_hostname_lookup" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”force_hostname_lookup“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>تمام درخواستوں کے لیے میزبان نام حاصل کریں؟ True (سچے) = جی ہاں؛ False (جھوٹ) = نہیں [پہلے سے طے شدہ]. میزبان نام کی تلاش عام طور پر "ضرورت کی بنیاد" کی بنیاد پر انجام دیا جاتا ہے، لیکن تمام درخواستوں کے لیے مجبور کیا جاسکتا ہے. ایسا کرتے ہوئے لاگ ان میں مزید تفصیلی معلومات فراہم کرنے کے ذریعہ مفید ثابت ہوسکتا ہے، لیکن کارکردگی پر تھوڑا منفی اثر بھی ہوسکتا ہے.</li></ul></div>
 
-##### <div dir="rtl">"allow_gethostbyaddr_lookup" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”allow_gethostbyaddr_lookup“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>جب UDP دستیاب نہیں ہے تو gethostbyaddr کی تلاش کی اجازت دیں؟ True (سچ) = جی ہاں [پہلے سے طے شدہ]؛ False (جھوٹ) = نہیں.</li></ul></div>
 
 نوٹ: ہو سکتا ہے IPv6 تلاش کچھ 32 بٹ سسٹمز پر صحیح طریقے سے کام نہ کرے.
 
-##### <div dir="rtl">"disabled_channels" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”disabled_channels“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>CIDRAM کو مخصوص چینلز کو درخواستیں بھیجنے سے روکنے کے لیے یہ استعمال کیا جا سکتا ہے (مثلاً، اپ ڈیٹ کرتے وقت، اجزاء کا میٹا ڈیٹا حاصل کرتے وقت، وغیرہ).</li></ul></div>
 
 ```
@@ -768,25 +768,25 @@ disabled_channels
 └─GoogleDNS ("<span class="origin bgHRdBl">US</span> GoogleDNS")
 ```
 
-##### <div dir="rtl">"request_proxy" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”request_proxy“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اگر آپ چاہتے ہیں کہ باہر جانے والی درخواستیں کسی پراکسی کے ذریعے بھیجی جائیں، تو اس پراکسی کو یہاں بیان کریں. اگر نہیں، تو اسے خالی چھوڑ دیں.</li></ul></div>
 
-##### <div dir="rtl">"request_proxyauth" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”request_proxyauth“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اگر پراکسی کے ذریعے آؤٹ باؤنڈ درخواستیں بھیج رہے ہیں اور اگر اس پراکسی کو صارف نام اور پاس ورڈ کی ضرورت ہے، تو وہ صارف نام اور پاس ورڈ یہاں بتائیں (مثال کے طور پر، <code dir="ltr">user:pass</code>). اگر نہیں، تو اسے خالی چھوڑ دیں.</li></ul></div>
 
-##### <div dir="rtl">"default_timeout" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”default_timeout“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>بیرونی درخواستوں کے لیے استعمال کرنے کے لیے پہلے سے طے شدہ ٹائم آؤٹ؟ پہلے سے طے شدہ = 12 سیکنڈ.</li></ul></div>
 
-##### <div dir="rtl">"sensitive" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”sensitive“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>حساس صفحات کے طور پر شمار کرنے کے لیے راستوں کی فہرست. فہرست میں شامل ہر راستے کو ضرورت پڑنے پر دوبارہ تعمیر شدہ URI کے خلاف چیک کیا جائے گا. ایک راستہ جو فارورڈ سلیش سے شروع ہوتا ہے اسے لغوی سمجھا جائے گا، اور درخواست کے پاتھ جزو سے مماثل ہوگا. ایک راستہ جو ایک غیر حروفِ عددی کریکٹر سے شروع ہوتا ہے، اور اسی کریکٹر (یا وہی کریکٹر کے علاوہ ایک اختیاری "i" جھنڈا) پر ختم ہوتا ہے اسے ریگولر ایکسپریشن سمجھا جائے گا. کسی دوسرے قسم کے راستے کو لفظی سمجھا جائے گا، اور URI کے کسی بھی حصے سے مماثل ہو سکتا ہے. یہ کہ ایک پاتھ کو حساس صفحہ کے طور پر سمجھا جاتا ہے یا نہیں، یہ کچھ ماڈیولز کے برتاؤ کو متاثر کر سکتا ہے، لیکن اس کا کوئی دوسرا اثر نہیں ہوتا.</li></ul></div>
 
-##### <div dir="rtl">"email_notification_address" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”email_notification_address“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اگر آپ نے CIDRAM سے ای میل کے ذریعے اطلاعات موصول کرنے کا انتخاب کیا ہے، مثال کے طور پر، جب مخصوص معاون قوانین کو متحرک کیا جاتا ہے، آپ ان اطلاعات کے لیے وصول کنندہ کا پتہ یہاں بتا سکتے ہیں.</li></ul></div>
 
-##### <div dir="rtl">"email_notification_name" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”email_notification_name“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اگر آپ نے CIDRAM سے ای میل کے ذریعے اطلاعات موصول کرنے کا انتخاب کیا ہے، مثال کے طور پر، جب مخصوص معاون قوانین کو متحرک کیا جاتا ہے، آپ ان اطلاعات کے لیے وصول کنندہ کا نام یہاں بتا سکتے ہیں.</li></ul></div>
 
-##### <div dir="rtl">"email_notification_when" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”email_notification_when“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>جنریٹ ہونے کے بعد اطلاعات کب بھیجیں.</li></ul></div>
 
 ```
@@ -796,64 +796,64 @@ email_notification_when
 └─ManuallyOnly ("صرف اس وقت جب دستی طور پر ٹرگر کیا جائے (جیسے، cron کے ذریعے).")
 ```
 
-#### <div dir="rtl">"components" (قسم)<br /></div>
+#### <div dir="rtl">”components“ (قسم)<br /></div>
 <div dir="rtl">CIDRAM کی طرف سے استعمال ہونے والے اجزاء کو چالو کرنے اور غیر فعال کرنے کے لیے کنفگریشن. عام طور پر اپ ڈیٹس صفحہ کے ذریعے آباد ہوتا ہے، لیکن بہتر کنٹرول کے لیے اور اپ ڈیٹس صفحہ کے ذریعے پہچانے جانے والے حسب ضرورت اجزاء کے لیے بھی یہاں سے منظم کیا جا سکتا ہے.<br /><br /></div>
 
-##### <div dir="rtl">"ipv4" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”ipv4“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>IPv4 دستخطی فائلیں.</li></ul></div>
 
-##### <div dir="rtl">"ipv6" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”ipv6“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>IPv6 دستخطی فائلیں.</li></ul></div>
 
-##### <div dir="rtl">"modules" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”modules“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ماڈیولز.</li></ul></div>
 
-##### <div dir="rtl">"imports" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”imports“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>درآمدات. عام طور پر CIDRAM کو جزو کی کنفگریشن کی معلومات فراہم کرنے کے لیے استعمال کیا جاتا ہے.</li></ul></div>
 
-##### <div dir="rtl">"events" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”events“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ایونٹ ہینڈلرز. عام طور پر استعمال کیا جاتا ہے جس طرح سے CIDRAM اندرونی طور پر برتاؤ کرتا ہے یا اضافی فعالیت فراہم کرتا ہے.</li></ul></div>
 
-#### <div dir="rtl">"logging" (قسم)<br /></div>
+#### <div dir="rtl">”logging“ (قسم)<br /></div>
 <div dir="rtl">لاگنگ سے متعلق کنفیگریشن (اس کو چھوڑ کر جو دیگر زمروں پر لاگو ہوتا ہے).<br /><br /></div>
 
-##### <div dir="rtl">"standard_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”standard_log“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>تمام مسدود رسائی کی کوششوں کو لاگ کرنے کے لیے انسانی قابل مطالعہ فائل. ایک فائل کا نام کی وضاحت کریں، یا غیر فعال کرنے کو خالی چھوڑ.</li></ul></div>
 
 مفید مشورہ: آپ ٹائم فارمیٹ پلیس ہولڈرز کا استعمال کرکے لاگ فائلوں کے ناموں کے ساتھ تاریخ/وقت کی معلومات منسلک کرسکتے ہیں. دستیاب وقت کی شکل کے پلیس ہولڈرز <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a> پر دکھائے جاتے ہیں.
 
-##### <div dir="rtl">"apache_style_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”apache_style_log“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>تمام مسدود رسائی کی کوششوں کو لاگ کرنے کے لیے اپاچی طرز فائل. ایک فائل کا نام کی وضاحت کریں، یا غیر فعال کرنے کو خالی چھوڑ.</li></ul></div>
 
 مفید مشورہ: آپ ٹائم فارمیٹ پلیس ہولڈرز کا استعمال کرکے لاگ فائلوں کے ناموں کے ساتھ تاریخ/وقت کی معلومات منسلک کرسکتے ہیں. دستیاب وقت کی شکل کے پلیس ہولڈرز <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a> پر دکھائے جاتے ہیں.
 
-##### <div dir="rtl">"serialised_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”serialised_log“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>تمام مسدود رسائی کی کوششوں کو لاگ کرنے کے لیے serialized کی فائل. ایک فائل کا نام کی وضاحت کریں، یا غیر فعال کرنے کو خالی چھوڑ.</li></ul></div>
 
 مفید مشورہ: آپ ٹائم فارمیٹ پلیس ہولڈرز کا استعمال کرکے لاگ فائلوں کے ناموں کے ساتھ تاریخ/وقت کی معلومات منسلک کرسکتے ہیں. دستیاب وقت کی شکل کے پلیس ہولڈرز <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a> پر دکھائے جاتے ہیں.
 
-##### <div dir="rtl">"error_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”error_log“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>کسی بھی غیر مہلک غلطی کو لاگ کرنے کے لیے ایک فائل. ایک فائل کا نام کی وضاحت کریں، یا غیر فعال کرنے کو خالی چھوڑ.</li></ul></div>
 
 مفید مشورہ: آپ ٹائم فارمیٹ پلیس ہولڈرز کا استعمال کرکے لاگ فائلوں کے ناموں کے ساتھ تاریخ/وقت کی معلومات منسلک کرسکتے ہیں. دستیاب وقت کی شکل کے پلیس ہولڈرز <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a> پر دکھائے جاتے ہیں.
 
-##### <div dir="rtl">"outbound_request_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”outbound_request_log“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>کسی بھی آؤٹ باؤنڈ درخواستوں کے نتائج کو لاگ کرنے کے لیے ایک فائل. ایک فائل کا نام کی وضاحت کریں، یا غیر فعال کرنے کو خالی چھوڑ.</li></ul></div>
 
 مفید مشورہ: آپ ٹائم فارمیٹ پلیس ہولڈرز کا استعمال کرکے لاگ فائلوں کے ناموں کے ساتھ تاریخ/وقت کی معلومات منسلک کرسکتے ہیں. دستیاب وقت کی شکل کے پلیس ہولڈرز <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a> پر دکھائے جاتے ہیں.
 
-##### <div dir="rtl">"report_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”report_log“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>بیرونی API کو بھیجی گئی کسی بھی رپورٹ کو لاگ کرنے کے لیے ایک فائل. ایک فائل کا نام کی وضاحت کریں، یا غیر فعال کرنے کو خالی چھوڑ.</li></ul></div>
 
 مفید مشورہ: آپ ٹائم فارمیٹ پلیس ہولڈرز کا استعمال کرکے لاگ فائلوں کے ناموں کے ساتھ تاریخ/وقت کی معلومات منسلک کرسکتے ہیں. دستیاب وقت کی شکل کے پلیس ہولڈرز <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a> پر دکھائے جاتے ہیں.
 
-##### <div dir="rtl">"truncate" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”truncate“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>لاگ فائلوں کو کس مقام پر چھوٹا کیا جائے؟ قدر B/KB/MB/GB/TB میں زیادہ سے زیادہ سائز ہے. جب 0KB ہو، تو یہ غیر معینہ مدت تک بڑھ سکتی ہیں (پہلے سے طے شدہ). نوٹ: انفرادی فائلوں پر لاگو ہوتا ہے! فائلوں کے سائز کو اجتماعی طور پر نہیں دیکھا جاتا.</li></ul></div>
 
-##### <div dir="rtl">"log_rotation_limit" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”log_rotation_limit“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>لاگ گردش ایک وقت میں موجود لاگ فائلوں کی تعداد کو محدود کرتی ہے. جب نئی لاگ فائلیں بنائی جاتی ہیں، تو اگر لاگ فائلوں کی کل تعداد مخصوص حد سے زیادہ ہو جائے تو مخصوص کارروائی انجام دی جائے گی. آپ یہاں مطلوبہ حد کی وضاحت کر سکتے ہیں. 0 کی قیمت لاگ گرد گردش کو غیر فعال کرے گی.</li></ul></div>
 
-##### <div dir="rtl">"log_rotation_action" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”log_rotation_action“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>لاگ گردش ایک وقت میں موجود لاگ فائلوں کی تعداد کو محدود کرتی ہے. جب نئی لاگ فائلیں بنائی جاتی ہیں، تو اگر لاگ فائلوں کی کل تعداد مخصوص حد سے زیادہ ہو جائے تو مخصوص کارروائی انجام دی جائے گی. آپ یہاں مطلوبہ کارروائی کی وضاحت کر سکتے ہیں.</li></ul></div>
 
 ```
@@ -862,34 +862,34 @@ log_rotation_action
 └─Archive ("سب سے پہلے آرکائیو، اور پھر سب سے پرانی لاگ ان کو حذف کریں، جب تک کہ حد زیادہ نہیں ہوسکتی.")
 ```
 
-##### <div dir="rtl">"log_banned_ips" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”log_banned_ips“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>لاگ فائلوں پر پابندی لگا دی گئی IP پتوں سے مسدود درخواستیں شامل کریں؟ True (سچ) = جی ہاں [پہلے سے طے شدہ]؛ False (جھوٹ) = نہیں.</li></ul></div>
 
-##### <div dir="rtl">"log_sanitisation" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”log_sanitisation“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>لاگز کا ڈیٹا دیکھنے کے لیے فرنٹ اینڈ لاگز صفحے کا استعمال کرتے وقت، XSS حملوں سے صارفین کی حفاظت کے لیے، ڈیٹا کو دکھانے سے پہلے سینیٹائز کیا جاتا ہے. لیکن، ریکارڈنگ کے وقت ہم ایسا نہیں کرتے. اگر یہ مستقبل میں اس کا تجزیہ کرنے کی ضرورت ہے تو اس سے مدد مل سکتی ہے. لیکن بیرونی ٹولز استعمال کرتے وقت یہ کبھی کبھی غیر محفوظ ہو سکتا ہے. اگر ضرورت ہو تو آپ رویے کو تبدیل کرسکتے ہیں. True (سچے) = کم درست، لیکن کم خطرہ. False (جھوٹ) = زیادہ درست، لیکن زیادہ خطرہ [پہلے سے طے شدہ].</li></ul></div>
 
-#### <div dir="rtl">"frontend" (قسم)<br /></div>
+#### <div dir="rtl">”frontend“ (قسم)<br /></div>
 <div dir="rtl">فرنٹ اینڈ کے لیے کنفیگریشن.<br /><br /></div>
 
-##### <div dir="rtl">"frontend_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”frontend_log“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>فرنٹ اینڈ لاگ ان کوششوں کی لاگنگ کے لیے فائل. ایک فائل کا نام کی وضاحت کریں، یا غیر فعال کرنے کو خالی چھوڑ.</li></ul></div>
 
 مفید مشورہ: آپ ٹائم فارمیٹ پلیس ہولڈرز کا استعمال کرکے لاگ فائلوں کے ناموں کے ساتھ تاریخ/وقت کی معلومات منسلک کرسکتے ہیں. دستیاب وقت کی شکل کے پلیس ہولڈرز <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a> پر دکھائے جاتے ہیں.
 
-##### <div dir="rtl">"signatures_update_event_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”signatures_update_event_log“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>جب دستخطوں کو اپ ڈیٹ پیج کے ذریعہ اپ ڈیٹ کیا جاتا ہے تو ریکارڈ کرنے کے لیے ایک فائل. ایک فائل کا نام کی وضاحت کریں، یا غیر فعال کرنے کو خالی چھوڑ.</li></ul></div>
 
 مفید مشورہ: آپ ٹائم فارمیٹ پلیس ہولڈرز کا استعمال کرکے لاگ فائلوں کے ناموں کے ساتھ تاریخ/وقت کی معلومات منسلک کرسکتے ہیں. دستیاب وقت کی شکل کے پلیس ہولڈرز <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a> پر دکھائے جاتے ہیں.
 
-##### <div dir="rtl">"max_login_attempts" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”max_login_attempts“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>لاگ ان کوششوں کی زیادہ سے زیادہ تعداد (سامنے کے آخر میں). پہلے سے طے شدہ = 5.</li></ul></div>
 
-##### <div dir="rtl">"theme" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”theme“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>فرنٹ اینڈ کے لیے استعمال کرنے والی تھیم.</li></ul></div>
 
 ```
 theme
-├─default ("Default")
+├─default ("پہلے سے طے شدہ")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -900,7 +900,7 @@ theme
 └─…دیگر
 ```
 
-##### <div dir="rtl">"theme_mode" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”theme_mode“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>فرنٹ اینڈ کے لیے استعمال کرنے والی تھیم کے لیے موڈ.</li></ul></div>
 
 ```
@@ -909,25 +909,25 @@ theme_mode
 └─inverted ("الٹا")
 ```
 
-##### <div dir="rtl">"magnification" <code dir="ltr">[float]</code><br /></div>
+##### <div dir="rtl">”magnification“ <code dir="ltr">[float]</code><br /></div>
 <div dir="rtl"><ul><li>فونٹ اضافہ. پہلے سے طے شدہ = 1.</li></ul></div>
 
-##### <div dir="rtl">"custom_header" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”custom_header“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>تمام فرنٹ اینڈ پیجز کے شروع میں HTML کے بطور داخل کیا گیا. اگر آپ ویب سائٹ کا لوگو، پرسنلائزڈ ہیڈر، اسکرپٹس، وغیرہ شامل کرنا چاہتے ہیں، تو یہ مفید ہو سکتا ہے.</li></ul></div>
 
-##### <div dir="rtl">"custom_footer" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”custom_footer“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>تمام فرنٹ اینڈ پیجز کے آخر میں HTML کے بطور داخل کیا گیا. اگر آپ قانونی نوٹس، رابطہ لنک، کاروباری معلومات، وغیرہ شامل کرنا چاہتے ہیں، تو یہ مفید ہو سکتا ہے.</li></ul></div>
 
-##### <div dir="rtl">"remotes" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”remotes“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اجزاء کے میٹا ڈیٹا کو حاصل کرنے کے لیے اپڈیٹر کے ذریعے استعمال کیے گئے پتوں کی فہرست. نئے بڑے ورژن میں اپ گریڈ کرتے وقت، یا اپ ڈیٹس کے لیے نیا ذریعہ حاصل کرتے وقت اسے ایڈجسٹ کرنے کی ضرورت پڑ سکتی ہے، لیکن عام حالات میں اسے تنہا چھوڑ دیا جانا چاہیے.</li></ul></div>
 
-##### <div dir="rtl">"enable_two_factor" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”enable_two_factor“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>یہ تعین کرتا ہے کہ 2FA استعمال کیا جانا چاہیے.</li></ul></div>
 
-#### <div dir="rtl">"signatures" (قسم)<br /></div>
+#### <div dir="rtl">”signatures“ (قسم)<br /></div>
 <div dir="rtl">دستخطوں، دستخط فائلوں، ماڈیولز، وغیرہ کے لیے تشکیل.<br /><br /></div>
 
-##### <div dir="rtl">"shorthand" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”shorthand“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>یہ کنٹرول کرتا ہے کہ جب کسی دستخط کے خلاف مثبت مماثلت ہو جس میں دیے گئے شارٹ ہینڈ الفاظ کا استعمال ہوتا ہے تو درخواست کے ساتھ کیا کرنا ہے.</li></ul></div>
 
 ```
@@ -963,16 +963,16 @@ __ترجیح.__ ایک منتخب کردہ آپشن ہمیشہ غیر منتخب
 
 __ہیومن اینڈ پوائنٹس اور کلاؤڈ سروسز.__ "کلاؤڈ سروس" ویب ہوسٹنگ فراہم کنندگان، سرور فارمز، ڈیٹا سینٹرز، یا بہت سی دوسری چیزوں کا حوالہ دے سکتی ہے. "ہیومن اینڈ پوائنٹ" سے مراد وہ ذرائع ہیں جن کے ذریعے انسان انٹرنیٹ تک رسائی حاصل کرتا ہے، جیسے کہ انٹرنیٹ سروس فراہم کرنے والے کے ذریعے. نیٹ ورک عام طور پر صرف ایک یا دوسرا فراہم کرتا ہے، لیکن بعض اوقات دونوں فراہم کر سکتا ہے. ہم کوشش کرتے ہیں کہ کبھی بھی ممکنہ انسانی اینڈ پوائنٹ کو کلاؤڈ سروسز کے طور پر شناخت نہ کریں. لہذا، ایک کلاؤڈ سروس کی شناخت کسی اور چیز کے طور پر کی جا سکتی ہے اگر اس کی حد معلوم انسانی اختتامی نقطوں کے ذریعے مشترکہ ہو. اسی طرح، جب کسی بھی معلوم انسانی اینڈ پوائنٹس کے ذریعے رینجز کا اشتراک نہیں کیا جاتا ہے، تو ہم ہمیشہ انہیں کلاؤڈ سروسز کے طور پر شناخت کرنے کی کوشش کرتے ہیں. لہذا، کلاؤڈ سروس کے طور پر شناخت کی گئی درخواست شاید معلوم انسانی اختتامی مقامات کے ساتھ حدود کا اشتراک نہیں کرتی ہے. حملوں یا سپیم کے خطرے سے شناخت شدہ درخواستوں کا معاملہ اس کے برعکس ہے. تاہم، انٹرنیٹ ہمیشہ بہاؤ میں رہتا ہے، نیٹ ورکس کے مقاصد وقت کے ساتھ بدلتے رہتے ہیں، اور رینجز ہمیشہ خریدی یا فروخت ہوتی رہتی ہیں، لہذا غلط مثبتات کے حوالے سے چوکس رہیں.
 
-##### <div dir="rtl">"default_tracktime" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”default_tracktime“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>وہ دورانیہ جس کے لیے IP پتوں کو ٹریک کیا جانا چاہیے. پہلے سے طے شدہ = 7d0°0′0″ (1 ہفتہ).</li></ul></div>
 
-##### <div dir="rtl">"infraction_limit" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”infraction_limit“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>زیادہ سے زیادہ خلاف ورزیاں جو ایک IP کو IP ٹریکنگ کے ذریعے بین ہونے سے پہلے برداشت کرنے کی اجازت ہے. پہلے سے طے شدہ = 10.</li></ul></div>
 
-##### <div dir="rtl">"tracking_override" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”tracking_override“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>ماڈیولوں کو ٹریکنگ کے اختیارات کو اوور رائڈ کرنے کی اجازت دیں؟ True (سچ) = جی ہاں [پہلے سے طے شدہ]؛ False (جھوٹ) = نہیں.</li></ul></div>
 
-##### <div dir="rtl">"conflict_response" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”conflict_response“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>جب ایک ہی وسائل تک رسائی کے لیے بیک وقت بہت ساری کوششیں ہوتی ہیں (مثال کے طور پر، ایک ہی مشین پر ایک ہی وسائل کے لیے متعدد PHP پروسیسز کے لیے بیک وقت درخواستیں)، ان میں سے کچھ کوششیں ناکام ہو سکتی ہیں. نایاب اور غیر امکانی صورت میں کہ یہ دستخطی فائلوں یا ماڈیولز کو متاثر کرتا ہے، CIDRAM کو درخواست کے بارے میں موثر فیصلہ کرنے سے روکا جا سکتا ہے. اگر ایسا ہوتا ہے، کیا درخواست کو بلاک کر دینا چاہیے، اور CIDRAM کو کون سا HTTP حیثیت کا پیغام بھیجنا چاہیے؟</li></ul></div>
 
 ```
@@ -996,10 +996,10 @@ conflict_response
   سیاق و سباق میں سفارش نہیں کی جاتی ہے.
 ```
 
-#### <div dir="rtl">"verification" (قسم)<br /></div>
+#### <div dir="rtl">”verification“ (قسم)<br /></div>
 <div dir="rtl">اس بات کی تصدیق کے لیے کنفیگریشن کہ درخواستیں کہاں سے آتی ہیں.<br /><br /></div>
 
-##### <div dir="rtl">"search_engines" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”search_engines“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>سرچ انجنوں سے درخواستوں کی تصدیق کے لیے کنٹرولز.</li></ul></div>
 
 ```
@@ -1026,7 +1026,7 @@ __"سنگل ہٹ بائی پاس" کیا ہیں؟__ کچھ معاملات میں
 
 * اس اختیار کے لیے <strong><code dir="ltr">used⬅bypasses</code></strong> کے تحت اسی طرح کا بائی پاس ہے. چاہے اس اختیار کی تصدیق کرنے کی کوشش کے لیے چیک باکس منتخب کیا گیا ہو، سفارش کی جاتی ہے کہ متعلقہ بائی پاس کا چیک باکس بھی وہی ہو.
 
-##### <div dir="rtl">"social_media" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”social_media“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>سوشل میڈیا پلیٹ فارمز سے درخواستوں کی تصدیق کے لیے کنٹرولز.</li></ul></div>
 
 ```
@@ -1048,7 +1048,7 @@ __"سنگل ہٹ بائی پاس" کیا ہیں؟__ کچھ معاملات میں
 
 *!! iMessage کی وجہ سے جھوٹے مثبت ہونے کا زیادہ امکان.
 
-##### <div dir="rtl">"other" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”other“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>جہاں ممکن ہو دوسری قسم کی درخواستوں کی تصدیق کے لیے کنٹرولز.</li></ul></div>
 
 ```
@@ -1069,7 +1069,7 @@ __"سنگل ہٹ بائی پاس" کیا ہیں؟__ کچھ معاملات میں
 
 !! اصلی یا جعلی، کسی بھی طرح سے، زیادہ تر صارفین اس کو بلاک کرنا چاہیں گے. یہ "تصدیق کرنے کی کوشش کریں" کو منتخب نہ کرنے اور "غیر تصدیق شدہ درخواستوں کو مسدود کریں" کو منتخب کرکے حاصل کیا جاسکتا ہے. تاہم، کچھ صارفین ایسی درخواستوں کی تصدیق کرنے کے قابل ہو سکتے ہیں (مثبت کو اجازت دیتے ہوئے منفی کو روکنے کے لیے)، اس لیے ماڈیولز کے ذریعے ایسی درخواستوں کو بلاک کرنے کے بجائے، ایسی درخواستوں کو سنبھالنے کے اختیارات یہاں فراہم کیے گئے ہیں.
 
-##### <div dir="rtl">"adjust" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”adjust“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>تصدیق کے تناظر میں دیگر خصوصیات کو ایڈجسٹ کرنے کے کنٹرولز.</li></ul></div>
 
 ```
@@ -1078,10 +1078,10 @@ adjust───[hCaptcha کا استعمال نہ کریں]─[Friendly Captcha 
 └─NonVerified ("بلاک شدہ غیر تصدیق شدہ")
 ```
 
-#### <div dir="rtl">"captcha" (قسم)<br /></div>
+#### <div dir="rtl">”captcha“ (قسم)<br /></div>
 <div dir="rtl">CAPTCHA کی کنفگریشنات (بلاک ہونے پر انسانوں کو دوبارہ رسائی حاصل کرنے کا ایک راستہ فراہم کرتا ہے).<br /><br /></div>
 
-##### <div dir="rtl">"usemode" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”usemode“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>CAPTCHA کب پیش کیے جائیں؟ آپ یہاں ہر معاون فراہم کنندہ کے لیے ترجیحی سلوک کی وضاحت کر سکتے ہیں.</li></ul></div>
 
 ```
@@ -1105,7 +1105,7 @@ usemode───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 "دستخط کی حد" کا تعین <a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit"><code dir="rtl" translate="no">signature_limit⬅captcha</code></a> سے ہوتا ہے.
 
-##### <div dir="rtl">"nonblocked_status_code" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”nonblocked_status_code“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>غیر مسدود درخواستوں پر CAPTCHA کی نمائش کرتے وقت کون سا حیثیت کا کوڈ استعمال کرنا چاہیے؟</li></ul></div>
 
 ```
@@ -1131,7 +1131,7 @@ nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Tur
   سیاق و سباق میں سفارش نہیں کی جاتی ہے.
 ```
 
-##### <div dir="rtl">"api" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”api“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>کون سا API استعمال کرنے کے لیے؟</li></ul></div>
 
 ```
@@ -1142,7 +1142,7 @@ api───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 └─v2 ("v2")
 ```
 
-##### <div dir="rtl">"messages" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”messages“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>CAPTCHA کے ساتھ دکھائے جانے والے پیغامات.</li></ul></div>
 
 ```
@@ -1155,7 +1155,7 @@ messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
   ہدایات، استعمال کیے گئے API کے لیے موزوں.
 ```
 
-##### <div dir="rtl">"lockto" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”lockto“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>CAPTCHA کو کس چیز پر لاک کرنا ہے.</li></ul></div>
 
 ```
@@ -1179,7 +1179,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
   برقرار نہیں رہے گا.
 ```
 
-##### <div dir="rtl">"hcaptcha_sitekey" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”hcaptcha_sitekey“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اگر آپ CIDRAM کے ساتھ hCaptcha استعمال کرنا چاہتے ہیں، تو آپ کو یہاں ایک قدر درج کرنے کی ضرورت ہوگی. اگر نہیں، تو آپ اسے نظر انداز کر سکتے ہیں.</li></ul></div>
 
 یہ قدر آپ کے CAPTCHA خدمت کے لیے ڈیش بورڈ میں مل سکتی ہے.
@@ -1188,7 +1188,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 <li><a dir="ltr" href="https://dashboard.hcaptcha.com/overview">HCaptcha Dashboard</a></li>
 </ul></div>
 
-##### <div dir="rtl">"hcaptcha_secret" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”hcaptcha_secret“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اگر آپ CIDRAM کے ساتھ hCaptcha استعمال کرنا چاہتے ہیں، تو آپ کو یہاں ایک قدر درج کرنے کی ضرورت ہوگی. اگر نہیں، تو آپ اسے نظر انداز کر سکتے ہیں.</li></ul></div>
 
 یہ قدر آپ کے CAPTCHA خدمت کے لیے ڈیش بورڈ میں مل سکتی ہے.
@@ -1197,7 +1197,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 <li><a dir="ltr" href="https://dashboard.hcaptcha.com/overview">HCaptcha Dashboard</a></li>
 </ul></div>
 
-##### <div dir="rtl">"friendly_sitekey" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”friendly_sitekey“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اگر آپ CIDRAM کے ساتھ Friendly Captcha استعمال کرنا چاہتے ہیں، تو آپ کو یہاں ایک قدر درج کرنے کی ضرورت ہوگی. اگر نہیں، تو آپ اسے نظر انداز کر سکتے ہیں.</li></ul></div>
 
 یہ قدر آپ کے CAPTCHA خدمت کے لیے ڈیش بورڈ میں مل سکتی ہے.
@@ -1206,7 +1206,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 <li><a dir="ltr" href="https://app.friendlycaptcha.eu/dashboard">Friendly Captcha Dashboard</a></li>
 </ul></div>
 
-##### <div dir="rtl">"friendly_apikey" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”friendly_apikey“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اگر آپ CIDRAM کے ساتھ Friendly Captcha استعمال کرنا چاہتے ہیں، تو آپ کو یہاں ایک قدر درج کرنے کی ضرورت ہوگی. اگر نہیں، تو آپ اسے نظر انداز کر سکتے ہیں.</li></ul></div>
 
 یہ قدر آپ کے CAPTCHA خدمت کے لیے ڈیش بورڈ میں مل سکتی ہے.
@@ -1215,7 +1215,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 <li><a dir="ltr" href="https://app.friendlycaptcha.eu/dashboard">Friendly Captcha Dashboard</a></li>
 </ul></div>
 
-##### <div dir="rtl">"turnstile_sitekey" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”turnstile_sitekey“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اگر آپ CIDRAM کے ساتھ Cloudflare Turnstile استعمال کرنا چاہتے ہیں، تو آپ کو یہاں ایک قدر درج کرنے کی ضرورت ہوگی. اگر نہیں، تو آپ اسے نظر انداز کر سکتے ہیں.</li></ul></div>
 
 یہ قدر آپ کے CAPTCHA خدمت کے لیے ڈیش بورڈ میں مل سکتی ہے.
@@ -1224,7 +1224,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 <li><a dir="ltr" href="https://dash.cloudflare.com/">Cloudflare Dashboard</a></li>
 </ul></div>
 
-##### <div dir="rtl">"turnstile_secret" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”turnstile_secret“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اگر آپ CIDRAM کے ساتھ Cloudflare Turnstile استعمال کرنا چاہتے ہیں، تو آپ کو یہاں ایک قدر درج کرنے کی ضرورت ہوگی. اگر نہیں، تو آپ اسے نظر انداز کر سکتے ہیں.</li></ul></div>
 
 یہ قدر آپ کے CAPTCHA خدمت کے لیے ڈیش بورڈ میں مل سکتی ہے.
@@ -1233,39 +1233,39 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 <li><a dir="ltr" href="https://dash.cloudflare.com/">Cloudflare Dashboard</a></li>
 </ul></div>
 
-##### <div dir="rtl">"expiry" <code dir="ltr">[float]</code><br /></div>
+##### <div dir="rtl">”expiry“ <code dir="ltr">[float]</code><br /></div>
 <div dir="rtl"><ul><li>CAPTCHA کے واقعات کو یاد رکھنے کے لیے گھنٹوں کی تعداد. پہلے سے طے شدہ = 720 (1 ماہ).</li></ul></div>
 
-##### <div dir="rtl">"signature_limit" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”signature_limit“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>CAPTCHA کی پیش کش واپس لینے سے پہلے اجازت شدہ دستخطوں کی زیادہ سے زیادہ تعداد. پہلے سے طے شدہ = 1.</li></ul></div>
 
-##### <div dir="rtl">"log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”log“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>تمام CAPTCHA کوششوں کو لاگ کریں؟ اگر ہاں، تو لاگ فائل کے لیے استعمال ہونے والا نام بتائیں. اگر نہیں، تو اس متغیر کو خالی چھوڑ دیں.</li></ul></div>
 
 مفید مشورہ: آپ ٹائم فارمیٹ پلیس ہولڈرز کا استعمال کرکے لاگ فائلوں کے ناموں کے ساتھ تاریخ/وقت کی معلومات منسلک کرسکتے ہیں. دستیاب وقت کی شکل کے پلیس ہولڈرز <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format"><code dir="rtl" translate="no">time_format⬅general</code></a> پر دکھائے جاتے ہیں.
 
-#### <div dir="rtl">"legal" (قسم)<br /></div>
+#### <div dir="rtl">”legal“ (قسم)<br /></div>
 <div dir="rtl">قانونی تقاضوں کے لیے کنفگریشنات.<br /><br /></div>
 
-##### <div dir="rtl">"pseudonymise_ip_addresses" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”pseudonymise_ip_addresses“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>لاگ ان کرتے وقت IP پتوں کو pseudonymise کریں؟ True (سچ) = جی ہاں [پہلے سے طے شدہ]؛ False (جھوٹ) = نہیں.</li></ul></div>
 
 <div dir="rtl">بھی دیکھو:<ul dir="rtl">
 <li><a dir="ltr" href="https://github.com/CIDRAM/Docs/blob/master/readme.en.md#935-ip-address-pseudonymisation">9.3.5 IP ADDRESS PSEUDONYMISATION</a></li>
 </ul></div>
 
-##### <div dir="rtl">"privacy_policy" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”privacy_policy“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>کسی بھی پیدا کردہ صفحات کے فوٹر میں ظاہر ہونے والی متعلقہ رازداری کی پالیسی کا پتہ. ایک URL کی وضاحت کریں، یا غیر فعال کرنے کے لیے خالی چھوڑ دیں.</li></ul></div>
 
-#### <div dir="rtl">"template_data" (قسم)<br /></div>
+#### <div dir="rtl">”template_data“ (قسم)<br /></div>
 <div dir="rtl">ٹیمپلیٹس اور تھیمز کی کنفگریشنات.<br /><br /></div>
 
-##### <div dir="rtl">"theme" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”theme“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>بلاک ایونٹس اور CAPTCHA کی درخواستوں کے لیے استعمال کرنے والی تھیم.</li></ul></div>
 
 ```
 theme
-├─default ("Default")
+├─default ("پہلے سے طے شدہ")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1276,7 +1276,7 @@ theme
 └─…دیگر
 ```
 
-##### <div dir="rtl">"theme_mode" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”theme_mode“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>بلاک ایونٹس اور CAPTCHA کی درخواستوں کے لیے تھیم کا موڈ.</li></ul></div>
 
 ```
@@ -1285,13 +1285,13 @@ theme_mode
 └─inverted ("الٹا")
 ```
 
-##### <div dir="rtl">"magnification" <code dir="ltr">[float]</code><br /></div>
+##### <div dir="rtl">”magnification“ <code dir="ltr">[float]</code><br /></div>
 <div dir="rtl"><ul><li>فونٹ اضافہ. پہلے سے طے شدہ = 1.</li></ul></div>
 
-##### <div dir="rtl">"css_url" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”css_url“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اپنی مرضی کے تھیمز کے لیے CSS فائل کا URL.</li></ul></div>
 
-##### <div dir="rtl">"block_event_title" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”block_event_title“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>بلاک ایونٹس کے لیے ظاہر کرنے کے لیے صفحہ کا عنوان.</li></ul></div>
 
 ```
@@ -1301,7 +1301,7 @@ block_event_title
 └─…دیگر
 ```
 
-##### <div dir="rtl">"captcha_title" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”captcha_title“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>CAPTCHA کی درخواستوں کے لیے ظاہر کرنے کے لیے صفحہ کا عنوان.</li></ul></div>
 
 ```
@@ -1310,33 +1310,33 @@ captcha_title
 └─…دیگر
 ```
 
-##### <div dir="rtl">"custom_header" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”custom_header“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>تمام "رسائی مسترد کر دی" صفحات کے شروع میں بطور HTML داخل کیا گیا. اگر آپ ویب سائٹ کا لوگو، پرسنلائزڈ ہیڈر، اسکرپٹس، وغیرہ شامل کرنا چاہتے ہیں، تو یہ مفید ہو سکتا ہے.</li></ul></div>
 
-##### <div dir="rtl">"custom_footer" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”custom_footer“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>تمام "رسائی مسترد کر دی" صفحات کے آخر میں بطور HTML داخل کیا گیا. اگر آپ قانونی نوٹس، رابطہ لنک، کاروباری معلومات، وغیرہ شامل کرنا چاہتے ہیں، تو یہ مفید ہو سکتا ہے.</li></ul></div>
 
-#### <div dir="rtl">"rate_limiting" (قسم)<br /></div>
+#### <div dir="rtl">”rate_limiting“ (قسم)<br /></div>
 <div dir="rtl">شرح کو محدود کرنے کی کنفگریشنات (عام استعمال کے لیے سفارش نہیں کی جاتی ہے).
 
 ذہن میں رکھیں کہ دیگر تمام CIDRAM خصوصیات کی طرح، CIDRAM کی شرح محدود کرنے والی خصوصیت صرف ان صفحات اور وسائل پر لاگو کی جا سکتی ہے جن سے CIDRAM منسلک ہے. اس کا عام طور پر مطلب یہ ہوتا ہے کہ جو وسائل PHP نہیں ہیں ان کا احاطہ نہیں کیا جائے گا سوائے اس کے جہاں واضح طور پر منسلک PHP وسائل کے ذریعہ پیش کیا جائے. اگر آپ ریٹ محدود کرنے کے لیے سرور ماڈیول، cPanel، یا کوئی دوسرا نیٹ ورک ٹول استعمال کرنے کے قابل ہیں، تو CIDRAM کی شرح محدود کرنے والی خصوصیت کے بجائے اسے استعمال کرنا بہتر ہوگا. یہ بھی ذہن میں رکھیں کہ ایک پرعزم صارف اپنا IP پتہ گھما کر یا کسی ایسے پراکسی یا VPN فراہم کنندہ پر جا کر جس سے CIDRAM ابھی تک واقف نہیں ہے، آسانی سے شرح کو محدود کرنے سے بچا سکتا ہے, اور یہ بات ذہن میں رکھیں کہ ریٹ لیمٹنگ حقیقی اختتامی صارفین کے لیے بہت پریشان کن ہو سکتی ہے. یہ بعض اوقات ضروری ہو سکتا ہے، لیکن شاذ و نادر ہی مطلوب ہے.<br /><br /></div>
 
-##### <div dir="rtl">"max_bandwidth" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”max_bandwidth“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اجازت کے عرصے میں اجازت شدہ بینڈوڈتھ کی زیادہ سے زیادہ مقدار، اس سے تجاوز کرنے پر آئندہ درخواستیں ریٹ محدود ہوں گی. قدر 0 اس قسم کی حد بندی کو غیر فعال کر دیتی ہے. پہلے سے طے شدہ = 0KB.</li></ul></div>
 
-##### <div dir="rtl">"max_requests" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”max_requests“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>الاؤنس کی مدت کے اندر اجازت شدہ زیادہ سے زیادہ درخواستیں، اس سے تجاوز کرنے پر آئندہ درخواستیں ریٹ محدود ہوں گی. قدر 0 اس قسم کی حد بندی کو غیر فعال کر دیتی ہے. پہلے سے طے شدہ = 0.</li></ul></div>
 
-##### <div dir="rtl">"precision_ipv4" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”precision_ipv4“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>IPv4 استعمال کی نگرانی کرتے وقت استعمال کرنے کی صحت سے متعلق. قیمت CIDR بلاک سائز کی عکاسی کرتا ہے. بہترین صحت سے متعلق کے لیے 32 پر مقرر کریں. پہلے سے طے شدہ = 32.</li></ul></div>
 
-##### <div dir="rtl">"precision_ipv6" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”precision_ipv6“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>IPv6 استعمال کی نگرانی کرتے وقت استعمال کرنے کی صحت سے متعلق. قیمت CIDR بلاک سائز کی عکاسی کرتا ہے. بہترین صحت سے متعلق کے لیے 128 پر مقرر کریں. پہلے سے طے شدہ = 128.</li></ul></div>
 
-##### <div dir="rtl">"allowance_period" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”allowance_period“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>استعمال کو ٹریک کرنے کا دورانیہ. پہلے سے طے شدہ = 0°0′0″.</li></ul></div>
 
-##### <div dir="rtl">"exceptions" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”exceptions“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>مستثنیات (یعنی، وہ درخواستیں جن کی ریٹ محدود نہیں ہونی چاہیے). صرف اس وقت متعلقہ جب ریٹ لیمٹنگ فعال ہو.</li></ul></div>
 
 ```
@@ -1346,60 +1346,60 @@ exceptions
 └─FE ("CIDRAM فرنٹ اینڈ سے درخواستیں")
 ```
 
-##### <div dir="rtl">"segregate" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”segregate“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>کیا مختلف ڈومینز اور میزبانوں کے کوٹوں کو الگ یا شیئر کیا جانا چاہیے؟ True = کوٹے الگ کیے جائیں گے. False = کوٹے شیئر کیے جائیں گے [پہلے سے طے شدہ].</li></ul></div>
 
-#### <div dir="rtl">"supplementary_cache_options" (قسم)<br /></div>
+#### <div dir="rtl">”supplementary_cache_options“ (قسم)<br /></div>
 <div dir="rtl">ضمنی کیشے کے اختیارات. نوٹ: ان اقدار کو تبدیل کرنے سے آپ ممکنہ طور پر لاگ آؤٹ ہو سکتے ہیں.<br /><br /></div>
 
-##### <div dir="rtl">"prefix" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”prefix“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>یہاں بیان کردہ قدر کو تمام کیش انٹری کیز کے ساتھ پہلے سے جوڑا جائے گا. پہلے سے طے شدہ = "CIDRAM_". جب ایک ہی سرور پر متعدد تنصیبات موجود ہوں، تو یہ ان کے کیچز کو ایک دوسرے سے الگ رکھنے کے لیے مفید ہو سکتا ہے.</li></ul></div>
 
-##### <div dir="rtl">"enable_apcu" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”enable_apcu“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>اس کی وضاحت کرتا ہے کہ کیش کے لیے APCu استعمال کرنا چاہے. پہلے سے طے شدہ = True (سچ).</li></ul></div>
 
-##### <div dir="rtl">"enable_memcached" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”enable_memcached“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>اس کی وضاحت کرتا ہے کہ کیش کے لیے Memcached استعمال کرنا چاہے. پہلے سے طے شدہ = False (جھوٹ).</li></ul></div>
 
-##### <div dir="rtl">"enable_redis" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”enable_redis“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>اس کی وضاحت کرتا ہے کہ کیش کے لیے Redis استعمال کرنا چاہے. پہلے سے طے شدہ = False (جھوٹ).</li></ul></div>
 
-##### <div dir="rtl">"enable_pdo" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”enable_pdo“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>اس کی وضاحت کرتا ہے کہ کیش کے لیے PDO استعمال کرنا چاہے. پہلے سے طے شدہ = False (جھوٹ).</li></ul></div>
 
-##### <div dir="rtl">"memcached_host" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”memcached_host“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>Memcached کے میزبان نام. پہلے سے طے شدہ = localhost.</li></ul></div>
 
-##### <div dir="rtl">"memcached_port" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”memcached_port“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>Memcached کے لیے بندرگاہ. پہلے سے طے شدہ = "11211".</li></ul></div>
 
-##### <div dir="rtl">"redis_host" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”redis_host“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>Redis کے میزبان نام. پہلے سے طے شدہ = localhost.</li></ul></div>
 
-##### <div dir="rtl">"redis_port" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”redis_port“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>Redis کے لیے بندرگاہ. پہلے سے طے شدہ = "6379".</li></ul></div>
 
-##### <div dir="rtl">"redis_timeout" <code dir="ltr">[float]</code><br /></div>
+##### <div dir="rtl">”redis_timeout“ <code dir="ltr">[float]</code><br /></div>
 <div dir="rtl"><ul><li>Redis کے لیے ٹائم آؤٹ. پہلے سے طے شدہ = "2.5".</li></ul></div>
 
-##### <div dir="rtl">"redis_database_number" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”redis_database_number“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>Redis ڈیٹا بیس نمبر. پہلے سے طے شدہ = 0. نوٹ: Redis Cluster کے ساتھ 0 کے علاوہ دیگر اقدار استعمال نہیں کر سکتے.</li></ul></div>
 
-##### <div dir="rtl">"pdo_dsn" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”pdo_dsn“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>PDO کے لیے DSN. پہلے سے طے شدہ = "mysql:dbname=cidram;host=localhost;port=3306".</li></ul></div>
 
 __FAQ.__ <em><a href="https://github.com/CIDRAM/Docs/blob/master/readme.ur.md#user-content-HOW_TO_USE_PDO" hreflang="ur-PK">"PDO DSN" کیا ہے؟ میں CIDRAM کے ساتھ PDO کیسے استعمال کرسکتا ہوں؟</a></em>
 
-##### <div dir="rtl">"pdo_username" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”pdo_username“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>PDO کے لیے صارف نام.</li></ul></div>
 
-##### <div dir="rtl">"pdo_password" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”pdo_password“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>PDO کے لیے پاس ورڈ.</li></ul></div>
 
-#### <div dir="rtl">"bypasses" (قسم)<br /></div>
+#### <div dir="rtl">”bypasses“ (قسم)<br /></div>
 <div dir="rtl">پہلے سے طے شدہ دستخط کو نظر انداز کرنے کے لیے کنفگریشن.<br /><br /></div>
 
-##### <div dir="rtl">"used" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”used“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>کون سے بائی پاس کو استعمال کیا جانا چاہیے؟</li></ul></div>
 
 ```
@@ -2631,7 +2631,7 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - لاگ ان.
 
 ##### <div dir="rtl">۹.۳.۵ IP پتہ PSEUDONYMISATION<br /><br /></div>
 
-<div dir="rtl">سب سے پہلے، اگر آپ اصطلاح سے واقف نہیں ہیں، "pseudonymisation" ذاتی اعداد و شمار کی پروسیسنگ سے مراد اس طرح سے ہے کہ یہ کسی بھی مخصوص شخص کو بغیر کسی ضمنی معلومات کی نشان دہی نہیں کی جاسکتی ہے، فراہم کی جاتی ہے کہ اس طرح کی اضافی معلومات علاحدہ طریقے سے برقرار رکھی جاتی ہے اور تکنیکی اور تنظیمی تدابیر کے تابع ہوتے ہیں اس بات کو یقینی بنانے کے لیے کہ ذاتی ڈیٹا کسی قدرتی شخص کو نشان دہی نہیں کی جاسکتی ہے.<br /><br /></div>
+<div dir="rtl">سب سے پہلے، اگر آپ اس اصطلاح سے واقف نہیں ہیں: "pseudonymisation" سے مراد ذاتی ڈیٹا کی ایسی کارروائی ہے جس کے بعد وہ بغیر اضافی معلومات کے کسی مخصوص ڈیٹا سبجیکٹ سے منسوب نہیں کیا جا سکتا، بشرطیکہ ایسی اضافی معلومات الگ رکھی جائیں اور تکنیکی و تنظیمی تدابیر کے تابع ہوں تاکہ یہ یقینی ہو کہ ذاتی ڈیٹا کسی قدرتی شخص سے منسوب نہ کیا جا سکے۔<br /><br /></div>
 
 <div dir="rtl">مندرجہ ذیل وسائل اس سے مزید تفصیل میں وضاحت کرنے میں مدد کرسکتے ہیں:</div>
 <div dir="rtl"><ul>
@@ -2639,7 +2639,7 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - لاگ ان.
  <li><a dir="ltr" href="https://en.wikipedia.org/wiki/Pseudonymization">[Wikipedia] Pseudonymization</a></li>
 </ul></div>
 
-<div dir="rtl">کچھ حالات میں، آپ کو کسی بھی PII جمع، عملدرآمد، یا ذخیرہ کرنے کے لیے "anonymisation" یا "pseudonymisation" کو لاگو کرنا قانونی طور پر ضروری ہوسکتا ہے. یہ تصور ابھی کچھ وقت تک وجود میں آیا ہے، لیکن GDPR/DSGVO خاص طور پر "pseudonymisation" کا ذکر اور حوصلہ افزائی کرتا ہے.<br /><br /></div>
+<div dir="rtl">بعض حالات میں، آپ کو قانوناً جمع، کارروائی یا محفوظ کیے گئے کسی بھی PII کو گمنام (anonymise) یا pseudonymise کرنا پڑ سکتا ہے۔ اگرچہ یہ تصور کافی عرصے سے موجود ہے، GDPR/DSGVO خاص طور پر "pseudonymisation" کا ذکر کرتا ہے اور اس کی حوصلہ افزائی کرتا ہے۔<br /><br /></div>
 
 <div dir="rtl">اگر آپ چاہیں تو، CIDRAM لاگ لکھتے وقت IP پتوں کے لیے یہ کر سکتا ہے. لاگ لکھتے وقت، IPv4 پتے کا آخری آکٹیٹ اور IPv6 پتے کا دوسرا نصف اور اس کے بعد کا سب کچھ "x" سے ظاہر کیا جائے گا.<br /><br /></div>
 
@@ -2707,18 +2707,27 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - لاگ ان.
 
 #### <div dir="rtl">۹.۷ GDPR/DSGVO<br /><br /></div>
 
-<div dir="rtl">GDPR یورپی یونین کا ایک ضابطہ ہے جو 25 مئی، 2018 تک اثر انداز ہوتا ہے. ریگولیشن کا بنیادی مقصد یہ ہے کہ یورپی یونین کے شہریوں اور باشندوں کو ان کے اپنے ذاتی ڈیٹا سے متعلق قابو پانے، اور پرائیویٹ اور ذاتی ڈیٹا کے بارے میں یورپی یونین کے اندر ریگولیشن کو متحد کرنا.<br /><br /></div>
+<div dir="rtl">جنرل ڈیٹا پروٹیکشن ریگولیشن (GDPR) یورپی یونین کا ایک ضابطہ ہے جو 25 مئی 2018 کو نافذ ہوا۔ اس ضابطے کا بنیادی مقصد یورپی یونین کے شہریوں اور باشندوں کو ان کے اپنے ذاتی ڈیٹا پر کنٹرول دینا، اور یورپی یونین کے اندر رازداری اور ذاتی ڈیٹا سے متعلق ضوابط کو یکساں بنانا ہے۔<br /><br /></div>
 
-<div dir="rtl">ریگولیشن کسی بھی EU کے "اعداد و شمار کے مضامین" (کسی بھی شناخت یا شناختی قدرتی شخص) کے "ذاتی طور پر شناختی معلومات" کی پروسیسنگ سے متعلق مخصوص اجزاء پر مشتمل ہے. تعمیل کرنے کے لیے، کمپنیوں، عمل، اور متعلقہ نظام، "ڈیزائن کی طرف سے رازداری" کو لاگو کرنا لازمی ہے، سب سے زیادہ ممکن راز رازداری کی کنفگریشنات کا استعمال کرنا ضروری ہے، کسی ذخیرہ یا پروسیسنگ معلومات کے لیے حفاظتی انتظامات کو لاگو کرنا ضروری ہے (بشمول، لیکن تک محدود نہیں، "pseudonymisation" اور "anonymisation")، واضح طور پر ان اعداد و شمار کی اقسام کا اعلان کرنا چاہیے جو وہ جمع کرتے ہیں، وہ کس طرح کے سببوں کے لیے، اس کے عمل کو کس طرح، وہ کتنی عرصے تک اسے برقرار رکھتی ہیں، اور اگر وہ اس ڈیٹا کو کسی بھی تیسری پارٹی کے ساتھ شریک کریں، اعداد و شمار کی اقسام، کیسے، کیوں، اور اسی طرح کی اقسام.<br /><br /></div>
+<div dir="rtl">اس ضابطے میں "ذاتی طور پر قابلِ شناخت معلومات" (PII) کی کارروائی سے متعلق مخصوص شقیں شامل ہیں، جو یورپی یونین سے یا اس کے اندر کسی بھی "ڈیٹا سبجیکٹ" (کسی بھی شناخت شدہ یا قابلِ شناخت قدرتی شخص) کی ہو سکتی ہیں۔ ضابطے کی تعمیل کے لیے "اداروں" (جیسا کہ ضابطے میں بیان کیا گیا ہے)، اور کسی بھی متعلقہ نظام اور عمل کو، ڈیفالٹ طور پر "<a dir="ltr" href="https://en.wikipedia.org/wiki/Privacy_by_design">ڈیزائن کے ذریعے رازداری</a>" لاگو کرنی ہوگی، زیادہ سے زیادہ ممکنہ رازداری کی ترتیبات استعمال کرنی ہوں گی، کسی بھی محفوظ یا کارروائی شدہ معلومات کے لیے ضروری حفاظتی تدابیر لاگو کرنے ہوں گے (بشمول، لیکن ان تک محدود نہیں، ڈیٹا کی pseudonymisation یا مکمل anonymisation)، واضح اور غیر مبہم طور پر ان ڈیٹا کی اقسام کا اعلان کرنا ہوگا جو وہ جمع کرتے ہیں، وہ اس پر کیسے کارروائی کرتے ہیں، کس وجہ سے، کتنے عرصے تک اسے رکھتے ہیں، اور آیا وہ یہ ڈیٹا کسی فریق ثالث کے ساتھ شیئر کرتے ہیں، فریق ثالث کے ساتھ شیئر کیے گئے ڈیٹا کی اقسام، کیسے، کیوں، وغیرہ۔<br /><br /></div>
 
-<div dir="rtl">اعداد و شمار پر عملدرآمد نہیں کیا جاسکتا جب تک کہ ایسا کرنے کے لیے قانونی بنیاد نہ ہو، قواعد و ضوابط کے مطابق. عام طور پر، اس کا مطلب یہ ہے کہ یہ قانونی ذمہ داریوں کے مطابق ہونا ضروری ہے، اور صرف واضح ہونے کے بعد، اچھی طرح سے مطلع رضامندی کے اعداد و شمار سے حاصل کی گئی ہے.<br /><br /></div>
+<div dir="rtl">ڈیٹا پر کارروائی نہیں کی جا سکتی جب تک کہ ضابطے کے مطابق اس کی قانونی بنیاد نہ ہو۔ عام طور پر، اس کا مطلب یہ ہے کہ کسی ڈیٹا سبجیکٹ کے ڈیٹا پر قانونی بنیاد پر کارروائی کے لیے یہ قانونی ذمہ داریوں کے مطابق ہونا چاہیے، یا صرف ڈیٹا سبجیکٹ سے واضح، مکمل آگاہی والی اور غیر مبہم رضامندی حاصل کرنے کے بعد کیا جانا چاہیے۔<br /><br /></div>
 
-<div dir="rtl">وقت میں، قوانین تبدیل کر سکتے ہیں. لہذا، پرانے معلومات کو پھیلانے سے بچنے کے لۓ، یہ مستند ذریعہ سے سیکھنا بہتر ہوگا. اگر میں براہ راست یہاں معلومات شامل ہوں تو، یہ تاریخ سے باہر ہوسکتا ہے.<br /><br /></div>
+<div dir="rtl">چونکہ ضابطے کے پہلو وقت کے ساتھ بدل سکتے ہیں، اس لیے پرانی معلومات پھیلانے سے بچنے کے لیے بہتر ہوگا کہ ضابطے کے بارے میں کسی مستند ذریعے سے جانیں، بجائے اس کے کہ صرف یہاں پیکیج دستاویزات میں متعلقہ معلومات شامل کر دی جائیں (جو ضابطے کے ارتقا کے ساتھ بالآخر پرانی ہو سکتی ہیں)۔<br /><br /></div>
 
-<div dir="rtl">مزید معلومات سیکھنے کے لیے کچھ سفارش کردہ وسائل:<br /></div>
+<div dir="rtl"><a dir="ltr" href="https://eur-lex.europa.eu/">EUR-Lex</a> (یورپی یونین کی سرکاری ویب سائٹ کا ایک حصہ جو یورپی یونین کے قانون کے بارے میں معلومات فراہم کرتا ہے) GDPR/DSGVO کے بارے میں وسیع معلومات فراہم کرتا ہے، جو (تحریر کے وقت) 24 مختلف زبانوں میں دستیاب ہے، اور PDF فارمیٹ میں ڈاؤن لوڈ کے لیے بھی دستیاب ہے۔ میں تجویز کرتا ہوں کہ آپ GDPR/DSGVO کے بارے میں مزید جاننے کے لیے ان کی فراہم کردہ معلومات پڑھیں:<br /></div>
+<div dir="rtl"><ul>
+ <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32016R0679">REGULATION (EU) 2016/679 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL</a></li>
+</ul></div>
+
+<div dir="rtl"><a dir="ltr" href="https://www.intersoft-consulting.de/">Intersoft Consulting</a> بھی GDPR/DSGVO کے بارے میں وسیع معلومات فراہم کرتا ہے، جو جرمن اور انگریزی میں دستیاب ہے، اور GDPR/DSGVO کے بارے میں مزید جاننے کے لیے مفید ہو سکتی ہے:<br /></div>
+<div dir="rtl"><ul>
+ <li><a href="https://gdpr-info.eu/">General Data Protection Regulation (GDPR) &ndash; Final text neatly arranged</a></li>
+</ul></div>
+
+<div dir="rtl">متبادل کے طور پر، Wikipedia پر GDPR/DSGVO کا ایک مختصر (غیر مستند) جائزہ دستیاب ہے:<br /></div>
 <div dir="rtl"><ul>
  <li><a href="https://ur.wikipedia.org/wiki/%D8%AC%D9%86%D8%B1%D9%84_%DA%88%DB%8C%D9%B9%D8%A7_%D9%BE%D8%B1%D9%88%D9%B9%DB%8C%DA%A9%D8%B4%D9%86_%D8%B1%DB%8C%DA%AF%D9%88%D9%84%DB%8C%D8%B4%D9%86">جنرل ڈیٹا پروٹیکشن ریگولیشن</a></li>
- <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32016R0679">REGULATION (EU) 2016/679 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL</a></li>
 </ul></div>
 
 ---
@@ -2771,4 +2780,4 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - لاگ ان.
 ---
 
 
-<div dir="rtl">آخری تازہ کاری: ۲ جنوری ۲۰۲۷ (۲۰۲۷.۰۱.۰۲).</div>
+<div dir="rtl">آخری تازہ کاری: ۲ جنوری ۲۰۲۷ (۲۰۲۷.۰۱.۰۲)۔</div>

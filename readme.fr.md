@@ -864,7 +864,7 @@ Conseil utile : vous pouvez joindre des informations de date et d'heure aux nom
 
 ```
 theme
-├─default ("Default")
+├─default ("Défaut")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1219,7 +1219,7 @@ Configuration pour les modèles et thèmes.
 
 ```
 theme
-├─default ("Default")
+├─default ("Défaut")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")

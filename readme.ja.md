@@ -299,10 +299,10 @@ PHPMailerをインストールしたら、CIDRAMコンフィギュレーショ�
         used [string]
 ```
 
-#### "general" （カテゴリ）
+#### 「general」 （カテゴリ）
 全般的な設定（他のカテゴリに属さない設定）。
 
-##### "stages" `[string]`
+##### 「stages」 `[string]`
 - 実行チェーンの段階のコントロールです （有効かどうか、エラーがログに記録されるかどうか、など）。
 
 ```
@@ -329,7 +329,7 @@ stages───[この段階を有効にしますか？]─[この段階で発�
 └─NonBlockedCAPTCHA ("キャプチャを展開する（ブロックされていないリクエスト）")
 ```
 
-##### "fields" `[string]`
+##### 「fields」 `[string]`
 - ブロック・イベント中のフィールドのコントロールです （リクエストがブロックされたとき）。
 
 ```
@@ -371,20 +371,20 @@ fields───[このフィールドはログ・エントリに表示する必�
 
 !! これは低エントロピーのクライアント・ヒントです。 クライアント・ヒントは、新しい実験的なウェブ・テクノロジーであり、まだすべてのブラウザや主要なクライアントで広くサポートされているわけではありません。 *見る：<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>。* クライアント・ヒントは、フィンガープリンティングに役立ちますが、広くサポートされていないため、リクエストでクライアント・ヒントが存在すると想定したり、それに頼ったりしないでください（つまり、不在を理由にブロックするのは悪い考えです）。
 
-##### "timezone" `[string]`
+##### 「timezone」 `[string]`
 - 使用するタイムゾーンを指定します（例えば、「Africa/Cairo」、「America/New_York」、「Asia/Tokyo」、「Australia/Perth」、「Europe/Berlin」、「Pacific/Guam」、等）。 「SYSTEM」を指定すると、ＰＨＰがこれを自動的に処理します。
 
 ```
 timezone
-├─SYSTEM ("システムのデフォルト・タイムゾーンを使用。")
+├─SYSTEM ("システムのデフォルトのタイムゾーンを使用する。")
 ├─UTC ("UTC")
 └─…その他
 ```
 
-##### "time_offset" `[int]`
+##### 「time_offset」 `[int]`
 - タイムゾーン・オフセット（分）。
 
-##### "time_format" `[string]`
+##### 「time_format」 `[string]`
 - CIDRAMで使用される日付表記形式。 追加のオプションがリクエストに応じて追加される場合があります。
 
 ```
@@ -481,7 +481,7 @@ __*プレースホルダー – 説明 – 例は2024-04-30T18:27:49+08:00に基
 `{tz}` – タイムゾーン（コロンなし） – 例えば、+0800。<br />
 `{t:z}` – タイムゾーン（コロン付き） – 例えば、+08:00。
 
-##### "ipaddr" `[string]`
+##### 「ipaddr」 `[string]`
 - 接続リクエストのＩＰアドレスをどこで見つけるべきかについて（Cloudflareなどのサービスに役立ちます）。 Default/デフォルト = REMOTE_ADDR。 注意：結果を理解していない限り、これを変更しないでください。
 
 ```
@@ -501,7 +501,7 @@ ipaddr
 - [Squid forwarded_for configuration directive](https://www.squid-cache.org/Doc/config/forwarded_for/)
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 
-##### "http_response_header_code" `[int]`
+##### 「http_response_header_code」 `[int]`
 - リクエストをブロックするときに、CIDRAMが送信するＨＴＴＰステータス・メッセージはどれですか？
 
 ```
@@ -536,10 +536,10 @@ __5.__ 法的な理由でブロックされた場合（つまり、「法的」�
 
 __6.__ その他のブロックされたリクエストについては、「デフォルト」のＨＴＴＰステータス・メッセージが使用されます（これは最も優先順位が低い）。
 
-##### "silent_mode" `[string]`
+##### 「silent_mode」 `[string]`
 - 「アクセス拒否」ページを表示する代わりに、CIDRAMはブロックされたアクセス試行を自動的にリダイレクトする必要がありますか？はいの場合は、リダイレクトの場所を指定します。 いいえの場合は、この変数を空白のままにして下さい。
 
-##### "silent_mode_response_header_code" `[int]`
+##### 「silent_mode_response_header_code」 `[int]`
 - ブロックされたアクセス試行をサイレントにリダイレクトする場合、CIDRAMが送信するＨＴＴＰステータス・メッセージはどれですか？
 
 ```
@@ -556,7 +556,7 @@ silent_mode_response_header_code
 
 私たちがクライアントにどのように指示しても、クライアントが何を選択するかを最終的には制御できず、クライアントが私たちの指示に従うという保証はゼロであることを覚えておくことが重要です。
 
-##### "lang" `[string]`
+##### 「lang」 `[string]`
 - CIDRAMのデフォルト言語を設定。
 
 ```
@@ -609,10 +609,10 @@ lang
 └─zh-Hant ("中文（傳統）")
 ```
 
-##### "lang_override" `[bool]`
+##### 「lang_override」 `[bool]`
 - 可能な限り「HTTP_ACCEPT_LANGUAGE」に従ってローカライズしますか？ True = はい（Default/デフォルト）。 False = いいえ。
 
-##### "numbers" `[string]`
+##### 「numbers」 `[string]`
 - どのように数字を表示するのが好きですか？あなたにとって一番正しい例を選択してください。
 
 ```
@@ -663,10 +663,10 @@ numbers
 └─Tibetan ("༡༢༣༤༥༦༧.༨༩")
 ```
 
-##### "emailaddr" `[string]`
+##### 「emailaddr」 `[string]`
 - ここにＥメールアドレスを入力して、ユーザーがブロックされているときにユーザーに送信することができます。 これはサポートと支援に使用できます（誤ってブロックされた場合、等）。 警告：ここに入力されたＥメールアドレスは、おそらくスパムロボットによって取得されます。 ここで提供されるＥメールアドレスは、すべて使い捨てにすることを強く推奨します（例えば、プライマリ個人アドレスまたはビジネスアドレスを使用しない、等）。
 
-##### "emailaddr_display_style" `[string]`
+##### 「emailaddr_display_style」 `[string]`
 - ユーザーにＥメール・アドレスを提示することをどのように希望しますか？
 
 ```
@@ -675,12 +675,12 @@ emailaddr_display_style
 └─noclick ("クリックできないテキスト")
 ```
 
-##### "default_dns" `[string]`
+##### 「default_dns」 `[string]`
 - ホスト名検索に使用する、ＤＮＳ（ドメイン・ネーム・システム）サーバーのリスト。 注意：結果を理解していない限り、これを変更しないでください。
 
 __ＦＡＱ。__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.ja.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="ja-JP">「default_dns」には何が使えますか？</a>*
 
-##### "default_algo" `[string]`
+##### 「default_algo」 `[string]`
 - 将来のすべてのパスワードとセッションに使用するアルゴリズムを定義します。
 
 ```
@@ -691,7 +691,7 @@ default_algo
 └─PASSWORD_ARGON2ID ("PASSWORD_ARGON2ID (PHP >= 7.3.0)")
 ```
 
-##### "statistics" `[string]`
+##### 「statistics」 `[string]`
 - 追跡する統計情報を制御します。
 
 ```
@@ -705,7 +705,7 @@ statistics───[IPv4]─[IPv6]─[その他]
 
 注：補助ルールの統計を追跡するかどうかは、補助ルール・ページから制御できます。
 
-##### "statistics_captchas" `[string]`
+##### 「statistics_captchas」 `[string]`
 - キャプチャで追跡する統計情報を制御します。
 
 ```
@@ -717,15 +717,15 @@ statistics_captchas───[失敗しました]─[合格された]─[提供�
 
 注：補助ルールの統計を追跡するかどうかは、補助ルール・ページから制御できます。
 
-##### "force_hostname_lookup" `[bool]`
+##### 「force_hostname_lookup」 `[bool]`
 - ホスト名検索を強制しますか？ True = はい。 False = いいえ（Default/デフォルト）。 ホスト名検索は、通常、「必要に応じて」実行されますが、すべてのリクエストに対して強制することができます。 これは、より詳細な情報をログ・ファイルに提供する手段として有用ですが、パフォーマンスに多少の悪影響を及ぼすこともあります。
 
-##### "allow_gethostbyaddr_lookup" `[bool]`
+##### 「allow_gethostbyaddr_lookup」 `[bool]`
 - ＵＤＰが利用できない場合、gethostbyaddrルックアップを許可しますか？ True = はい（Default/デフォルト）。 False = いいえ。
 
 注：一部の３２ビットシステムでは、ＩＰｖ６ルックアップが正しく機能しない場合があります。
 
-##### "disabled_channels" `[string]`
+##### 「disabled_channels」 `[string]`
 - これは、リクエストを送信するときにCIDRAMが特定のチャネルを使用しないようにするために使用できます（例えば、更新時、コンポーネント・メタデータの取得時、など）。
 
 ```
@@ -736,25 +736,25 @@ disabled_channels
 └─GoogleDNS ("<span class="origin bgHRdBl">US</span> GoogleDNS")
 ```
 
-##### "request_proxy" `[string]`
+##### 「request_proxy」 `[string]`
 - 送信リクエストをプロキシ経由で送信したい場合は、ここでそのプロキシを指定します。 そうでない場合は、空白のままにして下さい。
 
-##### "request_proxyauth" `[string]`
+##### 「request_proxyauth」 `[string]`
 - プロキシ経由で送信リクエストを送信する場合、そのプロキシでユーザー名とパスワードが必要な場合は、ここでユーザー名とパスワードを指定します（例えば、`user:pass`）。 そうでない場合は、空白のままにして下さい。
 
-##### "default_timeout" `[int]`
+##### 「default_timeout」 `[int]`
 - 外部リクエストに使用するデフォルトのタイムアウト？ Default/デフォルト = １２秒。
 
-##### "sensitive" `[string]`
+##### 「sensitive」 `[string]`
 - 機密ページとみなすパスのリスト。 リストされた各パスは、必要に応じて、再構築されたＵＲＩに対してチェックされます。 スラッシュで始まるパスはリテラルとして扱われ、リクエストのパス・コンポーネントから照合されます。 英数字以外の文字で始まり、同じ文字（または同じ文字と「i」フラグ）で終わるパスは、正規表現として扱われます。 他の種類のパスはリテラルとして扱われ、ＵＲＩのどの部分からでも一致できます。 パスが機密ページと見なされるかどうかは、一部のモジュールの動作に影響を与える可能性がありますが、他の影響はありません。
 
-##### "email_notification_address" `[string]`
+##### 「email_notification_address」 `[string]`
 - CIDRAMからＥメールで通知を受け取ることを選択した場合、例えば、特定の補助ルールがトリガーされたとき、ここで、これらの通知の受信者アドレスを指定できます。
 
-##### "email_notification_name" `[string]`
+##### 「email_notification_name」 `[string]`
 - CIDRAMからＥメールで通知を受け取ることを選択した場合、例えば、特定の補助ルールがトリガーされたとき、ここで、これらの通知の受信者名を指定できます。
 
-##### "email_notification_when" `[string]`
+##### 「email_notification_when」 `[string]`
 - 通知が生成された後に送信するタイミング。
 
 ```
@@ -764,64 +764,64 @@ email_notification_when
 └─ManuallyOnly ("手動でトリガーされた場合のみ（例：ｃｒｏｎ経由）。")
 ```
 
-#### "components" （カテゴリ）
+#### 「components」 （カテゴリ）
 CIDRAMによって使用されるコンポーネントをアクティブ化および非アクティブ化するための設定。 通常、アップデート・ページに入力されますが、ここから管理して、より細かく制御したり、アップデート・ページで認識されないカスタム・コンポーネントを管理したりすることもできます。
 
-##### "ipv4" `[string]`
+##### 「ipv4」 `[string]`
 - ＩＰｖ４シグネチャ・ファイル。
 
-##### "ipv6" `[string]`
+##### 「ipv6」 `[string]`
 - ＩＰｖ６シグネチャ・ファイル。
 
-##### "modules" `[string]`
+##### 「modules」 `[string]`
 - モジュール。
 
-##### "imports" `[string]`
+##### 「imports」 `[string]`
 - インポート。 通常、コンポーネントのコンフィギュレーション情報をCIDRAMに提供するために使用されます。
 
-##### "events" `[string]`
+##### 「events」 `[string]`
 - イベント・ハンドラー。 通常、CIDRAMの内部動作を変更したり、追加機能を提供したりするために使用されます。
 
-#### "logging" （カテゴリ）
+#### 「logging」 （カテゴリ）
 ロギングに関連するコンフィギュレーション（他のカテゴリに該当するものを除く）。
 
-##### "standard_log" `[string]`
+##### 「standard_log」 `[string]`
 - アクセス試行阻止の記録、人間によって読み取り可能。 ファイル名を指定するか、無効にしたい場合は空白のままにして下さい。
 
 役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
 
-##### "apache_style_log" `[string]`
+##### 「apache_style_log」 `[string]`
 - アクセス試行阻止の記録、Apacheスタイル。 ファイル名を指定するか、無効にしたい場合は空白のままにして下さい。
 
 役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
 
-##### "serialised_log" `[string]`
+##### 「serialised_log」 `[string]`
 - アクセス試行阻止の記録、シリアル化されました。 ファイル名を指定するか、無効にしたい場合は空白のままにして下さい。
 
 役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
 
-##### "error_log" `[string]`
+##### 「error_log」 `[string]`
 - 検出された致命的でないエラーを記録するためのファイル。 ファイル名を指定するか、無効にしたい場合は空白のままにして下さい。
 
 役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
 
-##### "outbound_request_log" `[string]`
+##### 「outbound_request_log」 `[string]`
 - アウトバウンド・リクエストの結果を記録するためのファイル。 ファイル名を指定するか、無効にしたい場合は空白のままにして下さい。
 
 役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
 
-##### "report_log" `[string]`
+##### 「report_log」 `[string]`
 - 外部ＡＰＩに送信されたレポートを記録するためのファイル。 ファイル名を指定するか、無効にしたい場合は空白のままにして下さい。
 
 役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
 
-##### "truncate" `[string]`
+##### 「truncate」 `[string]`
 - ログ・ファイルが一定のサイズに達したら切り詰めますか？値は、ログ・ファイルが切り捨てられる前に大きくなる可能性があるＢ/ＫＢ/ＭＢ/ＧＢ/ＴＢ単位の最大サイズです。 デフォルト値の０ＫＢは切り捨てを無効にします （ログ・ファイルは無期限に拡張できます）。 注：個々のログ・ファイルに適用されます。 ログ・ファイルのサイズは一括して考慮されません。
 
-##### "log_rotation_limit" `[int]`
+##### 「log_rotation_limit」 `[int]`
 - ログ・ローテーションは、一度に存在する必要があるログ・ファイルの数を制限します。 新しいログ・ファイルが作成されると、ログ・ファイルの総数が指定された制限を超えると、指定されたアクションが実行されます。 ここで希望の制限を指定することができます。 値「0」は、ログ・ローテーションを無効にします。
 
-##### "log_rotation_action" `[string]`
+##### 「log_rotation_action」 `[string]`
 - ログ・ローテーションは、一度に存在する必要があるログ・ファイルの数を制限します。 新しいログ・ファイルが作成されると、ログ・ファイルの総数が指定された制限を超えると、指定されたアクションが実行されます。 ここで希望のアクションを指定できます。
 
 ```
@@ -830,34 +830,34 @@ log_rotation_action
 └─Archive ("最初にアーカイブしてから、最も古いログ・ファイルを削除、制限を超えないように。")
 ```
 
-##### "log_banned_ips" `[bool]`
+##### 「log_banned_ips」 `[bool]`
 - 禁止されたＩＰからブロックされたリクエストをログ・ファイルに含めますか？ True = はい（Default/デフォルト）。 False = いいえ。
 
-##### "log_sanitisation" `[bool]`
+##### 「log_sanitisation」 `[bool]`
 - フロントエンドのログページを使用してログデータを表示する場合、ＸＳＳ攻撃やその他の潜在的な脅威からユーザーを保護するために、CIDRAMはログデータを表示前にサニタイズします。 ただし、デフォルトでは、データはロギング中にサニタイズされません。 これは、ログデータが正確に記録されるようにするためです（将来必要になる可能性があるヒューリスティックまたはフォレンジック分析に役立ちます）。 ただし、ユーザーが外部ツールを使用してログデータを読み込もうとした場合、それらの外部ツールが独自のサニティゼーション・プロセスを実行しない場合、ユーザーがＸＳＳ攻撃にさらされる可能性があります。 必要に応じて、このコンフィギュレーション・ディレクティブを使ってデフォルトの動作を変更することができます。 True = データを記録するときは、それをサニタイズして（記録データの精度はもっと低いですが、ＸＳＳリスクはもっと低いです）。 False = データを記録するときは、それをサニタイズしない（記録データの精度はもっと高いですが、ＸＳＳリスクはもっと高いです）。 Default/デフォルト = False。
 
-#### "frontend" （カテゴリ）
+#### 「frontend」 （カテゴリ）
 フロントエンド・コンフィギュレーション。
 
-##### "frontend_log" `[string]`
+##### 「frontend_log」 `[string]`
 - フロントエンド・ログインの試みを記録するためのファイル。 ファイル名を指定するか、無効にしたい場合は空白のままにして下さい。
 
 役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
 
-##### "signatures_update_event_log" `[string]`
+##### 「signatures_update_event_log」 `[string]`
 - フロントエンドを介してシグネチャ・ファイルが更新されたときにログに記録するためのファイル。 ファイル名を指定するか、無効にしたい場合は空白のままにして下さい。
 
 役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
 
-##### "max_login_attempts" `[int]`
+##### 「max_login_attempts」 `[int]`
 - ログイン試行の最大回数（フロントエンド）。 Default/デフォルト = ５。
 
-##### "theme" `[string]`
+##### 「theme」 `[string]`
 - フロントエンドに使用するテーマ。
 
 ```
 theme
-├─default ("Default")
+├─default ("デフォルト")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -868,7 +868,7 @@ theme
 └─…その他
 ```
 
-##### "theme_mode" `[string]`
+##### 「theme_mode」 `[string]`
 - フロントエンドに使用するテーマのモード。
 
 ```
@@ -877,25 +877,25 @@ theme_mode
 └─inverted ("反転")
 ```
 
-##### "magnification" `[float]`
+##### 「magnification」 `[float]`
 - フォントの倍率。 Default/デフォルト = １。
 
-##### "custom_header" `[string]`
+##### 「custom_header」 `[string]`
 - すべてのフロントエンド・ページの最初にＨＴＭＬとして挿入されます。 ウェブサイトのロゴ、パーソナライズされたヘッダー、スクリプト、などに役立ちます。
 
-##### "custom_footer" `[string]`
+##### 「custom_footer」 `[string]`
 - すべてのフロントエンド・ページの最下部にＨＴＭＬとして挿入されます。 法的通知、連絡先リンク、ビジネス情報、などに役立ちます。
 
-##### "remotes" `[string]`
+##### 「remotes」 `[string]`
 - アップデーターがコンポーネント・メタデータをフェッチするために使用するアドレスのリスト。 これは、新しいメジャーバージョンにアップグレードするとき、または更新用の新しいソースを取得するときに調整する必要がある場合がありますが、通常の状況ではそのままにしておく必要があります。
 
-##### "enable_two_factor" `[bool]`
+##### 「enable_two_factor」 `[bool]`
 - このディレクティブは、フロントエンド・アカウントに２ＦＡを使用するかどうかを決定します。
 
-#### "signatures" （カテゴリ）
+#### 「signatures」 （カテゴリ）
 シグネチャ、シグネチャ・ファイル、モジュール、などのコンフィギュレーション。
 
-##### "shorthand" `[string]`
+##### 「shorthand」 `[string]`
 - 与えられた速記語を利用するシグネチャに対してポジティブ・マッチがある場合に、リクエストをどう処理するかを制御するためです。
 
 ```
@@ -931,16 +931,16 @@ __優先順位。__ 選択されたオプションは、選択されていない
 
 __ヒューマン・エンドポイントとクラウド・サービス。__ クラウド・サービスは、ウェブホスティング・プロバイダー、サーバー・ファーム、データ・センター、またはその他の多くのものを参照する場合があります。 ヒューマン・エンドポイントは、人間がインターネットにアクセスする手段を指します。たとえば、インターネット・サービス・プロバイダーなどを介して。 ネットワークは通常、どちらか一方のみを提供しますが、両方を提供する場合もあります。 私たちは、潜在的なヒューマン・エンドポイントをクラウド・サービスとして決して識別しないことを目指しています。 したがって、クラウド・サービスの範囲が既知のヒューマン・エンドポイントによって共有されている場合、クラウド・サービスは別のものとして識別される可能性があります。 同様に、既知のヒューマン・エンドポイントと共有される範囲がない場合は、常にクラウド・サービスとして識別しようとします。 したがって、クラウド・サービスとして明示的に識別されたリクエストは、範囲を既知のヒューマン・エンドポイントと共有する可能性が低いです。 同様に、攻撃またはスパム・リスクによって明示的に識別されたリクエストは、範囲を共有する可能性が高いです。 ただし、インターネットは常に流動的であり、ネットワークの目的は時間の経過とともに変化し、範囲は常に売買されているため、偽陽性については意識し、警戒してください。
 
-##### "default_tracktime" `[string]`
+##### 「default_tracktime」 `[string]`
 - ＩＰアドレスを追跡する期間。 Default/デフォルト = 「7d0°0′0″」 （１週間）。
 
-##### "infraction_limit" `[int]`
+##### 「infraction_limit」 `[int]`
 - ＩＰがＩＰトラッキングによって禁止される前に発生することが、許される違反の最大数。 Default/デフォルト = １０。
 
-##### "tracking_override" `[bool]`
+##### 「tracking_override」 `[bool]`
 - モジュールが追跡オプションをオーバーライドできるようにしますか？ True = はい（Default/デフォルト）。 False = いいえ。
 
-##### "conflict_response" `[int]`
+##### 「conflict_response」 `[int]`
 - 同じリソースへの同時アクセス試行が多すぎる場合（同じリソースに対して同じマシン上の複数のＰＨＰプロセスへの同時リクエストなど）、それらの試行の一部が失敗する可能性があります。 万が一、これがシグネチャ・ファイルまたはモジュールに影響した場合、CIDRAMはリクエストに関して有効な決定を下すことができなくなる可能性があります。 このような場合、リクエストはブロックされる必要がありますか？また、CIDRAMは、どのＨＴＴＰステータス・メッセージを送信する必要がありますか？
 
 ```
@@ -953,10 +953,10 @@ conflict_response
   他のコンテキストでは推奨されません。
 ```
 
-#### "verification" （カテゴリ）
+#### 「verification」 （カテゴリ）
 リクエストの発信元を確認するためのコンフィギュレーション。
 
-##### "search_engines" `[string]`
+##### 「search_engines」 `[string]`
 - 検索エンジンからのリクエストを検証するためのコントロール。
 
 ```
@@ -983,7 +983,7 @@ __「シングル・ヒット・バイパス」とは何ですか？__ 場合に
 
 * このオプションには、`bypasses➡used`の下に対応するバイパスがあります。 対応するバイパスのチェックボックスが、このオプションの検証のチェックボックスと同じようにマークされていることを確認することをお勧めします。
 
-##### "social_media" `[string]`
+##### 「social_media」 `[string]`
 - ソーシャル・メディア・プラットフォームからのリクエストを検証するためのコントロール。
 
 ```
@@ -1005,7 +1005,7 @@ __「シングル・ヒット・バイパス」とは何ですか？__ 場合に
 
 *!! iMessageによる誤検知の可能性が高い。
 
-##### "other" `[string]`
+##### 「other」 `[string]`
 - 可能な場合は、他の種類のリクエストを検証するためのコントロール。
 
 ```
@@ -1026,7 +1026,7 @@ __「シングル・ヒット・バイパス」とは何ですか？__ 場合に
 
 !! ほとんどのユーザーは、本物か偽造かに関係なく、これをブロックすることを望むでしょう。 これは、「確認してみますか」を選択せず、「未確認のリクエストをブロックしますか」を選択することで実現できます。 ただし、一部のユーザーはそのようなリクエストを検証できるようにしたい場合があるため（陽性を許可しながら陰性をブロックするため）、モジュールを介してそのようなリクエストをブロックする代わりに、そのようなリクエストを処理するためのオプションがここで提供されます。
 
-##### "adjust" `[string]`
+##### 「adjust」 `[string]`
 - 検証のコンテキストで他の機能を調整するためのコントロール。
 
 ```
@@ -1035,10 +1035,10 @@ adjust───[hCaptchaを抑制]─[Friendly Captchaを抑制]─[Cloudflare T
 └─NonVerified ("ブロックされた未確認")
 ```
 
-#### "captcha" （カテゴリ）
+#### 「captcha」 （カテゴリ）
 キャプチャの設定（ブロックされたときに人間がアクセスを取り戻す方法を提供します）。
 
-##### "usemode" `[int]`
+##### 「usemode」 `[int]`
 - キャプチャはいつ提供されるべきでしょうか？ここで、サポートされている各プロバイダーの優先動作を指定できます。
 
 ```
@@ -1062,7 +1062,7 @@ usemode───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 「シグネチャの制限」は、<a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit">`captcha➡signature_limit`</a>によって決まります。
 
-##### "nonblocked_status_code" `[int]`
+##### 「nonblocked_status_code」 `[int]`
 - ブロックされていないリクエストにキャプチャを表示する場合、どのステータス・コードを使用する必要がありますか？
 
 ```
@@ -1083,7 +1083,7 @@ nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Tur
   他のコンテキストでは推奨されません。
 ```
 
-##### "api" `[string]`
+##### 「api」 `[string]`
 - どのＡＰＩを使用するのですか？
 
 ```
@@ -1094,7 +1094,7 @@ api───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 └─v2 ("v2")
 ```
 
-##### "messages" `[string]`
+##### 「messages」 `[string]`
 - キャプチャと一緒に表示されるメッセージ。
 
 ```
@@ -1103,7 +1103,7 @@ messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 └─api_message ("ＡＰＩメッセージを表示しますか？"): キャプチャの完了に関して、使用されているＡＰＩに適したユーザーへの指示。
 ```
 
-##### "lockto" `[string]`
+##### 「lockto」 `[string]`
 - キャプチャをロックする対象。
 
 ```
@@ -1117,7 +1117,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
   ＩＰアドレスが変更されるとアクセスは継続されなくなります。
 ```
 
-##### "hcaptcha_sitekey" `[string]`
+##### 「hcaptcha_sitekey」 `[string]`
 - HCaptcha「Ｈキャプチャ」を、CIDRAM「シドラム」で使いたいときは、ここに値を入力する必要があります。 使用しない場合は、無視しても大丈夫です。
 
 この値は、キャプチャ・サービスのダッシュボードに表示されます。
@@ -1125,7 +1125,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 参照してください：
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
-##### "hcaptcha_secret" `[string]`
+##### 「hcaptcha_secret」 `[string]`
 - HCaptcha「Ｈキャプチャ」を、CIDRAM「シドラム」で使いたいときは、ここに値を入力する必要があります。 使用しない場合は、無視しても大丈夫です。
 
 この値は、キャプチャ・サービスのダッシュボードに表示されます。
@@ -1133,7 +1133,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 参照してください：
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
-##### "friendly_sitekey" `[string]`
+##### 「friendly_sitekey」 `[string]`
 - Friendly Captcha「フレンドリー・キャプチャ」を、CIDRAM「シドラム」で使いたいときは、ここに値を入力する必要があります。 使用しない場合は、無視しても大丈夫です。
 
 この値は、キャプチャ・サービスのダッシュボードに表示されます。
@@ -1141,7 +1141,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 参照してください：
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
-##### "friendly_apikey" `[string]`
+##### 「friendly_apikey」 `[string]`
 - Friendly Captcha「フレンドリー・キャプチャ」を、CIDRAM「シドラム」で使いたいときは、ここに値を入力する必要があります。 使用しない場合は、無視しても大丈夫です。
 
 この値は、キャプチャ・サービスのダッシュボードに表示されます。
@@ -1149,7 +1149,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 参照してください：
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
-##### "turnstile_sitekey" `[string]`
+##### 「turnstile_sitekey」 `[string]`
 - Cloudflare Turnstile「クラウドフレア・ターンスタイル」を、CIDRAM「シドラム」で使いたいときは、ここに値を入力する必要があります。 使用しない場合は、無視しても大丈夫です。
 
 この値は、キャプチャ・サービスのダッシュボードに表示されます。
@@ -1157,7 +1157,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 参照してください：
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
-##### "turnstile_secret" `[string]`
+##### 「turnstile_secret」 `[string]`
 - Cloudflare Turnstile「クラウドフレア・ターンスタイル」を、CIDRAM「シドラム」で使いたいときは、ここに値を入力する必要があります。 使用しない場合は、無視しても大丈夫です。
 
 この値は、キャプチャ・サービスのダッシュボードに表示されます。
@@ -1165,38 +1165,38 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 参照してください：
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
-##### "expiry" `[float]`
+##### 「expiry」 `[float]`
 - キャプチャ・インスタンスを覚えておく時間数。 Default（デフォルト） = ７２０（１ヶ月）。
 
-##### "signature_limit" `[int]`
+##### 「signature_limit」 `[int]`
 - キャプチャが取り消される前に許可されるシグネチャの最大数。 Default/デフォルト = １。
 
-##### "log" `[string]`
+##### 「log」 `[string]`
 - キャプチャ試行の記録。 ファイル名を指定するか、無効にしたい場合は空白のままにして下さい。
 
 役に立つヒント:時刻形式のプレースホルダーを使用して、ログ・ファイルの名前に日付/時刻情報を添付できます。 使用可能な時刻形式のプレースホルダーが<a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>に表示されます。
 
-#### "legal" （カテゴリ）
+#### 「legal」 （カテゴリ）
 法的要件のコンフィギュレーション。
 
-##### "pseudonymise_ip_addresses" `[bool]`
-- ログ・ファイルを書き込むときにＩＰアドレスを仮名化しますか？ True = はい（Default/デフォルト）。 False = いいえ。
+##### 「pseudonymise_ip_addresses」 `[bool]`
+- ログに記録するときにIPアドレスを仮名化しますか？True = はい（デフォルト）。False = いいえ。
 
 参照してください：
 - [9.3.5 IP ADDRESS PSEUDONYMISATION](https://github.com/CIDRAM/Docs/blob/master/readme.en.md#935-ip-address-pseudonymisation)
 
-##### "privacy_policy" `[string]`
-- 生成されたページのフッターに表示される関連プライバシー・ポリシーのアドレス。 ＵＲＬを指定するか、無効にしたい場合は空白のままにして下さい。
+##### 「privacy_policy」 `[string]`
+- 生成されたページのフッターに表示するプライバシーポリシーのアドレス。URLを指定してください。無効にする場合は空白のままにします。
 
-#### "template_data" （カテゴリ）
+#### 「template_data」 （カテゴリ）
 テンプレートとテーマの設定。
 
-##### "theme" `[string]`
+##### 「theme」 `[string]`
 - ブロック・イベントとキャプチャ・リクエストに使用するテーマ。
 
 ```
 theme
-├─default ("Default")
+├─default ("デフォルト")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1207,7 +1207,7 @@ theme
 └─…その他
 ```
 
-##### "theme_mode" `[string]`
+##### 「theme_mode」 `[string]`
 - ブロック・イベントとキャプチャ・リクエストに使用するテーマのモード。
 
 ```
@@ -1216,13 +1216,13 @@ theme_mode
 └─inverted ("反転")
 ```
 
-##### "magnification" `[float]`
+##### 「magnification」 `[float]`
 - フォントの倍率。 Default/デフォルト = １。
 
-##### "css_url" `[string]`
+##### 「css_url」 `[string]`
 - カスタムテーマのＣＳＳファイルＵＲＬ。
 
-##### "block_event_title" `[string]`
+##### 「block_event_title」 `[string]`
 - ブロック・イベントに表示するページ・タイトル。
 
 ```
@@ -1232,7 +1232,7 @@ block_event_title
 └─…その他
 ```
 
-##### "captcha_title" `[string]`
+##### 「captcha_title」 `[string]`
 - キャプチャ・リクエストに表示するページ・タイトル。
 
 ```
@@ -1241,33 +1241,33 @@ captcha_title
 └─…その他
 ```
 
-##### "custom_header" `[string]`
+##### 「custom_header」 `[string]`
 - すべての「アクセス拒否」ページの最初にＨＴＭＬとして挿入されます。 ウェブサイトのロゴ、パーソナライズされたヘッダー、スクリプト、などに役立ちます。
 
-##### "custom_footer" `[string]`
+##### 「custom_footer」 `[string]`
 - すべての「アクセス拒否」ページの最下部にＨＴＭＬとして挿入されます。 法的通知、連絡先リンク、ビジネス情報、などに役立ちます。
 
-#### "rate_limiting" （カテゴリ）
+#### 「rate_limiting」 （カテゴリ）
 レート制限の設定（一般的な使用には推奨されません）。
 
 ご注意ください、他のすべてのCIDRAM機能と同様に、CIDRAMのレート制限機能は、CIDRAMが接続されているページとリソースにのみ適用できます。 これは通常、接続されたＰＨＰリソースによって明示的に提供される場合を除き、非ＰＨＰリソースはカバーされないことを意味します。 サーバー・モジュール、cPanel、またはその他のネットワーク・ツールを使用してレート制限を強制できる場合は、CIDRAMのレート制限機能の代わりにそれらを使用する方が適切です。 また、やる気と決意のあるユーザーは、ＩＰアドレスをローテーションしたり、CIDRAMがまだ認識していないプロキシやＶＰＮプロバイダーに切り替えたりすることで、レート制限を簡単に回避できます。 また、レート制限は実際のエンド・ユーザーにとって非常に迷惑になる可能性があります。 時には必要になることもありますが、望ましいことはめったにありません。
 
-##### "max_bandwidth" `[string]`
+##### 「max_bandwidth」 `[string]`
 - 将来のリクエストに対してレート制限を有効にする前の許容期間内に許容される最大帯域幅。 ０の値は、このタイプのレート制限を無効にします。 Default/デフォルト = 0KB。
 
-##### "max_requests" `[int]`
+##### 「max_requests」 `[int]`
 - 将来のリクエストに対してレート制限を有効にする前に、許容期間内に許可されるリクエストの最大数。 ０の値は、このタイプのレート制限を無効にします。 Default/デフォルト = 0。
 
-##### "precision_ipv4" `[int]`
+##### 「precision_ipv4」 `[int]`
 - ＩＰｖ４の使用状況を監視する際の精度。 値はＣＩＤＲブロック・サイズを反映します。 最高の精度を得るには３２に設定します。 Default/デフォルト = 32。
 
-##### "precision_ipv6" `[int]`
+##### 「precision_ipv6」 `[int]`
 - ＩＰｖ６の使用状況を監視する際の精度。 値はＣＩＤＲブロック・サイズを反映します。 最高の精度を得るには１２８に設定します。 Default/デフォルト = 128。
 
-##### "allowance_period" `[string]`
+##### 「allowance_period」 `[string]`
 - 使用状況を監視する期間。 Default/デフォルト = 0°0′0″。
 
-##### "exceptions" `[string]`
+##### 「exceptions」 `[string]`
 - 例外（すなわち、レート制限されるべきではないリクエスト）。 レート制限が有効な場合にのみ効果があります。
 
 ```
@@ -1277,60 +1277,60 @@ exceptions
 └─FE ("CIDRAMフロントエンドへのリクエスト")
 ```
 
-##### "segregate" `[bool]`
+##### 「segregate」 `[bool]`
 - 異なるドメインおよびホストのクォータを分離または共有する必要がありますか？ True = クォータは分離されます。 False = クォータは共有されます（Default/デフォルト）。
 
-#### "supplementary_cache_options" （カテゴリ）
+#### 「supplementary_cache_options」 （カテゴリ）
 補足キャッシュ・オプション。 注：これらの値を変更すると、ログアウトする可能性があります。
 
-##### "prefix" `[string]`
+##### 「prefix」 `[string]`
 - ここで指定された値は、すべてのキャッシュ・エントリ・キーの前に追加されます。 Default/デフォルト = 「CIDRAM_」。 同じサーバーに複数のインストールが存在する場合、これはキャッシュを互いに分離しておくのに役立ちます。
 
-##### "enable_apcu" `[bool]`
+##### 「enable_apcu」 `[bool]`
 - キャッシュに「APCu」を使用するかどうかを指定します。 Default/デフォルト = True。
 
-##### "enable_memcached" `[bool]`
+##### 「enable_memcached」 `[bool]`
 - キャッシュに「Memcached」を使用するかどうかを指定します。 Default/デフォルト = False。
 
-##### "enable_redis" `[bool]`
+##### 「enable_redis」 `[bool]`
 - キャッシュに「Redis」を使用するかどうかを指定します。 Default/デフォルト = False。
 
-##### "enable_pdo" `[bool]`
+##### 「enable_pdo」 `[bool]`
 - キャッシュに「PDO」を使用するかどうかを指定します。 Default/デフォルト = False。
 
-##### "memcached_host" `[string]`
+##### 「memcached_host」 `[string]`
 - Memcachedのホスト値。 Default/デフォルト = localhost。
 
-##### "memcached_port" `[int]`
+##### 「memcached_port」 `[int]`
 - Memcachedのポート値。 Default/デフォルト = 「11211」。
 
-##### "redis_host" `[string]`
+##### 「redis_host」 `[string]`
 - Redisのホスト値。 Default/デフォルト = localhost。
 
-##### "redis_port" `[int]`
+##### 「redis_port」 `[int]`
 - Redisのポート値。 Default/デフォルト = 「6379」。
 
-##### "redis_timeout" `[float]`
+##### 「redis_timeout」 `[float]`
 - Redisのタイムアウト値。 Default/デフォルト = 「2.5」。
 
-##### "redis_database_number" `[int]`
+##### 「redis_database_number」 `[int]`
 - Redisのデータベース番号。 Default/デフォルト = 0。 注：Redis Clusterでは、0 以外の値を使用できません。
 
-##### "pdo_dsn" `[string]`
+##### 「pdo_dsn」 `[string]`
 - PDOのDSN値。 Default/デフォルト = 「mysql:dbname=cidram;host=localhost;port=3306」。
 
 __ＦＡＱ。__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.ja.md#user-content-HOW_TO_USE_PDO" hreflang="ja-JP">「PDO DSN」とは何ですか？CIDRAMでPDOを使用するにはどうすればよいですか？</a>*
 
-##### "pdo_username" `[string]`
+##### 「pdo_username」 `[string]`
 - PDOのユーザー名。
 
-##### "pdo_password" `[string]`
+##### 「pdo_password」 `[string]`
 - PDOのパスワード。
 
-#### "bypasses" （カテゴリ）
+#### 「bypasses」 （カテゴリ）
 デフォルト・シグネチャ・バイパスのコンフィギュレーション。
 
-##### "used" `[string]`
+##### 「used」 `[string]`
 - どのバイパスを使用する必要がありますか？
 
 ```
@@ -2173,17 +2173,17 @@ modules: |
 
 #### <a name="HOW_TO_USE_PDO"></a>「PDO DSN」とは何ですか？​CIDRAMでPDOを使用するにはどうすればよいですか？
 
-「PDO」は「[PHP Data Objects](https://www.php.net/manual/ja/intro.pdo.php)」の頭字語です。 さまざまなPHPアプリケーションで一般的に使用されるデータベース・システムに接続できるように、PHPのインターフェイスを提供します。
+「PDO」は「[PHP Data Objects](https://www.php.net/manual/ja/intro.pdo.php)」の略語です。様々なPHPアプリケーションで一般的に使用されるデータベース・システムにPHPが接続できるようにするためのインターフェースを提供します。
 
-「DSN」は「[data source name](https://en.wikipedia.org/wiki/Data_source_name)」（データ・ソース名）の頭字語です。 「PDO DSN」は、PDOがデータベースに接続する方法を説明しています。
+「DSN」は「[data source name](https://en.wikipedia.org/wiki/Data_source_name)」（データソース名）の略語です。「PDO DSN」は、PDOがデータベースに接続する方法を記述します。
 
-CIDRAMは、キャッシュにPDOを利用するオプションを提供します。 これが適切に機能するためには、それに応じてCIDRAMのコンフィギュレーションを設定する必要があります（したがって、PDOを有効にします）、次にCIDRAMが使用する新しいデータベースを作成します（CIDRAMが使用するデータベースをまだ考慮していない場合）、次に、以下に説明する構造に従って、データベースに新しいテーブルを作成します。
+CIDRAMは、キャッシュにPDOを使用するオプションを提供しています。これが正しく機能するには、CIDRAMを設定してPDOを有効にし、CIDRAMが使用する新しいデータベースを作成し（使用するデータベースがまだ決まっていない場合）、以下で説明する構造に従ってデータベースに新しいテーブルを作成する必要があります。
 
-データベース接続は成功したが、必要なテーブルが存在しない場合、それは自動的に作成しようとします。 ただし、この動作は十分にテストされていないため、成功を保証することはできません。
+データベース接続には成功したが、必要なテーブルが存在しない場合、CIDRAMはテーブルを自動的に作成しようとします。ただし、この動作は十分にテストされていないため、成功は保証できません。
 
-もちろん、これは、CIDRAMで実際にPDOを使用する場合にのみ適用されます。 フラット・ファイル・キャッシュ（デフォルトのコンフィギュレーションに従って）、または提供されているその他のさまざまなキャッシュオプションを使用することに満足している場合は、データベース、テーブルなどの設定に悩む必要はありません。
+これはもちろん、実際にCIDRAMでPDOを使用する場合にのみ適用されます。フラットファイル・キャッシュ（CIDRAMのデフォルト）または提供されているその他のキャッシュ・オプションで満足している場合は、データベースやテーブルなどの設定は不要です。
 
-以下で説明する構造では、データベース名として「cidram」を使用していますが、DSN構成で同じ名前が複製される限り、データベースに任意の名前を使用できます。
+以下で説明する構造では、データベース名として「cidram」を使用していますが、DSNの構成に同じ名前を使用する限り、データベースには任意の名前を使用できます。
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -2197,7 +2197,7 @@ CIDRAMは、キャッシュにPDOを利用するオプションを提供しま�
    ╚═════════════════════════════════════════════════╝
 ```
 
-CIDRAMの「`pdo_dsn`」コンフィギュレーション・ディレクティブは、次のように設定する必要があります。
+CIDRAMの `pdo_dsn` コンフィギュレーション・ディレクティブは、次のように設定する必要があります。
 
 ```
 使用するデータベース・ドライバーに応じて...
@@ -2212,7 +2212,7 @@ CIDRAMの「`pdo_dsn`」コンフィギュレーション・ディレクティ�
 │ │             ╔═══════╗      ╔═══╗        ╔═════╗
 │ └─cubrid:host=localhost;port=33000;dbname=example
 │               ╚╤══════╝      ╚╤══╝        ╚╤════╝
-│                │              │            └データベース使用する名前。
+│                │              │            └使用するデータベースの名前。
 │                │              │
 │                │              └ホストに接続するポート番号。
 │                │
@@ -2222,7 +2222,7 @@ CIDRAMの「`pdo_dsn`」コンフィギュレーション・ディレクティ�
 │ │ ╔═══╗      ╔═══════╗        ╔═════╗
 │ └─dblib:host=localhost;dbname=example
 │   ╚╤══╝      ╚╤══════╝        ╚╤════╝
-│    │          │                └データベース使用する名前。
+│    │          │                └使用するデータベースの名前。
 │    │          │
 │    │          └データベースを見つけるために接続するホスト。
 │    │
@@ -2242,13 +2242,13 @@ CIDRAMの「`pdo_dsn`」コンフィギュレーション・ディレクティ�
 │ │         ╔═════╗
 │ └─ibm:DSN=example
 │           ╚╤════╝
-│            └接続するカタログ化されたデータベース。
+│            └接続するカタログ登録されたデータベース。
 ├─informix
 │ │
 │ │              ╔═════╗
 │ └─informix:DSN=example
 │                ╚╤════╝
-│                 └接続するカタログ化されたデータベース。
+│                 └接続するカタログ登録されたデータベース。
 ├─mysql （最も推奨されます！）
 │ │
 │ │              ╔═════╗      ╔═══════╗      ╔══╗
@@ -2258,13 +2258,13 @@ CIDRAMの「`pdo_dsn`」コンフィギュレーション・ディレクティ�
 │                 │            │
 │                 │            └データベースを見つけるために接続するホスト。
 │                 │
-│                 └データベース使用する名前。
+│                 └使用するデータベースの名前。
 ├─oci
 │ │
 │ │            ╔═════╗
 │ └─oci:dbname=example
 │              ╚╤════╝
-│               ├特定のカタログ化されたデータベースを参照できます。
+│               ├特定のカタログ登録されたデータベースを指定できます。
 │               │
 │               ├ホストとポート番号で接続できます。
 │               │
@@ -2274,7 +2274,7 @@ CIDRAMの「`pdo_dsn`」コンフィギュレーション・ディレクティ�
 │ │      ╔═════╗
 │ └─odbc:example
 │        ╚╤════╝
-│         ├特定のカタログ化されたデータベースを参照できます。
+│         ├特定のカタログ登録されたデータベースを指定できます。
 │         │
 │         ├ホストとポート番号で接続できます。
 │         │
@@ -2284,7 +2284,7 @@ CIDRAMの「`pdo_dsn`」コンフィギュレーション・ディレクティ�
 │ │            ╔═══════╗      ╔══╗        ╔═════╗
 │ └─pgsql:host=localhost;port=5432;dbname=example
 │              ╚╤══════╝      ╚╤═╝        ╚╤════╝
-│               │              │           └データベース使用する名前。
+│               │              │           └使用するデータベースの名前。
 │               │              │
 │               │              └ホストに接続するポート番号。
 │               │
@@ -2300,16 +2300,16 @@ CIDRAMの「`pdo_dsn`」コンフィギュレーション・ディレクティ�
   │               ╔═══════╗ ╔══╗          ╔═════╗
   └─sqlsrv:Server=localhost,1521;Database=example
                   ╚╤══════╝ ╚╤═╝          ╚╤════╝
-                   │         │             └データベース使用する名前。
+                   │         │             └使用するデータベースの名前。
                    │         │
                    │         └ホストに接続するポート番号。
                    │
                    └データベースを見つけるために接続するホスト。
 ```
 
-DSNの特定の部分に何を使用するかわからない場合は、何も変更せずに、DSNがそのまま機能するかどうかを最初に確認してください。
+DSNの特定の部分に何を指定すべきかわからない場合は、まず何も変更せずにそのまま試し、機能するかどうかを確認してください。
 
-「`pdo_username`」と「`pdo_password`」は、データベース用に選択したユーザー名とパスワードと同じでなければならないことに注意してください。
+`pdo_username` と `pdo_password` には、データベース用に選択したユーザー名とパスワードを指定する必要があります。
 
 #### <a name="BLOCK_CRON"></a>CIDRAMはcronjobsをブロックしています。 これを修正する方法はありますか？
 
@@ -2561,17 +2561,22 @@ CIDRAMは、マーケティングやアドバタイジング目的で情報を�
 
 #### 9.7 GDPR/DSGVO
 
-一般データ保護規制（ＧＤＰＲ）は、2018年5月25日に発効するＥＵの規制です。 規制の第一の目的は、ＥＵ市民および居住者に個人情報を管理させ、個人情報および個人情報に関するＥＵ内の規制を統一することです。
+一般データ保護規則（GDPR）は欧州連合（EU）の規則で、2018年5月25日に発効しました。この規則の主な目的は、EUの市民および居住者に自身の個人データに関する制御を与え、プライバシーと個人データに関するEU内の規制を統一することです。
 
-この規制には、ＥＵ（欧州連合）の「データ主体」（識別された、または識別可能な自然人）の「[個人識別情報](https://ja.wikipedia.org/wiki/%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1)」（ＰＩＩ）の処理に関する特定の規定が含まれています。 規制に準拠するためには、「企業」（規制によって定義されている）、関連するシステムおよびプロセスは、デフォルトで「<a href="https://ja.wikipedia.org/wiki/%E3%83%97%E3%83%A9%E3%82%A4%E3%83%90%E3%82%B7%E3%83%BC%E3%83%90%E3%82%A4%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3">プライバシー・バイ・デザイン</a>」を実装する必要があります、最高のプライバシー設定を使用する必要があります、格納された情報または処理された情報のためにセーフガードを実装する必要があります（「仮名化」の実装またはデータの完全な「匿名化」を含むがこれらに限定されません）、収集するデータの種類、処理方法、理由、保持期間、および第三者とこのデータを共有するかどうかを明確かつ明白に宣言する必要があります、第三者と共有されるデータの種類、方法、理由などが含まれます。
+この規則には、EUの内外にいる「データ主体」（識別された自然人または識別可能な自然人）の「[個人識別情報](https://ja.wikipedia.org/wiki/%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1)」（PII）の処理に関する具体的な規定が含まれています。規則に準拠するには、「企業」（規則に定義されているとおり）および関連するシステムとプロセスが、デフォルトで「<a href="https://ja.wikipedia.org/wiki/%E3%83%97%E3%83%A9%E3%82%A4%E3%83%90%E3%82%B7%E3%83%BC%E3%83%90%E3%82%A4%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3">プライバシー・バイ・デザイン</a>」を採用し、可能な限り高いプライバシー設定を使用し、保存または処理する情報に対して必要な保護措置（データの仮名化や完全な匿名化の実施を含みますが、これらに限りません）を講じ、収集するデータの種類、処理の方法と理由、保持期間、第三者と共有するかどうか、第三者と共有するデータの種類、共有の方法と理由などを、明確かつ誤解のないように宣言する必要があります。
 
-規制によって定義されているように、合法的な根拠がない限り、データを処理することはできません。 一般的に、これは、合法的な基準でデータ対象のデータを処理するためには、法的義務を遵守して行うか、データ対象から明示的で十分な情報に基づく明白な同意が得られた後にのみ行うことを意味します。
+規則に定義されているとおり、合法的な根拠がない限り、データを処理することはできません。一般に、データ主体のデータを合法的な根拠に基づいて処理するには、法的義務の遵守として行うか、データ主体から明示的で、十分な情報に基づく明確な同意を得た後に行う必要があります。
 
-規制のいくつかの側面は時間とともに変化する可能性があります。 時代遅れの情報が広がらないようにするには、関係する情報をここに入れるのではなく、正式な情報源から規制について学ぶ方が良いでしょう（ここに含まれる情報が古くなる可能性があります）。
+規制の一部は時間の経過とともに変化する可能性があるため、古い情報が広がるのを避けるには、パッケージのドキュメントにここで情報を記載するのではなく、信頼できる情報源から規制について学ぶ方がよいでしょう（ここに記載した情報は、規制の変化に伴い古くなる可能性があります）。
 
-より多くの情報を習得するための推奨リソース：
-- [EU一般データ保護規則](https://ja.wikipedia.org/wiki/EU%E4%B8%80%E8%88%AC%E3%83%87%E3%83%BC%E3%82%BF%E4%BF%9D%E8%AD%B7%E8%A6%8F%E5%89%87)
+[EUR-Lex](https://eur-lex.europa.eu/)は、EU法に関する情報を提供する欧州連合公式サイトの一部で、GDPR/DSGVOに関する豊富な情報を24言語で（執筆時点）提供しており、PDF形式でのダウンロードも可能です。GDPR/DSGVOについて詳しく知るために、ここで提供されている情報を読むことをお勧めします：
 - [REGULATION (EU) 2016/679 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32016R0679)
+
+[Intersoft Consulting](https://www.intersoft-consulting.de/)も、GDPR/DSGVOに関する豊富な情報をドイツ語と英語で提供しており、さらに詳しく知るのに役立ちます：
+- [General Data Protection Regulation (GDPR) – Final text neatly arranged](https://gdpr-info.eu/)
+
+また、WikipediaにはGDPR/DSGVOの簡単な概要（権威あるものではありません）があります：
+- [EU一般データ保護規則](https://ja.wikipedia.org/wiki/EU%E4%B8%80%E8%88%AC%E3%83%87%E3%83%BC%E3%82%BF%E4%BF%9D%E8%AD%B7%E8%A6%8F%E5%89%87)
 
 ---
 

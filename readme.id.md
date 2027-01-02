@@ -1,6 +1,6 @@
 ## Dokumentasi untuk CIDRAM v4 (Bahasa Indonesia).
 
-### Isi
+### Daftar Isi
 - 1. [SEPATAH KATA](#user-content-SECTION1)
 - 2. [BAGAIMANA CARA MENGINSTAL](#user-content-SECTION2)
 - 3. [BAGAIMANA CARA MENGGUNAKAN](#user-content-SECTION3)
@@ -299,10 +299,10 @@ Konfigurasi (v4)
         used [string]
 ```
 
-#### "general" (Kategori)
+#### “general” (Kategori)
 Konfigurasi umum (konfigurasi inti apa pun yang bukan milik kategori lain).
 
-##### "stages" `[string]`
+##### “stages” `[string]`
 - Kontrol untuk tahapan rantai eksekusi (apakah diaktifkan, apakah kesalahan dicatat, dll).
 
 ```
@@ -329,7 +329,7 @@ stages───[Aktifkan tahap ini?]─[Mencatat kesalahan yang dihasilkan selam
 └─NonBlockedCAPTCHA ("Terapkan CAPTCHA (permintaan yang tidak diblokir)")
 ```
 
-##### "fields" `[string]`
+##### “fields” `[string]`
 - Kontrol untuk bidang selama acara blokir (ketika permintaan diblokir).
 
 ```
@@ -371,20 +371,20 @@ fields───[Sertakan bidang ini dalam entri log?]─[Sertakan bidang ini di 
 
 !! Ini adalah petunjuk klien dengan entropi rendah. Petunjuk klien adalah teknologi web eksperimental baru yang belum didukung secara luas di semua browser dan klien utama. *Lihat: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* Meskipun petunjuk klien dapat berguna untuk sidik jari, karena petunjuk tersebut tidak didukung secara luas, kehadiran petunjuk klien tersebut dalam permintaan tidak boleh diasumsikan atau diandalkan (yaitu, memblokir berdasarkan ketidakhadiran mereka adalah ide yang buruk).
 
-##### "timezone" `[string]`
-- Ini digunakan untuk menentukan zona waktu yang akan digunakan (misalnya, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, dsb). Menentukan "SYSTEM" untuk membiarkan PHP menangani ini untuk Anda secara otomatis.
+##### “timezone” `[string]`
+- Ini digunakan untuk menentukan zona waktu yang akan digunakan (misalnya, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam). Tentukan "SYSTEM" agar PHP menanganinya secara otomatis untuk Anda.
 
 ```
 timezone
 ├─SYSTEM ("Gunakan zona waktu default sistem.")
 ├─UTC ("UTC")
-└─…Lain
+└─…Lainnya
 ```
 
-##### "time_offset" `[int]`
-- Offset zona waktu dalam hitungan menit.
+##### “time_offset” `[int]`
+- Offset zona waktu dalam menit.
 
-##### "time_format" `[string]`
+##### “time_format” `[string]`
 - Format notasi tanggal/waktu yang digunakan oleh CIDRAM. Opsi tambahan dapat ditambahkan atas permintaan.
 
 ```
@@ -460,7 +460,7 @@ time_format
 ├─{yy}년 {m}월 {d}일 ("{yy}년 {m}월 {d}일")
 ├─{yyyy}-{mm}-{dd}T{hh}:{ii}:{ss}{t:z} ("{yyyy}-{mm}-{dd}T{hh}:{ii}:{ss}{t:z}")
 ├─{d}. {m}. {yyyy} ("{d}. {m}. {yyyy}")
-└─…Lain
+└─…Lainnya
 ```
 
 __*Placeholder – Penjelasan – Contoh berdasarkan 2024-04-30T18:27:49+08:00.*__<br />
@@ -481,8 +481,8 @@ __*Placeholder – Penjelasan – Contoh berdasarkan 2024-04-30T18:27:49+08:00.*
 `{tz}` – Zona waktu (tanpa titik dua) – Misalnya, +0800.<br />
 `{t:z}` – Zona waktu (dengan titik dua) – Misalnya, +08:00.
 
-##### "ipaddr" `[string]`
-- Di mana menemukan alamat IP dari permintaan yang terhubung? Berguna untuk layanan seperti Cloudflare. Default = REMOTE_ADDR. PERINGATAN: Jangan ganti ini kecuali Anda memahami konsekuensinya.
+##### “ipaddr” `[string]`
+- Di mana alamat IP permintaan yang terhubung dapat ditemukan? Berguna untuk layanan seperti Cloudflare. Default = REMOTE_ADDR. PERINGATAN: Jangan ubah ini kecuali Anda memahami konsekuensinya.
 
 ```
 ipaddr
@@ -493,7 +493,7 @@ ipaddr
 ├─X-Forwarded-For ("X-Forwarded-For (Squid)")
 ├─Forwarded ("Forwarded")
 ├─REMOTE_ADDR ("REMOTE_ADDR (Default)")
-└─…Lain
+└─…Lainnya
 ```
 
 Lihat juga:
@@ -501,7 +501,7 @@ Lihat juga:
 - [Squid forwarded_for configuration directive](https://www.squid-cache.org/Doc/config/forwarded_for/)
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 
-##### "http_response_header_code" `[int]`
+##### “http_response_header_code” `[int]`
 - Pesan status HTTP mana yang harus dikirim oleh CIDRAM ketika memblokir permintaan?
 
 ```
@@ -540,10 +540,10 @@ __5.__ Jika diblokir karena alasan hukum (misalnya, jika diblokir karena tanda t
 
 __6.__ Untuk semua permintaan terblokir lainnya, pesan status HTTP untuk "default" akan digunakan (ini memiliki prioritas terendah).
 
-##### "silent_mode" `[string]`
+##### “silent_mode” `[string]`
 - Seharusnya CIDRAM diam-diam mengarahkan upaya akses yang diblokir bukannya menampilkan halaman "akses ditolak"? Jika ya, tentukan lokasi untuk mengarahkan upaya akses yang diblokir. Jika tidak, kosongkan variabel ini.
 
-##### "silent_mode_response_header_code" `[int]`
+##### “silent_mode_response_header_code” `[int]`
 - Pesan status HTTP mana yang harus dikirim oleh CIDRAM saat secara diam-diam mengarahkan upaya akses yang diblokir?
 
 ```
@@ -564,7 +564,7 @@ silent_mode_response_header_code
 
 Terlepas dari bagaimana kita menginstruksikan klien, penting untuk diingat bahwa pada akhirnya kita tidak memiliki kendali atas apa yang klien pilih untuk dilakukan, dan tidak ada jaminan bahwa klien akan menghormati instruksi kita.
 
-##### "lang" `[string]`
+##### “lang” `[string]`
 - Tentukan bahasa default untuk CIDRAM.
 
 ```
@@ -617,11 +617,11 @@ lang
 └─zh-Hant ("中文（傳統）")
 ```
 
-##### "lang_override" `[bool]`
-- Melokalisasikan sesuai dengan HTTP_ACCEPT_LANGUAGE jika/bila memungkinkan? True = Ya [Default]; False = Tidak.
+##### “lang_override” `[bool]`
+- Lokalisasi sesuai HTTP_ACCEPT_LANGUAGE jika memungkinkan? True = Ya [Default]; False = Tidak.
 
-##### "numbers" `[string]`
-- Bagaimana Anda ingin nomor ditampilkan? Pilih contoh yang paling sesuai untuk Anda.
+##### “numbers” `[string]`
+- Bagaimana Anda lebih suka angka ditampilkan? Pilih contoh yang menurut Anda paling benar.
 
 ```
 numbers
@@ -671,10 +671,10 @@ numbers
 └─Tibetan ("༡༢༣༤༥༦༧.༨༩")
 ```
 
-##### "emailaddr" `[string]`
+##### “emailaddr” `[string]`
 - Jika Anda ingin, Anda dapat menyediakan alamat email di sini untuk diberikan kepada pengguna ketika diblokir, bagi mereka untuk menggunakan sebagai metode kontak untuk dukungan dan/atau bantuan dalam hal mereka diblokir secara keliru atau diblokir karena kesalahan. PERINGATAN: Alamat email apa pun yang Anda sediakan di sini akan pasti diperoleh oleh spambots dan scraper saat digunakan di sini, dan karena itu, jika Anda ingin memberikan alamat email di sini, sangat disarankan Anda memastikan bahwa alamat email yang Anda berikan di sini adalah alamat yang dapat dibuang dan/atau alamat yang tidak keberatan Anda terima sebagai spam (dengan kata lain, Anda mungkin tidak ingin menggunakan alamat email pribadi utama atau bisnis utama Anda).
 
-##### "emailaddr_display_style" `[string]`
+##### “emailaddr_display_style” `[string]`
 - Bagaimana Anda ingin alamat email disajikan kepada pengguna?
 
 ```
@@ -683,13 +683,13 @@ emailaddr_display_style
 └─noclick ("Teks yang tidak dapat diklik")
 ```
 
-##### "default_dns" `[string]`
-- Daftar server DNS yang digunakan untuk pencarian nama host. PERINGATAN: Jangan ganti ini kecuali Anda memahami konsekuensinya.
+##### “default_dns” `[string]`
+- Daftar server DNS yang digunakan untuk pencarian nama host. PERINGATAN: Jangan ubah ini kecuali Anda memahami konsekuensinya.
 
 __FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.id.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="id-ID">Apa yang bisa saya gunakan untuk "default_dns"?</a>*
 
-##### "default_algo" `[string]`
-- Mendefinisikan algoritma mana yang akan digunakan untuk semua kata sandi dan sesi di masa depan.
+##### “default_algo” `[string]`
+- Menentukan algoritma yang akan digunakan untuk semua kata sandi dan sesi di masa depan.
 
 ```
 default_algo
@@ -699,11 +699,11 @@ default_algo
 └─PASSWORD_ARGON2ID ("PASSWORD_ARGON2ID (PHP >= 7.3.0)")
 ```
 
-##### "statistics" `[string]`
+##### “statistics” `[string]`
 - Mengontrol informasi statistik mana yang akan dilacak.
 
 ```
-statistics───[IPv4]─[IPv6]─[Lain]
+statistics───[IPv4]─[IPv6]─[Lainnya]
 ├─Blocked ("Permintaan diblokir")
 ├─Banned ("Permintaan dilarang")
 ├─Passed ("Permintaan berlalu")
@@ -713,7 +713,7 @@ statistics───[IPv4]─[IPv6]─[Lain]
 
 Catat: Apakah akan melacak statistik untuk aturan tambahan dapat dikontrol dari halaman aturan tambahan.
 
-##### "statistics_captchas" `[string]`
+##### “statistics_captchas” `[string]`
 - Mengontrol informasi statistik mana yang akan dilacak untuk CAPTCHA.
 
 ```
@@ -725,15 +725,15 @@ statistics_captchas───[Gagal]─[Lulus]─[Disajikan]
 
 Catat: Apakah akan melacak statistik untuk aturan tambahan dapat dikontrol dari halaman aturan tambahan.
 
-##### "force_hostname_lookup" `[bool]`
+##### “force_hostname_lookup” `[bool]`
 - Paksa pemeriksaan untuk nama host? True = Ya; False = Tidak [Default]. Pemeriksaan nama host biasanya dilakukan sesuai kebutuhan, tetapi bisa dipaksakan untuk semua permintaan. Melakukan hal tersebut mungkin berguna sebagai sarana untuk memberikan informasi lebih rinci di log, tetapi mungkin juga memiliki sedikit efek negatif pada kinerja.
 
-##### "allow_gethostbyaddr_lookup" `[bool]`
+##### “allow_gethostbyaddr_lookup” `[bool]`
 - Izinkan menggunakan gethostbyaddr saat UDP tidak tersedia? True = Ya [Default]; False = Tidak.
 
 Catat: Pencarian IPv6 mungkin tidak bekerja dengan benar pada beberapa sistem 32-bit.
 
-##### "disabled_channels" `[string]`
+##### “disabled_channels” `[string]`
 - Ini dapat digunakan untuk mencegah CIDRAM dari menggunakan saluran tertentu saat mengirim permintaan (misalnya, saat memperbarui, saat mengambil metadata komponen, dll).
 
 ```
@@ -744,25 +744,25 @@ disabled_channels
 └─GoogleDNS ("<span class="origin bgHRdBl">US</span> GoogleDNS")
 ```
 
-##### "request_proxy" `[string]`
-- Jika Anda ingin permintaan keluar dikirim melalui proksi, tentukan proksi tersebut di sini. Jika tidak, biarkan ini kosong.
+##### “request_proxy” `[string]`
+- Jika Anda ingin permintaan keluar dikirim melalui proksi, tentukan proksi tersebut di sini. Jika tidak, biarkan kosong.
 
-##### "request_proxyauth" `[string]`
+##### “request_proxyauth” `[string]`
 - Jika mengirim permintaan keluar melalui proksi dan jika proksi tersebut memerlukan nama pengguna dan kata sandi, tentukan nama pengguna dan kata sandi tersebut di sini (misalnya, `user:pass`). Jika tidak, biarkan ini kosong.
 
-##### "default_timeout" `[int]`
+##### “default_timeout” `[int]`
 - Batas waktu default yang digunakan untuk permintaan eksternal? Default = 12 detik.
 
-##### "sensitive" `[string]`
+##### “sensitive” `[string]`
 - Daftar jalur yang dianggap sebagai halaman sensitif. Setiap jalur yang terdaftar akan diperiksa terhadap URI yang direkonstruksi bila diperlukan. Jalur yang dimulai dengan garis miring ke depan akan diperlakukan sebagai literal, dan dicocokkan dari komponen jalur permintaan selanjutnya. Jika tidak, jalur yang dimulai dengan karakter non-alfanumerik, dan diakhiri dengan karakter yang sama (atau karakter yang sama ditambah tanda "i" opsional) akan diperlakukan sebagai ekspresi reguler. Jenis jalur lain apa pun akan diperlakukan sebagai literal, dan dapat dicocokkan dari bagian manapun dari URI. Apakah jalur dianggap sebagai halaman sensitif dapat memengaruhi perilaku beberapa modul, tetapi sebaliknya tidak berpengaruh apa pun.
 
-##### "email_notification_address" `[string]`
+##### “email_notification_address” `[string]`
 - Jika Anda memilih untuk menerima notifikasi dari CIDRAM melalui email, misalnya, ketika aturan tambahan tertentu dipicu, Anda dapat menentukan alamat penerima untuk notifikasi tersebut di sini.
 
-##### "email_notification_name" `[string]`
+##### “email_notification_name” `[string]`
 - Jika Anda memilih untuk menerima notifikasi dari CIDRAM melalui email, misalnya, ketika aturan tambahan tertentu dipicu, Anda dapat menentukan nama penerima untuk notifikasi tersebut di sini.
 
-##### "email_notification_when" `[string]`
+##### “email_notification_when” `[string]`
 - Kapan harus mengirim notifikasi setelah mereka dibuat.
 
 ```
@@ -772,95 +772,95 @@ email_notification_when
 └─ManuallyOnly ("Hanya bila dipicu secara manual (misalnya, melalui cron).")
 ```
 
-#### "components" (Kategori)
+#### “components” (Kategori)
 Konfigurasi untuk pengaktifan dan penonaktifan komponen yang digunakan oleh CIDRAM. Biasanya diisi oleh halaman pembaruan, tetapi juga dapat dikelola dari sini untuk kontrol yang lebih baik dan untuk komponen dipersonalisasi yang tidak dikenali oleh halaman pembaruan.
 
-##### "ipv4" `[string]`
+##### “ipv4” `[string]`
 - File tanda tangan IPv4.
 
-##### "ipv6" `[string]`
+##### “ipv6” `[string]`
 - File tanda tangan IPv6.
 
-##### "modules" `[string]`
+##### “modules” `[string]`
 - Modul.
 
-##### "imports" `[string]`
+##### “imports” `[string]`
 - Impor. Biasanya digunakan untuk memasok informasi konfigurasi komponen ke CIDRAM.
 
-##### "events" `[string]`
+##### “events” `[string]`
 - Penangan acara. Biasanya digunakan untuk memodifikasi cara CIDRAM berperilaku secara internal atau untuk menyediakan fungsionalitas tambahan.
 
-#### "logging" (Kategori)
+#### “logging” (Kategori)
 Konfigurasi yang terkait dengan pencatatan (tidak termasuk yang berlaku untuk kategori lain).
 
-##### "standard_log" `[string]`
-- File yang dapat dibaca oleh manusia untuk mencatat semua upaya akses yang diblokir. Spesifikasikan nama file, atau biarkan kosong untuk menonaktifkan.
+##### “standard_log” `[string]`
+- File yang dapat dibaca oleh manusia untuk mencatat semua upaya akses yang diblokir. Tentukan nama file, atau biarkan kosong untuk menonaktifkan.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "apache_style_log" `[string]`
-- File yang dalam gaya Apache untuk mencatat semua upaya akses yang diblokir. Spesifikasikan nama file, atau biarkan kosong untuk menonaktifkan.
+##### “apache_style_log” `[string]`
+- File yang dalam gaya Apache untuk mencatat semua upaya akses yang diblokir. Tentukan nama file, atau biarkan kosong untuk menonaktifkan.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "serialised_log" `[string]`
-- File serial untuk mencatat semua upaya akses yang diblokir. Spesifikasikan nama file, atau biarkan kosong untuk menonaktifkan.
+##### “serialised_log” `[string]`
+- File serial untuk mencatat semua upaya akses yang diblokir. Tentukan nama file, atau biarkan kosong untuk menonaktifkan.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "error_log" `[string]`
-- File untuk mencatat kesalahan tidak fatal yang terdeteksi. Spesifikasikan nama file, atau biarkan kosong untuk menonaktifkan.
+##### “error_log” `[string]`
+- File untuk mencatat kesalahan tidak fatal yang terdeteksi. Tentukan nama file, atau biarkan kosong untuk menonaktifkan.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "outbound_request_log" `[string]`
-- File untuk mencatat hasil permintaan keluar apa pun. Spesifikasikan nama file, atau biarkan kosong untuk menonaktifkan.
+##### “outbound_request_log” `[string]`
+- File untuk mencatat hasil semua permintaan keluar. Tentukan nama file, atau biarkan kosong untuk menonaktifkan.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "report_log" `[string]`
-- File untuk mencatat setiap laporan yang dikirim ke API eksternal. Spesifikasikan nama file, atau biarkan kosong untuk menonaktifkan.
+##### “report_log” `[string]`
+- File untuk mencatat setiap laporan yang dikirim ke API eksternal. Tentukan nama file, atau biarkan kosong untuk menonaktifkan.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "truncate" `[string]`
-- Memotong file log ketika mereka mencapai ukuran tertentu? Nilai adalah ukuran maksimum dalam B/KB/MB/GB/TB yang bisa ditambahkan untuk file log sebelum dipotong. Nilai default 0KB menonaktifkan pemotongan (file log dapat tumbuh tanpa batas waktu). Catat: Berlaku untuk file log individu! Ukuran file log tidak dianggap secara kolektif.
+##### “truncate” `[string]`
+- Potong file log ketika mencapai ukuran tertentu? Nilai adalah ukuran maksimum dalam B/KB/MB/GB/TB yang dapat dicapai file log sebelum dipotong. Nilai default 0KB menonaktifkan pemotongan (file log dapat tumbuh tanpa batas). Catatan: Berlaku untuk file log individual! Ukuran file log tidak dihitung secara kolektif.
 
-##### "log_rotation_limit" `[int]`
+##### “log_rotation_limit” `[int]`
 - Rotasi log membatasi jumlah file log yang seharusnya ada pada satu waktu. Ketika file log baru dibuat, jika jumlah total file log melebihi batas yang ditentukan, tindakan yang ditentukan akan dilakukan. Anda dapat menentukan batas yang diinginkan di sini. Nilai 0 akan menonaktifkan rotasi log.
 
-##### "log_rotation_action" `[string]`
+##### “log_rotation_action” `[string]`
 - Rotasi log membatasi jumlah file log yang seharusnya ada pada satu waktu. Ketika file log baru dibuat, jika jumlah total file log melebihi batas yang ditentukan, tindakan yang ditentukan akan dilakukan. Anda dapat menentukan tindakan yang diinginkan di sini.
 
 ```
 log_rotation_action
-├─Delete ("Hapus file log tertua, hingga batasnya tidak lagi terlampaui.")
-└─Archive ("Pertama arsipkan, lalu hapus file log tertua, hingga batasnya tidak lagi terlampaui.")
+├─Delete ("Hapus file log tertua hingga batasnya tidak lagi terlampaui.")
+└─Archive ("Arsipkan file log tertua terlebih dahulu, lalu hapus, hingga batasnya tidak lagi terlampaui.")
 ```
 
-##### "log_banned_ips" `[bool]`
+##### “log_banned_ips” `[bool]`
 - Sertakan permintaan yang diblokir dari IP yang dilarang dalam file log? True = Ya [Default]; False = Tidak.
 
-##### "log_sanitisation" `[bool]`
+##### “log_sanitisation” `[bool]`
 - Saat menggunakan halaman log untuk melihat data log, CIDRAM mensanitasikan data log sebelum menampilkannya, untuk melindungi pengguna dari serangan XSS dan potensi ancaman lain yang bisa terkandung dalam data tersebut. Namun, secara default, data tidak disanitasikan selama pencatatan. Ini untuk memastikan bahwa data log dicatat secara akurat, untuk membantu analisis heuristik atau forensik yang mungkin diperlukan di masa depan. Namun, jika pengguna mencoba membaca data log menggunakan alat eksternal, dan jika alat eksternal itu tidak melakukan proses sanitasi sendiri, pengguna bisa terkena serangan XSS. Jika perlu, Anda dapat mengubah perilaku default menggunakan direktif konfigurasi ini. True = Mensanitasikan data saat mencatatnya (data disimpan kurang akurat, tetapi risiko XSS lebih rendah). False = Jangan mensanitasikan data saat mencatatnya (data disimpan lebih akurat, tetapi risiko XSS lebih tinggi) [Default].
 
-#### "frontend" (Kategori)
+#### “frontend” (Kategori)
 Konfigurasi untuk front-end.
 
-##### "frontend_log" `[string]`
-- File untuk mencatat upaya masuk front-end. Spesifikasikan nama file, atau biarkan kosong untuk menonaktifkan.
+##### “frontend_log” `[string]`
+- File untuk mencatat upaya masuk front-end. Tentukan nama file, atau biarkan kosong untuk menonaktifkan.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "signatures_update_event_log" `[string]`
-- File untuk mencatat ketika tanda tangan diperbarui melalui front-end. Spesifikasikan nama file, atau biarkan kosong untuk menonaktifkan.
+##### “signatures_update_event_log” `[string]`
+- File untuk mencatat ketika tanda tangan diperbarui melalui front-end. Tentukan nama file, atau biarkan kosong untuk menonaktifkan.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-##### "max_login_attempts" `[int]`
-- Jumlah maksimum upaya login ke front-end. Default = 5.
+##### “max_login_attempts” `[int]`
+- Jumlah maksimum upaya masuk ke front-end. Default = 5.
 
-##### "theme" `[string]`
+##### “theme” `[string]`
 - Tema yang akan digunakan untuk front-end.
 
 ```
@@ -873,10 +873,10 @@ theme
 ├─primerdark ("Primer Dark")
 ├─rbi ("Red-Blue Inverted")
 ├─slate ("Slate")
-└─…Lain
+└─…Lainnya
 ```
 
-##### "theme_mode" `[string]`
+##### “theme_mode” `[string]`
 - Mode untuk tema yang akan digunakan untuk front-end.
 
 ```
@@ -885,25 +885,25 @@ theme_mode
 └─inverted ("Terbalik")
 ```
 
-##### "magnification" `[float]`
+##### “magnification” `[float]`
 - Perbesaran font. Default = 1.
 
-##### "custom_header" `[string]`
-- Disisipkan sebagai HTML di awal semua halaman front-end. Ini dapat berguna jika Anda ingin menyertakan logo situs web, header yang dipersonalisasi, skrip, atau sejenisnya di semua halaman tersebut.
+##### “custom_header” `[string]`
+- Disisipkan sebagai HTML di bagian paling awal semua halaman front-end. Ini dapat berguna jika Anda ingin menyertakan logo situs web, header yang disesuaikan, skrip, atau hal serupa di semua halaman tersebut.
 
-##### "custom_footer" `[string]`
-- Disisipkan sebagai HTML di akhir semua halaman front-end. Ini dapat berguna jika Anda ingin menyertakan pemberitahuan hukum, tautan kontak, informasi bisnis, atau sejenisnya di semua halaman tersebut.
+##### “custom_footer” `[string]`
+- Disisipkan sebagai HTML di bagian paling bawah semua halaman front-end. Ini dapat berguna jika Anda ingin menyertakan pemberitahuan hukum, tautan kontak, informasi bisnis, atau hal serupa di semua halaman tersebut."
 
-##### "remotes" `[string]`
+##### “remotes” `[string]`
 - Daftar alamat yang digunakan oleh pembaru untuk mengambil metadata komponen. Ini mungkin perlu disesuaikan saat memutakhirkan ke versi utama baru, atau saat memperoleh sumber baru untuk pembaruan, tetapi dalam keadaan normal harus dibiarkan saja.
 
-##### "enable_two_factor" `[bool]`
+##### “enable_two_factor” `[bool]`
 - Direktif ini menentukan apakah akan menggunakan 2FA untuk akun front-end.
 
-#### "signatures" (Kategori)
+#### “signatures” (Kategori)
 Konfigurasi untuk tanda tangan, file tanda tangan, modul, dll.
 
-##### "shorthand" `[string]`
+##### “shorthand” `[string]`
 - Kontrol untuk apa yang harus dilakukan dengan permintaan jika/ketika ada kecocokan yang positif dengan tanda tangan yang menggunakan kata-kata singkat yang diberikan.
 
 ```
@@ -920,7 +920,7 @@ shorthand───[Blokirkan.]─[Profilkan.]─[Saat diblokir, menekan templat 
 ├─BadIP ("³ IP tidak valid")
 ├─RL ("³ Laju terbatas")
 ├─Conflict ("³ Konflik")
-└─Other ("⁴ Lain")
+└─Other ("⁴ Lainnya")
 ```
 
 __0.__ Jika situs web Anda memerlukan akses melalui LAN atau localhost, jangan blokir ini. Jika tidak memerlukannya, Anda dapat memblokir ini.
@@ -939,16 +939,16 @@ __Prioritas.__ Opsi yang dipilih selalu diprioritaskan daripada opsi yang tidak 
 
 __Titik akhir manusia dan layanan komputasi awan.__ Layanan komputasi awan dapat merujuk ke penyedia hosting web, server farm, pusat data, atau sejumlah hal lainnya. Titik akhir manusia mengacu pada cara manusia mengakses internet, seperti melalui penyedia layanan internet. Jaringan biasanya menyediakan hanya satu atau lain, tetapi kadang-kadang dapat menyediakan keduanya. Kami bertujuan untuk tidak pernah mengidentifikasi titik akhir manusia potensial sebagai layanan komputasi awan. Demikian, layanan komputasi awan dapat diidentifikasi sebagai sesuatu lain jika rentangnya dibagi oleh titik akhir manusia yang dikenal. Sebaliknya, kami bertujuan untuk selalu mengidentifikasi layanan cloud, yang rentangnya tidak dibagikan oleh titik akhir manusia yang dikenal, sebagai layanan komputasi awan. Akibatnya, permintaan yang diidentifikasi eksplisit sebagai layanan komputasi awan paling mungkin tidak berbagi rentangnya dengan titik akhir manusia yang diketahui. Demikian juga, permintaan yang diidentifikasi eksplisit sebagai serangan atau spam paling mungkin membagikannya. Namun, internet selalu berubah, tujuan jaringan berubah dari waktu ke waktu, dan rentang-rentang selalu dibeli atau dijual, jadi tetaplah sadar dan waspada dalam hal positif palsu.
 
-##### "default_tracktime" `[string]`
+##### “default_tracktime” `[string]`
 - Durasi selama alamat IP harus dilacak. Default = 7d0°0′0″ (1 minggu).
 
-##### "infraction_limit" `[int]`
+##### “infraction_limit” `[int]`
 - Jumlah maksimum pelanggaran yang dapat dikenakan pada alamat IP sebelum dilarang oleh pelacakan IP. Default = 10.
 
-##### "tracking_override" `[bool]`
+##### “tracking_override” `[bool]`
 - Izinkan modul untuk mengganti opsi pelacakan? True = Ya [Default]; False = Tidak.
 
-##### "conflict_response" `[int]`
+##### “conflict_response” `[int]`
 - Bila terdapat terlalu banyak upaya simultan untuk mengakses sumber daya yang sama (misalnya, permintaan simultan ke beberapa proses PHP pada mesin yang sama untuk sumber daya yang sama), beberapa upaya tersebut mungkin gagal. Jika hal ini memengaruhi file tanda tangan atau modul, CIDRAM mungkin tidak dapat membuat penentuan efektif mengenai permintaan tersebut. Jika ini terjadi, haruskah permintaan diblokir, dan pesan status HTTP mana yang harus dikirim CIDRAM?
 
 ```
@@ -965,10 +965,10 @@ conflict_response
   untuk pencegahan banjir. Tidak direkomendasikan dalam konteks lain.
 ```
 
-#### "verification" (Kategori)
+#### “verification” (Kategori)
 Konfigurasi untuk memverifikasi dari mana permintaan berasal.
 
-##### "search_engines" `[string]`
+##### “search_engines” `[string]`
 - Kontrol untuk memverifikasi permintaan dari mesin pencari.
 
 ```
@@ -995,7 +995,7 @@ __Apa itu "bypass satu pelanggaran"?__ Dalam beberapa kasus, permintaan diverifi
 
 * Opsi ini memiliki bypass terkait di bawah `bypasses➡used`. Direkomendasikan untuk memastikan bahwa kotak centang untuk bypass terkait ditandai dengan cara yang sama seperti kotak centang untuk mencoba memverifikasi opsi ini.
 
-##### "social_media" `[string]`
+##### “social_media” `[string]`
 - Kontrol untuk memverifikasi permintaan dari platform media sosial.
 
 ```
@@ -1017,7 +1017,7 @@ __Apa itu "bypass satu pelanggaran"?__ Dalam beberapa kasus, permintaan diverifi
 
 *!! Kemungkinan tinggi menyebabkan positif palsu karena iMessage.
 
-##### "other" `[string]`
+##### “other” `[string]`
 - Kontrol untuk memverifikasi jenis permintaan lain jika/bila memungkinkan.
 
 ```
@@ -1038,7 +1038,7 @@ __Apa itu "bypass satu pelanggaran"?__ Dalam beberapa kasus, permintaan diverifi
 
 !! Mayoritas pengguna mungkin ingin ini diblokir, terlepas dari apakah itu asli atau dipalsukan. Ini dapat dicapai dengan tidak memilih "mencoba memverifikasi" dan memilih "blokir permintaan yang tidak diverifikasi". Namun, karena beberapa pengguna mungkin ingin dapat memverifikasi permintaan semacam ini (untuk memblokir permintaan negatif sambil mengizinkan permintaan positif), alih-alih memblokir permintaan tersebut melalui modul, opsi untuk menangani permintaan tersebut disediakan di sini.
 
-##### "adjust" `[string]`
+##### “adjust” `[string]`
 - Kontrol untuk menyesuaikan fitur lain saat dalam konteks verifikasi.
 
 ```
@@ -1047,10 +1047,10 @@ adjust───[Menekan hCaptcha]─[Menekan Friendly Captcha]─[Menekan Cloudf
 └─NonVerified ("Tidak diverifikasi yang diblokir")
 ```
 
-#### "captcha" (Kategori)
+#### “captcha” (Kategori)
 Konfigurasi untuk CAPTCHA (menyediakan cara bagi manusia untuk mendapatkan kembali akses ketika diblokir).
 
-##### "usemode" `[int]`
+##### “usemode” `[int]`
 - Kapan CAPTCHA harus ditawarkan? Anda dapat menentukan perilaku yang disukai untuk setiap penyedia yang didukung di sini.
 
 ```
@@ -1074,7 +1074,7 @@ Apakah suatu permintaan dianggap "sensitif" ditentukan oleh <a onclick="javascri
 
 "Batas tanda tangan" ditentukan oleh <a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit">`captcha➡signature_limit`</a>.
 
-##### "nonblocked_status_code" `[int]`
+##### “nonblocked_status_code” `[int]`
 - Kode status mana yang harus digunakan saat menampilkan CAPTCHA ke permintaan yang tidak diblokir?
 
 ```
@@ -1096,7 +1096,7 @@ nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Tur
   direkomendasikan dalam konteks lain.
 ```
 
-##### "api" `[string]`
+##### “api” `[string]`
 - API mana yang akan digunakan?
 
 ```
@@ -1107,7 +1107,7 @@ api───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 └─v2 ("v2")
 ```
 
-##### "messages" `[string]`
+##### “messages” `[string]`
 - Pesan untuk ditampilkan bersama CAPTCHA.
 
 ```
@@ -1118,7 +1118,7 @@ messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
   penyelesaian CAPTCHA.
 ```
 
-##### "lockto" `[string]`
+##### “lockto” `[string]`
 - Di mana mengunci CAPTCHA.
 
 ```
@@ -1136,7 +1136,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
   alamat IP mereka berubah.
 ```
 
-##### "hcaptcha_sitekey" `[string]`
+##### “hcaptcha_sitekey” `[string]`
 - Jika Anda ingin menggunakan hCaptcha dengan CIDRAM, Anda perlu memasukkan nilai di sini. Jika tidak, Anda dapat mengabaikannya.
 
 Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
@@ -1144,7 +1144,7 @@ Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
 Lihat juga:
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
-##### "hcaptcha_secret" `[string]`
+##### “hcaptcha_secret” `[string]`
 - Jika Anda ingin menggunakan hCaptcha dengan CIDRAM, Anda perlu memasukkan nilai di sini. Jika tidak, Anda dapat mengabaikannya.
 
 Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
@@ -1152,7 +1152,7 @@ Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
 Lihat juga:
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
-##### "friendly_sitekey" `[string]`
+##### “friendly_sitekey” `[string]`
 - Jika Anda ingin menggunakan Friendly Captcha dengan CIDRAM, Anda perlu memasukkan nilai di sini. Jika tidak, Anda dapat mengabaikannya.
 
 Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
@@ -1160,7 +1160,7 @@ Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
 Lihat juga:
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
-##### "friendly_apikey" `[string]`
+##### “friendly_apikey” `[string]`
 - Jika Anda ingin menggunakan Friendly Captcha dengan CIDRAM, Anda perlu memasukkan nilai di sini. Jika tidak, Anda dapat mengabaikannya.
 
 Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
@@ -1168,7 +1168,7 @@ Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
 Lihat juga:
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
-##### "turnstile_sitekey" `[string]`
+##### “turnstile_sitekey” `[string]`
 - Jika Anda ingin menggunakan Cloudflare Turnstile dengan CIDRAM, Anda perlu memasukkan nilai di sini. Jika tidak, Anda dapat mengabaikannya.
 
 Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
@@ -1176,7 +1176,7 @@ Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
 Lihat juga:
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
-##### "turnstile_secret" `[string]`
+##### “turnstile_secret” `[string]`
 - Jika Anda ingin menggunakan Cloudflare Turnstile dengan CIDRAM, Anda perlu memasukkan nilai di sini. Jika tidak, Anda dapat mengabaikannya.
 
 Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
@@ -1184,33 +1184,33 @@ Nilai ini dapat ditemukan di dashboard untuk layanan CAPTCHA Anda.
 Lihat juga:
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
-##### "expiry" `[float]`
+##### “expiry” `[float]`
 - Jumlah jam untuk mengingat instans CAPTCHA. Default = 720 (1 bulan).
 
-##### "signature_limit" `[int]`
+##### “signature_limit” `[int]`
 - Jumlah maksimum tanda tangan yang diperbolehkan sebelum penawaran CAPTCHA ditarik. Default = 1.
 
-##### "log" `[string]`
+##### “log” `[string]`
 - Mencatat hasil semua instans CAPTCHA? Jika ya, tentukan nama untuk digunakan untuk file pencatatan. Jika tidak, variabel ini harus kosong.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>.
 
-#### "legal" (Kategori)
+#### “legal” (Kategori)
 Konfigurasi untuk persyaratan hukum.
 
-##### "pseudonymise_ip_addresses" `[bool]`
-- Pseudonimisasikan alamat IP saat menulis file log? True = Ya [Default]; False = Tidak.
+##### “pseudonymise_ip_addresses” `[bool]`
+- Pseudonimkan alamat IP saat pencatatan? True = Ya [Default]; False = Tidak.
 
 Lihat juga:
 - [9.3.5 IP ADDRESS PSEUDONYMISATION](https://github.com/CIDRAM/Docs/blob/master/readme.en.md#935-ip-address-pseudonymisation)
 
-##### "privacy_policy" `[string]`
-- Alamat dari kebijakan privasi yang relevan untuk ditampilkan di footer dari setiap halaman yang dihasilkan. Spesifikasikan URL, atau biarkan kosong untuk menonaktifkan.
+##### “privacy_policy” `[string]`
+- Alamat kebijakan privasi yang relevan untuk ditampilkan di footer setiap halaman yang dihasilkan. Tentukan URL, atau biarkan kosong untuk menonaktifkan.
 
-#### "template_data" (Kategori)
+#### “template_data” (Kategori)
 Konfigurasi untuk template dan tema.
 
-##### "theme" `[string]`
+##### “theme” `[string]`
 - Tema yang akan digunakan untuk acara blokir dan permintaan CAPTCHA.
 
 ```
@@ -1223,10 +1223,10 @@ theme
 ├─primerdark ("Primer Dark")
 ├─rbi ("Red-Blue Inverted")
 ├─slate ("Slate")
-└─…Lain
+└─…Lainnya
 ```
 
-##### "theme_mode" `[string]`
+##### “theme_mode” `[string]`
 - Mode untuk tema yang akan digunakan untuk acara blokir dan permintaan CAPTCHA.
 
 ```
@@ -1235,58 +1235,58 @@ theme_mode
 └─inverted ("Terbalik")
 ```
 
-##### "magnification" `[float]`
+##### “magnification” `[float]`
 - Perbesaran font. Default = 1.
 
-##### "css_url" `[string]`
+##### “css_url” `[string]`
 - URL file CSS untuk tema kustom.
 
-##### "block_event_title" `[string]`
+##### “block_event_title” `[string]`
 - Judul halaman yang akan ditampilkan untuk acara blokir.
 
 ```
 block_event_title
 ├─CIDRAM ("CIDRAM")
 ├─denied ("Akses ditolak!")
-└─…Lain
+└─…Lainnya
 ```
 
-##### "captcha_title" `[string]`
+##### “captcha_title” `[string]`
 - Judul halaman yang akan ditampilkan untuk permintaan CAPTCHA.
 
 ```
 captcha_title
 ├─CIDRAM ("CIDRAM")
-└─…Lain
+└─…Lainnya
 ```
 
-##### "custom_header" `[string]`
-- Disisipkan sebagai HTML di awal semua halaman "akses ditolak". Ini dapat berguna jika Anda ingin menyertakan logo situs web, header yang dipersonalisasi, skrip, atau sejenisnya di semua halaman tersebut.
+##### “custom_header” `[string]`
+- Disisipkan sebagai HTML di awal semua halaman "akses ditolak". Ini dapat berguna jika Anda ingin menyertakan logo situs web, header yang disesuaikan, skrip, atau hal serupa di semua halaman tersebut.
 
-##### "custom_footer" `[string]`
-- Disisipkan sebagai HTML di akhir semua halaman "akses ditolak". Ini dapat berguna jika Anda ingin menyertakan pemberitahuan hukum, tautan kontak, informasi bisnis, atau sejenisnya di semua halaman tersebut.
+##### “custom_footer” `[string]`
+- Disisipkan sebagai HTML di akhir semua halaman "akses ditolak". Ini dapat berguna jika Anda ingin menyertakan pemberitahuan hukum, tautan kontak, informasi bisnis, atau hal serupa di semua halaman tersebut."
 
-#### "rate_limiting" (Kategori)
+#### “rate_limiting” (Kategori)
 Konfigurasi untuk pembatasan laju (tidak direkomendasikan untuk penggunaan umum).
 
 Perlu diingat bahwa seperti halnya semua fitur CIDRAM lainnya, fitur pembatasan laju CIDRAM hanya dapat diterapkan untuk halaman dan sumber daya yang terhubung dengan CIDRAM. Ini biasanya berarti bahwa sumber daya yang bukan PHP tidak akan dicakup kecuali jika secara eksplisit dilayani oleh sumber daya PHP yang terhubung. Jika Anda dapat menggunakan modul server, cPanel, atau alat jaringan lain untuk menerapkan pembatasan laju, akan lebih baik menggunakannya daripada fitur pembatasan laju CIDRAM. Perlu diingat juga bahwa pengguna yang sangat bertekad dapat dengan mudah menghindari pembatasan laju dengan memutar alamat IP mereka, atau dengan beralih ke penyedia proksi atau VPN yang belum diketahui oleh CIDRAM, dan perlu diingat bahwa pembatasan laju bisa sangat mengganggu bagi pengguna akhir. Kadang-kadang hal itu mungkin diperlukan, tetapi jarang diinginkan.
 
-##### "max_bandwidth" `[string]`
+##### “max_bandwidth” `[string]`
 - Jumlah maksimum bandwidth yang diizinkan dalam periode tunjangan sebelum mengaktifkan pembatasan laju untuk permintaan di masa mendatang. Nilai 0 menonaktifkan jenis pembatasan laju ini. Default = 0KB.
 
-##### "max_requests" `[int]`
+##### “max_requests” `[int]`
 - Jumlah maksimum permintaan yang diizinkan dalam periode tunjangan sebelum mengaktifkan pembatasan laju untuk permintaan di masa mendatang. Nilai 0 menonaktifkan jenis pembatasan laju ini. Default = 0.
 
-##### "precision_ipv4" `[int]`
+##### “precision_ipv4” `[int]`
 - Presisi yang akan digunakan saat melacak penggunaan IPv4. Nilai mencerminkan ukuran blok CIDR. Atur ke 32 untuk presisi terbaik. Default = 32.
 
-##### "precision_ipv6" `[int]`
+##### “precision_ipv6” `[int]`
 - Presisi yang akan digunakan saat melacak penggunaan IPv6. Nilai mencerminkan ukuran blok CIDR. Atur ke 128 untuk presisi terbaik. Default = 128.
 
-##### "allowance_period" `[string]`
+##### “allowance_period” `[string]`
 - Durasi untuk melacak penggunaan. Default = 0°0′0″.
 
-##### "exceptions" `[string]`
+##### “exceptions” `[string]`
 - Pengecualian (yaitu, permintaan yang seharusnya tidak dibatasi). Hanya relevan ketika pembatasan laju diaktifkan.
 
 ```
@@ -1296,60 +1296,60 @@ exceptions
 └─FE ("Permintaan ke front-end CIDRAM")
 ```
 
-##### "segregate" `[bool]`
+##### “segregate” `[bool]`
 - Haruskah kuota untuk domain dan host yang berbeda dipisahkan atau dibagikan? True = Kuota akan dipisahkan. False = Kuota akan dibagikan [Default].
 
-#### "supplementary_cache_options" (Kategori)
-Opsi cache tambahan. Catat: Mengubah nilai ini berpotensi membuat Anda keluar.
+#### “supplementary_cache_options” (Kategori)
+Opsi cache tambahan. Catatan: Mengubah nilai ini berpotensi mengeluarkan Anda dari sesi.
 
-##### "prefix" `[string]`
-- Nilai yang ditentukan di sini akan ditambahkan ke awal kunci untuk semua entri di cache. Default = "CIDRAM_". Ketika beberapa instalasi ada di server, ini dapat berguna untuk menjaga cache mereka terpisah.
+##### “prefix” `[string]`
+- Nilai yang ditentukan di sini akan ditambahkan di awal semua kunci entri cache. Default = "CIDRAM_". Ketika ada beberapa instalasi di server yang sama, ini dapat berguna untuk menjaga cache mereka agar terpisah satu sama lain.
 
-##### "enable_apcu" `[bool]`
-- Menentukan apakah akan mencoba menggunakan APCu untuk cache. Default = True.
+##### “enable_apcu” `[bool]`
+- Menentukan apakah akan mencoba menggunakan APCu untuk caching. Default = True.
 
-##### "enable_memcached" `[bool]`
-- Menentukan apakah akan mencoba menggunakan Memcached untuk cache. Default = False.
+##### “enable_memcached” `[bool]`
+- Menentukan apakah akan mencoba menggunakan Memcached untuk caching. Default = False.
 
-##### "enable_redis" `[bool]`
-- Menentukan apakah akan mencoba menggunakan Redis untuk cache. Default = False.
+##### “enable_redis” `[bool]`
+- Menentukan apakah akan mencoba menggunakan Redis untuk caching. Default = False.
 
-##### "enable_pdo" `[bool]`
-- Menentukan apakah akan mencoba menggunakan PDO untuk cache. Default = False.
+##### “enable_pdo” `[bool]`
+- Menentukan apakah akan mencoba menggunakan PDO untuk caching. Default = False.
 
-##### "memcached_host" `[string]`
+##### “memcached_host” `[string]`
 - Nilai host Memcached. Default = localhost.
 
-##### "memcached_port" `[int]`
+##### “memcached_port” `[int]`
 - Nilai port Memcached. Default = "11211".
 
-##### "redis_host" `[string]`
+##### “redis_host” `[string]`
 - Nilai host Redis. Default = localhost.
 
-##### "redis_port" `[int]`
+##### “redis_port” `[int]`
 - Nilai port Redis. Default = "6379".
 
-##### "redis_timeout" `[float]`
+##### “redis_timeout” `[float]`
 - Nilai batas waktu Redis. Default = "2.5".
 
-##### "redis_database_number" `[int]`
-- Nomor basis data Redis. Default = 0. Catat: Tidak dapat menggunakan nilai selain 0 dengan Redis Cluster.
+##### “redis_database_number” `[int]`
+- Nomor basis data Redis. Default = 0. Catatan: Tidak dapat menggunakan nilai selain 0 dengan Redis Cluster.
 
-##### "pdo_dsn" `[string]`
+##### “pdo_dsn” `[string]`
 - Nilai DSN PDO. Default = "mysql:dbname=cidram;host=localhost;port=3306".
 
 __FAQ.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.id.md#user-content-HOW_TO_USE_PDO" hreflang="id-ID">Apa itu "PDO DSN"? Bagaimana saya bisa menggunakan PDO dengan CIDRAM?</a>*
 
-##### "pdo_username" `[string]`
+##### “pdo_username” `[string]`
 - Nama pengguna PDO.
 
-##### "pdo_password" `[string]`
+##### “pdo_password” `[string]`
 - Kata sandi PDO.
 
-#### "bypasses" (Kategori)
+#### “bypasses” (Kategori)
 Konfigurasi untuk bypass tanda tangan default.
 
-##### "used" `[string]`
+##### “used” `[string]`
 - Bypass mana yang harus digunakan?
 
 ```
@@ -2587,16 +2587,21 @@ Dalam beberapa keadaan, Anda mungkin diharuskan secara hukum untuk secara jelas 
 
 #### 9.7 GDPR/DSGVO
 
-Regulasi Perlindungan Data Umum (GDPR) adalah regulasi dari Uni Eropa, yang mulai berlaku pada 25 Mei 2018. Tujuan utama dari regulasi ini adalah untuk memberikan kontrol kepada warga dan penduduk negara Uni Eropa mengenai data pribadi mereka sendiri, dan untuk menyatukan regulasi di Uni Eropa terkait privasi dan data pribadi.
+Peraturan Perlindungan Data Umum (General Data Protection Regulation, GDPR) adalah peraturan dari Uni Eropa yang mulai berlaku pada 25 Mei 2018. Tujuan utama peraturan ini adalah memberikan kendali kepada warga dan penduduk Uni Eropa atas data pribadi mereka sendiri, dan menyatukan peraturan di Uni Eropa mengenai privasi dan data pribadi.
 
-Regulasi ini berisi ketentuan khusus yang berkaitan dengan pemrosesan "informasi identitas pribadi" (PII) dari setiap "subjek data" (setiap orang alami yang teridentifikasi atau dapat diidentifikasi) dari atau di dalam Uni Eropa. Agar sesuai dengan regulasi, "perusahaan" atau "enterprise" (sesuai dengan yang didefinisikan oleh regulasi), dan sistem dan proses yang relevan harus mengimplementasikan "privasi berdasarkan desain" secara default, harus menggunakan pengaturan privasi setinggi mungkin, harus mengimplementasikan pengamanan yang diperlukan untuk informasi yang disimpan atau diproses (termasuk, tetapi tidak terbatas pada, mengimplementasikan pseudonimisasi atau anonimisasi yang penuh untuk data), harus jelas dan tidak ambigu menyatakan jenis data yang mereka kumpulkan, bagaimana mereka memprosesnya, untuk alasan apa, untuk berapa lama mereka menyimpannya, dan apakah mereka membagikan data ini dengan pihak ketiga manapun, jenis data yang dibagikan dengan pihak ketiga, bagaimana, mengapa, dan sebagainya.
+Peraturan ini berisi ketentuan khusus yang berkaitan dengan pemrosesan "[informasi pribadi yang dapat diidentifikasi](https://id.wikipedia.org/wiki/Data_pribadi)" (PII) dari setiap "subjek data" (orang alami mana pun yang teridentifikasi atau dapat diidentifikasi) yang berasal dari atau berada di dalam Uni Eropa. Untuk mematuhi peraturan ini, "perusahaan" (sebagaimana didefinisikan oleh peraturan), serta sistem dan proses yang relevan, harus menerapkan "[privasi sejak desain](https://en.wikipedia.org/wiki/Privacy_by_design)" secara default, harus menggunakan pengaturan privasi setinggi mungkin, harus menerapkan pengamanan yang diperlukan untuk setiap informasi yang disimpan atau diproses (termasuk, tetapi tidak terbatas pada, penerapan pseudonimisasi atau anonimisasi penuh atas data), serta harus menyatakan secara jelas dan tidak ambigu jenis data yang mereka kumpulkan, bagaimana mereka memprosesnya, untuk alasan apa, berapa lama mereka menyimpannya, dan apakah mereka membagikan data ini kepada pihak ketiga, jenis data yang dibagikan kepada pihak ketiga, bagaimana, mengapa, dan sebagainya.
 
-Data tidak dapat diproses kecuali jika ada dasar yang sah untuk melakukannya, sesuai dengan yang didefinisikan oleh regulasi. Umumnya, ini berarti bahwa untuk memproses data subjek secara sah, itu harus dilakukan sesuai dengan kewajiban hukum, atau dilakukan hanya setelah persetujuan eksplisit, terinformasi dengan baik, dan tidak ambigu diperoleh dari subjek data.
+Data tidak boleh diproses kecuali ada dasar hukum untuk melakukannya, sebagaimana didefinisikan oleh peraturan. Umumnya, ini berarti bahwa untuk memproses data subjek data atas dasar hukum, pemrosesan tersebut harus dilakukan sesuai dengan kewajiban hukum, atau hanya dilakukan setelah persetujuan yang eksplisit, terinformasi dengan baik, dan tidak ambigu diperoleh dari subjek data.
 
-Karena aspek regulasi dapat berevolusi dalam waktu, untuk menghindari penyebaran informasi yang ketinggalan jaman, mungkin lebih baik untuk belajar tentang regulasi dari sumber yang berwenang, dibandingkan dengan hanya memasukkan informasi yang relevan di sini dalam dokumentasi paket (yang akhirnya bisa menjadi usang seiring berkembangnya regulasi).
+Karena aspek peraturan dapat berkembang dari waktu ke waktu, untuk menghindari penyebaran informasi yang ketinggalan zaman, mungkin lebih baik untuk mempelajari peraturan dari sumber yang berwenang, daripada hanya menyertakan informasi yang relevan di sini dalam dokumentasi paket (yang pada akhirnya bisa menjadi usang seiring berkembangnya peraturan).
 
-Beberapa sumber bacaan yang direkomendasikan untuk mempelajari informasi lebih lanjut:
-- [REGULATION (EU) 2016/679 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32016R0679)
+[EUR-Lex](https://eur-lex.europa.eu/) (bagian dari situs resmi Uni Eropa yang menyediakan informasi tentang hukum UE) menyediakan informasi ekstensif tentang GDPR/DSGVO, tersedia dalam 24 bahasa berbeda (pada saat penulisan), dan tersedia untuk diunduh dalam format PDF. Saya menyarankan membaca informasi yang mereka sediakan untuk mempelajari lebih lanjut tentang GDPR/DSGVO:
+- [PERATURAN (UE) 2016/679 PARLEMEN EROPA DAN DEWAN](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32016R0679)
+
+[Intersoft Consulting](https://www.intersoft-consulting.de/) juga menyediakan informasi ekstensif tentang GDPR/DSGVO, tersedia dalam bahasa Jerman dan Inggris, yang dapat berguna untuk mempelajari lebih lanjut tentang GDPR/DSGVO:
+- [General Data Protection Regulation (GDPR) – Final text neatly arranged](https://gdpr-info.eu/)
+
+Atau, ada ikhtisar singkat (non-otoritatif) tentang GDPR/DSGVO yang tersedia di Wikipedia:
 - [Regulasi Perlindungan Data](https://id.wikipedia.org/wiki/Regulasi_Perlindungan_Data)
 
 ---

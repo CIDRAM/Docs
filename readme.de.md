@@ -865,7 +865,7 @@ Nützlicher Tipp: Sie können dem Namen der Protokolldateien Datums-/Uhrzeitinfo
 
 ```
 theme
-├─default ("Default")
+├─default ("Standardeinstellung")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1217,7 +1217,7 @@ Konfiguration für Vorlagen und Themen.
 
 ```
 theme
-├─default ("Default")
+├─default ("Standardeinstellung")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")

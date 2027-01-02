@@ -299,10 +299,10 @@ PHPMailer를 설치한 후 CIDRAM 구성 페이지 또는 구성 파일을 통�
         used [string]
 ```
 
-#### "general" (카테고리)
+#### “general” (카테고리)
 일반 구성 (다른 카테고리에 속하지 않는 핵심 구성).
 
-##### "stages" `[string]`
+##### “stages” `[string]`
 - 실행 체인의 단계에 대한 제어 (활성화 여부, 오류 기록 여부, 등등).
 
 ```
@@ -329,7 +329,7 @@ stages───[이 단계를 활성화하시겠습니까?]─[이 단계에서 
 └─NonBlockedCAPTCHA ("보안문자 배포 (차단되지 않은 요청)")
 ```
 
-##### "fields" `[string]`
+##### “fields” `[string]`
 - 블록 이벤트 중 필드 제어 (요청이 차단되었을 때).
 
 ```
@@ -371,7 +371,7 @@ fields───[이 필드가 로그 항목에 나타나야 합니까?]─[이 �
 
 !! 이는 낮은 엔트로피 클라이언트 힌트입니다. 클라이언트 힌트는 새로운 실험적 웹 기술이지만 아직 모든 브라우저와 주요 클라이언트에서 널리 지원되지는 않습니다. *참조: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Sec-CH-UA#browser_compatibility" dir="ltr" hreflang="en-US" rel="noopener noreferrer external" target="_blank">Sec-CH-UA - HTTP | MDN</a>.* 클라이언트 힌트는 핑거프린팅에 유용할 수 있지만 광범위하게 지원되지 않으므로 요청에 클라이언트 힌트가 있다고 가정하거나 의존해서는 안 됩니다 (즉, 부재를 기준으로 차단하는 것은 나쁜 생각입니다).
 
-##### "timezone" `[string]`
+##### “timezone” `[string]`
 - 사용할 시간대를 지정하는 데 사용됩니다 (예: Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam 등). PHP가 이를 자동으로 처리하도록 하려면 "SYSTEM"을 지정하십시오.
 
 ```
@@ -381,10 +381,10 @@ timezone
 └─…다른
 ```
 
-##### "time_offset" `[int]`
+##### “time_offset” `[int]`
 - 분 단위 시간대 오프셋.
 
-##### "time_format" `[string]`
+##### “time_format” `[string]`
 - CIDRAM이 사용하는 날짜/시간 표기 형식. 요청 시 옵션이 추가될 수 있습니다.
 
 ```
@@ -481,7 +481,7 @@ __*Placeholder – 설명 – 2024-04-30T18:27:49+08:00 기준 예시.*__<br />
 `{tz}` – 시간대 (콜론 없음) – 예: +0800.<br />
 `{t:z}` – 시간대 (콜론 있음) – 예: +08:00.
 
-##### "ipaddr" `[string]`
+##### “ipaddr” `[string]`
 - 연결 요청의 IP 주소를 찾을 위치? Cloudflare와 같은 서비스에 유용합니다. Default (기본 설정) = REMOTE_ADDR. 주의: 결과를 이해하지 않는 한 이를 변경하지 마십시오.
 
 ```
@@ -501,7 +501,7 @@ ipaddr
 - [Squid forwarded_for configuration directive](https://www.squid-cache.org/Doc/config/forwarded_for/)
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 
-##### "http_response_header_code" `[int]`
+##### “http_response_header_code” `[int]`
 - 요청을 차단할 때 CIDRAM이 전송해야 하는 HTTP 상태 메시지는 무엇입니까?
 
 ```
@@ -540,10 +540,10 @@ __5.__ 법적 이유로 차단된 경우 (즉, "적법한"이라는 약어를 �
 
 __6.__ 다른 모든 차단된 요청의 경우 "기본값"에 대한 HTTP 상태 메시지가 사용됩니다 (이게 가장 낮은 우선순위를 갖습니다).
 
-##### "silent_mode" `[string]`
+##### “silent_mode” `[string]`
 - "액세스 거부" 페이지를 표시하는 대신 CIDRAM은 차단된 액세스 시도를 자동으로 리디렉션해야 합니까? 그렇다면 리디렉션 위치를 지정합니다. 아니오의 경우 이 변수를 비워 둡니다.
 
-##### "silent_mode_response_header_code" `[int]`
+##### “silent_mode_response_header_code” `[int]`
 - 차단된 액세스 시도를 자동으로 리디렉션할 때 CIDRAM이 전송해야 하는 HTTP 상태 메시지는 무엇입니까?
 
 ```
@@ -560,7 +560,7 @@ silent_mode_response_header_code
 
 우리가 고객에게 지시하는 방법에 상관없이, 궁극적으로 고객이 선택하는 것을 제어할 수 없으며 고객이 우리의 지시를 존중할 것이라는 보장이 전혀 없다는 점을 기억하는 것이 중요합니다.
 
-##### "lang" `[string]`
+##### “lang” `[string]`
 - CIDRAM의 기본 언어를 설정합니다.
 
 ```
@@ -613,10 +613,10 @@ lang
 └─zh-Hant ("中文（傳統）")
 ```
 
-##### "lang_override" `[bool]`
+##### “lang_override” `[bool]`
 - 가능할 때마다 HTTP_ACCEPT_LANGUAGE에 따라 현지화하시겠습니까? True = 예 (Default / 기본 설정); False = 아니오.
 
-##### "numbers" `[string]`
+##### “numbers” `[string]`
 - 숫자를 어떻게 표시하는 것을 선호합니까? 가장 정확해 보이는 예를 선택하십시오.
 
 ```
@@ -667,10 +667,10 @@ numbers
 └─Tibetan ("༡༢༣༤༥༦༧.༨༩")
 ```
 
-##### "emailaddr" `[string]`
+##### “emailaddr” `[string]`
 - 원하는 경우, 사용자가 차단되었을 때 지원 연락처로 사용할 수 있도록 여기에 이메일 주소를 제공할 수 있습니다 (실수로 차단된 경우 등). 경고: 여기에 제공한 이메일 주소는 거의 확실히 스팸 봇과 스크레이퍼에 의해 수집됩니다. 주소를 제공하려면 일회용 주소나 스팸 수신이 문제되지 않는 주소(즉, 기본 개인 또는 비즈니스 주소가 아닌 주소)를 사용할 것을 강력히 권장합니다.
 
-##### "emailaddr_display_style" `[string]`
+##### “emailaddr_display_style” `[string]`
 - 사용자에게 전자 메일 주소를 어떻게 표시하시겠습니까?
 
 ```
@@ -679,12 +679,12 @@ emailaddr_display_style
 └─noclick ("클릭 할 수 없는 텍스트")
 ```
 
-##### "default_dns" `[string]`
+##### “default_dns” `[string]`
 - 호스트 이름 검색에 사용하는 DNS (도메인 이름 시스템) 서버의 목록입니다. 주의: 결과를 이해하지 않는 한 이를 변경하지 마십시오.
 
 __자주하는 질문.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.ko.md#user-content-WHAT_CAN_I_USE_FOR_DEFAULT_DNS" hreflang="ko-KR">"default_dns"에 사용할 수 있는 항목은 무엇입니까?</a>*
 
-##### "default_algo" `[string]`
+##### “default_algo” `[string]`
 - 향후 모든 암호와 세션에 사용할 알고리즘을 정의합니다.
 
 ```
@@ -695,7 +695,7 @@ default_algo
 └─PASSWORD_ARGON2ID ("PASSWORD_ARGON2ID (PHP >= 7.3.0)")
 ```
 
-##### "statistics" `[string]`
+##### “statistics” `[string]`
 - 추적할 통계 정보를 제어합니다.
 
 ```
@@ -709,7 +709,7 @@ statistics───[IPv4]─[IPv6]─[다른]
 
 참고: 보조 규칙에 대한 통계를 추적할지 여부는 보조 규칙 페이지에서 제어할 수 있습니다.
 
-##### "statistics_captchas" `[string]`
+##### “statistics_captchas” `[string]`
 - CAPTCHA에 대해 추적할 통계 정보를 제어합니다.
 
 ```
@@ -721,15 +721,15 @@ statistics_captchas───[실패했습니다]─[성공했습니다]─[제�
 
 참고: 보조 규칙에 대한 통계를 추적할지 여부는 보조 규칙 페이지에서 제어할 수 있습니다.
 
-##### "force_hostname_lookup" `[bool]`
+##### “force_hostname_lookup” `[bool]`
 - 호스트 이름 검색을 시행하시겠습니까 (모든 요청)? True = 예; False = 아니오 (Default / 기본 설정). 호스트 이름 검색은 일반적으로 "필요에 따라" 수행됩니다, 그러나 모든 요청에 대해 강제될 수 있습니다. 이는 로그 파일에 더 자세한 정보를 제공하는 데 유용할 수 있습니다, 그러나 또한 성능에 약간 부정적인 영향을 줄 수 있습니다.
 
-##### "allow_gethostbyaddr_lookup" `[bool]`
+##### “allow_gethostbyaddr_lookup” `[bool]`
 - UDP를 사용할 수 없을 때 gethostbyaddr 검색을 허용 하시겠습니까? True = 예 (Default / 기본 설정); False = 아니오.
 
 참고: IPv6 조회는 일부 32비트 시스템에서 제대로 작동하지 않을 수 있습니다.
 
-##### "disabled_channels" `[string]`
+##### “disabled_channels” `[string]`
 - 이것은 CIDRAM이 요청을 보낼 때 특정 채널을 사용하지 못하게하는 데 사용할 수 있습니다 (예를 들어, 업데이트 할 때, 구성 요소 메타 데이터를 가져올 때, 등등).
 
 ```
@@ -740,25 +740,25 @@ disabled_channels
 └─GoogleDNS ("<span class="origin bgHRdBl">US</span> GoogleDNS")
 ```
 
-##### "request_proxy" `[string]`
+##### “request_proxy” `[string]`
 - 아웃바운드 요청을 프록시를 통해 보내려면, 여기에 해당 프록시를 지정하십시오. 그렇지 않은 경우, 이 항목을 비워 두십시오.
 
-##### "request_proxyauth" `[string]`
+##### “request_proxyauth” `[string]`
 - 프록시를 통해 아웃바운드 요청을 보내고 해당 프록시에 사용자 이름과 비밀번호가 필요한 경우, 여기에 해당 사용자 이름과 비밀번호를 지정하십시오 (예를 들어, `user:pass`). 그렇지 않은 경우, 이 항목을 비워 두십시오.
 
-##### "default_timeout" `[int]`
+##### “default_timeout” `[int]`
 - 외부 요청에 사용할 기본 제한 시간? Default (기본 설정) = 12초.
 
-##### "sensitive" `[string]`
+##### “sensitive” `[string]`
 - 민감한 페이지로 간주할 경로 목록입니다. 나열된 각 경로는 필요할 때 재구성된 URI에 관해 확인됩니다. 슬래시로 시작하는 경로는 리터럴로 처리되며 요청의 경로 구성 요소부터 일치합니다. 영숫자가 아닌 문자로 시작하고 동일한 문자(또는 동일한 문자와 선택적 "i" 플래그)로 끝나는 경로는 정규식으로 처리됩니다. 다른 종류의 경로는 리터럴로 취급되며 URI의 모든 부분에서 일치할 수 있습니다. 경로가 민감한 페이지로 간주하는지 여부는 일부 모듈의 작동 방식에 영향을 미칠 수 있지만 다른 것에는 영향을 미치지 않습니다.
 
-##### "email_notification_address" `[string]`
+##### “email_notification_address” `[string]`
 - 이메일을 통해 CIDRAM으로부터 알림을 받기로 선택한 경우, 예를 들어 특정 보조 규칙이 트리거되는 경우, 여기서 해당 알림의 수신자 주소를 지정할 수 있습니다.
 
-##### "email_notification_name" `[string]`
+##### “email_notification_name” `[string]`
 - 이메일을 통해 CIDRAM으로부터 알림을 받기로 선택한 경우, 예를 들어 특정 보조 규칙이 트리거되는 경우, 여기서 해당 알림의 수신자 이름을 지정할 수 있습니다.
 
-##### "email_notification_when" `[string]`
+##### “email_notification_when” `[string]`
 - 생성된 후 알림을 보내는 시기.
 
 ```
@@ -768,64 +768,64 @@ email_notification_when
 └─ManuallyOnly ("수동으로 트리거되는 경우에만 (예를 들어, cron을 통해).")
 ```
 
-#### "components" (카테고리)
+#### “components” (카테고리)
 CIDRAM에서 사용하는 구성 요소를 활성화 및 비활성화하기 위한 구성입니다. 일반적으로 업데이트 페이지에 의해 채워지지만, 세부 제어 및 업데이트 페이지에서 인식하지 못하는 사용자 지정 구성 요소를 위해 여기에서 관리할 수도 있습니다.
 
-##### "ipv4" `[string]`
+##### “ipv4” `[string]`
 - IPv4 서명 파일.
 
-##### "ipv6" `[string]`
+##### “ipv6” `[string]`
 - IPv6 서명 파일.
 
-##### "modules" `[string]`
+##### “modules” `[string]`
 - 모듈.
 
-##### "imports" `[string]`
+##### “imports” `[string]`
 - 가져오기. 일반적으로 구성 요소의 구성 정보를 CIDRAM에 제공하는 데 사용됩니다.
 
-##### "events" `[string]`
+##### “events” `[string]`
 - 이벤트 핸들러. 일반적으로 CIDRAM이 내부적으로 작동하는 방식을 수정하거나 추가 기능을 제공하는 데 사용됩니다.
 
-#### "logging" (카테고리)
+#### “logging” (카테고리)
 로깅 관련 구성 (다른 카테고리에 적용되는 것을 제외).
 
-##### "standard_log" `[string]`
+##### “standard_log” `[string]`
 - 사람이 읽을 수 있는, 차단된 액세스 시도를 기록하는 파일입니다. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
 
-##### "apache_style_log" `[string]`
+##### “apache_style_log” `[string]`
 - 차단된 액세스 시도를 기록하는 Apache 스타일 파일입니다. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
 
-##### "serialised_log" `[string]`
+##### “serialised_log” `[string]`
 - 차단된 액세스 시도를 기록하는 직렬화된 파일입니다. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
 
-##### "error_log" `[string]`
+##### “error_log” `[string]`
 - 감지된 치명적이지 않은 오류를 기록할 파일. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
 
-##### "outbound_request_log" `[string]`
+##### “outbound_request_log” `[string]`
 - 아웃바운드 요청의 결과를 기록할 파일. 파일 이름을 지정하거나, 비활성화하려면 비워 두십시오.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
 
-##### "report_log" `[string]`
+##### “report_log” `[string]`
 - 외부 API로 전송된 보고서를 기록하기 위한 파일입니다. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
 
-##### "truncate" `[string]`
+##### “truncate” `[string]`
 - 로그 파일이 특정 크기에 도달하면 로그 파일을 자르시겠습니까? 값은 로그 파일이 잘리기 전에 커질 수 있는 최대 크기(B/KB/MB/GB/TB 단위)입니다. 기본값인 0KB는 잘라내기를 비활성화합니다 (로그 파일이 무한정 커질 수 있음). 참고: 개별 로그 파일에 적용됩니다! 로그 파일의 크기는 전체적으로 고려되지 않습니다.
 
-##### "log_rotation_limit" `[int]`
+##### “log_rotation_limit” `[int]`
 - 로그 회전은 한 번에 존재할 수 있는 로그 파일 수를 제한합니다. 새 로그 파일이 만들어질 때 로그 파일 총 개수가 지정된 제한을 초과하면 지정된 동작이 수행됩니다. 여기에서 원하는 제한을 지정할 수 있습니다. 값을 0으로 설정하면 로그 회전이 비활성화됩니다.
 
-##### "log_rotation_action" `[string]`
+##### “log_rotation_action” `[string]`
 - 로그 회전은 한 번에 존재할 수 있는 로그 파일 수를 제한합니다. 새 로그 파일이 만들어질 때 로그 파일 총 개수가 지정된 제한을 초과하면 지정된 동작이 수행됩니다. 여기에서 원하는 동작을 지정할 수 있습니다.
 
 ```
@@ -834,34 +834,34 @@ log_rotation_action
 └─Archive ("먼저 보관한 후, 제한을 더 이상 초과하지 않을 때까지 가장 오래된 로그 파일을 삭제합니다.")
 ```
 
-##### "log_banned_ips" `[bool]`
+##### “log_banned_ips” `[bool]`
 - 금지된 IP에서 차단된 요청을 로그 파일에 포함됩니까? True = 예 (Default / 기본 설정); False = 아니오.
 
-##### "log_sanitisation" `[bool]`
+##### “log_sanitisation” `[bool]`
 - 프런트 엔드 로그 페이지를 사용하여 로그 데이터를 볼 때, XSS 공격 및 기타 잠재적인 위협으로부터 사용자를 보호하기 위해 CIDRAM은 로그 데이터를 표시하기 전에 데이터를 안전하게 처리합니다. 그러나 기본적으로, 로깅 중에는 데이터가 삭제되지 않습니다. 이렇게 하면 로그 데이터가 정확하게 보존됩니다 (앞으로 필요할 수도 있는 경험적 또는 법의학 분석에 유용합니다). 그러나, 사용자가 외부 도구를 사용하여 로그 데이터를 읽으려고 하면, 외부 도구가 자체적으로 데이터를 안전하게 처리하지 않는 경우, 사용자가 XSS 공격에 노출될 수 있습니다. 필요한 경우, 이 구성 지시문을 사용하여 기본 작동을 변경할 수 있습니다. True = 로그 데이터를 기록할 때 데이터를 안전하게 처리합니다 (기록된 데이터 정확도는 낮지만 XSS 위험은 낮습니다). False = 로그 데이터를 기록할 때 데이터를 안전하게 처리하지 않습니다 (기록된 데이터 정확도는 높지만 XSS 위험이 높습니다) (Default / 기본 설정).
 
-#### "frontend" (카테고리)
+#### “frontend” (카테고리)
 프런트 엔드에 대한 구성입니다.
 
-##### "frontend_log" `[string]`
+##### “frontend_log” `[string]`
 - 프론트엔드 로그인 시도를 기록하는 파일. 파일 이름을 지정하거나, 비활성화하려면 비워 두십시오.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
 
-##### "signatures_update_event_log" `[string]`
+##### “signatures_update_event_log” `[string]`
 - 프런트 엔드를 통해 서명이 업데이트될 때 로깅을 위한 파일입니다. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
 
-##### "max_login_attempts" `[int]`
+##### “max_login_attempts” `[int]`
 - 프론트엔드 최대 로그인 시도 횟수. Default / 기본 설정 = 5.
 
-##### "theme" `[string]`
+##### “theme” `[string]`
 - 프론트엔드에 사용할 테마입니다.
 
 ```
 theme
-├─default ("Default")
+├─default ("기본값")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -872,7 +872,7 @@ theme
 └─…다른
 ```
 
-##### "theme_mode" `[string]`
+##### “theme_mode” `[string]`
 - 프론트엔드에 사용할 테마의 모드입니다.
 
 ```
@@ -881,25 +881,25 @@ theme_mode
 └─inverted ("반전")
 ```
 
-##### "magnification" `[float]`
+##### “magnification” `[float]`
 - 글꼴 배율. Default (기본 설정) = 1.
 
-##### "custom_header" `[string]`
+##### “custom_header” `[string]`
 - 모든 프런트 엔드 페이지의 맨 처음에 HTML로 삽입됩니다. 웹사이트 로고, 개인화된 헤더, 스크립트, 등에 유용합니다.
 
-##### "custom_footer" `[string]`
+##### “custom_footer” `[string]`
 - 모든 프런트 엔드 페이지의 맨 아래에 HTML로 삽입됩니다. 법적 고지, 연락처 링크, 비즈니스 정보, 등에 유용합니다.
 
-##### "remotes" `[string]`
+##### “remotes” `[string]`
 - 구성 요소 메타데이터를 가져오기 위해 업데이터에서 사용하는 주소 목록입니다. 이것은 새로운 주 버전으로 업그레이드하거나 업데이트를 위한 새로운 소스를 얻을 때 조정해야 할 수 있지만 일반적인 상황에서는 그대로 두어야 합니다.
 
-##### "enable_two_factor" `[bool]`
+##### “enable_two_factor” `[bool]`
 - 이 지시문은 프론트엔드 계정에 2FA를 사용할지 여부를 결정합니다.
 
-#### "signatures" (카테고리)
+#### “signatures” (카테고리)
 서명, 서명 파일, 모듈, 등의 설정.
 
-##### "shorthand" `[string]`
+##### “shorthand” `[string]`
 - 주어진 속기 단어를 사용하는 서명에 대해 긍정적인 일치가 있을 때 요청을 처리하는 방법을 제어합니다.
 
 ```
@@ -935,16 +935,16 @@ __우선 사항.__ 선택한 옵션은 항상 선택되지 않은 옵션보다 �
 
 __휴먼 엔드포인트 및 클라우드 서비스.__ 클라우드 서비스는 웹호스팅 제공자, 서버 팜, 데이터 센터 또는 기타 여러 가지를 참조할 수 있습니다. 휴먼 엔드포인트는 인간이 인터넷에 액세스하는 수단을 나타냅니다, 예를 들어, 인터넷 서비스 제공자를 통해. 네트워크는 일반적으로 둘 중 하나만, 제공하지만 때로는 둘 다를 제공할 수도 있습니다. 우리는 잠재적인 휴먼 엔드포인트를 클라우드 서비스로 식별하지 않으려고 합니다. 따라서, 클라우드 서비스는 알려진 인간 엔드포인트와 범위를 공유하는 경우 다른 것으로 식별될 수 있습니다. 마찬가지로, 알려진 인간 엔드포인트가 범위를 공유하지 않는 경우, 클라우드 서비스를 클라우드 서비스로 식별하려고 합니다. 따라서, 클라우드 서비스로 식별된 요청은 알려진 인간 엔드포인트와 범위를 공유하지 않을 가능성이 높습니다. 마찬가지로, 공격이나 스팸으로 식별된 요청은 범위를 공유할 가능성이 높습니다. 그러나, 인터넷은 항상 유동적이며, 네트워크의 목적은 시간이 지남에 따라 변경되며, 범위는 항상 구매 또는 판매되므로, 거짓 양성 관련하여 인식하고 경계하십시오.
 
-##### "default_tracktime" `[string]`
+##### “default_tracktime” `[string]`
 - IP 주소를 추적해야 하는 기간입니다. Default (기본값) = 7d0°0′0″ (1 주).
 
-##### "infraction_limit" `[int]`
+##### “infraction_limit” `[int]`
 - IP가 IP 추적에 의해 금지되기 전에 허용되는 위반의 최대 수. Default (기본값) = 10.
 
-##### "tracking_override" `[bool]`
+##### “tracking_override” `[bool]`
 - 모듈이 추적 옵션을 재정의하도록 허용하시겠습니까? True = 예 (Default / 기본 설정); False = 아니오.
 
-##### "conflict_response" `[int]`
+##### “conflict_response” `[int]`
 - 같은 리소스에 동시에 액세스하려는 시도가 너무 많은 경우 (예, 동일한 리소스에 대해 동일한 머신에서 여러 PHP 프로세스에 동시 요청), 일부 시도는 실패할 수 있습니다. 이것이 서명 파일이나 모듈에 영향을 미치는 경우, CIDRAM이 요청에 대해 효과적인 결정을 내리지 못할 수 있습니다. 이런 일이 발생하면, 요청을 차단해야 할까요? 그리고 CIDRAM은 어떤 HTTP 상태 메시지를 보내야 할까요?
 
 ```
@@ -962,10 +962,10 @@ conflict_response
   다른 상황에서는 권장되지 않습니다.
 ```
 
-#### "verification" (카테고리)
+#### “verification” (카테고리)
 요청의 출처를 확인하기 위한 구성.
 
-##### "search_engines" `[string]`
+##### “search_engines” `[string]`
 - 검색 엔진의 요청을 확인하기 위한 컨트롤입니다.
 
 ```
@@ -992,7 +992,7 @@ __"단일 히트 바이 패스"란 무엇입니까?__ 어떤 경우에는 서명
 
 * 이 옵션은 `bypasses➡used` 아래에 해당 바이패스가 있습니다. 해당 바이패스의 확인란이 이 옵션의 확인란과 동일한 방식으로 선택되어 있는지 확인하는 것이 좋습니다.
 
-##### "social_media" `[string]`
+##### “social_media” `[string]`
 - 소셜 미디어 플랫폼의 요청을 확인하기 위한 컨트롤입니다.
 
 ```
@@ -1014,7 +1014,7 @@ __"단일 히트 바이 패스"란 무엇입니까?__ 어떤 경우에는 서명
 
 *!! iMessage로 인해 오탐이 발생할 가능성이 높습니다.
 
-##### "other" `[string]`
+##### “other” `[string]`
 - 가능한 경우 다른 종류의 요청을 확인하기 위한 제어입니다.
 
 ```
@@ -1035,7 +1035,7 @@ __"단일 히트 바이 패스"란 무엇입니까?__ 어떤 경우에는 서명
 
 !! 진짜든 가짜든 상관없이, 대부분의 사용자는 이것이 차단되기를 원할 것입니다. 이는 "검증을 시도"를 선택하지 않고 "검증되지 않은 요청을 차단하시겠습니까"을 선택함으로써 달성할 수 있습니다. 그러나, 일부 사용자는 이러한 요청을 확인할 수 있기를 원할 수 있기 때문에 (긍정적인 것은 허용하면서 부정적인 것은 차단하기 위해), 모듈을 통해 이러한 요청을 차단하는 대신, 이러한 요청을 처리하는 옵션이 여기에 제공됩니다.
 
-##### "adjust" `[string]`
+##### “adjust” `[string]`
 - 검증과 관련하여 다른 기능을 조정하는 컨트롤입니다.
 
 ```
@@ -1044,10 +1044,10 @@ adjust───[hCaptcha 억제]─[Friendly Captcha 억제]─[Cloudflare Turns
 └─NonVerified ("차단된 검증되지 않은")
 ```
 
-#### "captcha" (카테고리)
+#### “captcha” (카테고리)
 CAPTCHA 설정 (차단될 때 사람이 다시 액세스할 수 있는 방법을 제공합니다).
 
-##### "usemode" `[int]`
+##### “usemode” `[int]`
 - CAPTCHA는 언제 제공해야 합니까? 여기에서 지원되는 각 공급자에 대한 기본 동작을 지정할 수 있습니다.
 
 ```
@@ -1071,7 +1071,7 @@ usemode───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 "서명 제한"은 <a onclick="javascript:toggleconfigNav('captchaRow','captchaShowLink')" href="#config_captcha_signature_limit">`captcha➡signature_limit`</a>에 의해 결정됩니다.
 
-##### "nonblocked_status_code" `[int]`
+##### “nonblocked_status_code” `[int]`
 - 차단되지 않은 요청에 CAPTCHA를 표시할 때 어떤 상태 코드를 사용해야 합니까?
 
 ```
@@ -1093,7 +1093,7 @@ nonblocked_status_code───[hCaptcha]─[Friendly Captcha]─[Cloudflare Tur
   상황에서는 권장되지 않습니다.
 ```
 
-##### "api" `[string]`
+##### “api” `[string]`
 - 어떤 API를 사용할 수 있습니까?
 
 ```
@@ -1104,7 +1104,7 @@ api───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 └─v2 ("v2")
 ```
 
-##### "messages" `[string]`
+##### “messages” `[string]`
 - CAPTCHA와 함께 표시될 메시지입니다.
 
 ```
@@ -1114,7 +1114,7 @@ messages───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 └─api_message ("API 메시지를 표시 하시겠습니까?"): CAPTCHA를 완료하기 위한 API에 적합한 사용자 지침입니다.
 ```
 
-##### "lockto" `[string]`
+##### “lockto” `[string]`
 - CAPTCHA를 잠글 대상.
 
 ```
@@ -1132,7 +1132,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
   액세스가 지속되지 않습니다.
 ```
 
-##### "hcaptcha_sitekey" `[string]`
+##### “hcaptcha_sitekey” `[string]`
 - CIDRAM과 함께 hCaptcha를 사용하려면 여기에 값을 입력해야 합니다. 그렇지 않다면 무시해도 됩니다.
 
 이 값은 보안 문자 서비스의 대시 보드에서 찾을 수 있습니다.
@@ -1140,7 +1140,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 참조:
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
-##### "hcaptcha_secret" `[string]`
+##### “hcaptcha_secret” `[string]`
 - CIDRAM과 함께 hCaptcha를 사용하려면 여기에 값을 입력해야 합니다. 그렇지 않다면 무시해도 됩니다.
 
 이 값은 보안 문자 서비스의 대시 보드에서 찾을 수 있습니다.
@@ -1148,7 +1148,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 참조:
 - [HCaptcha Dashboard](https://dashboard.hcaptcha.com/overview)
 
-##### "friendly_sitekey" `[string]`
+##### “friendly_sitekey” `[string]`
 - CIDRAM과 함께 Friendly Captcha를 사용하려면 여기에 값을 입력해야 합니다. 그렇지 않다면 무시해도 됩니다.
 
 이 값은 보안 문자 서비스의 대시 보드에서 찾을 수 있습니다.
@@ -1156,7 +1156,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 참조:
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
-##### "friendly_apikey" `[string]`
+##### “friendly_apikey” `[string]`
 - CIDRAM과 함께 Friendly Captcha를 사용하려면 여기에 값을 입력해야 합니다. 그렇지 않다면 무시해도 됩니다.
 
 이 값은 보안 문자 서비스의 대시 보드에서 찾을 수 있습니다.
@@ -1164,7 +1164,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 참조:
 - [Friendly Captcha Dashboard](https://app.friendlycaptcha.eu/dashboard)
 
-##### "turnstile_sitekey" `[string]`
+##### “turnstile_sitekey” `[string]`
 - CIDRAM과 함께 Cloudflare Turnstile를 사용하려면 여기에 값을 입력해야 합니다. 그렇지 않다면 무시해도 됩니다.
 
 이 값은 보안 문자 서비스의 대시 보드에서 찾을 수 있습니다.
@@ -1172,7 +1172,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 참조:
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
-##### "turnstile_secret" `[string]`
+##### “turnstile_secret” `[string]`
 - CIDRAM과 함께 Cloudflare Turnstile를 사용하려면 여기에 값을 입력해야 합니다. 그렇지 않다면 무시해도 됩니다.
 
 이 값은 보안 문자 서비스의 대시 보드에서 찾을 수 있습니다.
@@ -1180,38 +1180,38 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 참조:
 - [Cloudflare Dashboard](https://dash.cloudflare.com/)
 
-##### "expiry" `[float]`
+##### “expiry” `[float]`
 - 보안 문자 인스턴스를 기억하는 시간. Default (기본 설정) = 720 (1 개월).
 
-##### "signature_limit" `[int]`
+##### “signature_limit” `[int]`
 - 보안 문자 제안이 철회되기 전에 허용되는 최대 서명 수입니다. Default (기본 설정) = 1.
 
-##### "log" `[string]`
+##### “log” `[string]`
 - 보안 문자 시도 기록. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('generalRow','generalShowLink')" href="#config_general_time_format">`general➡time_format`</a>에 표시되어 있습니다.
 
-#### "legal" (카테고리)
+#### “legal” (카테고리)
 법적 요구 사항 설정.
 
-##### "pseudonymise_ip_addresses" `[bool]`
+##### “pseudonymise_ip_addresses” `[bool]`
 - 로그 파일을 쓸 때 IP 주소를 가명화하시겠습니까? True = 예 (Default / 기본 설정); False = 아니오.
 
 참조:
 - [9.3.5 IP ADDRESS PSEUDONYMISATION](https://github.com/CIDRAM/Docs/blob/master/readme.en.md#935-ip-address-pseudonymisation)
 
-##### "privacy_policy" `[string]`
+##### “privacy_policy” `[string]`
 - 생성된 페이지의 바닥글에 표시할 관련 개인정보 처리방침의 주소입니다. URL을 지정하거나, 사용하지 않으려면 비워 두십시오.
 
-#### "template_data" (카테고리)
+#### “template_data” (카테고리)
 템플릿 및 테마 설정.
 
-##### "theme" `[string]`
+##### “theme” `[string]`
 - 블록 이벤트와 CAPTCHA 요청에 사용할 테마입니다.
 
 ```
 theme
-├─default ("Default")
+├─default ("기본값")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1222,7 +1222,7 @@ theme
 └─…다른
 ```
 
-##### "theme_mode" `[string]`
+##### “theme_mode” `[string]`
 - 블록 이벤트와 CAPTCHA 요청에 사용할 테마의 모드입니다.
 
 ```
@@ -1231,13 +1231,13 @@ theme_mode
 └─inverted ("반전")
 ```
 
-##### "magnification" `[float]`
+##### “magnification” `[float]`
 - 글꼴 배율. Default (기본 설정) = 1.
 
-##### "css_url" `[string]`
+##### “css_url” `[string]`
 - 사용자 정의 테마의 CSS 파일 URL입니다.
 
-##### "block_event_title" `[string]`
+##### “block_event_title” `[string]`
 - 블록 이벤트에 대해 표시할 페이지 제목입니다.
 
 ```
@@ -1247,7 +1247,7 @@ block_event_title
 └─…다른
 ```
 
-##### "captcha_title" `[string]`
+##### “captcha_title” `[string]`
 - CAPTCHA 요청에 대해 표시할 페이지 제목입니다.
 
 ```
@@ -1256,33 +1256,33 @@ captcha_title
 └─…다른
 ```
 
-##### "custom_header" `[string]`
+##### “custom_header” `[string]`
 - 모든 "액세스 거부" 페이지의 맨 처음에 HTML로 삽입됩니다. 웹사이트 로고, 개인화된 헤더, 스크립트, 등에 유용합니다.
 
-##### "custom_footer" `[string]`
+##### “custom_footer” `[string]`
 - 모든 "액세스 거부" 페이지 맨 아래에 HTML로 삽입됩니다. 법적 고지, 연락처 링크, 비즈니스 정보, 등에 유용합니다.
 
-#### "rate_limiting" (카테고리)
+#### “rate_limiting” (카테고리)
 속도 제한 설정 (일반적인 사용에는 권장되지 않습니다).
 
 참고해주세요, 다른 모든 CIDRAM 기능과 마찬가지로, CIDRAM의 속도 제한 기능은 CIDRAM이 연결된 페이지와 리소스에만 적용할 수 있습니다. 일반적으로 이는 연결된 PHP 리소스에서 명시적으로 제공되는 경우를 제외하고는 PHP가 아닌 리소스는 다루어지지 않음을 의미합니다. 서버 모듈, cPanel, 또는 기타 네트워크 도구를 사용하여 속도 제한을 적용할 수 있다면 CIDRAM의 속도 제한 기능 대신 이를 사용하는 것이 더 좋습니다. 또한, 동기가 부여되고 결의가 있는 사용자는 IP 주소를 순환시키거나 CIDRAM이 아직 인식하지 못하는 프록시나 VPN 공급자로 전환함으로써 속도 제한을 쉽게 우회할 수 있으며, 속도 제한은 실제 최종 사용자에게 매우 귀찮을 수 있습니다. 때로는 필요할 수도 있지만, 대개 바람직하지는 않습니다.
 
-##### "max_bandwidth" `[string]`
+##### “max_bandwidth” `[string]`
 - 향후 요청에 대해 속도 제한을 사용하기 전에 허용 기간 내에 허용되는 최대 대역폭입니다. 0 값은 이러한 유형의 속도 제한을 비활성화합니다. Default (기본 설정) = 0KB.
 
-##### "max_requests" `[int]`
+##### “max_requests” `[int]`
 - 향후 요청에 대해 속도 제한을 사용하도록 설정하기 전에 허용 기간 내에 허용되는 최대 요청 수입니다. 0 값은 이러한 유형의 속도 제한을 비활성화합니다. Default (기본 설정) = 0.
 
-##### "precision_ipv4" `[int]`
+##### “precision_ipv4” `[int]`
 - IPv4 사용을 모니터링 할 때 사용할 정밀도입니다. 값은 CIDR 블록 크기와 동일합니다. 최상의 정밀도를 위해 32로 설정하십시오. Default (기본 설정) = 32.
 
-##### "precision_ipv6" `[int]`
+##### “precision_ipv6” `[int]`
 - IPv6 사용을 모니터링 할 때 사용할 정밀도입니다. 값은 CIDR 블록 크기와 동일합니다. 최상의 정밀도를 위해 128로 설정하십시오. Default (기본 설정) = 128.
 
-##### "allowance_period" `[string]`
+##### “allowance_period” `[string]`
 - 사용량을 모니터할 기간입니다. Default (기본 설정) = 0°0′0″.
 
-##### "exceptions" `[string]`
+##### “exceptions” `[string]`
 - 예외 (즉, 속도 제한이 없어야하는 요청). 속도 제한이 활성화된 경우에만 해당됩니다.
 
 ```
@@ -1292,60 +1292,60 @@ exceptions
 └─FE ("CIDRAM 프런트 엔드에 대한 요청")
 ```
 
-##### "segregate" `[bool]`
+##### “segregate” `[bool]`
 - 서로 다른 도메인과 호스트에 대한 할당량을 분리하거나 공유해야 합니까? True = 할당량이 분리됩니다. False = 할당량이 공유됩니다 (Default / 기본 설정).
 
-#### "supplementary_cache_options" (카테고리)
+#### “supplementary_cache_options” (카테고리)
 보충 캐시 옵션. 참고: 이 값을 변경하면 잠재적으로 로그아웃될 수 있습니다.
 
-##### "prefix" `[string]`
+##### “prefix” `[string]`
 - 여기에 지정된 값은 모든 캐시 항목 키 앞에 추가됩니다. Default (기본값) = "CIDRAM_". 동일한 서버에 여러 설치가 있는 경우, 캐시를 서로 분리하여 유지하는 데 유용할 수 있습니다.
 
-##### "enable_apcu" `[bool]`
+##### “enable_apcu” `[bool]`
 - 캐싱에 APCu를 사용할지 여부를 지정합니다. Default (기본값) = True.
 
-##### "enable_memcached" `[bool]`
+##### “enable_memcached” `[bool]`
 - 캐싱에 Memcached를 사용할지 여부를 지정합니다. Default (기본값) = False.
 
-##### "enable_redis" `[bool]`
+##### “enable_redis” `[bool]`
 - 캐싱에 Redis를 사용할지 여부를 지정합니다. Default (기본값) = False.
 
-##### "enable_pdo" `[bool]`
+##### “enable_pdo” `[bool]`
 - 캐싱에 PDO를 사용할지 여부를 지정합니다. Default (기본값) = False.
 
-##### "memcached_host" `[string]`
+##### “memcached_host” `[string]`
 - Memcached 호스트 값. Default (기본값) = localhost.
 
-##### "memcached_port" `[int]`
+##### “memcached_port” `[int]`
 - Memcached 포트 값. Default (기본값) = "11211".
 
-##### "redis_host" `[string]`
+##### “redis_host” `[string]`
 - Redis 호스트 값. Default (기본값) = localhost.
 
-##### "redis_port" `[int]`
+##### “redis_port” `[int]`
 - Redis 포트 값. Default (기본값) = "6379".
 
-##### "redis_timeout" `[float]`
+##### “redis_timeout” `[float]`
 - Redis 시간 초과 값. Default (기본값) = "2.5".
 
-##### "redis_database_number" `[int]`
+##### “redis_database_number” `[int]`
 - Redis 데이터베이스 번호입니다. Default (기본값) = 0. 참고: Redis 클러스터에서는 0 이외의 값을 사용할 수 없습니다.
 
-##### "pdo_dsn" `[string]`
+##### “pdo_dsn” `[string]`
 - PDO DSN 값. Default (기본값) = "mysql:dbname=cidram;host=localhost;port=3306".
 
 __자주하는 질문.__ *<a href="https://github.com/CIDRAM/Docs/blob/master/readme.ko.md#user-content-HOW_TO_USE_PDO" hreflang="ko-KR">"PDO DSN"은 무엇입니까? CIDRAM과 함께 PDO를 사용하려면 어떻게 해야 합니까?</a>*
 
-##### "pdo_username" `[string]`
+##### “pdo_username” `[string]`
 - PDO 사용자 이름.
 
-##### "pdo_password" `[string]`
+##### “pdo_password” `[string]`
 - PDO 암호.
 
-#### "bypasses" (카테고리)
+#### “bypasses” (카테고리)
 기본 서명 바이 패스 구성.
 
-##### "used" `[string]`
+##### “used” `[string]`
 - 어떤 바이 패스를 사용해야 합니까?
 
 ```

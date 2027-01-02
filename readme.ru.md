@@ -889,7 +889,7 @@ log_rotation_action
 
 ```
 theme
-├─default ("Default")
+├─default ("Стандарт")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1269,7 +1269,7 @@ lockto───[hCaptcha]─[Friendly Captcha]─[Cloudflare Turnstile]
 
 ```
 theme
-├─default ("Default")
+├─default ("Стандарт")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
